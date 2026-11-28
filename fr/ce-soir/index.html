@@ -188,7 +188,7 @@ nav.menu::-webkit-scrollbar{display:none}
 .dr-l .t img{width:28px;height:28px}
 .gmd-l{grid-template-columns:28px 44px minmax(0,1fr);color:var(--ink)}
 .gmd-l.gmd-se{grid-template-columns:28px minmax(0,1fr);border-left-color:var(--line)}
-.gmd-mot{display:block;font-style:italic;font-weight:500;font-size:12.5px;color:var(--ink);opacity:.85;margin-top:3px;line-height:1.35}
+.gmd-via{display:block;font-size:.62rem;opacity:.75;font-weight:600;letter-spacing:.02em}.gmd-mot{display:block;font-style:italic;font-weight:500;font-size:12.5px;color:var(--ink);opacity:.85;margin-top:3px;line-height:1.35}
 .gmd-avis{background:var(--surface);color:var(--ink);border:1px dashed var(--line);border-radius:8px;padding:9px 11px;font-size:13px;margin:0 0 10px}
 .dr-l .dr-j{font:700 15px/1.15 var(--f-body);min-width:0}
 .dr-l .dr-j small{display:block;font:500 11.5px var(--f-body);color:var(--muted);margin-top:2px}
@@ -1295,7 +1295,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=e18421d1">
+<link rel="stylesheet" href="carte.css?v=af918544">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -9269,8 +9269,8 @@ async function gmdOnglet(){
   const DR = await chargerDraft();
   const an = DR?.annee || "";
   const G = DR?.source === "gerry" ? DR.gerry || {} : null;
-  const avis = `<p class="gmd-avis">${L("Ce mock n'a pas de %. Nos probabilités viennent de nos modèles ; celui-ci, c'est l'avis de Gerry Mitchell, notre observateur. Il lit les mocks publics et le classement de la Centrale de recrutement, puis il prend position.",
-    "This mock has no %. Our probabilities come from our models; this one is the take of Gerry Mitchell, our observer. He reads the public mocks and Central Scouting's rankings, then takes his own stand.")}</p>`;
+  const avis = `<p class="gmd-avis">${L("Ce mock n'a pas de %. Nos probabilités viennent de nos modèles ; celui-ci, c'est l'avis de Gerry Mitchell, notre observateur.",
+    "This mock has no %. Our probabilities come from our models; this one is the take of Gerry Mitchell, our observer.")}</p>`;
   const tete = `<div class="cp-tete"><h2>Gerry's Mock Draft ${an}</h2><p>${L(
     "Trois versions par année : à la mi-saison, après la loterie (le vrai ordre des choix) et la semaine du repêchage, avec son article dans PB On The Wire. C'est aussi la liste que PB SIM prend pour son repêchage.",
     "Three versions a year: midseason, after the lottery (the real pick order) and draft week, with his column in PB On The Wire. It's also the list PB SIM uses for its draft.")}</p></div>`;
@@ -9278,18 +9278,18 @@ async function gmdOnglet(){
     el.innerHTML = tete + avis + `<div class="card"><div class="vide">${L(`Le premier mock ${an} de Gerry sort à la mi-janvier.`, `Gerry's first ${an} mock comes out in mid-January.`)}</div></div>`;
     return;
   }
-  const ver = { 1: L("version de mi-saison", "midseason version"), 2: L("après la loterie", "after the lottery"), 3: L("la semaine du repêchage", "draft week") }[G.version] || "";
+  const ver = { 0: L("version d'automne", "fall edition"), 1: L("version de mi-saison", "midseason version"), 2: L("après la loterie", "after the lottery"), 3: L("la semaine du repêchage", "draft week") }[G.version] || "";
   const titre = G.titre ? L(G.titre.fr, G.titre.en) : "";
   const ligne = (c, i) => {
     const eq = c.eq && VILLES?.[c.eq] ? c.eq : "";
     const mot = c.mot ? L(c.mot.fr, c.mot.en) : "";
-    return `<div class="dr-l gmd-l${eq ? "" : " gmd-se"}"${eq ? ` style="${eqV(eq)}"` : ""}><span class="dr-n">${i + 1}</span>${eq ? `<span class="t"><img src="${LOGO(eq)}" alt="" loading="lazy">${eq}</span>` : ""}
+    return `<div class="dr-l gmd-l${eq ? "" : " gmd-se"}"${eq ? ` style="${eqV(eq)}"` : ""}><span class="dr-n">${i + 1}</span>${eq ? `<span class="t"><img src="${LOGO(eq)}" alt="" loading="lazy">${eq}${c.via ? `<small class="gmd-via">via ${c.via}</small>` : ""}</span>` : ""}
       <span class="dr-j">${c.n}<small>${[c.pos, c.club].filter(Boolean).join(" · ")}</small>${mot ? `<em class="gmd-mot">${mot}</em>` : ""}</span></div>`;
   };
   el.innerHTML = tete + avis + `<p class="aide">${titre ? `<b>${titre}</b> · ` : ""}${ver}${G.date ? ` · ${dateCourte(G.date)}` : ""}</p>`
     + `<div class="dr">${DR.liste.slice(0, 32).map(ligne).join("")}</div>`
     + (DR.liste.length > 32 ? `<details class="sv-po"><summary>${L("La suite de sa liste", "The rest of his list")}</summary><div class="dr">${DR.liste.slice(32).map((c, i) => ligne(c, i + 32)).join("")}</div></details>` : "")
-    + `<p class="aide">${L("Les ordres de choix avant la loterie suivent le classement du jour où Gerry a écrit.", "Pick orders before the lottery follow the standings on the day Gerry wrote.")}</p>`;
+    + `<p class="aide">${L("Les ordres de choix avant la loterie suivent le classement du jour où Gerry a écrit. Les choix échangés suivent leurs conditions connues ce jour-là (via = l'équipe d'origine).", "Pick orders before the lottery follow the standings on the day Gerry wrote. Traded picks follow their known conditions on that day (via = the original team).")}</p>`;
 }
 // Le rapport PBMV d'un joueur (toucher une ligne) a besoin de salaires.json : chargé une fois, en silence
 let SAL_fa = null;
@@ -11247,8 +11247,8 @@ init().catch(finCharge);
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", function(){ setTimeout(poser, 0); }) : setTimeout(poser, 0);
 })();
 </script>
-<script src="pub.js?v=e18421d1" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=e18421d1" defer></script>
+<script src="pub.js?v=af918544" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=af918544" defer></script>
 <script src="nav.js?v=8175729e5e" defer></script>
 </body>
 </html>
