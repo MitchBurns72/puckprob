@@ -1,6 +1,6 @@
 {
  "jour": "2026-11-28",
- "maj": "2026-11-28T11:29-05:00",
+ "maj": "2026-11-28T11:50-05:00",
  "publier": true,
  "items": [
   {
@@ -102,6 +102,48 @@
    "avant": null,
    "type": "story",
    "titre": "Story · les gardiens d'hier"
+  },
+  {
+   "id": "2026-11-28-matin-fil-story",
+   "quand": "2026-11-28T11:59-05:00",
+   "story": true,
+   "courte": "fil",
+   "sans_fin": true,
+   "cadre": "social/fil/2026-11-28/2026-11-28-matin-fil-story.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · PB On The Wire · L'infirmerie déborde : Carlsson, Snuggerud et Kane tombent, Marchenko revient"
+  },
+  {
+   "id": "2026-11-28-habs-matin-fil",
+   "quand": "2026-11-28T12:12-05:00",
+   "image": "social/fil/2026-11-28/2026-11-28-habs-matin-fil.jpg",
+   "images": null,
+   "avant": null,
+   "retard": null,
+   "texte": "HABS ON THE WIRE · Le dossier Kucherov frappe un os, et le CH glisse au 12e rang\n\nLe rêve Kucherov frappe un obstacle selon The Hockey Writers. Pendant ce temps, notre club recule de deux rangs au Power ranking, mais garde 71,5 % de chances de faire les séries.\n\nL'article complet : 1er commentaire.\n\nHABS ON THE WIRE · The Kucherov file hits a snag as the Habs slide to 12th\n\nThe Kucherov dream runs into an obstacle, according to The Hockey Writers. Meanwhile, our club drops two spots in the Power rankings but keeps a 71.5% prob of making the playoffs.\n\nFull article: first comment.",
+   "texte_ig": "HABS ON THE WIRE · Le dossier Kucherov frappe un os, et le CH glisse au 12e rang\n\nLe rêve Kucherov frappe un obstacle selon The Hockey Writers. Pendant ce temps, notre club recule de deux rangs au Power ranking, mais garde 71,5 % de chances de faire les séries.\n\nL'article complet : lien dans la bio.\n\nHABS ON THE WIRE · The Kucherov file hits a snag as the Habs slide to 12th\n\nThe Kucherov dream runs into an obstacle, according to The Hockey Writers. Meanwhile, our club drops two spots in the Power rankings but keeps a 71.5% prob of making the playoffs.\n\nFull article: link in bio.",
+   "com": "Le dossier Kucherov frappe un os, et le CH glisse au 12e rang\nhttps://puckprob.ca/fr/sur-le-fil/2026-11-28-habs/\n\nThe Kucherov file hits a snag as the Habs slide to 12th\nhttps://puckprob.ca/on-the-wire/2026-11-28-habs/",
+   "com_ig": "Le dossier Kucherov frappe un os, et le CH glisse au 12e rang\nLien dans la bio · Link in bio : puckprob.ca/liens\n\nThe Kucherov file hits a snag as the Habs slide to 12th",
+   "type": "fil",
+   "opt": {
+    "jour": "2026-11-28"
+   },
+   "lien": "https://puckprob.ca/fr/sur-le-fil/2026-11-28-habs/",
+   "lien_en": "https://puckprob.ca/on-the-wire/2026-11-28-habs/",
+   "titre": "Habs On The Wire · Le dossier Kucherov frappe un os, et le CH glisse au 12e rang"
+  },
+  {
+   "id": "2026-11-28-habs-matin-fil-story",
+   "quand": "2026-11-28T12:14-05:00",
+   "story": true,
+   "courte": "fil",
+   "sans_fin": true,
+   "suit": "2026-11-28-habs-matin-fil",
+   "cadre": "social/fil/2026-11-28/2026-11-28-habs-matin-fil-story.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · Habs On The Wire · Le dossier Kucherov frappe un os, et le CH glisse au 12e rang"
   },
   {
    "id": "2026-11-28-recap-reel",
