@@ -1295,7 +1295,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=3a552c85">
+<link rel="stylesheet" href="carte.css?v=e18421d1">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -1469,7 +1469,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
   </section>
   <!-- PB Player DNA (Mitch, 27 nov. 2026 : « dans nos In House, avec les graphs et les changements de jour en jour ») -->
   <section id="p-dna" role="tabpanel" aria-labelledby="t-dna" hidden>
-    <div class="ctrls"><div class="row" id="f-dna"></div><div class="row" id="f-dna-pos"></div><div id="fe-dna"></div></div>
+    <div class="ctrls"><div class="row" id="f-dna"></div><div class="row" id="f-dna-pos"></div><div class="row" id="f-dna-st"></div><div id="fe-dna"></div></div>
     <div id="dna"></div>
   </section>
   <!-- PB Dev % (Mitch, 21 nov. 2026) : les jeunes vs leur rang de repêchage, les coachs et les équipes qui développent (src/dev.py -> docs/dev.json) -->
@@ -4479,6 +4479,12 @@ setTimeout(saiRangees, 0);
 let DNA_IDX = null, DNA_IDX_p = null, DNA_IDS = null;
 const DNAS = {};
 const chargerDnaIdx = () => DNA_IDX_p || (DNA_IDX_p = pbsGet("dna/index.json", "").then(d => { DNA_IDX = d; DNA_IDS = new Set((d?.ids || []).map(String)); return d; }).catch(() => null));
+// La note PB Player DNA a une décimale (Mitch, 28 nov. 2026 : « 11 joueurs de 98 à 100, ça dit pas grand-chose ») ;
+// les autres rangs centiles restent entiers
+const dnaF = (v) => v == null ? "–" : (Math.round(v * 10) / 10).toFixed(1).replace(".", EN ? "." : ",");
+const pbD = (v) => v == null ? "–" : `<span class="pbp">${dnaF(v)}<i>%</i></span>`;
+const dnaTop = (dna, quoi_fr, quoi_en) => dna == null ? "" : dna >= 50 ? L(`Top ${dnaF(Math.max(0.1, 100 - dna))} % des ${quoi_fr}`, `Top ${dnaF(Math.max(0.1, 100 - dna))}% of ${quoi_en}`)
+  : L(`${dnaF(dna)}e rang centile des ${quoi_fr}`, `${dnaF(dna)}th percentile among ${quoi_en}`);
 const chargerDna = (sa) => DNAS[sa] || (DNAS[sa] = pbsGet(`dna/${sa}.json`, "").catch(() => null));
 const dnaCoul = (p) => p == null ? "#5B6B82" : p >= 75 ? "#2FBF71" : p >= 60 ? "#8FCB4F" : p >= 40 ? "#FFB81C" : p >= 25 ? "#F08A3C" : "#E5484D";
 const dnaSai = (x) => `${x.slice(2, 4)}-${x.slice(6)}`;
@@ -4512,7 +4518,7 @@ async function dnaJoueur(id, p){
   // Les valeurs brutes des stats de glace (5 c. 5, avantage, désavantage) restent cachées : seul le rang se montre
   const SANS_BRUT = new Set(["att5", "def5", "an", "dn"]);
   const barre = (k, dots = true) => dnaBarre(nomC(k), SANS_BRUT.has(k) ? "" : dnaVal(C[I[k]], v(k)), pc(k), dots ? autres(k) : null);
-  const top = dna == null ? "" : dna >= 50 ? L(`Top ${Math.max(1, 100 - dna)} % des ${posN}`, `Top ${Math.max(1, 100 - dna)}% of ${posN}`) : L(`${dna}e rang centile des ${posN}`, `${dna}th percentile among ${posN}`);
+  const top = dnaTop(dna, posN, posN);
   const sel = `<select class="c3-m dna-s">${ses.map(s_ => `<option value="${s_}"${s_ === sa ? " selected" : ""}>${L("Saison", "Season")} ${s_.slice(0, 4)}-${s_.slice(6)}${s_ === ix.courante ? L(" (en cours)", " (current)") : ""}</option>`).join("")}</select>`;
   const grp = (n, ks) => `<div class="dna-g">${n}</div>` + ks.map(k => barre(k)).join("");
   const G = d.groupes || {};
@@ -4520,7 +4526,7 @@ async function dnaJoueur(id, p){
   const det = [["prod", ["a260", "t60", "tan60"]], ["sans", ["rec60", "tb60", "mee60", "rev60"]], ["disc", ["pp60", "pt60", "mj"]]]
     .map(([g, ks]) => `<div class="dna-g">${L(G[g][0], G[g][1])}</div>` + ks.map(k => barre(k, false)).join("")).join("");
   p.innerHTML = `<section class="fen-s"><h3>PB Player DNA <em>${L("saison", "season")} ${dnaSai(sa)} · ${r[3]} ${L("PJ", "GP")}</em></h3>${ses.length > 1 ? sel : ""}
-      <div class="dna-big"><b style="color:${dnaCoul(dna)}">${dna ?? "–"}</b><span><strong>PB Player DNA</strong>${top}<br>${L("Rang centile : 100 = le meilleur, la ligne blanche = la médiane.", "Percentile rank: 100 = the best, the white line = the median.")}</span></div>
+      <div class="dna-big"><b style="color:${dnaCoul(dna)}">${dnaF(dna)}</b><span><strong>PB Player DNA</strong>${top}<br>${L("Rang centile : 100 = le meilleur, la ligne blanche = la médiane.", "Percentile rank: 100 = the best, the white line = the median.")}</span></div>
       ${grp(L(G.cinq[0], G.cinq[1]), ["att5", "def5"])}${grp(L(G.spec[0], G.spec[1]), ["an", "dn"])}${grp(L(G.prod[0], G.prod[1]), ["fin", "b60", "a160", "ch60"])}${grp(L(G.disc[0], G.disc[1]), ["disc"])}
       <div class="dna-g">${L(G.ctx[0], G.ctx[1])}</div><div class="dna-ctx">${ctx}</div>
       <p class="aide">${L("Contexte : la qualité des adversaires et des coéquipiers qu'il a eus à 5 contre 5 (100 = les plus forts).", "Context: the quality of the opponents and teammates he played with at 5-on-5 (100 = the strongest).")}</p></section>
@@ -4539,12 +4545,12 @@ function dnaGardien(id, p, ix, SS, D){
   // Les buts sauvés vs attendu sont tirés de notre PBxG : le rang seulement, comme les stats de glace des patineurs
   const SANS_BRUT = new Set(["gsax60", "gsax5", "gpk", "qxg"]);
   const barre = (k, dots = true) => dnaBarre(nomC(k), SANS_BRUT.has(k) ? "" : dnaVal(C[I[k]], v(k)), pc(k), dots ? autres(k) : null);
-  const top = dna == null ? "" : dna >= 50 ? L(`Top ${Math.max(1, 100 - dna)} % des gardiens`, `Top ${Math.max(1, 100 - dna)}% of goalies`) : L(`${dna}e rang centile des gardiens`, `${dna}th percentile among goalies`);
+  const top = dnaTop(dna, "gardiens", "goalies");
   const sel = `<select class="c3-m dna-s">${ses.map(s_ => `<option value="${s_}"${s_ === sa ? " selected" : ""}>${L("Saison", "Season")} ${s_.slice(0, 4)}-${s_.slice(6)}${s_ === ix.courante ? L(" (en cours)", " (current)") : ""}</option>`).join("")}</select>`;
   const grp = (g, ks, dots = true) => `<div class="dna-g">${L(G[g][0], G[g][1])}</div>` + ks.map(k => barre(k, dots)).join("");
   const ctx = ["charge", "qxg"].map(k => `<div><small>${nomC(k)}</small><b style="color:#fff">${pc(k) ?? "–"}</b></div>`).join("");
   p.innerHTML = `<section class="fen-s"><h3>PB Player DNA <em>${L("saison", "season")} ${dnaSai(sa)} · ${r[3]} ${L("PJ", "GP")}</em></h3>${ses.length > 1 ? sel : ""}
-      <div class="dna-big"><b style="color:${dnaCoul(dna)}">${dna ?? "–"}</b><span><strong>PB Player DNA</strong>${top}<br>${L("Rang centile : 100 = le meilleur, la ligne blanche = la médiane.", "Percentile rank: 100 = the best, the white line = the median.")}</span></div>
+      <div class="dna-big"><b style="color:${dnaCoul(dna)}">${dnaF(dna)}</b><span><strong>PB Player DNA</strong>${top}<br>${L("Rang centile : 100 = le meilleur, la ligne blanche = la médiane.", "Percentile rank: 100 = the best, the white line = the median.")}</span></div>
       ${grp("arr", ["gsax60", "gsax5", "gpk"])}${grp("dang", ["svd", "svm", "svl"])}${grp("const", ["qs", "reb"])}
       <div class="dna-g">${L(G.ctx[0], G.ctx[1])}</div><div class="dna-ctx">${ctx}</div>
       <p class="aide">${L("Contexte : combien de tirs il reçoit et leur danger moyen (100 = le plus). Pas bon ou mauvais en soi : ça dit la défense devant lui.",
@@ -4571,33 +4577,54 @@ async function dnaOnglet(){
     .map(([k, n]) => `<button class="chip big" data-dnav="${k}" aria-pressed="${v === k}">${L(...n)}</button>`).join("");
   $("#f-dna-pos").innerHTML = [["F", ["Attaquants", "Forwards"]], ["D", ["Défenseurs", "Defensemen"]], ["G", ["Gardiens", "Goalies"]]]
     .map(([k, n]) => `<button class="chip" data-dnap="${k}" aria-pressed="${pos === k}">${L(...n)}</button>`).join("");
+  // La stat affichée et triée (Mitch, 28 nov. 2026 : « un truc déroulant que je peux choisir la stat affichée et
+  // trier ») : PB Player DNA, ou n'importe quel rang centile du profil (les mêmes que l'onglet PB Player DNA de la fiche,
+  // tirés de la saison en cours de P.B Stats DB, PB Analytics)
+  const ix = await chargerDnaIdx(), sa = ix?.courante || ix?.saisons?.[ix.saisons.length - 1];
+  const dS = sa ? await chargerDna(sa) : null;
+  const C = (pos === "G" ? dS?.gcat : dS?.cat) || [], I = {}; C.forEach((c, i) => I[c.k] = i);
+  const R0 = (pos === "G" ? dS?.g : dS?.j) || {};
+  const GR = (pos === "G" ? dS?.ggroupes : dS?.groupes) || {};
+  const st = S.dna_st && I[S.dna_st] != null ? S.dna_st : "_dna";
+  const ord = S.dna_ord === "asc" ? "asc" : "desc";
+  const opts = [["_dna", "PB Player DNA"]].concat(Object.keys(GR).filter(g => C.some(c => c.grp === g)).flatMap(g =>
+    C.filter(c => c.grp === g).map(c => [c.k, `${L(GR[g][0], GR[g][1])} · ${L(c.fr, c.en)}`])));
+  $("#f-dna-st").innerHTML = `<select id="dna-st" class="c3-m">${opts.map(([k, t]) => `<option value="${k}"${k === st ? " selected" : ""}>${t}</option>`).join("")}</select>
+    <select id="dna-ord" class="c3-m"><option value="desc"${ord === "desc" ? " selected" : ""}>${L("Du meilleur au pire", "Best to worst")}</option><option value="asc"${ord === "asc" ? " selected" : ""}>${L("Du pire au meilleur", "Worst to best")}</option></select>`;
+  const pcS = (x) => st === "_dna" ? x.dna : R0[String(x.id)]?.[5]?.[I[st]] ?? null;
+  const brut = (x) => { const r_ = R0[String(x.id)]; return st === "_dna" || !r_ ? "" : dnaVal(C[I[st]], r_[4][I[st]]); };
   const tous = Object.values(DNAJ.joueurs).filter(x => x.pos === pos);
   $("#fe-dna").innerHTML = filtreEqHTML("fe_dna", [...new Set(tous.map(x => x.eq))].sort());
   let J = tous.filter(x => !feq || x.eq === feq);
-  if (v === "top") J = J.sort((a, b) => b.dna - a.dna);
+  if (v === "top" || st !== "_dna") J = J.filter(x => pcS(x) != null).sort((a, b) => ord === "asc" ? pcS(a) - pcS(b) : pcS(b) - pcS(a));
   else J = J.filter(x => dnaEcart(x)).sort((a, b) => v === "up" ? dnaEcart(b) - dnaEcart(a) : dnaEcart(a) - dnaEcart(b));
   J = J.slice(0, 100);
   // Les places gagnées depuis hier : sur le classement complet de la position (pas filtré par équipe)
-  const mv = v === "top" && !feq ? mvtListe(J, x => x.id, x => x.dna, dnaEcart) : {};
+  const mv = v === "top" && !feq && st === "_dna" && ord === "desc" ? mvtListe(J, x => x.id, x => x.dna, dnaEcart) : {};
   const no = (x) => (typeof fenPrj === "function" && fenPrj(x.id)?.no) || "";
   const R_ = DNA_RES[pos];
   // (Mitch, 28 nov. 2026 : « les emblèmes, tout est différent des autres sections » : le même gabarit que PB Heat %,
   // les mini-barres centrées sur la médiane de sa position, le gros chiffre et son abréviation, « avant », la courbe)
   const mini = (x) => `<span class="fo-mini">${x.m.map((p_, i) => formeBarre(L(...R_[i]), p_ == null ? 0 : (p_ - 50) / 25)).join("")}</span>`;
   const posTxt = (x) => x.pos === "G" ? L("Gardien", "Goalie") : x.pos === "D" ? L("Défenseur", "Defenseman") : L("Attaquant", "Forward");
-  const av = (x) => { const e_ = dnaEcart(x); return e_ ? ` · ${L("avant", "was")} ${x.dna - e_}` : ""; };
-  const spk = (x) => x.h?.length > 1 ? spark(x.h, false, L("Jour après jour depuis le début de la saison", "Day by day since the start of the season"), (z) => String(Math.round(z)), x.hm) : "";
+  const av = (x) => { const e_ = dnaEcart(x); return e_ ? ` · ${L("avant", "was")} ${dnaF(x.dna - e_)}` : ""; };
+  const spk = (x) => x.h?.length > 1 ? spark(x.h, false, L("Jour après jour depuis le début de la saison", "Day by day since the start of the season"), dnaF, x.hm) : "";
   el.innerHTML = tete + (J.length ? J.map((x, k) => `<div class="wi-l wi-r dna-l" data-pid="${x.id}" style="${eqV(x.eq)}"><span class="rg">${k + 1}${mvtHTML(mv[x.id])}</span><span class="wi-rond" style="${eqV(x.eq)}">${plaqueIn(no(x), x.n, x.pos)}</span>
       <span class="nm">${nomP(x.n, x.pos === "G" ? "g" : "j")}<small>${x.eq} · ${posTxt(x)} · ${x.pj} ${L("matchs", "games")}</small>${mini(x)}</span>
-      <span class="v"><span class="pbp">${x.dna}</span>${AB("DNA")}<small>PB Player DNA${av(x)}</small>${spk(x)}</span></div>`).join("")
+      ${st === "_dna" ? `<span class="v">${pbD(x.dna)}${AB("DNA")}<small>PB Player DNA${av(x)}</small>${spk(x)}</span>`
+        : `<span class="v">${pbN(pcS(x))}${AB(L(...(AN_AB[st] || [st.toUpperCase()])))}<small>${L(C[I[st]].fr, C[I[st]].en)}${brut(x) ? ` · ${brut(x)}` : ""} · DNA ${dnaF(x.dna)}</small></span>`}</div>`).join("")
     : `<div class="card"><div class="vide">${v === "top" ? L("Personne ici.", "Nobody here.") : L("Pas encore de changement depuis hier : la courbe commence aujourd'hui.", "No change since yesterday yet: the curve starts today.")}</div></div>`)
     + `<p class="aide">${L("Mis à jour le", "Updated")} ${dateCourte(DNAJ.maj)}. ${L("Tous les rangs, toutes les saisons : P.B Stats DB, PB Analytics.", "Every rank, every season: P.B Stats DB, PB Analytics.")}</p>`;
 }
 document.addEventListener("click", (e) => {
   const c = e.target.closest?.("#p-dna [data-dnav], #p-dna [data-dnap]");
-  if (c){ if (c.dataset.dnav) S.dna_v = c.dataset.dnav; else { S.dna_pos = c.dataset.dnap; S.fe_dna = ""; } dnaOnglet(); return; }
+  if (c){ if (c.dataset.dnav){ S.dna_v = c.dataset.dnav; if (S.dna_v !== "top") S.dna_st = "_dna"; } else { S.dna_pos = c.dataset.dnap; S.fe_dna = ""; } dnaOnglet(); return; }
   const r = e.target.closest?.("#dna .dna-l[data-pid]");
   if (r) ouvrirJoueur(r.dataset.pid, "dna");
+});
+document.addEventListener("change", (e) => {
+  if (e.target.id === "dna-st"){ S.dna_st = e.target.value; if (S.dna_st !== "_dna") S.dna_v = "top"; dnaOnglet(); }
+  else if (e.target.id === "dna-ord"){ S.dna_ord = e.target.value; dnaOnglet(); }
 });
 
 // StatsDB, PB Analytics : les mêmes rangs pour toute la ligue, joueurs ou équipes, triables (comme StatsDB Équipes)
@@ -4638,9 +4665,9 @@ async function statsAnalytics(el, jeton){
   const nomK = (k) => k === "_dna" ? "PB Player DNA" : L(C[I[k]].fr, C[I[k]].en);
   const AB = (k) => { const x = AN_AB[k]; return x ? L(x[0], x[1] || x[0]) : k.toUpperCase(); };
   const cases = (x) => `<span class="pxs" style="--n:${Math.min(ks.length, 10)}">${ks.slice(0, 10).map(k => { const p_ = pcR(x, k);
-    return `<span class="pxc${k === st ? " on" : ""}" data-anst="${k}" title="${nomK(k)}"><b style="color:${dnaCoul(p_)}">${p_ ?? "–"}</b><small>${AB(k)}</small></span>`; }).join("")}</span>`;
+    return `<span class="pxc${k === st ? " on" : ""}" data-anst="${k}" title="${nomK(k)}"><b style="color:${dnaCoul(p_)}">${k === "_dna" ? dnaF(p_) : (p_ ?? "–")}</b><small>${AB(k)}</small></span>`; }).join("")}</span>`;
   const big = (x) => { const p_ = pcR(x, st); const raw = st === "_dna" ? "" : dnaVal(C[I[st]], x.v[I[st]]);
-    return `<span class="v"><b style="color:${dnaCoul(p_)}">${p_ ?? "–"}</b><small>${raw ? raw + " · " : ""}${nomK(st)}</small></span>`; };
+    return `<span class="v"><b style="color:${dnaCoul(p_)}">${st === "_dna" ? dnaF(p_) : (p_ ?? "–")}</b><small>${raw ? raw + " · " : ""}${nomK(st)}</small></span>`; };
   const lignes = L_.slice(0, nV).map((x, i) => `<div class="wi-l wi-r eqs-l an-l" role="button" tabindex="0" data-c="${x.t}" ${q !== "e" ? `data-anj="${x.id}"` : `data-ane="${x.t}"`} style="${eqV(x.t)}">
       <span class="rg">${i + 1}</span><img class="lg" src="${LOGO(x.t)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
       <span class="nm">${echapper(x.n)}<small>${x.t} · ${x.gp} ${L("PJ", "GP")}</small></span>${big(x)}<span class="pxz">${cases(x)}</span></div>`).join("") + vpBtn("an", nV, L_.length);
@@ -11022,7 +11049,7 @@ init().catch(finCharge);
     "p-coach": [], "p-rum": [], "p-wire": [], "p-forme": [], "p-dev": [], "p-trx": [], "p-cls": [], "p-fa": [], "p-gmd": [], "p-dna": [], "p-pwr": [], "p-matchs": [], "p-bets": ["f-bets"] };
   // Le nom de chaque rangée dans le panneau (celles qui n'ont pas déjà leur étiquette)
   var LBL = { "f-marche": ["Marché", "Market"], "f-troph": ["Afficher", "Show"], "f-sal": ["Afficher", "Show"], "f-enf": ["Afficher", "Show"], "f-prj": ["Afficher", "Show"],
-    "f-duo": ["Afficher", "Show"], "f-cls": ["Vue", "View"], "f-dev-v": ["Vue", "View"], "f-dev-t": ["Classer par", "Rank by"], "f-dev-pos": ["Position", "Position"], "f-dev-rep": ["Repêchage", "Draft"], "f-dev-deb": ["Débuts", "Debut"], "f-fa": ["Contrat", "Contract"], "f-dna": ["Afficher", "Show"], "f-dna-pos": ["Position", "Position"], "f-trx": ["Type", "Type"], "f-pwr": ["Afficher", "Show"] };
+    "f-duo": ["Afficher", "Show"], "f-cls": ["Vue", "View"], "f-dev-v": ["Vue", "View"], "f-dev-t": ["Classer par", "Rank by"], "f-dev-pos": ["Position", "Position"], "f-dev-rep": ["Repêchage", "Draft"], "f-dev-deb": ["Débuts", "Debut"], "f-fa": ["Contrat", "Contract"], "f-dna": ["Afficher", "Show"], "f-dna-pos": ["Position", "Position"], "f-dna-st": ["Stat", "Stat"], "f-trx": ["Type", "Type"], "f-pwr": ["Afficher", "Show"] };
   function contenu(sh){ return !!sh.querySelector("input,select,button.chip,.peq,[id^='fe-']:not(:empty)"); }
   // Combien de filtres actifs dans le panneau : texte cherché, équipe choisie, menu changé, pastille autre que la 1re
   function compte(sh){
@@ -11220,8 +11247,8 @@ init().catch(finCharge);
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", function(){ setTimeout(poser, 0); }) : setTimeout(poser, 0);
 })();
 </script>
-<script src="pub.js?v=3a552c85" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=3a552c85" defer></script>
+<script src="pub.js?v=e18421d1" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=e18421d1" defer></script>
 <script src="nav.js?v=8175729e5e" defer></script>
 </body>
 </html>
