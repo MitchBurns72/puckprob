@@ -1083,8 +1083,8 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .dna-br > b{font:800 italic 19px/1 "Barlow Condensed",var(--f-body);text-align:right}
 .dna-dots{display:flex;flex-wrap:wrap;gap:4px 10px;font:600 11px/1 var(--f-body);color:#9FB0C8}
 .dna-dots b{font:800 italic 13px/1 "Barlow Condensed",var(--f-body)}
-.dna-ctx{display:flex;gap:8px}.dna-ctx div{flex:1;background:#ffffff10;border-radius:10px;padding:8px 10px;font:600 12px/1.2 var(--f-body);color:#C9D6E8}
-.dna-ctx b{display:block;font:800 italic 24px/1 "Barlow Condensed",var(--f-body);margin-top:3px}
+.dna-ctx{display:flex;flex-wrap:wrap;gap:8px}.dna-ctx div{flex:1 1 92px;min-width:0;background:#ffffff10;border-radius:10px;padding:8px 10px;font:600 12px/1.2 var(--f-body);color:#C9D6E8}
+.dna-ctx b{display:block;white-space:nowrap;font:800 italic 24px/1 "Barlow Condensed",var(--f-body);margin-top:3px}
 .dna-s{width:100%;margin:0 0 4px}
 .dna-spk{margin:0 0 6px}.dna-spk .spk{max-width:none;width:100%}
 .dna-ctx div > small + b + small{display:block;margin-top:2px}
@@ -1295,7 +1295,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=a196bebb">
+<link rel="stylesheet" href="carte.css?v=29988a6f">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -6600,6 +6600,19 @@ function salLigne(x, mode = "top", i = null){
       : `<span class="v">${coteHTML(x.rg, Object.keys(SAL.joueurs).length, false)}${mD(x.s)}${AB("PBMV")}<small>${L(f[1], f[2])}${ecartHTML(x.ds, mD, 1, 50000)}</small>${spark(x.h, false, null, v => mD(v * 1e4), x.hm)}</span></button>`}`;
 }
 // Rapport de dépisteur : le « pourquoi » en mots, à partir des morceaux de l'apport
+// Le verdict du rapport de dépisteur d'un patineur (le popup et l'onglet Contrat de la fiche)
+function salProfil(x){
+  const [prod, repl, glace, apport, av, dur] = x.c, net = prod - repl;
+  const [mjg, mjp, zdg, zdp, zdPart] = x.dz || [];
+  const zdN = (zdg || 0) + (zdp || 0), pcZd = zdN ? Math.round(zdg / zdN * 100) : null;
+  const ditch = (dur || 0) > 2 && pcZd >= 55 && zdPart >= 0.3;
+  return apport < 0 ? L("En difficulté : il coûte plus de buts qu'il en rapporte par rapport à un joueur de remplacement.", "Struggling: compared with a replacement player, he costs more goals than he brings.")
+    : ditch && net < 3 ? L("Profil de centre défensif : on l'envoie pour les mises au jeu qui comptent dans sa zone, et il les gagne. Ça ne paraît pas au pointage, mais ça vaut des buts.", "Shutdown center profile: he gets sent out for the draws that matter in his own zone, and he wins them. It doesn't show on the scoresheet, but it's worth goals.")
+    : glace > net && glace > 1 ? L("Profil défensif : son apport vient surtout du jeu sans la rondelle, son équipe domine les chances quand il est là.", "Defensive profile: his value comes mostly from play without the puck; his team dominates chances when he's out there.")
+    : glace > 1 && net > 3 ? L("Joueur complet : il produit et il fait pencher la glace du bon bord.", "Complete player: he produces and tilts the ice the right way.")
+    : glace < -1 ? L("Profil offensif : il produit, mais son équipe donne plus de chances qu'elle en crée quand il est sur la glace.", "Offensive profile: he produces, but his team gives up more chances than it creates when he's on the ice.")
+    : L("Profil de marqueur : son apport vient surtout de ses points.", "Scorer profile: his value comes mostly from his points.");
+}
 function salRapport(k){
   const x = SAL?.joueurs?.[k]; if (!x) return;
   const R = SAL.regles, f = SAL.fourchettes[x.f], rg = rangFr(x.rg);
@@ -6612,13 +6625,7 @@ function salRapport(k){
     const pcMj = mjN ? Math.round(mjg / mjN * 100) : null, pcZd = zdN ? Math.round(zdg / zdN * 100) : null;
     const durFr = x.dz ? `<p><b>Le travail qui ne paraît pas.</b> ${mjN >= 50 ? `Mises au jeu : ${pcMj} % (${mjg} sur ${mjN})${zdN ? `, dont ${pcZd} % en zone défensive, où il prend ${Math.round(zdPart * 100)} % des mises au jeu de son équipe` : ""} : ${sg(vMj)} but. ` : ""}${blocs} tirs bloqués (${sg(vBloc)} par rapport à un ${x.pos === "D" ? "défenseur" : "attaquant"} moyen dans le même temps de glace)${fro ? `, ${fro} mises en échec en échec-avant (${sg(vEav)})` : ""}. Total : ${sg(dur || 0)} but${Math.abs(dur || 0) >= 2 ? "s" : ""}.</p>` : "";
     const durEn = x.dz ? `<p><b>The stuff that doesn't show up.</b> ${mjN >= 50 ? `Faceoffs: ${pcMj}% (${mjg} of ${mjN})${zdN ? `, ${pcZd}% in the defensive zone, where he takes ${Math.round(zdPart * 100)}% of his team's draws` : ""}: ${sg(vMj)} goal. ` : ""}${blocs} blocked shots (${sg(vBloc)} vs an average ${x.pos === "D" ? "defenseman" : "forward"} in the same ice time)${fro ? `, ${fro} forechecking hits (${sg(vEav)})` : ""}. Total: ${sg(dur || 0)} goal${Math.abs(dur || 0) >= 2 ? "s" : ""}.</p>` : "";
-    const ditch = (dur || 0) > 2 && pcZd >= 55 && zdPart >= 0.3;
-    const profil = apport < 0 ? L("En difficulté : il coûte plus de buts qu'il en rapporte par rapport à un joueur de remplacement.", "Struggling: compared with a replacement player, he costs more goals than he brings.")
-      : ditch && net < 3 ? L("Profil de centre défensif : on l'envoie pour les mises au jeu qui comptent dans sa zone, et il les gagne. Ça ne paraît pas au pointage, mais ça vaut des buts.", "Shutdown center profile: he gets sent out for the draws that matter in his own zone, and he wins them. It doesn't show on the scoresheet, but it's worth goals.")
-      : glace > net && glace > 1 ? L("Profil défensif : son apport vient surtout du jeu sans la rondelle, son équipe domine les chances quand il est là.", "Defensive profile: his value comes mostly from play without the puck; his team dominates chances when he's out there.")
-      : glace > 1 && net > 3 ? L("Joueur complet : il produit et il fait pencher la glace du bon bord.", "Complete player: he produces and tilts the ice the right way.")
-      : glace < -1 ? L("Profil offensif : il produit, mais son équipe donne plus de chances qu'elle en crée quand il est sur la glace.", "Offensive profile: he produces, but his team gives up more chances than it creates when he's on the ice.")
-      : L("Profil de marqueur : son apport vient surtout de ses points.", "Scorer profile: his value comes mostly from his points.");
+    const profil = salProfil(x);
     txt = L(
       `<p><b>${x.n}</b> mériterait <b>${mD(x.s)}</b> cette saison : ${rg} de la ligue, catégorie « ${f[1]} ».</p>
        <p><b>Production.</b> ${x.b} buts et ${x.a} passes en ${x.pj} matchs. Ça vaut ${n1(prod)} buts de crédit. Un joueur de remplacement en aurait produit ${n1(repl)} dans ses ${n1(x.toi)} minutes par match : il le dépasse de ${n1(net)}.</p>
@@ -6653,6 +6660,51 @@ function salRapport(k){
     <div class="sal-rap">${txt}</div></div>`;
   ptCarte(m, x, mD(x.s), "PBMV · PB Market Value", x.vrai ? L(`Vrai contrat : ${mD(x.vrai)} · rendement ${rendTxt(x.rend)}`, `Real contract: ${mD(x.vrai)} · return ${rendTxt(x.rend)}`) : posL);
   m.hidden = false;
+}
+// L'onglet Contrat de la fenêtre joueur, façon PB Player DNA (Mitch, 28 nov. 2026). Le rapport de dépisteur en popup
+// (salRapport : liste PB Market Value, robot des posts) reste comme il était.
+function salDna(k, p){
+  const x = SAL?.joueurs?.[k];
+  if (!x){ p.innerHTML = `<section class="fen-s"><p class="aide">${L("Pas assez de matchs cette saison.", "Not enough games this season.")}</p></section>`; return; }
+  const tousJ = Object.values(SAL.joueurs), N = tousJ.length;
+  const g = N > 1 && x.rg ? Math.round(100 * (1 - (x.rg - 1) / (N - 1))) : null;
+  const f = SAL.fourchettes[x.f] || [], sg = (v) => v == null ? "–" : (v >= 0 ? "+" : "−") + n1(Math.abs(v));
+  const posL = x.t === "g" ? L("gardiens", "goalies") : x.pos === "D" ? L("défenseurs", "defensemen") : L("attaquants", "forwards");
+  // Les barres : rang centile parmi les joueurs du même poste (attaquants, défenseurs ou gardiens)
+  const memes = tousJ.filter(y => y.t === x.t && (x.t === "g" || (y.pos === "D") === (x.pos === "D")));
+  const ids = (y) => y.id + y.t;
+  let barres = "", cases = [];
+  if (x.t === "j"){
+    const [prod, repl, glace, apport, av, dur] = x.c;
+    const [mjg, mjp, zdg, zdp, zdPart, blocs] = x.dz || [];
+    const mjN = (mjg || 0) + (mjp || 0);
+    const RG = rangsCentiles(memes, { prod: (y) => y.c[0] - y.c[1], glace: (y) => y.c[2], dur: (y) => y.c[5], proj: (y) => y.proj }, ids);
+    const m = RG[k] || {};
+    barres = dnaBarre(L("Production", "Production"), L(`${x.b} B, ${x.a} A en ${x.pj} matchs · ${sg(prod - repl)} buts de plus qu'un remplaçant`, `${x.b} G, ${x.a} A in ${x.pj} games · ${sg(prod - repl)} goals over a replacement`), m.prod, null)
+      + dnaBarre(L("Sur la glace", "On the ice"), L(`buts attendus ${n1(x.xg[0])}-${n1(x.xg[1])} avec lui · ${sg(glace)} but${Math.abs(glace) >= 2 ? "s" : ""}`, `expected goals ${n1(x.xg[0])}-${n1(x.xg[1])} with him · ${sg(glace)} goal${Math.abs(glace) >= 2 ? "s" : ""}`), m.glace, null)
+      + (x.dz ? dnaBarre(L("Le travail qui ne paraît pas", "The stuff that doesn't show"), L(`${mjN >= 50 ? `mises au jeu ${Math.round(mjg / mjN * 100)} % · ` : ""}${blocs} tirs bloqués · ${sg(dur)} but`, `${mjN >= 50 ? `faceoffs ${Math.round(mjg / mjN * 100)}% · ` : ""}${blocs} blocked shots · ${sg(dur)} goal`), m.dur, null) : "")
+      + dnaBarre(L("Sur 82 matchs", "Over 82 games"), L(`${sg(x.proj)} buts au-dessus du remplacement${av ? ` · l'an passé ${sg(av)}` : ""}`, `${sg(x.proj)} goals above replacement${av ? ` · last season ${sg(av)}` : ""}`), m.proj, null);
+    cases = [[L("Apport", "Value"), sg(apport), L("buts au-dessus du remplacement cette saison", "goals above replacement this season")]];
+  } else {
+    const [apport, av] = x.c;
+    const RG = rangsCentiles(memes, { app: (y) => y.c[0], proj: (y) => y.proj }, ids);
+    const m = RG[k] || {};
+    barres = dnaBarre(L("Devant le filet", "In net"), L(`${sv3(x.sv)} sur ${x.sa} tirs · un remplaçant est à ${sv3(x.sv_rep)} · ${sg(apport)}`, `${sv3(x.sv)} on ${x.sa} shots · a replacement sits at ${sv3(x.sv_rep)} · ${sg(apport)}`), m.app, null)
+      + dnaBarre(L("Sur la saison", "Over the season"), L(`${sg(x.proj)} selon sa part des matchs${av ? ` · l'an passé ${sg(av)}` : ""}`, `${sg(x.proj)} based on his share of games${av ? ` · last season ${sg(av)}` : ""}`), m.proj, null);
+    cases = [[L("% d'arrêts", "Save %"), sv3(x.sv), `${L("remplaçant", "replacement")} ${sv3(x.sv_rep)}`]];
+  }
+  const sp = x.h?.length > 1 ? spark(x.h, false, L("Ce qu'il mérite, au fil de la saison", "What he deserves, through the season"), (z) => mD(z * 1e4)) : "";
+  const vrai = x.vrai ? [[L("Son vrai contrat", "His real contract"), mD(x.vrai), L("sur le plafond", "cap hit")], [L("Différence", "Difference"), mDs(x.diff), L("ce qu'il mérite de plus", "what he deserves on top")],
+    [L("Rendement", "Return"), rendTxt(x.rend), x.rend >= 1.5 ? L("une aubaine", "a bargain") : x.rend < 0.7 ? L("trop payé cette saison", "overpaid this season") : ""]] : [];
+  const verdict = x.t === "j" ? salProfil(x) : (x.c[0] > 3 ? L("Un mur : il vole des matchs.", "A wall: he steals games.") : x.c[0] > 0 ? L("Fiable : mieux qu'un remplaçant, sans plus.", "Reliable: better than a backup, not much more.") : L("En difficulté : un gardien de remplacement ferait aussi bien ou mieux.", "Struggling: a replacement goalie would do as well or better."));
+  p.innerHTML = `<section class="fen-s">${dnaHaut("PB Market Value", `${rangFr(x.rg)} ${L("de la ligue", "in the league")} · « ${L(f[1], f[2])} »`, g,
+      L(`Il mérite ${mD(x.s)}`, `He deserves ${mD(x.s)}`),
+      x.vrai ? L(`Vrai contrat : ${mD(x.vrai)} · rendement ${rendTxt(x.rend)}`, `Real contract: ${mD(x.vrai)} · return ${rendTxt(x.rend)}`) : "",
+      L(`Rang centile de sa valeur parmi les ${N} joueurs : 100 = celui qui mérite le plus gros contrat.`, `Percentile of his value among the ${N} players: 100 = the one who deserves the biggest contract.`))}
+      ${dnaCourbe(L("Ce qu'il mérite, au fil de la saison", "What he deserves, through the season"), sp)}
+      <div class="dna-g">${L(`Contre les autres ${posL}`, `Against other ${posL}`)}</div>${barres}
+      ${dnaCases([...vrai, ...cases])}
+      <p class="aide"><b>${L("Verdict.", "Verdict.")}</b> ${verdict} ${L("Toute la ligue dans PB Market Value (In House Stats).", "The whole league in PB Market Value (In House Stats).")}</p></section>`;
 }
 function salEquipe(t){
   const L2 = Object.values(SAL.joueurs).filter(x => x.eq === t).sort((a, b) => b.pj * (b.toi || 30) - a.pj * (a.toi || 30)).slice(0, SAL.regles.contrats).sort((a, b) => b.s - a.s);
@@ -7898,7 +7950,7 @@ async function fenMontrer(o, rendre = true){
       if (WT()?.[t]?.[id]){ cote((t === "g" ? WT().n_gardiens : WT().n_joueurs) || 0); wiCarte(t, id); carTout(t, id, p); }
       else p.innerHTML = `<div class="vide">${L("Aucun match de séries en carrière.", "No playoff games in his career.")}</div>`;
       p.insertAdjacentHTML("afterbegin", `<div class="row fen-typ">${wiTypSel()}</div>`); } }
-  else if (o === "sal"){ await FEN_CH.sal(); const k = fenSalK(id); if (k){ cote(Object.keys(SAL.joueurs).length); salRapport(k); } }
+  else if (o === "sal"){ await FEN_CH.sal(); const k = fenSalK(id); if (k) salDna(k, p); return; }
   else if (o === "prj"){ await FEN_CH.prj(); cote(Object.keys(PRJ.joueurs).length); prjCarte(id); }
   else if (o === "enf"){ await FEN_CH.enf(); await enfDna(id, p); return; }
   else if (o === "gcr"){ await FEN_CH.gcr(); gcrDna(id, p); return; }
@@ -11251,8 +11303,8 @@ init().catch(finCharge);
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", function(){ setTimeout(poser, 0); }) : setTimeout(poser, 0);
 })();
 </script>
-<script src="pub.js?v=a196bebb" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=a196bebb" defer></script>
+<script src="pub.js?v=29988a6f" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=29988a6f" defer></script>
 <script src="nav.js?v=8175729e5e" defer></script>
 </body>
 </html>
