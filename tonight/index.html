@@ -1295,7 +1295,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=af918544">
+<link rel="stylesheet" href="carte.css?v=a196bebb">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -4594,8 +4594,10 @@ async function dnaOnglet(){
   const pcS = (x) => st === "_dna" ? x.dna : R0[String(x.id)]?.[5]?.[I[st]] ?? null;
   const brut = (x) => { const r_ = R0[String(x.id)]; return st === "_dna" || !r_ ? "" : dnaVal(C[I[st]], r_[4][I[st]]); };
   const tous = Object.values(DNAJ.joueurs).filter(x => x.pos === pos);
-  $("#fe-dna").innerHTML = filtreEqHTML("fe_dna", [...new Set(tous.map(x => x.eq))].sort());
-  let J = tous.filter(x => !feq || x.eq === feq);
+  // Un joueur échangé a « DET,MTL » : une pastille par équipe, et il sort sous ses deux équipes
+  const eqs_ = (x) => String(x.eq || "").split(",").filter(Boolean);
+  $("#fe-dna").innerHTML = filtreEqHTML("fe_dna", [...new Set(tous.flatMap(eqs_))].sort());
+  let J = tous.filter(x => !feq || eqs_(x).includes(feq));
   if (v === "top" || st !== "_dna") J = J.filter(x => pcS(x) != null).sort((a, b) => ord === "asc" ? pcS(a) - pcS(b) : pcS(b) - pcS(a));
   else J = J.filter(x => dnaEcart(x)).sort((a, b) => v === "up" ? dnaEcart(b) - dnaEcart(a) : dnaEcart(a) - dnaEcart(b));
   J = J.slice(0, 100);
@@ -11118,11 +11120,13 @@ init().catch(finCharge);
       var multi = r.id === "px-pos" || r.id === "px-nat" || r.querySelector("[data-px='px_pos'],[data-px='px_nat'],[data-xg$=':pos'],[data-xg$=':nat'],input");
       var ok = c.length >= 2 && !multi && c.every(function(b){ return b.hasAttribute("aria-pressed"); })
         && c.filter(function(b){ return b.getAttribute("aria-pressed") === "true"; }).length <= 1;
-      var m = r.querySelector(":scope > select.c3-m");
+      // Seulement le menu que CE code a fait (c3-auto) : une section qui pose ses propres menus dans une rangée (la stat
+      // de PB Player DNA) les garde (28 nov. 2026 : ils se faisaient effacer, le filtre montrait « Stat » sans menu)
+      var m = r.querySelector(":scope > select.c3-m.c3-auto");
       if (!ok){ if (m) m.remove(); r.classList.remove("c3-mr"); return; }
       var sig = c.map(function(b){ return txtChip(b) + (b.getAttribute("aria-pressed") === "true" ? "*" : "") + (b.disabled ? "!" : ""); }).join("|");
       if (m && m._sig === sig) return;
-      if (!m){ m = document.createElement("select"); m.className = "c3-m"; c[0].before(m);
+      if (!m){ m = document.createElement("select"); m.className = "c3-m c3-auto"; c[0].before(m);
         m.addEventListener("change", function(){ var b = m._c[m.selectedIndex]; if (b) b.click(); }); }
       var l = r.querySelector(".lbl"); m.setAttribute("aria-label", (l && l.textContent.trim()) || r.getAttribute("data-lbl") || "");
       m._sig = sig; m._c = c;
@@ -11247,8 +11251,8 @@ init().catch(finCharge);
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", function(){ setTimeout(poser, 0); }) : setTimeout(poser, 0);
 })();
 </script>
-<script src="pub.js?v=af918544" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=af918544" defer></script>
+<script src="pub.js?v=a196bebb" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=a196bebb" defer></script>
 <script src="nav.js?v=8175729e5e" defer></script>
 </body>
 </html>
