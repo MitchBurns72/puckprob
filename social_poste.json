@@ -3517,6 +3517,20 @@
   "publie": true,
   "quand": "2026-11-28T12:00-05:00"
  },
+ "2026-11-28-habs-matin-fil": {
+  "fb": "1508565075663838_122116418169537152",
+  "fb_com": "122116418169537152_1207990321649428",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "fil",
+  "opt": {
+   "jour": "2026-11-28"
+  },
+  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-11-28-habs/",
+  "lien_en": "https://puckprob.ca/on-the-wire/2026-11-28-habs/",
+  "titre": "Habs On The Wire · Le dossier Kucherov frappe un os, et le CH glisse au 12e rang",
+  "publie": true,
+  "quand": "2026-11-28T12:15-05:00"
+ },
  "_efface": {
   "jour": "2026-11-19",
   "n": 7,
