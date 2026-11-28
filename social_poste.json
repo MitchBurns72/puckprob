@@ -3453,6 +3453,54 @@
   "publie": true,
   "quand": "2026-11-28T01:15-05:00"
  },
+ "2026-11-28-recap-story-1": {
+  "fb": "2218298582445104",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · le bilan d'hier",
+  "publie": true,
+  "quand": "2026-11-28T11:35-05:00"
+ },
+ "2026-11-28-nuit-story-up-r1": {
+  "fb": "1558753479397903",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Gainers",
+  "publie": true,
+  "quand": "2026-11-28T11:35-05:00"
+ },
+ "2026-11-28-recap-story-2": {
+  "fb": "1133045916380148",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · chances de séries, l'Est",
+  "publie": true,
+  "quand": "2026-11-28T11:35-05:00"
+ },
+ "2026-11-28-recap-story-3": {
+  "fb": "4637946676425382",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · chances de séries, l'Ouest",
+  "publie": true,
+  "quand": "2026-11-28T11:36-05:00"
+ },
+ "2026-11-28-nuit-story-down-r1": {
+  "fb": "1419814347016700",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Fallers",
+  "publie": true,
+  "quand": "2026-11-28T11:36-05:00"
+ },
+ "2026-11-28-recap-story-4": {
+  "fb": "1142273258576578",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · les marqueurs d'hier",
+  "publie": true,
+  "quand": "2026-11-28T11:36-05:00"
+ },
  "_efface": {
   "jour": "2026-11-19",
   "n": 7,
