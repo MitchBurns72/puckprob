@@ -1,0 +1,135 @@
+{
+ "jour": "2026-11-29",
+ "cle": "2026-11-29-habs",
+ "section": "habs",
+ "par": "claude",
+ "auteur": "Gerry Mitchell",
+ "titre": {
+  "fr": "Quatre défaites de suite : le CH glisse à 65,7 %",
+  "en": "Four straight losses: the Habs slide to 65.7%"
+ },
+ "titre_court": {
+  "fr": "Le CH glisse encore",
+  "en": "The Habs keep sliding"
+ },
+ "chapeau": {
+  "fr": "Quatre défaites de suite, 6 buts pour et 18 contre. Nos chances de séries du Canadien sont passées de 84,1 % le 20 novembre à 65,7 % ce matin. Le pouls du CH avant Utah lundi.",
+  "en": "Four straight losses, 6 goals for and 18 against. Montreal's playoff prob went from 84.1% on November 20 to 65.7% this morning. The Habs pulse before Utah on Monday."
+ },
+ "corps": {
+  "fr": [
+   {
+    "h": "Le pouls du CH"
+   },
+   {
+    "p": "Le Canadien est 12e de nos **Power rankings** (-2 cette semaine), avec 32 points en 27 matchs et une projection de 97,9 points. Nos chances de séries : 65,7 % ce matin. Il y a sept jours, on était à 79,6 %. Le 20 novembre, au plus haut de la saison, à 84,1 %. Ça glisse, mes amis, pis ça glisse vite."
+   },
+   {
+    "h": "La glissade, match par match"
+   },
+   {
+    "liste": [
+     "Défaite 3-4 contre Philadelphie",
+     "Défaite 1-2 contre Los Angeles",
+     "Défaite 0-6 au Colorado",
+     "Défaite 2-6 à Vegas"
+    ]
+   },
+   {
+    "p": "Six buts pour, dix-huit contre. Ça, c'est plus de la malchance. Le trou est en avant : [[8481540|Cole Caufield]] a 21 points cette saison, mais un seul dans la séquence, une passe. Notre **PB Heat %** le classe 607e sur 613 joueurs. [[8480018|Nick Suzuki]] est 590e. [[8483457|Lane Hutson]] est blanchi depuis quatre matchs. Quand tes meilleurs sont dans la cave de la forme, ça paraît au tableau."
+   },
+   {
+    "p": "Le petit rayon de soleil : [[8481618|Alex Newhook]] (2 points dans la séquence, 112e de notre PB Heat %) et [[8478133|Jake Evans]] (2 passes) poussent encore. C'est le travail de soutien qui tient la baraque, pas les vedettes."
+   },
+   {
+    "h": "Je me suis trompé"
+   },
+   {
+    "p": "Le 28, je vous disais que le CH resterait au-dessus de 70 % cette semaine. Un jour plus tard, on est à 65,7 %. Je me suis trompé, pis pas à peu près. Mon autre prédiction, pas de [[8476453|Nikita Kucherov]] à Montréal avant les Fêtes, tient encore, mais pas pour la raison que je voulais : il est sorti blessé samedi en Floride ([RDS](https://www.rds.ca/hockey/lnh/article/kucherov-tombe-au-combat-dans-un-gain-du-lightning-en-floride/))."
+   },
+   {
+    "p": "Ma prédiction : la séquence casse cette semaine (à Utah lundi, Tampa mercredi, la Floride samedi, Ottawa dimanche), mais le CH est encore sous 70 % le 6 décembre. Suivez nos chances de séries jour par jour dans la section **Saison** de PuckProb."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, pour PuckProb.ca"
+   }
+  ],
+  "en": [
+   {
+    "h": "The Habs pulse"
+   },
+   {
+    "p": "The Canadiens are 12th in our **Power rankings** (-2 this week), with 32 points in 27 games and a 97.9-point projection. Our playoff prob: 65.7% this morning. Seven days ago, we were at 79.6%. On November 20, the high point of the season, 84.1%. It's sliding, folks, and it's sliding fast."
+   },
+   {
+    "h": "The slide, game by game"
+   },
+   {
+    "liste": [
+     "3-4 loss to Philadelphia",
+     "1-2 loss to Los Angeles",
+     "0-6 loss in Colorado",
+     "2-6 loss in Vegas"
+    ]
+   },
+   {
+    "p": "Six goals for, eighteen against. That's not bad luck anymore. The hole is up front: [[8481540|Cole Caufield]] has 21 points this season, but just one in the streak, an assist. Our **PB Heat %** ranks him 607th of 613 players. [[8480018|Nick Suzuki]] is 590th. [[8483457|Lane Hutson]] has been held off the scoresheet for four games. When your best players are in the basement of the form chart, it shows on the scoreboard."
+   },
+   {
+    "p": "The bit of sunshine: [[8481618|Alex Newhook]] (2 points in the streak, 112th in our PB Heat %) and [[8478133|Jake Evans]] (2 assists) are still pushing. The supporting cast is holding the fort, not the stars."
+   },
+   {
+    "h": "I got it wrong"
+   },
+   {
+    "p": "On the 28th, I told you the Habs would stay above 70% this week. One day later, we're at 65.7%. I got it wrong, and not by a little. My other call, no [[8476453|Nikita Kucherov]] in Montreal before the holidays, still stands, but not for the reason I wanted: he left Saturday's game in Florida injured ([RDS](https://www.rds.ca/hockey/lnh/article/kucherov-tombe-au-combat-dans-un-gain-du-lightning-en-floride/))."
+   },
+   {
+    "p": "My prediction: the streak ends this week (at Utah Monday, Tampa Wednesday, Florida Saturday, Ottawa Sunday), but the Habs are still under 70% on December 6. Follow our playoff probs day by day in PuckProb's **Season** section."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, for PuckProb.ca"
+   }
+  ]
+ },
+ "vedette": {
+  "id": "8481540",
+  "n": "Cole Caufield",
+  "eq": "MTL",
+  "no": 13,
+  "etiquette": {
+   "fr": "Dans le gros froid",
+   "en": "In the deep freeze"
+  },
+  "sous": {
+   "fr": "Montréal · PB Heat % : 607e sur 613",
+   "en": "Montreal · PB Heat %: 607th of 613"
+  },
+  "cases": [
+   {
+    "v": "21",
+    "fr": "pts en 27 PJ",
+    "en": "pts in 27 GP"
+   },
+   {
+    "v": "1",
+    "fr": "pt en 4 matchs",
+    "en": "pt in 4 games"
+   }
+  ]
+ },
+ "points": {
+  "fr": [
+   "4 défaites : 6 BP, 18 BC",
+   "Séries : de 84,1 % à 65,7 %",
+   "Prochain match : à Utah lundi"
+  ],
+  "en": [
+   "4 losses: 6 GF, 18 GA",
+   "Playoffs: 84.1% down to 65.7%",
+   "Next game: at Utah Monday"
+  ]
+ },
+ "ids": [],
+ "saison": "20262027"
+}

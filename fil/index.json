@@ -1,6 +1,28 @@
 {
- "maj": "2026-11-29T13:19-05:00",
+ "maj": "2026-11-29T16:26-05:00",
  "articles": [
+  {
+   "jour": "2026-11-29",
+   "cle": "2026-11-29-habs",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Quatre défaites de suite : le CH glisse à 65,7 %",
+    "en": "Four straight losses: the Habs slide to 65.7%"
+   },
+   "jusqu": null,
+   "chapeau": {
+    "fr": "Quatre défaites de suite, 6 buts pour et 18 contre. Nos chances de séries du Canadien sont passées de 84,1 % le 20 novembre à 65,7 % ce matin. Le pouls du CH avant Utah lundi.",
+    "en": "Four straight losses, 6 goals for and 18 against. Montreal's playoff prob went from 84.1% on November 20 to 65.7% this morning. The Habs pulse before Utah on Monday."
+   },
+   "vedette": "Cole Caufield",
+   "vid": "8481540",
+   "veq": "MTL",
+   "par": "claude",
+   "img": true,
+   "auteur": "Gerry Mitchell",
+   "section": "habs"
+  },
   {
    "jour": "2026-11-29",
    "cle": "2026-11-29",
