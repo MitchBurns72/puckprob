@@ -3770,6 +3770,20 @@
   "publie": true,
   "quand": "2026-11-29T13:50-05:00"
  },
+ "2026-11-29-habs-matin-fil": {
+  "fb": "1508565075663838_122116810743537152",
+  "fb_com": "122116810743537152_1698204038383546",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "fil",
+  "opt": {
+   "jour": "2026-11-29"
+  },
+  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-11-29-habs/",
+  "lien_en": "https://puckprob.ca/on-the-wire/2026-11-29-habs/",
+  "titre": "Habs On The Wire · Quatre défaites de suite : le CH glisse à 65,7 %",
+  "publie": true,
+  "quand": "2026-11-29T16:35-05:00"
+ },
  "_efface": {
   "jour": "2026-11-19",
   "n": 7,
