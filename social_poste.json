@@ -3656,6 +3656,18 @@
   "publie": true,
   "quand": "2026-11-28T20:50-05:00"
  },
+ "2026-11-28-vitrine-v2": {
+  "fb": "2419952035504146",
+  "video": true,
+  "fb_com": "2419952035504146_1101608022881918",
+  "type": "vitrine",
+  "opt": null,
+  "lien": "https://puckprob.ca",
+  "lien_en": "https://puckprob.ca",
+  "titre": "PuckProb · Reel vitrine v2 (à épingler)",
+  "publie": true,
+  "quand": "2026-11-28T21:25-05:00"
+ },
  "_efface": {
   "jour": "2026-11-19",
   "n": 7,
