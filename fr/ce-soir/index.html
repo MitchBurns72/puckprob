@@ -1106,9 +1106,25 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 #px-sz,#px-trisel{padding:8px 10px;border-radius:10px;border:1px solid var(--line);font:600 15px var(--f-body);background:var(--surface);color:var(--ink)}
 .pbx-plus{display:block;margin:14px auto 6px;border:0;cursor:pointer}
 .wi-lien{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
-/* Le % PuckProb des stats maison (pbN) : le chiffre en gros, le % jaune et penché comme dans le logo, un peu monté */
-.pbp{white-space:nowrap}
-.pbp i{font:italic 800 .62em var(--f-display);color:var(--or-txt,#FFB81C);margin-left:1px;vertical-align:.42em;letter-spacing:0;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+/* Les chiffres de PuckProb, une fois pour toutes (Mitch, 28 nov. 2026 : « que ça soit standard et clair, pour pas se
+   perdre ») : 1. une PROBABILITÉ = le chiffre avec le % jaune et penché du logo (.pbp, probH) ; 2. le PB % de nos stats
+   maison = « 87 % » sobre, % blanc (.pbx, pbN) ; 3. un RANG CENTILE = « 92e » (.cnt, cent) ; 4. une valeur = son unité. */
+/* Look « pastilles » : la probabilité dans une pilule jaune, le PB % dans un carré, le rang centile dans un rond */
+.pbp{white-space:nowrap;display:inline-flex;align-items:baseline;background:var(--or,#FFB81C);color:#1a1200 !important;border-radius:999px;padding:.08em .42em 0;line-height:1.05}
+.pbx{white-space:nowrap;display:inline-flex;align-items:baseline;border:2px solid #7fa3cf;border-radius:.24em;padding:.04em .28em 0;line-height:1.05}
+.pbx i{font-style:normal;font-weight:700;font-size:.6em;margin-left:2px;opacity:.9}
+.cnt{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--cc,#5B6B82);color:#06210f !important;min-width:1.55em;height:1.55em;padding:.06em .22em 0;line-height:1;font-style:italic}
+.cnt sup{font-size:.45em;font-weight:800;position:relative;top:-.5em;margin-left:1px;font-style:normal}
+.cent{display:inline-flex;align-items:center;justify-content:center;font:800 13px/1 var(--f-body,system-ui);font-style:normal;height:30px;min-width:30px;padding:0 5px;border-radius:999px;margin-right:7px;vertical-align:middle;letter-spacing:0;color:#06210f}
+.cent sup{font-size:.62em;position:relative;top:-.38em;margin-left:1px}
+.dna-br b .cnt,.dna-dots .cnt{font-size:12px}
+.pbp,.pbx,.cnt{gap:0 !important}.dna-big b .cnt{font-size:44px}.fen-chips .cnt{font-size:12px;text-transform:none;margin-left:4px;vertical-align:middle;display:inline-flex !important;width:auto !important;padding:.1em .3em 0 !important}.dna-big strong .pbx{font:800 italic 20px/1 var(--f-display);color:#eef3fa !important;background:transparent !important;border-color:#7fa3cf;vertical-align:middle;display:inline-flex !important}.pbp i,.pbx i{display:inline !important}
+/* La légende : discrète, ouverte d'un tap */
+.chf{margin:6px 0 8px}.chf summary{cursor:pointer;font:700 14px/1.3 var(--f-body,system-ui);color:var(--or-txt,#FFB81C)}
+.chf ul{list-style:none;margin:8px 0 0;padding:10px 12px;background:#0f2c52;color:#eef3fa;border-radius:10px;font-size:13.5px;line-height:1.4}
+.chf li{margin:6px 0}.chf li > span:first-child{margin-right:6px;font:800 italic 18px/1 var(--f-display)}
+
+.pbp i{font:italic 800 .62em var(--f-display);margin-left:1px;letter-spacing:0}
 /* Trophées individuels */
 #f-troph{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:0 2px 2px}
 #f-troph::-webkit-scrollbar{display:none}
@@ -1295,7 +1311,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=29988a6f">
+<link rel="stylesheet" href="carte.css?v=9ebfca0c">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -1326,7 +1342,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
     <button role="tab" id="t-gcr" aria-selected="false" aria-controls="p-gcr">PB Goalie Confidence %</button>
     <button role="tab" id="t-arb" aria-selected="false" aria-controls="p-arb">PB Ref Bias %</button>
     <button role="tab" id="t-coach" aria-selected="false" aria-controls="p-coach">PB Coach Boost %</button>
-    <button role="tab" id="t-pwr" aria-selected="false" aria-controls="p-pwr">Power rankings</button>
+    <button role="tab" id="t-pwr" aria-selected="false" aria-controls="p-pwr">PB Dominance Rating</button>
     <button role="tab" id="t-cor" aria-selected="false" aria-controls="p-cor">PB Correlation Trend</button>
     <button role="tab" id="t-forme" aria-selected="false" aria-controls="p-forme">PB Heat %</button>
     <button role="tab" id="t-dev" aria-selected="false" aria-controls="p-dev">PB Dev %</button>
@@ -1879,6 +1895,17 @@ function trPoids(w){
 }
 
 const pct = (x) => Math.round(x * 100);
+// Une PROBABILITÉ (0 à 1) : le % jaune de PuckProb, seulement pour ça
+const probH = (x, dec) => x == null ? "–" : `<span class="pbp">${dec ? (x * 100).toFixed(dec).replace(".", EN ? "." : ",") : Math.round(x * 100)}<i>%</i></span>`;
+// Un RANG CENTILE (0 à 100, 100 = le plus de ce que la stat mesure) : « 92e » / « 92nd », jamais avec un %
+const centSuf = (v) => { if (!EN) return Math.round(v) === 1 && v === Math.round(v) ? "er" : "e";
+  const n = Math.round(v), d = n % 100; return v !== n ? "th" : d >= 11 && d <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"; };
+const centNb = (v, dec) => dec ? (Math.round(v * 10) / 10).toFixed(1).replace(".", EN ? "." : ",") : String(Math.round(v));
+const cent = (v, dec) => v == null ? "–" : `<span class="cnt" style="--cc:${dnaCoul(v)}">${centNb(v, dec)}<sup>${centSuf(dec ? Math.round(v * 10) / 10 : v)}</sup></span>`;
+const centT = (v, dec) => v == null ? "–" : centNb(v, dec) + centSuf(dec ? Math.round(v * 10) / 10 : v);
+// Le rang centile tiré d'un rang officiel (n° 1 = 100) : la MÊME règle dans les listes In House et dans les fiches, pour
+// que le même gars ait le même centile partout
+const rgC = (rg, n, inv) => { if (!rg || !n) return null; const r = Math.min(n, Math.max(1, inv ? n - rg + 1 : rg)); return n > 1 ? Math.round(100 * (1 - (r - 1) / (n - 1))) : 100; };
 const store = {
   get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
   set(k,v){ try { v === "" ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch(e){} }
@@ -2449,7 +2476,7 @@ function liste(){
         <div class="meta"><span class="tag">${j.team} ${j.home ? "vs" : "@"} ${j.opp}</span><span>${j.pos === "D" ? "Déf." : "Avant"}</span>
           ${j.b2b ? '<span class="tag">B2B</span>' : ""}${j.retro ? '<span class="tag" title="Prédit après la mise au jeu, avec seulement les données d\'avant le match">Rétro</span>' : ""}${j.incertain ? '<span class="tag warn">Absent dernier match</span>' : ""}${j.blesse ? `<span class="tag ${/^(out|suspension|injured reserve)/i.test(j.blesse.statut) ? "ko" : "warn"}" title="${(j.blesse.detail || "").replace(/"/g, "")}${j.blesse.retour ? " · retour prévu " + j.blesse.retour : ""}">Blessé (ESPN) : ${j.blesse.statut}</span>` : ""}</div>
       </div>
-      <div><div class="pct">${pct(j.pr.p)}<small>%</small></div><div class="lam">${j.pr.lam.toFixed(estTirs(m) ? 1 : 2)} ${att}</div>
+      <div><div class="pct">${probH(j.pr.p)}</div><div class="lam">${j.pr.lam.toFixed(estTirs(m) ? 1 : 2)} ${att}</div>
         <div class="jauge" aria-hidden="true"><i style="width:${Math.round(j.pr.p * 100)}%"></i></div>${soirHTML(j, m)}</div>
       ${saisonHTML(j, m)}
       <div class="sub">
@@ -2635,9 +2662,9 @@ function blocAlignement(g){
   const ligneJ = (x, t) => `<div class="aj ${x.inj ? "bless" : ""}">
       <span class="aface" style="${eqV(x.j?.team || t || "")}">${PUBLIC ? rondNo(x.no ?? x.j?.no, x.nom, x.j?.pos || x.pos) : x.face ? `<img src="${x.face}" alt="" loading="lazy" onerror="this.remove()">` : ""}</span>
       <span class="anom">${x.no != null ? `<small>#${x.no}</small> ` : ""}${x.nom}${x.gtd ? ' <span class="tag warn">Décision tardive</span>' : ""}</span>
-      <span class="ap" title="But">${x.p?.b ? pct(x.p.b.p) + "%" : "–"}</span>
-      <span class="ap" title="Passe">${x.p?.a ? pct(x.p.a.p) + "%" : "–"}</span>
-      <span class="ap" title="Tirs 2+">${x.p?.t ? pct(x.p.t.p) + "%" : "–"}</span></div>`;
+      <span class="ap" title="But">${x.p?.b ? probH(x.p.b.p) : "–"}</span>
+      <span class="ap" title="Passe">${x.p?.a ? probH(x.p.a.p) : "–"}</span>
+      <span class="ap" title="Tirs 2+">${x.p?.t ? probH(x.p.t.p) : "–"}</span></div>`;
   const equipe = (t, eq) => {
     if (!eq.groupes) return `<div class="aeq"><h3>${t}</h3><p class="sh-info">DailyFaceoff n'a pas encore d'alignement. Joueurs probables selon les derniers matchs.</p>
       <div class="ahead"><span></span><span></span><span>But</span><span>Passe</span><span>Tirs 2+</span></div>${eq.liste.map(x => ligneJ(x, t)).join("")}</div>`;
@@ -2732,7 +2759,7 @@ function detailMatch(g, v, sans){
         return `<span class="lv cours">${butsNow} buts</span>`;
       };
       const rangee = (cote_k, nom, prob, auto) => `<div class="trow">
-          <span class="who">${nom} ${ligne}</span><b>${pct(prob)} %</b>
+          <span class="who">${nom} ${ligne}</span><b>${probH(prob)}</b>
           <span class="badges">${!COTES ? "" : `${usOk && auto ? `<span class="us">US ${auto.toFixed(2)}</span>` : ""}${badgeEV(ev(prob, cote(cote_k, auto)), null, src(cote_k))}`}${etat(cote_k)}</span>
           ${!COTES ? "" : `<input id="m-${g.gameId}-${cote_k}" data-k="${cle("m", g.gameId, cote_k)}" inputmode="decimal" placeholder="MOJ"
                  aria-label="Cote Mise-o-jeu ${nom.toLowerCase()} de ${ligne} buts" value="${lireCote(cle("m", g.gameId, cote_k)) ?? ""}">
@@ -2759,7 +2786,7 @@ function detailMatch(g, v, sans){
         etat = gagne ? `<span class="lv ok">réussi</span>` : perdu ? `<span class="lv ko">raté</span>` : "";
       }
       return `<div class="trow">
-          <span class="who">${nom}</span><b>${pct(prob)} %</b>
+          <span class="who">${nom}</span><b>${probH(prob)}</b>
           <span class="badges">${!COTES ? "" : `${us60 ? `<span class="us">US ${us60.toFixed(2)}</span>` : ""}${badgeEV(ev(prob, cm), null, moj ? "MOJ" : "US")}`}${etat}</span>
           ${!COTES ? "" : `<input id="m-${g.gameId}-${k}" data-k="${cle("m", g.gameId, k)}" inputmode="decimal" placeholder="MOJ" aria-label="Cote Mise-o-jeu ${nom} en 60 minutes" value="${moj ?? ""}">
           ${offre({ type: "match", date: D.date, gameId: g.gameId, k, p: prob, cote: cm, version: v,
@@ -2780,8 +2807,8 @@ function detailMatch(g, v, sans){
       ${sans === "align" ? "" : blocAlignement(g)}
       <div class="kv3">
         ${p.total != null ? `<div><span class="lbl">Total projeté</span><b>${p.total.toFixed(1)}</b></div>` : ""}
-        <div><span class="lbl">Plus de 5.5</span><b>${pct(p.p_over["5.5"])} %</b></div>
-        <div><span class="lbl">Plus de 6.5</span><b>${pct(p.p_over["6.5"])} %</b></div>
+        <div><span class="lbl">Plus de 5.5</span><b>${probH(p.p_over["5.5"])}</b></div>
+        <div><span class="lbl">Plus de 6.5</span><b>${probH(p.p_over["6.5"])}</b></div>
       </div>
       <div class="mini">
         <span>${g.away} 10 derniers : <b>${f.away.v}-${f.away.n - f.away.v}</b>, ${f.away.gf} BP / ${f.away.ga} BC</span>
@@ -3844,7 +3871,7 @@ function coupeHTML(){
       <span class="rgn">${i + 1}${mvtHTML(MV[e.t])}</span>
       <img class="lg" src="${LOGO(e.t)}" alt="" loading="lazy">
       <span class="nm">${NOMS_EQ[e.t] || e.t}<small>${e.pts} pts en ${e.pj} matchs, projeté ${Math.round(e.proj)}</small></span>
-      <span class="pc">${pc1(e[k])}<small>%</small><span class="pck">${nomK}</span>${ecartPc(e.d?.[k])}</span>
+      <span class="pc">${probP1(e[k])}<span class="pck">${nomK}</span>${ecartPc(e.d?.[k])}</span>
       <span class="barre"><i style="width:${(e[k] / mx * 100).toFixed(1)}%"></i></span>
       <span class="etapes">
         ${ETAPES.filter(x => x[0] !== k).map(([c, n]) =>
@@ -3980,7 +4007,7 @@ function smytheHTML(Ls, P){
     return `<div class="cp" data-pid="${x.id}" style="${eqV(x.t)}">
       <span class="rgn">${i + 1}</span><span class="wi-rond" style="${eqV(x.t)}">${plaqueIn(q.no || "", x.n, x.pos)}</span>
       <span class="nm">${nomP(x.n, "j")}<small>${nomEq(x.t)} · ${L("son équipe", "his team")} ${pc1(x.pe)} % · ${L("sa part", "his share")} ${Math.round(x.ps * 100)} %${x.pos === "G" ? (x.dep != null ? ` · ${Math.round(x.dep)} ${L("départs en séries attendus", "expected playoff starts")}` : "") : x.pts != null ? ` · ${L("projeté", "projected")} ${Math.round(x.pts)} pts ${L("en séries", "in the playoffs")}${serie && x.live != null ? ` (${x.live} ${L("faits", "so far")})` : ""}` : ""}</small></span>
-      <span class="pc">${pc1(x.p)}<small>%</small>${spark(x.h, false, null, spkP1, x.hm)}</span>
+      <span class="pc">${probP1(x.p)}${spark(x.h, false, null, spkP1, x.hm)}</span>
       <span class="barre"><i style="width:${(x.p / mx * 100).toFixed(1)}%"></i></span></div>`; }).join("");
   const txt = L(`Ses chances viennent de celles de son équipe (gagner la Coupe ou se rendre en finale : ${P ? Math.round(P.q * 100) : 10} % des gagnants depuis 1965 venaient du finaliste perdant) et de ses points attendus en séries par rapport à ses coéquipiers : ce qu'il a déjà fait en séries, plus son rythme pour les matchs qui restent à son équipe (sa saison, sa carrière, et surtout sa carrière en séries). Plus les séries avancent, plus ce qu'il fait en vrai prend toute la place.`,
     `His chances come from his team's (winning the Cup or reaching the Final: ${P ? Math.round(P.q * 100) : 10}% of winners since 1965 came from the losing finalist) and from his expected playoff points next to his teammates': what he has already done in the playoffs, plus his pace for his team's remaining games (his season, his career, and above all his playoff career). The deeper the playoffs go, the more his real numbers take over.`);
@@ -4001,7 +4028,7 @@ function trophEqHTML(t){
       <span class="nm">${trophEqNom(t, x)}<small>${trophEqQui(t, x) ? nomEq(x.t) + " · " : ""}${t === "jennings" ? `${x.bc} buts accordés en ${x.pj} matchs, projeté ${x.proj}`
         : t === "adams" ? `${Math.round(x.pct * 100)} % des points projetés, attendu ${Math.round(x.attendu * 100)} % avant la saison`
         : `projeté ${Math.round(x.proj)} pts`}</small></span>
-      <span class="pc">${pc1(x.p)}<small>%</small>${ecartPc(x.dp)}${spark(x.h, false, null, spkP1, x.hm)}</span>
+      <span class="pc">${probP1(x.p)}${ecartPc(x.dp)}${spark(x.h, false, null, spkP1, x.hm)}</span>
       <span class="barre"><i style="width:${(x.p / mx * 100).toFixed(1)}%"></i></span>${hierHTML(x.dp, x.raison)}</div>`).join("");
   const T = (E.tests?.[t] || []).filter(x => x.gagnant);
   let test = "";
@@ -4087,7 +4114,7 @@ function duoHTML(U){
   const lignes = U.top.map((x, i) => `<div class="cp" data-c="${x.eq}" style="${eqV(x.eq)}">
       <span class="rgn">${i + 1}</span><img class="lg" src="${LOGO(x.eq)}" alt="" loading="lazy">
       <span class="nm">${nomP(x.nom, U.g ? "g" : "j")}<small>${x.eq} · ${x.pts} pts · ${x.pj} matchs</small></span>
-      <span class="pc">${pc1(x.p)}<small>%</small></span>
+      <span class="pc">${probP1(x.p)}</span>
       <span class="barre"><i style="width:${(x.p / mx * 100).toFixed(1)}%"></i></span></div>`).join("");
   const rows = (H.saisons || []).slice().reverse().map(x => `<tr><td>${x.s.slice(0, 4)}-${x.s.slice(6)}</td><td>${x.hart}</td><td>${x.lindsay}</td></tr>`).join("");
   return `<div class="card cp-test duo"><h2>Pas le même gagnant que le Hart ?</h2>
@@ -4120,7 +4147,7 @@ function trophHTML(t){
       <span class="rgn" style="font:italic 800 18px/1 var(--f-display);color:var(--muted);text-align:center">${i + 1}${x.rang_av ? mvtHTML(x.rang_av - (i + 1)) : ""}</span>
       <span class="ph">${PUBLIC ? rondNo(x.no, x.nom, x.pos) : `<img src="${x.photo}" alt="" loading="lazy" onerror="this.remove()">`}</span>
       <span class="nm" style="font:800 19px/1.05 var(--f-display);text-transform:uppercase">${PUBLIC && x.slug ? `<a class="fiche" href="${CH.j}${x.slug}/">${nomP(x.nom, x.pos === "G" || t === "vezina" ? "g" : "j")}</a>` : nomP(x.nom, x.pos === "G" || t === "vezina" ? "g" : "j")}<small style="display:block;font:500 12px var(--f-body);color:var(--muted);text-transform:none;margin-top:3px">${x.eq}${x.pos ? " · " + (x.pos === "D" ? "Déf." : x.pos === "G" ? "Gardien" : "Avant") : ""} · ${x.pj} matchs</small></span>
-      <span class="pc" style="font:italic 800 30px/.9 var(--f-display);text-align:right">${pc1(x.p)}<small style="font-size:15px">%</small>${ecartPc(x.dp)}${spark(x.h, false, null, spkP1, x.hm)}</span>
+      <span class="pc" style="font:italic 800 30px/.9 var(--f-display);text-align:right">${probP1(x.p)}${ecartPc(x.dp)}${spark(x.h, false, null, spkP1, x.hm)}</span>
       <span class="barre"><i style="width:${(x.p / mx * 100).toFixed(1)}%"></i></span>
       <span class="stat">${statTroph(t, x)}</span>
       ${hierHTML(x.dp, x.raison)}
@@ -4482,7 +4509,7 @@ const chargerDnaIdx = () => DNA_IDX_p || (DNA_IDX_p = pbsGet("dna/index.json", "
 // La note PB Player DNA a une décimale (Mitch, 28 nov. 2026 : « 11 joueurs de 98 à 100, ça dit pas grand-chose ») ;
 // les autres rangs centiles restent entiers
 const dnaF = (v) => v == null ? "–" : (Math.round(v * 10) / 10).toFixed(1).replace(".", EN ? "." : ",");
-const pbD = (v) => v == null ? "–" : `<span class="pbp">${dnaF(v)}<i>%</i></span>`;
+const pbD = (v) => cent(v, 1);           // PB Player DNA est un rang centile : « 99,5e », jamais de %
 const dnaTop = (dna, quoi_fr, quoi_en) => dna == null ? "" : dna >= 50 ? L(`Top ${dnaF(Math.max(0.1, 100 - dna))} % des ${quoi_fr}`, `Top ${dnaF(Math.max(0.1, 100 - dna))}% of ${quoi_en}`)
   : L(`${dnaF(dna)}e rang centile des ${quoi_fr}`, `${dnaF(dna)}th percentile among ${quoi_en}`);
 const chargerDna = (sa) => DNAS[sa] || (DNAS[sa] = pbsGet(`dna/${sa}.json`, "").catch(() => null));
@@ -4496,8 +4523,8 @@ function dnaVal(c, v){
 }
 // Une barre : le nom (et la valeur), la barre colorée, la médiane (ligne blanche), le rang ; dessous, ses autres saisons
 function dnaBarre(nom, val, p, autres){
-  return `<div class="dna-br"><span>${nom}${val ? `<small>${val}</small>` : ""}</span><span class="dna-bar"><i style="width:${p ?? 0}%;background:${dnaCoul(p)}"></i><u></u></span><b style="color:${dnaCoul(p)}">${p ?? "–"}</b>${autres
-    ? `<span></span><span class="dna-dots">${autres.map(([sa, v]) => `<span>${dnaSai(sa)} <b style="color:${dnaCoul(v)}">${v ?? "–"}</b></span>`).join("")}</span>` : ""}</div>`;
+  return `<div class="dna-br"><span>${nom}${val ? `<small>${val}</small>` : ""}</span><span class="dna-bar"><i style="width:${p ?? 0}%;background:${dnaCoul(p)}"></i><u></u></span><b style="color:${dnaCoul(p)}">${cent(p)}</b>${autres
+    ? `<span></span><span class="dna-dots">${autres.map(([sa, v]) => `<span>${dnaSai(sa)} <b style="color:${dnaCoul(v)}">${cent(v)}</b></span>`).join("")}</span>` : ""}</div>`;
 }
 async function dnaJoueur(id, p){
   p.innerHTML = `<div class="vide">${L("Chargement…", "Loading…")}</div>`;
@@ -4526,7 +4553,7 @@ async function dnaJoueur(id, p){
   const det = [["prod", ["a260", "t60", "tan60"]], ["sans", ["rec60", "tb60", "mee60", "rev60"]], ["disc", ["pp60", "pt60", "mj"]]]
     .map(([g, ks]) => `<div class="dna-g">${L(G[g][0], G[g][1])}</div>` + ks.map(k => barre(k, false)).join("")).join("");
   p.innerHTML = `<section class="fen-s"><h3>PB Player DNA <em>${L("saison", "season")} ${dnaSai(sa)} · ${r[3]} ${L("PJ", "GP")}</em></h3>${ses.length > 1 ? sel : ""}
-      <div class="dna-big"><b style="color:${dnaCoul(dna)}">${dnaF(dna)}</b><span><strong>PB Player DNA</strong>${top}<br>${L("Rang centile : 100 = le meilleur, la ligne blanche = la médiane.", "Percentile rank: 100 = the best, the white line = the median.")}</span></div>
+      ${chiffresHTML()}<div class="dna-big"><b style="color:${dnaCoul(dna)}">${cent(dna, 1)}</b><span><strong>PB Player DNA</strong>${top}<br>${L("Rang centile : 100 = le meilleur, la ligne blanche = la médiane.", "Percentile rank: 100 = the best, the white line = the median.")}</span></div>
       ${grp(L(G.cinq[0], G.cinq[1]), ["att5", "def5"])}${grp(L(G.spec[0], G.spec[1]), ["an", "dn"])}${grp(L(G.prod[0], G.prod[1]), ["fin", "b60", "a160", "ch60"])}${grp(L(G.disc[0], G.disc[1]), ["disc"])}
       <div class="dna-g">${L(G.ctx[0], G.ctx[1])}</div><div class="dna-ctx">${ctx}</div>
       <p class="aide">${L("Contexte : la qualité des adversaires et des coéquipiers qu'il a eus à 5 contre 5 (100 = les plus forts).", "Context: the quality of the opponents and teammates he played with at 5-on-5 (100 = the strongest).")}</p></section>
@@ -4550,7 +4577,7 @@ function dnaGardien(id, p, ix, SS, D){
   const grp = (g, ks, dots = true) => `<div class="dna-g">${L(G[g][0], G[g][1])}</div>` + ks.map(k => barre(k, dots)).join("");
   const ctx = ["charge", "qxg"].map(k => `<div><small>${nomC(k)}</small><b style="color:#fff">${pc(k) ?? "–"}</b></div>`).join("");
   p.innerHTML = `<section class="fen-s"><h3>PB Player DNA <em>${L("saison", "season")} ${dnaSai(sa)} · ${r[3]} ${L("PJ", "GP")}</em></h3>${ses.length > 1 ? sel : ""}
-      <div class="dna-big"><b style="color:${dnaCoul(dna)}">${dnaF(dna)}</b><span><strong>PB Player DNA</strong>${top}<br>${L("Rang centile : 100 = le meilleur, la ligne blanche = la médiane.", "Percentile rank: 100 = the best, the white line = the median.")}</span></div>
+      ${chiffresHTML()}<div class="dna-big"><b style="color:${dnaCoul(dna)}">${cent(dna, 1)}</b><span><strong>PB Player DNA</strong>${top}<br>${L("Rang centile : 100 = le meilleur, la ligne blanche = la médiane.", "Percentile rank: 100 = the best, the white line = the median.")}</span></div>
       ${grp("arr", ["gsax60", "gsax5", "gpk"])}${grp("dang", ["svd", "svm", "svl"])}${grp("const", ["qs", "reb"])}
       <div class="dna-g">${L(G.ctx[0], G.ctx[1])}</div><div class="dna-ctx">${ctx}</div>
       <p class="aide">${L("Contexte : combien de tirs il reçoit et leur danger moyen (100 = le plus). Pas bon ou mauvais en soi : ça dit la défense devant lui.",
@@ -4613,8 +4640,8 @@ async function dnaOnglet(){
   const spk = (x) => x.h?.length > 1 ? spark(x.h, false, L("Jour après jour depuis le début de la saison", "Day by day since the start of the season"), dnaF, x.hm) : "";
   el.innerHTML = tete + (J.length ? J.map((x, k) => `<div class="wi-l wi-r dna-l" data-pid="${x.id}" style="${eqV(x.eq)}"><span class="rg">${k + 1}${mvtHTML(mv[x.id])}</span><span class="wi-rond" style="${eqV(x.eq)}">${plaqueIn(no(x), x.n, x.pos)}</span>
       <span class="nm">${nomP(x.n, x.pos === "G" ? "g" : "j")}<small>${x.eq} · ${posTxt(x)} · ${x.pj} ${L("matchs", "games")}</small>${mini(x)}</span>
-      ${st === "_dna" ? `<span class="v">${pbD(x.dna)}${AB("DNA")}<small>PB Player DNA${av(x)}</small>${spk(x)}</span>`
-        : `<span class="v">${pbN(pcS(x))}${AB(L(...(AN_AB[st] || [st.toUpperCase()])))}<small>${L(C[I[st]].fr, C[I[st]].en)}${brut(x) ? ` · ${brut(x)}` : ""} · DNA ${dnaF(x.dna)}</small></span>`}</div>`).join("")
+      ${st === "_dna" ? `<span class="v">${pbD(x.dna)}${AB("PBDNA")}<small>${L("PB Player DNA · rang centile", "PB Player DNA · percentile")}${av(x)}</small>${spk(x)}</span>`
+        : `<span class="v">${cent(pcS(x))}${AB(L(...(AN_AB[st] || [st.toUpperCase()])))}<small>${L(C[I[st]].fr, C[I[st]].en)}${brut(x) ? ` · ${brut(x)}` : ""} · DNA ${dnaF(x.dna)}</small></span>`}</div>`).join("")
     : `<div class="card"><div class="vide">${v === "top" ? L("Personne ici.", "Nobody here.") : L("Pas encore de changement depuis hier : la courbe commence aujourd'hui.", "No change since yesterday yet: the curve starts today.")}</div></div>`)
     + `<p class="aide">${L("Mis à jour le", "Updated")} ${dateCourte(DNAJ.maj)}. ${L("Tous les rangs, toutes les saisons : P.B Stats DB, PB Analytics.", "Every rank, every season: P.B Stats DB, PB Analytics.")}</p>`;
 }
@@ -4667,9 +4694,9 @@ async function statsAnalytics(el, jeton){
   const nomK = (k) => k === "_dna" ? "PB Player DNA" : L(C[I[k]].fr, C[I[k]].en);
   const AB = (k) => { const x = AN_AB[k]; return x ? L(x[0], x[1] || x[0]) : k.toUpperCase(); };
   const cases = (x) => `<span class="pxs" style="--n:${Math.min(ks.length, 10)}">${ks.slice(0, 10).map(k => { const p_ = pcR(x, k);
-    return `<span class="pxc${k === st ? " on" : ""}" data-anst="${k}" title="${nomK(k)}"><b style="color:${dnaCoul(p_)}">${k === "_dna" ? dnaF(p_) : (p_ ?? "–")}</b><small>${AB(k)}</small></span>`; }).join("")}</span>`;
+    return `<span class="pxc${k === st ? " on" : ""}" data-anst="${k}" title="${nomK(k)}"><b style="color:${dnaCoul(p_)}">${k === "_dna" ? cent(p_, 1) : cent(p_)}</b><small>${AB(k)}</small></span>`; }).join("")}</span>`;
   const big = (x) => { const p_ = pcR(x, st); const raw = st === "_dna" ? "" : dnaVal(C[I[st]], x.v[I[st]]);
-    return `<span class="v"><b style="color:${dnaCoul(p_)}">${st === "_dna" ? dnaF(p_) : (p_ ?? "–")}</b><small>${raw ? raw + " · " : ""}${nomK(st)}</small></span>`; };
+    return `<span class="v"><b style="color:${dnaCoul(p_)}">${st === "_dna" ? cent(p_, 1) : cent(p_)}</b><small>${raw ? raw + " · " : ""}${nomK(st)}</small></span>`; };
   const lignes = L_.slice(0, nV).map((x, i) => `<div class="wi-l wi-r eqs-l an-l" role="button" tabindex="0" data-c="${x.t}" ${q !== "e" ? `data-anj="${x.id}"` : `data-ane="${x.t}"`} style="${eqV(x.t)}">
       <span class="rg">${i + 1}</span><img class="lg" src="${LOGO(x.t)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
       <span class="nm">${echapper(x.n)}<small>${x.t} · ${x.gp} ${L("PJ", "GP")}</small></span>${big(x)}<span class="pxz">${cases(x)}</span></div>`).join("") + vpBtn("an", nV, L_.length);
@@ -5695,12 +5722,16 @@ function wiAvecEq(m, t, x, eq, reel = S.wir === "r"){
 // classée du pire au meilleur (Arbitres : 1 = celui que les arbitres aiment le moins).
 const ECHELLE_COTE = [[0.01, "A+"], [0.03, "A"], [0.07, "A-"], [0.13, "B+"], [0.22, "B"], [0.33, "B-"], [0.46, "C+"], [0.6, "C"], [0.74, "C-"], [0.86, "D+"], [0.94, "D"], [9, "D-"]];
 const COTE = { n: 0, inv: false };
+function centChip(p, n){
+  if (p == null) return "";
+  return `<span class="cent" style="background:${dnaCoul(p)}" title="${L("Rang centile", "Percentile rank")}${n ? ` · ${L("parmi", "among")} ${n}` : ""}">${centNb(p)}<sup>${centSuf(p)}</sup></span>`;
+}
 function coteHTML(rg, n, inv){
   n = n || COTE.n; inv = inv ?? COTE.inv;
   if (!rg || !n) return "";
   // Borné : un rang plus grand que la liste (une fiche ouverte depuis une autre section) ne plante plus
-  const r = Math.min(n, Math.max(1, inv ? n - rg + 1 : rg)), c = (ECHELLE_COTE.find(x => (r - 1) / n <= x[0]) || ECHELLE_COTE[ECHELLE_COTE.length - 1])[1];
-  return `<span class="cote c${c[0]}" title="${L("Note : son rang parmi", "Grade: his rank among")} ${n}">${c}</span>`;
+  // Le rang centile (Mitch, 28 nov. 2026 : « le 99e remplace la lettre ») : 100 = le n° 1 du classement de la stat
+  return centChip(rgC(rg, n, inv), n);
 }
 function wiLigne(mode, t, i, x, feq = ""){
   if (!x) return "";
@@ -5854,6 +5885,8 @@ const MARCHE_PT = { tirs1: ["1 tir ou plus", "1+ shot"], tirs: ["2 tirs ou plus"
 const ptMarche = (m) => L(...(MARCHE_PT[m] || [NOM_MARCHE[m] || m, NOM_MARCHE[m] || m]));
 // Sur chaque image de probabilités du soir : on parle de chances, pas de conseils de pari (et 18+ comme au Québec)
 const pcTxt = (x) => pc1(x) + (EN ? "%" : " %");
+// Une probabilité affichée seule (pas dans une phrase) : la pilule jaune de PuckProb, avec la précision de pc1
+const probP1 = (x) => x == null ? "–" : `<span class="pbp">${pc1(x)}<i>%</i></span>`;
 // « Partager le top 20 » des onglets What if, Salaires, Enforcers, Projections et Duos : on lit les 20 premières
 // lignes AFFICHÉES (donc avec le tri, le filtre et l'équipe choisis), le titre de la section et les filtres actifs.
 function ptListeTab(panel){
@@ -6667,7 +6700,7 @@ function salDna(k, p){
   const x = SAL?.joueurs?.[k];
   if (!x){ p.innerHTML = `<section class="fen-s"><p class="aide">${L("Pas assez de matchs cette saison.", "Not enough games this season.")}</p></section>`; return; }
   const tousJ = Object.values(SAL.joueurs), N = tousJ.length;
-  const g = N > 1 && x.rg ? Math.round(100 * (1 - (x.rg - 1) / (N - 1))) : null;
+  const g = rgC(x.rg, N);
   const f = SAL.fourchettes[x.f] || [], sg = (v) => v == null ? "–" : (v >= 0 ? "+" : "−") + n1(Math.abs(v));
   const posL = x.t === "g" ? L("gardiens", "goalies") : x.pos === "D" ? L("défenseurs", "defensemen") : L("attaquants", "forwards");
   // Les barres : rang centile parmi les joueurs du même poste (attaquants, défenseurs ou gardiens)
@@ -6782,7 +6815,9 @@ async function enforcers(){
 const pcIdx = (v) => v == null ? "–" : Math.round(v * 100) + (EN ? "%" : " %");
 // Les stats maison en % PuckProb (src/pbpct.py, Mitch, 12 nov. 2026) : 0 % = moyen de la ligue, 100 % = le niveau des
 // 3 meilleurs. Le chiffre avec le % jaune penché du logo, l'ancienne valeur (« avant ») et la petite courbe.
-const pbN = (v) => v == null ? "–" : `<span class="pbp">${v < 0 ? "−" : ""}${Math.abs(v)}<i>%</i></span>`;
+// Le PB % d'une stat maison : 0 % = moyen de la ligue, 100 % = le niveau du top 3. Sobre : le % jaune est réservé aux
+// probabilités (probH)
+const pbN = (v) => v == null ? "–" : `<span class="pbx">${v < 0 ? "−" : ""}${Math.abs(v)}<i>%</i></span>`;
 const pbAv = (x) => x?.pcav != null && x.pcav !== x.pc ? ` · ${L("avant", "was")} ${x.pcav < 0 ? "−" : ""}${Math.abs(x.pcav)}${EN ? "%" : " %"}` : "";
 // Les % PuckProb : un point par match joué, depuis le 1er match de la saison (src/pbpct.py, courbe ; les matins d'avant
 // le 11 nov. sont refaits par src/machine.py, remonter)
@@ -6827,7 +6862,7 @@ function rangsCentiles(L_, fns, idf = (x) => String(x.id)){
   return out;
 }
 const dnaHaut = (titre, em, g, nom, top, legende) => `<h3>${titre} <em>${em}</em></h3>
-  <div class="dna-big"><b style="color:${dnaCoul(g)}">${g ?? "–"}</b><span><strong>${nom}</strong>${top}<br>${legende}</span></div>`;
+  <div class="dna-big"><b style="color:${dnaCoul(g)}">${cent(g)}</b><span><strong>${nom}</strong>${top}<br>${legende}</span></div>${chiffresHTML()}`;
 const dnaCases = (L_) => `<div class="dna-ctx">${L_.map(([n, v, sous]) => `<div><small>${n}</small><b>${v}</b>${sous ? `<small>${sous}</small>` : ""}</div>`).join("")}</div>`;
 const dnaCourbe = (txt, sp) => sp ? `<div class="dna-g">${txt}</div><div class="dna-spk">${sp}</div>` : "";
 
@@ -6836,12 +6871,12 @@ function formeDna(id, p){
   const x = FORME?.joueurs?.[id]; if (!x){ p.innerHTML = `<section class="fen-s"><p class="aide">${L("Pas assez de matchs.", "Not enough games.")}</p></section>`; return; }
   const RG = rangsCentiles(Object.entries(FORME.joueurs).map(([i, f]) => ({ id: i, ...f })), { idx: (f) => f.idx, att: (f) => f.v?.att, def: (f) => f.v?.def, use: (f) => f.v?.use });
   const m = RG[String(id)] || {}, N = FEN_SERIE[x.niv] || FEN_SERIE[2];
-  const g = m.idx;
+  const g = formeCent(id);                 // le même que dans la liste In House
   const top = g == null ? "" : g >= 50 ? L(`Plus en feu que ${g} % des joueurs`, `Hotter than ${g}% of players`) : L(`Plus froid que ${100 - g} % des joueurs`, `Colder than ${100 - g}% of players`);
   const zTxt = (z) => z == null ? "" : z > 0.15 ? L("mieux que sa saison", "better than his season") : z < -0.15 ? L("moins bien que sa saison", "worse than his season") : L("comme sa saison", "like his season");
   const b = (k, n) => dnaBarre(n, zTxt(x.v?.[k]), m[k], null);
   const deux = (a) => a ? `${n1(a[0])}` : "–", sous = (a) => a ? `${L("saison", "season")} ${n1(a[1])}` : "";
-  p.innerHTML = `<section class="fen-s">${dnaHaut("PB Heat %", `${L(N[1], N[2])} · ${x.pj} ${L("PJ", "GP")}`, g, `PB Heat % : ${x.pc != null ? `${x.pc < 0 ? "−" : ""}${Math.abs(x.pc)}${EN ? "%" : " %"}` : "–"}`, top,
+  p.innerHTML = `<section class="fen-s">${dnaHaut("PB Heat %", `${L(N[1], N[2])} · ${x.pj} ${L("PJ", "GP")}`, g, `PB Heat % : ${pbN(x.pc)}${AB("PBHI")}`, top,
       L("Ses 10 derniers matchs contre sa propre saison. 100 = le plus en feu de la ligue, la ligne blanche = la médiane.", "His last 10 games against his own season. 100 = the hottest in the league, the white line = the median."))}
       ${dnaCourbe(L("Match par match", "Game by game"), formeSpark(x))}
       <div class="dna-g">${L("Ses 10 derniers matchs", "His last 10 games")}</div>${b("att", L("En attaque", "On offense"))}${b("def", L("En défense", "On defense"))}${b("use", L("Son utilisation", "His usage"))}
@@ -6855,10 +6890,10 @@ function formeDna(id, p){
 function pwrDna(id, p){
   const f = fenPwr(id); if (!f){ p.innerHTML = `<section class="fen-s"><p class="aide">${L("Pas dans les power rankings cette semaine.", "Not in this week's power rankings.")}</p></section>`; return; }
   const { x, t } = f, gard = t === "g";
-  const n = gard ? (PWR.gardiens || []).length : t === "r" ? (PWR.recrues || []).length : PWR.n_classes;
+  const n = gard ? (PWR.n_gardiens || (PWR.gardiens || []).length) : t === "r" ? (PWR.n_recrues || (PWR.recrues || []).length) : PWR.n_classes;
   const qui = gard ? L("gardiens", "goalies") : t === "r" ? L("recrues", "rookies") : L("joueurs", "players");
   // Le gros chiffre : son rang centile tiré de son rang (n° 1 = 100), pas le score brut
-  const g = n > 1 && x.rg ? Math.round(100 * (1 - (x.rg - 1) / (n - 1))) : null;
+  const g = rgC(x.rg, n);
   const pc = (v) => v == null ? null : Math.round(v * 100);
   const noms = gard ? [L("Sa saison (PBGC)", "His season (PBGC)"), L("Sa forme", "His form"), L("Ses victoires", "His wins")] : [L("Sa saison", "His season"), L("Sa forme", "His form"), L("Où il s'en va", "Where he's headed")];
   const vals = gard ? [`PBGC ${x.gcr ?? "–"}`, `${x.sv5 != null ? (x.sv5).toFixed(3).replace(/^0/, "") : "–"} ${L(`sur ses ${x.n5 || PWR.n_forme} derniers départs`, `over his last ${x.n5 || PWR.n_forme} starts`)}`, `${x.v ?? "–"} ${L("victoires", "wins")} · ${x.v5 ?? "–"} ${L("sur ses derniers départs", "in his last starts")}`]
@@ -6867,7 +6902,7 @@ function pwrDna(id, p){
   const cases = gard ? [[L("% d'arrêts", "Save %"), x.sv != null ? x.sv.toFixed(3).replace(/^0/, "") : "–"], [L("Moyenne", "GAA"), n1(x.mba)], [L("Victoires", "Wins"), x.v ?? "–"]]
     : [[L("Buts", "Goals"), x.c?.b ?? "–"], [L("Passes", "Assists"), x.c?.a ?? "–"], ["+/-", x.c?.pm != null ? (x.c.pm > 0 ? "+" : "") + x.c.pm : "–"], [L("Projection", "Projection"), `${x.proj ?? "–"} pts`]];
   p.innerHTML = `<section class="fen-s">${dnaHaut("PB Dominance Rating", `${L("n°", "#")} ${x.rg} ${L("sur", "of")} ${n} ${qui}`, g, "PB Dominance Rating",
-      L(`PB % : ${x.pc ?? "–"} %${x.pcav != null && x.pcav !== x.pc ? ` · avant ${x.pcav} %` : ""}`, `PB %: ${x.pc ?? "–"}%${x.pcav != null && x.pcav !== x.pc ? ` · was ${x.pcav}%` : ""}`),
+      `PB % : ${pbN(x.pc)}${AB("PBDR")}${x.pcav != null && x.pcav !== x.pc ? L(` · avant ${x.pcav} %`, ` · was ${x.pcav}%`) : ""}`,
       L(`Rang centile parmi les ${qui} classés : 100 = le plus dominant en ce moment.`, `Percentile among ranked ${qui}: 100 = the most dominant right now.`))}
       ${dnaCourbe(L("Son PB % semaine après semaine", "His PB % week by week"), sp)}
       <div class="dna-g">${L("Les trois morceaux", "The three parts")}</div>${(x.parts || []).map((v, i) => dnaBarre(noms[i], vals[i], pc(v), null)).join("")}
@@ -6883,7 +6918,7 @@ function devDna(id, p){
   const g = pr(x.rg);
   const top = g == null ? "" : g >= 50 ? L(`Mieux que ${g} % des jeunes`, `Better than ${g}% of young players`) : L(`Moins bien que ${100 - g} % des jeunes`, `Below ${100 - g}% of young players`);
   const sp = devSpark(x, "g");
-  p.innerHTML = `<section class="fen-s">${dnaHaut("PB Dev %", `${devRep(x)} · ${devAn(x)}`, g, `PB Dev % · ${L("global", "overall")}`, top,
+  p.innerHTML = `<section class="fen-s">${dnaHaut("PB Dev %", `${devRep(x)} · ${devAn(x)}`, g, `PB Dev % : ${pbN(x.pg)}${AB("PBDV")}`, top,
       L(`Rang centile parmi les ${tot} joueurs dans leurs 5 premières saisons : 100 = celui qui dépasse le plus ce qu'on attend de son rang de repêchage.`, `Percentile among the ${tot} players in their first 5 seasons: 100 = the one who beats his draft slot the most.`))}
       ${dnaCourbe(L("Soir par soir depuis le début de la saison", "Night by night since the start of the season"), sp)}
       <div class="dna-g">${L("Contre son rang de repêchage", "Against his draft slot")}</div>
@@ -6897,8 +6932,7 @@ function devDna(id, p){
 // PB Chemistry % : ses meilleurs duos et trios à 5 contre 5
 function duoDna(id, p){
   const L0 = fenDuos(id); if (!L0.length){ p.innerHTML = `<section class="fen-s"><p class="aide">${L("Pas assez de minutes avec un même coéquipier.", "Not enough minutes with the same teammate.")}</p></section>`; return; }
-  const RD = rangsCentiles(DUO.duos || [], { ch: (x) => x.ch }), RT = rangsCentiles(DUO.trios || [], { ch: (x) => x.ch });
-  const rg = (x) => (x.j.length === 2 ? RD : RT)[String(x.id)]?.ch;
+  const rg = (x) => rgC(x.rg, (x.j.length === 2 ? DUO.duos : DUO.trios).length);
   const duos_ = L0.filter(x => x.j.length === 2).sort((a, b) => b.ch - a.ch).slice(0, 6);
   const trios_ = L0.filter(x => x.j.length === 3).sort((a, b) => b.ch - a.ch).slice(0, 4);
   const avec = (x) => x.j.filter(j => String(j[0]) !== String(id)).map(j => j[1].split(" ").slice(-1)[0]).join(" + ");
@@ -6952,14 +6986,14 @@ async function enfDna(id, p){
   const nom = { combats: L("Combats", "Fights"), frappes: L("Mises en échec", "Hits"), penalites: L("Pénalités qui font mal", "Painful penalties"),
     chaos: "Chaos", badass: "Badassness", recu: L("Mises en échec encaissées", "Hits taken"), blocs: L("Tirs bloqués", "Blocked shots") };
   const barre = (k) => dnaBarre(nom[k], val[k], moi[k], autres(k));
-  const g = moi.score;
+  const g = rgC(x.rg, Object.keys(ENF.joueurs).length);   // le même que dans la liste In House
   const posN = x.pos === "D" ? L("défenseur", "defenseman") : L("attaquant", "forward");
   const top = g == null ? "" : g >= 50 ? L(`Plus physique que ${g} % des patineurs`, `More physical than ${g}% of skaters`) : L(`Moins physique que ${100 - g} % des patineurs`, `Less physical than ${100 - g}% of skaters`);
   const ch = [L("Combats", "Fights"), L("Mises en échec", "Hits"), L("Pénalités", "Penalties"), L("Mêlées", "Scrums")]
     .map((n, k) => `<div><small>${n}</small><b>${x.ch?.[k]?.[0] ?? "–"}</b><small>${L("attendu", "expected")} ${x.ch?.[k]?.[1] != null ? Math.round(x.ch[k][1]) : "–"}</small></div>`).join("");
   p.innerHTML = `<section class="fen-s"><h3>PB Intimidation <em>${L("saison", "season")} ${dnaSai(sc)} · ${x.pj} ${L("PJ", "GP")} · ${n1(x.toi)} ${L("min par match", "min per game")}</em></h3>
-      <div class="dna-big"><b style="color:${dnaCoul(g)}">${g ?? "–"}</b><span><strong>PB Intimidation</strong>${top}<br>${L("Rang centile : 100 = le patineur le plus physique, la ligne blanche = la médiane.", "Percentile rank: 100 = the most physical skater, the white line = the median.")}</span></div>
-      ${ses.length > 1 ? `<div class="dna-dots" style="margin:-2px 0 8px">${ses.map(sa => `<span>${dnaSai(sa)} <b style="color:${dnaCoul(RG[sa][String(id)]?.score)}">${RG[sa][String(id)]?.score ?? "–"}</b></span>`).join("")}</div>` : ""}
+      ${chiffresHTML()}<div class="dna-big"><b style="color:${dnaCoul(g)}">${cent(g)}</b><span><strong>PB Intimidation</strong>${top}<br>${L("Rang centile : 100 = le patineur le plus physique, la ligne blanche = la médiane.", "Percentile rank: 100 = the most physical skater, the white line = the median.")}</span></div>
+      ${ses.length > 1 ? `<div class="dna-dots" style="margin:-2px 0 8px">${ses.map(sa => `<span>${dnaSai(sa)} <b style="color:${dnaCoul(sa === sc ? g : RG[sa][String(id)]?.score)}">${cent(sa === sc ? g : RG[sa][String(id)]?.score)}</b></span>`).join("")}</div>` : ""}
       <div class="dna-g">${L("Ce qu'il donne", "What he dishes out")}</div>${barre("combats")}${barre("frappes")}${barre("penalites")}
       <div class="dna-g">${L("L'effet sur la glace", "His effect on the ice")}</div>${barre("chaos")}${barre("badass")}
       <div class="dna-g">${L("Ce qu'il encaisse", "What he takes")}</div>${barre("recu")}${barre("blocs")}
@@ -7247,7 +7281,7 @@ function gcrVal(x, tri){
   if (tri === "gsax") return [sgn(x.gsax, 1), L("buts sauvés de plus que prévu", "goals saved above expected")];
   if (tri === "conf") return [x.conf == null ? "–" : sgn(x.conf), L("PBxG/60 de moins devant lui", "fewer PBxG/60 in front of him")];
   if (tri === "coach") return [pc0(x.coach), L("du temps de son équipe", "of his team's time")];
-  return x.pc != null ? [x.gcr, L("0 % = gardien moyen, 100 % = le top 3", "0% = average goalie, 100% = top 3")] : [x.gcr, L("50 = gardien moyen", "50 = average goalie")];
+  return x.pc != null ? [x.gcr, "PB Goalie Confidence %"] : [x.gcr, L("50 = gardien moyen", "50 = average goalie")];
 }
 // Le classement des équipes dans chaque section Stats (demande de Mitch, 8 nov. 2026) : un tableau repliable en haut
 // de la liste. rows = [{ t, v (pour trier), txt (affiché) }], le plus haut d'abord.
@@ -7389,6 +7423,13 @@ const spkHI = (v) => { const r = Math.round(v * 10) / 10; return (r > 0 ? "+" : 
 // PB Heat % (Mitch, 20 nov.) : la même règle que les autres stats PB, 0 % = égal à lui-même, 100 % = le top 3
 const formeSpark = (x) => x?.ph?.length > 1 ? spark(x.ph, false, L("Match par match, depuis son 12e match de la saison", "Game by game, since his 12th game of the season"), spkPc, x.pm) : "";
 const formeAv = (x) => pbAv(x);
+let FORME_RG = null, FORME_RGm = null;
+function formeCent(id){
+  if (!FORME?.joueurs) return null;
+  if (FORME_RGm !== FORME){ FORME_RGm = FORME; FORME_RG = {};
+    Object.entries(FORME.joueurs).filter(([, f]) => f.idx != null).sort((a, b) => b[1].idx - a[1].idx).forEach(([i], k) => FORME_RG[i] = k + 1); }
+  return rgC(FORME_RG[String(id)], Object.keys(FORME_RG).length);
+}
 const formePc = (x) => x?.pc != null ? pbN(x.pc) : spkHI(x.idx);
 const FORME_ROLE = { A: ["Avant", "Forward"], DO: ["Défenseur offensif", "Offensive D"], DD: ["Défenseur défensif", "Defensive D"] };
 // Une barre « contre sa saison » : le centre = sa moyenne, à droite = mieux, à gauche = moins bien
@@ -7439,7 +7480,7 @@ async function formeOnglet(){
     return `<div class="wi-l wi-r fo-l" data-pid="${x.id}" style="${eqV(x.eq)}"><span class="rg">${k + 1}${glob ? mvtHTML(sens === "chaud" ? x.dr : -x.dr) : ""}</span><span class="wi-rond" style="${eqV(x.eq)}">${plaqueIn(no(x), x.n, x.pos)}</span>
       <span class="nm">${nomP(x.n, "j")}<small>${x.eq} · ${L(...FORME_ROLE[x.role])} · ${n1(x.pts[0])} pt/${L("match", "game")} (${n1(x.pts[1])})</small>
       <span class="fo-mini">${formeBarre(L("Att.", "Off."), x.v.att)}${formeBarre(L("Déf.", "Def."), x.v.def)}${formeBarre(L("Util.", "Use"), x.v.use)}</span></span>
-      <span class="v">${formePc(x)}${AB("PBHI")}<small>${L(N[1], N[2])}${formeAv(x)}</small>${formeSpark(x)}</span></div>`; }).join("")
+      <span class="v">${centChip(formeCent(x.id), Object.keys(FORME.joueurs).length)}${formePc(x)}${AB("PBHI")}<small>${L(N[1], N[2])}${formeAv(x)}</small>${formeSpark(x)}</span></div>`; }).join("")
     + `<p class="aide">${L(`Au moins ${12} matchs joués. Ça évalue sa forme récente, ce qui vient de se passer, pas ce qui s'en vient. Mis à jour le`,
       `At least ${12} games played. It rates his recent form, what just happened, not what comes next. Updated`)} ${dateCourte(FORME.maj)}.</p>`;
 }
@@ -7645,7 +7686,8 @@ const FEN_O = [["apercu", "Aperçu", "Overview"], ["car", "Carrière", "Career"]
                ["enf", "Physique", "Physical"], ["tirs", "Tirs", "Shots"], ["dna", "PB Player DNA", "PB Player DNA"],
                // Les stats PB qui manquaient dans la fiche (Mitch, 28 nov. 2026 : « ajoute les onglets des stats PB qui
                // manquent dans les profils, avec ce même style »)
-               ["forme", "Heat", "Heat"], ["pwr", "Power", "Power"], ["dev", "Dev", "Dev"], ["duo", "Chimie", "Chemistry"],
+               // Le sujet en français (Mitch, 28 nov. 2026), le nom PB de la stat en titre dans l'onglet
+               ["forme", "Forme", "Form"], ["pwr", "Domination", "Dominance"], ["dev", "Développement", "Development"], ["duo", "Chimie", "Chemistry"],
                ["gcr", "Gardien", "Goalie"], ["arb", "Arbitres", "Refs"]];
 const slugJ = (n) => nrm(n).replace(/ /g, "-");
 const villeNom = (t) => (EN ? { CAR: "Carolina", DET: "Detroit", FLA: "Florida", PHI: "Philadelphia" }[t] : null) || NOMS_EQ[t] || t || "";
@@ -8070,8 +8112,8 @@ function fenBrefPB(q){
   }
   // Le PB Power ranking de la semaine
   const pw = (q.g ? PWR?.gardiens : PWR?.joueurs)?.find(x => String(x.id) === id);
-  if (pw?.rg && pw.rg <= 100) ph.push(L(`Il est ${rangFr(pw.rg)} du PB Power ranking ${q.g ? "des gardiens" : "des joueurs"} cette semaine${pw.dr ? ` (${pw.dr > 0 ? "+" : "−"}${Math.abs(pw.dr)})` : ""}.`,
-                                        `He's ${rangFr(pw.rg)} in the ${q.g ? "goalie" : "player"} PB Power ranking this week${pw.dr ? ` (${pw.dr > 0 ? "+" : "−"}${Math.abs(pw.dr)})` : ""}.`));
+  if (pw?.rg && pw.rg <= 100) ph.push(L(`Il est ${rangFr(pw.rg)} du PB Dominance Rating ${q.g ? "des gardiens" : "des joueurs"} cette semaine${pw.dr ? ` (${pw.dr > 0 ? "+" : "−"}${Math.abs(pw.dr)})` : ""}.`,
+                                        `He's ${rangFr(pw.rg)} in the ${q.g ? "goalie" : "player"} PB Dominance Rating this week${pw.dr ? ` (${pw.dr > 0 ? "+" : "−"}${Math.abs(pw.dr)})` : ""}.`));
   // Le gardien : la confiance
   const g = q.g && fenGcr(id);
   if (g?.pc != null) ph.push(L(`Au PB Goalie Confidence %, il est à <b>${pbTxt(g.pc)}</b>, ${rangFr(g.rg)} des gardiens.`, `On the PB Goalie Confidence % he's at <b>${pbTxt(g.pc)}</b>, ${rangFr(g.rg)} among goalies.`));
@@ -8141,12 +8183,12 @@ function fenApercu(q){
     if (P.length && g0 && !g0.result){
       const h = new Date(g0.start).toLocaleTimeString(EN ? "en-CA" : "fr-CA", { hour: "numeric", minute: "2-digit" });
       sec.push(`<section class="fen-s"><h3>${L("Ce soir", "Tonight")} <em>${so.home ? "vs" : "@"} ${so.opp} · ${h}</em></h3>
-        <div class="fen-cases fen-c3">${P.map(([lib, v]) => cas(`${pc1(v)}<sup>%</sup>`, lib)).join("")}</div></section>`);
+        <div class="fen-cases fen-c3">${P.map(([lib, v]) => cas(`${probP1(v)}`, lib)).join("")}</div></section>`);
     }
   }
   const T = fenTroph(q);
   if (T.length) sec.push(`<section class="fen-s"><h3>${L("Courses aux trophées", "Award races")}</h3><div class="fen-tro">${T.map(t =>
-    `<div>${trophEmb(t.k, 26)}<b>${pcTxt(t.p)}</b><span>${t.nom}</span><i class="fen-jauge"><i style="width:${Math.max(2, Math.min(100, t.p * 100 / Math.max(0.01, T[0].p) * 100 / 100)).toFixed(0)}%"></i></i><small>${rangFr(t.rg)}</small></div>`).join("")}</div></section>`);
+    `<div>${trophEmb(t.k, 26)}<b>${probP1(t.p)}</b><span>${t.nom}</span><i class="fen-jauge"><i style="width:${Math.max(2, Math.min(100, t.p * 100 / Math.max(0.01, T[0].p) * 100 / 100)).toFixed(0)}%"></i></i><small>${rangFr(t.rg)}</small></div>`).join("")}</div></section>`);
   sec.push(`<section class="fen-s fen-carr" hidden></section>`);
   return sec.join("");
 }
@@ -8417,9 +8459,9 @@ function eqBatir(t, o){
       <span class="fen-url">${(location.host || "puckprob.ca") + location.pathname.replace(/index\.html$/, "")}${eqHashDe(t, "")}</span><button type="button" class="fen-pt" aria-label="${L("Partager", "Share")}">${ICO_PT}</button></div>
     <div class="wi-carte fen fen-eq" style="${eqV(t)}">
       <header class="a-logo">${PALM?.equipes?.[t]?.length ? palmRangee(PALM.equipes[t].map(s => ["coupe", s]), PALM.trophees) : ""}<div class="wi-hd"><div><b><small>${villeNom(t)}</small>${eqSurnom(t)}</b><span>${fiche}</span><span>${rangs}</span>${co ? `<span>${L("Coach", "Coach")} : ${co.id ? `<a class="co-lien" href="#coach/${co.id}" data-coach="${co.id}">${co.n}</a>` : co.n}</span>` : ""}
-        <span class="fen-chips">${N ? `<i style="background:${N[3]}">${se.niv >= 3 ? "▲" : se.niv <= 1 ? "▼" : "–"} ${L(N[1], N[2])} · ${eqFiche(se.v, se.d, se.p)}</i>` : ""}${pw ? `<i>PB Power ranking ${L("n°", "#")} ${pw.rg}</i>` : ""}</span></div></div>
+        <span class="fen-chips">${N ? `<i style="background:${N[3]}">${se.niv >= 3 ? "▲" : se.niv <= 1 ? "▼" : "–"} ${L(N[1], N[2])} · ${eqFiche(se.v, se.d, se.p)}</i>` : ""}${pw ? `<i>PB Dominance Rating ${pw.pc != null ? pbTxt(pw.pc) : ""} ${cent(rgC(pw.rg, PWR.equipes.length))}</i>` : ""}</span></div></div>
         <img class="fen-logo" src="${LOGO_URL(t, false)}" alt="" onerror="this.remove()"></header>
-      ${e ? `<div class="wi-bio eq4">${tuile(L("Séries", "Playoffs"), pcTxt(e.p_series))}${tuile(L("Coupe", "Cup"), pcTxt(e.p_coupe))}${tuile("Projection", Math.round(e.proj) + " pts")}${tuile(L("Buts", "Goals"), `${bp}-${bc}`)}</div>` : ""}
+      ${e ? `<div class="wi-bio eq4">${tuile(L("Séries", "Playoffs"), probH(e.p_series))}${tuile(L("Coupe", "Cup"), probH(e.p_coupe))}${tuile("Projection", Math.round(e.proj) + " pts")}${tuile(L("Buts", "Goals"), `${bp}-${bc}`)}</div>` : ""}
       <nav class="fen-ongl" role="tablist">${EQF_O.map(([k, fr, en]) => `<button type="button" role="tab" data-fo="${k}" aria-selected="${k === o}">${L(fr, en)}</button>`).join("")}</nav>
       <div class="fen-panes"></div>
     </div></div>`;
@@ -8499,7 +8541,7 @@ function eqApercu(t){
     const h = new Date(g.start).toLocaleTimeString(EN ? "en-CA" : "fr-CA", { hour: "numeric", minute: "2-digit" });
     const moi = g.home === t, adv = moi ? g.away : g.home, pm = ph == null ? null : moi ? ph : 1 - ph;
     sec.push(`<section class="fen-s"><h3>${L("Prochain match", "Next game")} <em>${L("Ce soir", "Tonight")} · ${h}</em></h3>
-      <div class="fen-pm"><div><b>${t}</b><span>${pm == null ? "" : pc1(pm) + "<sup>%</sup>"}</span></div><small>${moi ? "vs" : "@"}</small><div><b>${adv}</b><span>${pm == null ? "" : pc1(1 - pm) + "<sup>%</sup>"}</span></div></div></section>`);
+      <div class="fen-pm"><div><b>${t}</b><span>${pm == null ? "" : probP1(pm)}</span></div><small>${moi ? "vs" : "@"}</small><div><b>${adv}</b><span>${pm == null ? "" : probP1(1 - pm)}</span></div></div></section>`);
   } else if (e?.proch){
     const [dt, adv, dom] = e.proch;
     sec.push(`<section class="fen-s"><h3>${L("Prochain match", "Next game")} <em>${new Date(dt + "T12:00:00").toLocaleDateString(EN ? "en-CA" : "fr-CA", { weekday: "short", day: "numeric", month: "short" })}</em></h3>
@@ -8522,7 +8564,7 @@ function eqApercu(t){
   }
   if (e?.p_presidents != null && !tro.some(x => x.nom.startsWith(L("Présidents", "Presidents'")))) tro.unshift({ k: "presidents", nom: L("Présidents", "Presidents'"), p: e.p_presidents, rg: null, mx: 1 });
   if (tro.length) sec.push(`<section class="fen-s"><h3>${L("Trophées d'équipe", "Team awards")}</h3><div class="fen-tro">${tro.map(x =>
-    `<div>${trophEmb(x.k, 26)}<b>${pcTxt(x.p)}</b><span>${x.nom}</span><i class="fen-jauge"><i style="width:${Math.max(2, Math.min(100, x.p / Math.max(0.01, x.mx) * 100)).toFixed(0)}%"></i></i><small>${x.rg ? rangFr(x.rg) : ""}</small></div>`).join("")}</div></section>`);
+    `<div>${trophEmb(x.k, 26)}<b>${probP1(x.p)}</b><span>${x.nom}</span><i class="fen-jauge"><i style="width:${Math.max(2, Math.min(100, x.p / Math.max(0.01, x.mx) * 100)).toFixed(0)}%"></i></i><small>${x.rg ? rangFr(x.rg) : ""}</small></div>`).join("")}</div></section>`);
   return sec.join("");
 }
 // L'alignement : les joueurs de la saison (projections.json), par position, puis les gardiens (gcr.json)
@@ -8956,12 +8998,22 @@ document.addEventListener("click", (e) => { const b = e.target.closest?.(".tro-l
 // l'attendu à leur âge) et Recrues (PB Coach Dev % : ceux qui ont commencé leur carrière avec lui vs leur rang de
 // repêchage). Pas de photo officielle des coachs dans les données de la ligue : le logo de son équipe.
 const COF_O = [["apercu", "Aperçu", "Overview"], ["saisons", "Saisons", "Seasons"], ["joueurs", "Joueurs", "Players"], ["recrues", "Recrues", "Rookies"]];
+// Le coach : sa saison en cours, sinon sa dernière saison derrière un banc (Mitch, 28 nov. 2026 : « ajoute les coachs
+// dans le finder » ; les anciens coachs aussi, leur fiche s'ouvre sur leur dernière saison)
+function coachX(id){
+  const S_ = CO?.par_saison || {};
+  for (const sc of [CO?.saison, ...Object.keys(S_).sort().reverse()]){
+    const x = S_[sc]?.coachs?.find(y => y.id === id);
+    if (x) return { x, sc, ancien: sc !== CO?.saison };
+  }
+  return null;
+}
 async function coachAfficher(id, o = "apercu"){
   fenCadre("c", id, "#coach/" + id, `<div class="vide fen-ch">${L("Chargement…", "Loading…")}</div>`);
   await Promise.all([chargerCoach(), FEN_CH.sal(), FEN_CH.prj(), palmCharger(), coachsCharger(), coPhotosCharger()]);
   if (FEN.k !== "c" || FEN.id !== id) return;
-  const sc = CO?.saison, x = CO?.par_saison?.[sc]?.coachs?.find(y => y.id === id);
-  if (!x){ fenCadre("c", id, "#coach/" + id, `<div class="wi-carte fen"><div class="vide">${L("Ce coach n'est pas actif cette saison.", "This coach isn't active this season.")}</div></div>`); return; }
+  const cx = coachX(id), sc = cx?.sc, x = cx?.x;
+  if (!x){ fenCadre("c", id, "#coach/" + id, `<div class="wi-carte fen"><div class="vide">${L("On n'a pas ce coach dans nos saisons.", "We don't have this coach in our seasons.")}</div></div>`); return; }
   const F = COF?.coachs?.[id], tot = coachTot(F), cups = (PALM?.coachs?.[id] || []).filter(c => c[0] === "coupe").length;
   const tuile = (k, v_) => `<div><small>${k}</small><b>${v_}</b></div>`;
   // Sa photo (Wikimedia Commons, licence libre, crédit en bas de l'Aperçu) avec le logo de son équipe en pastille ;
@@ -8970,9 +9022,10 @@ async function coachAfficher(id, o = "apercu"){
   const icone = ph ? `<span class="co-ico co-ph"><img src="/coach_photos/${id}.jpg" alt="${x.n}" onerror="this.parentNode.classList.remove('co-ph');this.src='${LOGO(x.eq)}'"><i><img src="${LOGO(x.eq)}" alt=""></i></span>`
     : `<span class="co-ico"><img src="${LOGO(x.eq)}" alt=""></span>`;
   fenCadre("c", id, "#coach/" + id, `<div class="wi-carte fen fen-co" style="${eqV(x.eq)}">
-    <header><div class="wi-hd">${icone}<div><b>${nomP(x.n, "c")}</b><span>${L("Entraîneur-chef", "Head coach")} · ${NOMS_EQ[x.eq] || x.eq}</span><span>${x.nsai} ${L(x.nsai > 1 ? "saisons comme coach" : "saison comme coach", x.nsai > 1 ? "seasons as coach" : "season as coach")}</span>
-      <span class="fen-chips"><i>${x.pc != null ? pbTxt(x.pc) : "–"} PB Coach Boost %</i>${x.dev ? `<i>${pbTxt(x.dev.pc)} PB Coach Dev %</i>` : ""}</span></div></div>${PALM?.coachs?.[id]?.length ? palmRangee(PALM.coachs[id], PALM.trophees) : ""}</header>
-    <div class="wi-bio eq4">${tuile(L("Matchs", "Games"), tot ? tot.pj : "–")}${tuile(L("Victoires", "Wins"), tot ? tot.v : "–")}${tuile(L("Séries", "Playoffs"), tot ? `${tot.sv}-${tot.sd}` : "–")}${tuile(L("Coupes", "Cups"), cups)}</div>
+    <header><div class="wi-hd">${icone}<div><b>${nomP(x.n, "c")}</b><span>${cx.ancien ? `${L("Ancien entraîneur-chef", "Former head coach")} · ${NOMS_EQ[x.eq] || x.eq} (${sai2(sc)})` : `${L("Entraîneur-chef", "Head coach")} · ${NOMS_EQ[x.eq] || x.eq}`}</span><span>${x.nsai} ${L(x.nsai > 1 ? "saisons comme coach" : "saison comme coach", x.nsai > 1 ? "seasons as coach" : "season as coach")}</span>
+      <span class="fen-chips"><i>PB Coach Boost % ${x.pc != null ? pbTxt(x.pc) : "–"}${x.rg ? ` ${cent(rgC(x.rg, CO.par_saison[sc]?.coachs?.length))}` : ""}</i>${x.dev ? `<i>PB Coach Dev % ${pbTxt(x.dev.pc)}${x.dev.rg ? ` ${cent(rgC(x.dev.rg, CO.par_saison[sc]?.coachs?.filter(y => y.dev?.rg).length))}` : ""}</i>` : ""}</span></div></div>${PALM?.coachs?.[id]?.length ? palmRangee(PALM.coachs[id], PALM.trophees) : ""}</header>
+    <div class="wi-bio eq4">${!tot && cx.ancien ? tuile(L("Saisons", "Seasons"), x.nsai) + tuile(L("Dernière saison", "Last season"), sai2(sc)) + tuile(L("Dernier club", "Last team"), x.eq) + tuile(L("Coupes", "Cups"), cups)
+      : tuile(L("Matchs", "Games"), tot ? tot.pj : "–") + tuile(L("Victoires", "Wins"), tot ? tot.v : "–") + tuile(L("Séries", "Playoffs"), tot ? `${tot.sv}-${tot.sd}` : "–") + tuile(L("Coupes", "Cups"), cups)}</div>
     <nav class="fen-ongl" role="tablist">${COF_O.map(([k, fr, en]) => `<button type="button" role="tab" data-co="${k}" aria-selected="${k === o}">${L(fr, en)}</button>`).join("")}</nav>
     <div class="fen-panes"></div></div>`);
   FEN.x = { n: x.n };
@@ -8991,7 +9044,7 @@ function coachMontrer(id, o){
   const p = FEN.pane(o); p.hidden = false;
   if (p.dataset.ok) return;
   p.dataset.ok = "1";
-  const x = CO?.par_saison?.[CO?.saison]?.coachs?.find(y => y.id === id); if (!x) return;
+  const cx = coachX(id), x = cx?.x; if (!x) return;
   p.innerHTML = o === "apercu" ? coachApercu(id, x) : o === "saisons" ? (coachSaisons(id) || `<div class="vide">${L("Sa fiche saison par saison arrive avec le prochain calcul.", "His season-by-season record comes with the next update.")}</div>`)
     : o === "joueurs" ? coachJoueurs(x) : coachRecrues(x);
 }
@@ -9009,13 +9062,13 @@ function coachBref(id, x){
   const adams = (PALM?.coachs?.[id] || []).filter(c => c[0] === "adams").length;
   ph.push(L(`<b>${x.nsai} saison${x.nsai > 1 ? "s" : ""}</b> derrière un banc de la LNH${tot ? `, une fiche de <b>${tot.v}-${tot.d}-${tot.dp}</b> en ${tot.pj} matchs et ${tot.sv}-${tot.sd} en séries` : ""}.`,
             `<b>${x.nsai} season${x.nsai > 1 ? "s" : ""}</b> behind an NHL bench${tot ? `, a <b>${tot.v}-${tot.d}-${tot.dp}</b> record in ${tot.pj} games and ${tot.sv}-${tot.sd} in the playoffs` : ""}.`));
-  if (cups.length || adams) ph.push(L(`${cups.length ? `${cups.length > 1 ? `${cups.length} Coupes Stanley` : "La Coupe Stanley"} (${cups.join(", ")})` : ""}${cups.length && adams ? " et " : ""}${adams ? `${adams > 1 ? `${adams} trophées Jack-Adams` : "le trophée Jack-Adams"}` : ""} à son palmarès.`,
-                                     `${cups.length ? `${cups.length > 1 ? `${cups.length} Stanley Cups` : "The Stanley Cup"} (${cups.join(", ")})` : ""}${cups.length && adams ? " and " : ""}${adams ? `${adams > 1 ? `${adams} Jack Adams Awards` : "the Jack Adams Award"}` : ""} on his résumé.`));
+  if (cups.length || adams) ph.push(L(`${cups.length ? `${cups.length > 1 ? `${cups.length} Coupes Stanley` : "La Coupe Stanley"} (${cups.join(", ")})` : ""}${cups.length && adams ? " et " : ""}${adams ? `${adams > 1 ? `${adams} trophées Jack-Adams` : cups.length ? "le trophée Jack-Adams" : "Le trophée Jack-Adams"}` : ""} à son palmarès.`,
+                                     `${cups.length ? `${cups.length > 1 ? `${cups.length} Stanley Cups` : "The Stanley Cup"} (${cups.join(", ")})` : ""}${cups.length && adams ? " and " : ""}${adams ? `${adams > 1 ? `${adams} Jack Adams Awards` : cups.length ? "the Jack Adams Award" : "The Jack Adams Award"}` : ""} on his résumé.`));
   if (der && der[0] === CO.saison) ph.push(L(`Cette saison avec ${NOMS_EQ[der[1]] || der[1]} : ${der[3]}-${der[4]}-${(der[5] || 0) + (der[6] || 0)} en ${der[2]} matchs.`, `This season with ${NOMS_EQ[der[1]] || der[1]}: ${der[3]}-${der[4]}-${(der[5] || 0) + (der[6] || 0)} in ${der[2]} games.`));
   if (x.pc != null){
     const p82 = Math.round(Math.abs(x.boost) * 82 * 10) / 10, sens = p82 >= 0.5 ? (x.boost > 0 ? L("de plus", "more") : L("de moins", "fewer")) : null;
-    ph.push(L(`<b>PB Coach Boost % : ${pbTxt(x.pc)}</b> (${rangFr(x.rg)} sur ${CO.par_saison[CO.saison].coachs.length}). ${sens ? `Ses joueurs produisent <b>${n1(p82)} point${p82 >= 2 ? "s" : ""} ${sens} sur 82 matchs</b> que ce qu'on attend d'eux à leur âge` : "Ses joueurs produisent à peu près ce qu'on attend d'eux à leur âge"}, sur ${(x.pjm || 0) + (x.pjb || 0)} matchs de joueurs qui ont aussi joué pour un autre coach : ${x.pjm ?? "–"} matchs au-dessus de l'attendu, ${x.pjb ?? "–"} en dessous.`,
-              `<b>PB Coach Boost %: ${pbTxt(x.pc)}</b> (${rangFr(x.rg)} of ${CO.par_saison[CO.saison].coachs.length}). ${sens ? `His players produce <b>${n1(p82)} point${p82 >= 2 ? "s" : ""} ${sens} per 82 games</b> than expected at their age` : "His players produce about what's expected at their age"}, over ${(x.pjm || 0) + (x.pjb || 0)} games by players who also played for another coach: ${x.pjm ?? "–"} games above expectation, ${x.pjb ?? "–"} below.`));
+    ph.push(L(`<b>PB Coach Boost % : ${pbTxt(x.pc)}</b> (${rangFr(x.rg)} sur ${(coachX(id)?.sc && CO.par_saison[coachX(id).sc].coachs.length) || "–"}${coachX(id)?.ancien ? `, en ${sai2(coachX(id).sc)}` : ""}). ${sens ? `Ses joueurs produisent <b>${n1(p82)} point${p82 >= 2 ? "s" : ""} ${sens} sur 82 matchs</b> que ce qu'on attend d'eux à leur âge` : "Ses joueurs produisent à peu près ce qu'on attend d'eux à leur âge"}, sur ${(x.pjm || 0) + (x.pjb || 0)} matchs de joueurs qui ont aussi joué pour un autre coach : ${x.pjm ?? "–"} matchs au-dessus de l'attendu, ${x.pjb ?? "–"} en dessous.`,
+              `<b>PB Coach Boost %: ${pbTxt(x.pc)}</b> (${rangFr(x.rg)} of ${(coachX(id)?.sc && CO.par_saison[coachX(id).sc].coachs.length) || "–"}${coachX(id)?.ancien ? `, in ${sai2(coachX(id).sc)}` : ""}). ${sens ? `His players produce <b>${n1(p82)} point${p82 >= 2 ? "s" : ""} ${sens} per 82 games</b> than expected at their age` : "His players produce about what's expected at their age"}, over ${(x.pjm || 0) + (x.pjb || 0)} games by players who also played for another coach: ${x.pjm ?? "–"} games above expectation, ${x.pjb ?? "–"} below.`));
   }
   const dv = x.dev;
   if (dv && dv.pc != null){
@@ -9029,7 +9082,8 @@ function coachApercu(id, x){
   const sec = [];
   sec.push(`<section class="fen-s"><h3>${L("En bref", "At a glance")}</h3><div class="fen-bref">${coachBref(id, x)}</div></section>`);
   sec.push(newsBloc("c", id));
-  const t = x.eq, se = eqSerie(eqC(t));
+  // L'équipe d'aujourd'hui : seulement pour un coach encore derrière ce banc (un ancien coach : c'est plus son équipe)
+  const t = x.eq, se = coachX(id)?.ancien ? null : eqSerie(eqC(t));
   if (se) sec.push(`<section class="fen-s"><h3>${L("Son équipe", "His team")} <em>${L("10 derniers matchs", "last 10 games")} · ${eqFiche(se.v, se.d, se.p)}</em></h3>${eqThermo(se)}</section>`);
   const parcours = Object.keys(CO.par_saison).sort().reverse().map(s => [s, CO.par_saison[s].coachs?.find(y => y.id === id)]).filter(([, y]) => y);
   if (parcours.length > 1) sec.push(`<section class="fen-s"><h3>${L("Son PB Coach Boost %, saison par saison", "His PB Coach Boost %, season by season")}</h3><div class="co-parc">${parcours.map(([s, y]) => `<div style="${eqV(y.eq)}"><img src="${LOGO(y.eq)}" alt=""><b>${pbTxt(y.pc)}</b><small>${sai2(s)}</small></div>`).join("")}</div></section>`);
@@ -9505,12 +9559,19 @@ document.addEventListener("click", (e) => {
 // Les noms PB (choisis par Mitch le 10 nov. 2026, mêmes acronymes en français et en anglais) : le titre de la section,
 // l'ancien nom en petit dessous, et l'acronyme en petit à côté du chiffre pour les stats qu'on a inventées
 const AB = (t) => `<i class="ab">${t}</i>`;
-const titrePB = (pb, ancien) => `<h2>${pb}</h2><p class="st-pb">${ancien}</p>`;
+// La légende « Comment lire nos chiffres » (Mitch, 28 nov. 2026) : sous le titre de chaque section In House et dans
+// chaque onglet de fiche
+const chiffresHTML = () => `<details class="chf"><summary>${L("Comment lire nos chiffres", "How to read our numbers")}</summary><ul>
+  <li>${probH(0.34)} <b>${L("Une probabilité", "A probability")}</b> : ${L("les chances que ça arrive, calculées par nos modèles. Le % jaune, c'est seulement pour ça.", "the chances it happens, from our models. The yellow % is only for that.")}</li>
+  <li>${pbN(87)} <b>${L("Le PB % de nos stats maison", "The PB % of our in-house stats")}</b> : ${L("0 % = le joueur moyen de la ligue, 100 % = le niveau des 3 meilleurs. Ça peut dépasser 100 % ou être négatif.", "0% = the league's average player, 100% = the level of the top 3. It can go above 100% or below zero.")}</li>
+  <li>${centChip(92)} <b>${L("Le rang centile", "The percentile rank")}</b> : ${L("sa place dans le classement de la stat, de 0 à 100. 92e = devant 92 % des joueurs classés. 100e = le n° 1.", "his place in the stat's ranking, from 0 to 100. 92nd = ahead of 92% of ranked players. 100th = No. 1.")}</li>
+  <li><b>${L("Les valeurs", "Values")}</b> : ${L("des dollars, des points, des buts attendus (PBxG) : écrits avec leur unité.", "dollars, points, expected goals (PBxG): written with their unit.")}</li></ul></details>`;
+const titrePB = (pb, ancien) => `<h2>${pb}</h2><p class="st-pb">${ancien}</p>${chiffresHTML()}`;
 // « Comment lire cette page » : le même petit mode d'emploi en haut de chaque section Stats et Courses
 function lireHTML(gros, tableauEq = true){
   return `<details class="card lire"><summary>${L("Comment lire cette page", "How to read this page")}</summary><ul>
     <li><b>${L("Le gros chiffre", "The big number")}</b> : ${gros}</li>
-    <li><b>${L("La cote", "The grade")}</b> ${L("(A+ à D-)", "(A+ to D-)")} : ${L("où il se classe parmi tous les joueurs de la section. A+ = le top 1 %, A = le top 3 %, B = dans le premier tiers, C = dans la moyenne, D = dans le bas. Comme un bulletin.", "where he ranks among every player in the section. A+ = top 1%, A = top 3%, B = in the top third, C = around average, D = near the bottom. Like a report card.")}</li>
+    <li><b>${L("Le rang centile", "The percentile rank")}</b> ${centChip(92)} : ${L("sa place dans le classement de la section, de 0 à 100 (100e = le n° 1). Le même que sur sa fiche.", "his place in the section's ranking, from 0 to 100 (100th = No. 1). The same as on his page.")}</li>
     <li><b>▲ ▼</b> : ${L("les places gagnées ou perdues depuis hier.", "spots gained or lost since yesterday.")}</li>
     <li><b>${L("La petite courbe", "The small curve")}</b> : ${L("son chiffre jour après jour, pour voir s'il monte ou s'il descend.", "his number day by day, to see whether he's rising or falling.")}</li>
     <li><b>${L("Une équipe", "A team")}</b> : ${L("les pastilles d'équipe filtrent la liste.", "the team chips filter the list.")}${tableauEq ? L(" Le tableau « classement des équipes » compare les 32 clubs.", " The \"team ranking\" table compares all 32 clubs.") : ""}</li>
@@ -9689,11 +9750,11 @@ async function arbDna(id, p){
   const nom = { ob: L("Pénalités obtenues", "Penalties drawn"), pr: L("Pénalités prises", "Penalties taken"),
     avance: L("Son équipe mène", "His team leads"), egal: L("Égalité", "Tied"), retard: L("Son équipe tire de l'arrière", "His team trails") };
   const barre = (k) => dnaBarre(nom[k], val[k], moi[k], autres(k));
-  const g = moi.net;
+  const g = rgC(x.rg, ARB.joueurs.length, true);           // le même que dans la liste In House
   const top = g == null ? "" : g >= 50 ? L(`Mieux traité que ${g} % des joueurs`, `Treated better than ${g}% of players`) : L(`Moins bien traité que ${100 - g} % des joueurs`, `Treated worse than ${100 - g}% of players`);
   p.innerHTML = `<section class="fen-s"><h3>PB Ref Bias <em>${L("saison", "season")} ${dnaSai(String(sc))} · ${x.pj} ${L("PJ", "GP")} · ${n1a(x.h)} ${L("h de glace", "h of ice")}</em></h3>
-      <div class="dna-big"><b style="color:${dnaCoul(g)}">${g ?? "–"}</b><span><strong>PB Ref Bias</strong>${top}<br>${L("Rang centile : 100 = le joueur que les arbitres traitent le mieux, la ligne blanche = la médiane.", "Percentile rank: 100 = the player the refs treat best, the white line = the median.")}</span></div>
-      ${ses.length > 1 ? `<div class="dna-dots" style="margin:-2px 0 8px">${ses.map(sa => `<span>${dnaSai(sa)} <b style="color:${dnaCoul(RG[sa][String(id)]?.net)}">${RG[sa][String(id)]?.net ?? "–"}</b></span>`).join("")}</div>` : ""}
+      ${chiffresHTML()}<div class="dna-big"><b style="color:${dnaCoul(g)}">${cent(g)}</b><span><strong>PB Ref Bias</strong>${top}<br>${L("Rang centile : 100 = le joueur que les arbitres traitent le mieux, la ligne blanche = la médiane.", "Percentile rank: 100 = the player the refs treat best, the white line = the median.")}</span></div>
+      ${ses.length > 1 ? `<div class="dna-dots" style="margin:-2px 0 8px">${ses.map(sa => `<span>${dnaSai(sa)} <b style="color:${dnaCoul(sa === String(sc) ? g : RG[sa][String(id)]?.net)}">${cent(sa === String(sc) ? g : RG[sa][String(id)]?.net)}</b></span>`).join("")}</div>` : ""}
       <div class="dna-g">${L("Les pénalités", "The penalties")}</div>${barre("ob")}${barre("pr")}
       <div class="dna-g">${L("Selon le pointage", "By the score")}</div>${barre("avance")}${barre("egal")}${barre("retard")}
       <p class="aide">${L("Comparé à un joueur pareil (même position, même temps de glace) dans les mêmes situations : quand son équipe mène, à égalité, quand elle tire de l'arrière. Pénalités obtenues : plus que prévu = bon. Prises : moins que prévu = bon.",
@@ -9861,13 +9922,13 @@ function gcrDna(id, p){
   const RG = rangsCentiles(G, { gsax: (g) => g.z?.gsax, conf: (g) => g.conf == null ? null : g.z?.conf, coach: (g) => g.z?.coach });
   const m = RG[String(x.id)] || {};
   // Le gros chiffre : son rang PBGC en rang centile (n° 1 = 100)
-  const g = N > 1 ? Math.round(100 * (1 - (x.rg - 1) / (N - 1))) : null;
+  const g = rgC(x.rg, N);
   const top = g == null ? "" : g >= 50 ? L(`Devant ${g} % des gardiens`, `Ahead of ${g}% of goalies`) : L(`Derrière ${100 - g} % des gardiens`, `Behind ${100 - g}% of goalies`);
   const autres = G.filter(y => y.eq === x.eq && y.id !== x.id).map(y => y.n.split(" ").slice(-1)[0]);
   const role = ROLES_G[nrm(x.n)];
   const sp = x.ph?.length > 1 ? spark(x.ph, false, L("Son PBGC au fil de la saison", "His PBGC through the season"), spkPc) : "";
   p.innerHTML = `<section class="fen-s">${dnaHaut("PB Goalie Confidence %", `${L("n°", "#")} ${x.rg} ${L("sur", "of")} ${N} ${L("gardiens", "goalies")} · ${x.pj} ${L("PJ", "GP")}${x.fiche ? ` · ${x.fiche[0]}-${x.fiche[1]}-${x.fiche[2]}` : ""}`, g,
-      `PBGC : ${x.pc != null ? `${x.pc < 0 ? "−" : ""}${Math.abs(x.pc)}${EN ? "%" : " %"}` : x.gcr}`,
+      `PB Goalie Confidence % : ${x.pc != null ? pbN(x.pc) : x.gcr}${AB("PBGC")}`,
       `${top}${x.pcav != null && x.pcav !== x.pc ? L(` · avant ${x.pcav} %`, ` · was ${x.pcav}%`) : ""}`,
       L("Rang centile parmi les gardiens : 100 = celui en qui on a le plus confiance, la ligne blanche = la médiane.", "Percentile among goalies: 100 = the one we trust most, the white line = the median."))}
       ${dnaCourbe(L("Son PB % au fil de la saison", "His PB % through the season"), sp)}
@@ -10585,7 +10646,7 @@ function corAjouterCatalogue(cat){
   COR_FAM.push(["profil", "Profil", "Profile"]);
   COR_STATS.push(["age", "Âge", "Age", "profil", (j) => j.age ?? null],
                  ["taille", "Taille (pouces)", "Height (inches)", "profil", (j) => j.bio?.[0] ?? null],
-                 ["pbpr", "PB Power ranking (joueurs, %)", "PB Power ranking (players, %)", "pb", (j) => j.pwr?.pc ?? null]);
+                 ["pbpr", "PB Dominance Rating (joueurs, PB %)", "PB Dominance Rating (players, PB %)", "pb", (j) => j.pwr?.pc ?? null]);
 }
 const corStat = (k) => COR_STATS.find(s => s[0] === k) || COR_STATS[0];
 const corMin = (t) => /^(PB|PBxG|%)/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);       // « plus de points », mais « plus de PB Market Value »
@@ -11303,8 +11364,8 @@ init().catch(finCharge);
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", function(){ setTimeout(poser, 0); }) : setTimeout(poser, 0);
 })();
 </script>
-<script src="pub.js?v=29988a6f" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=29988a6f" defer></script>
-<script src="nav.js?v=8175729e5e" defer></script>
+<script src="pub.js?v=9ebfca0c" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=9ebfca0c" defer></script>
+<script src="nav.js?v=fdd4d580c3" defer></script>
 </body>
 </html>

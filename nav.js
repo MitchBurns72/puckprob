@@ -238,7 +238,8 @@
     return IDXp || (IDXp = fetch(racine + "recherche.json", { cache: "no-cache" }).then(function(r){ return r.ok ? r.json() : null; })
       .then(function(d){ IDX = d; return d; }).catch(function(){ IDXp = null; return null; }));
   }
-  function nrmQ(t){ return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); }
+  // La ponctuation compte pas (« st-louis » trouve « Martin St. Louis », « brindamour » trouve « Rod Brind'Amour »)
+  function nrmQ(t){ return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[.\-'’]+/g, " ").replace(/\s+/g, " ").trim(); }
   function esc(t){ return String(t == null ? "" : t).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function vaA(h){ return racine + (FR ? "fr/" : "") + h; }
   // Un joueur ou une équipe touché n'importe où sur le site -> sa fenêtre (Mitch, 20 nov. 2026 : « partout partout
@@ -289,9 +290,14 @@
       .sort(function(a, b){ return (a[3] ? 1 : 0) - (b[3] ? 1 : 0); }).slice(0, 6);
     if (E.length) groupes.push([FR ? "Équipes" : "Teams", E.map(function(x){
       return '<a class="ppf-it" href="' + vaA(APP + "#" + (FR ? "equipe/" : "team/") + x[0].toLowerCase()) + '">' + tuileEq(x[0]) + '<div class="ppf-tx"><b class="ppf-n">' + esc(nomEq(x)) + "</b><small>" + esc(x[3] ? x[0] + " · " + x[3] + " · " + (FR ? "club disparu" : "defunct club") : x[0]) + "</small></div></a>"; }).join("")]);
-    var C = (IDX.c || []).filter(function(x){ return colle(x[0], q); }).slice(0, 4);
+    // Les coachs : ceux d'aujourd'hui d'abord, puis les anciens ; leur fiche (#coach/<id>)
+    var C = (IDX.c || []).map(function(x){ return [colle(x[0], q) || colle(String(x[0]).replace(/[^A-Za-zÀ-ÿ ]/g, ""), q), x]; }).filter(function(t){ return t[0]; })
+      .sort(function(a, b){ return b[0] - a[0] || ((a[1][4] ? 1 : 0) - (b[1][4] ? 1 : 0)) || String(b[1][4] || "").localeCompare(String(a[1][4] || "")); }).slice(0, 6)
+      .map(function(t){ return t[1]; });
     if (C.length) groupes.push([FR ? "Coachs" : "Coaches", C.map(function(x){
-      return '<a class="ppf-it" href="' + vaA(APP + "#" + (FR ? "equipe/" : "team/") + String(x[1] || "").toLowerCase() + "/coach") + '">' + tuileEq(x[1]) + '<div class="ppf-tx"><b class="ppf-n">' + esc(x[0]) + "</b><small>" + esc((FR ? "Coach · " : "Coach · ") + (x[1] || "")) + "</small></div></a>"; }).join("")]);
+      var lien = x[3] ? APP + "#coach/" + x[3] : APP + "#" + (FR ? "equipe/" : "team/") + String(x[1] || "").toLowerCase() + "/coach";
+      var sous = x[4] ? (FR ? "Ancien coach · " : "Former coach · ") + (x[1] || "") + " · " + String(x[4]).slice(0, 4) + "-" + String(x[4]).slice(6, 8) : "Coach · " + (x[1] || "");
+      return '<a class="ppf-it" href="' + vaA(lien) + '">' + tuileEq(x[1]) + '<div class="ppf-tx"><b class="ppf-n">' + esc(x[0]) + "</b><small>" + esc(sous) + "</small></div></a>"; }).join("")]);
     box.innerHTML = groupes.length ? groupes.map(function(g){ return '<div class="ppf-g">' + g[0] + "</div>" + g[1]; }).join("")
       : '<p class="ppf-aide">' + (FR ? "Rien trouvé pour « " + esc(q) + " »." : "Nothing found for \u201c" + esc(q) + "\u201d.") + "</p>";
   }
