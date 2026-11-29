@@ -1108,17 +1108,17 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .wi-lien{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
 /* Les chiffres de PuckProb, une fois pour toutes (Mitch, 28 nov. 2026 : « que ça soit standard et clair, pour pas se
    perdre ») : 1. une PROBABILITÉ = le chiffre avec le % jaune et penché du logo (.pbp, probH) ; 2. le PB % de nos stats
-   maison = « 87 % » sobre, % blanc (.pbx, pbN) ; 3. un RANG CENTILE = « 92e » (.cnt, cent) ; 4. une valeur = son unité. */
+   maison = « 87 % » dans un carré (.pbpc, pbN ; pas .pbx : déjà la carte des tirs, 28 nov. 2026) ; 3. un RANG CENTILE = « 92e » (.cnt, cent) ; 4. une valeur = son unité. */
 /* Look « pastilles » : la probabilité dans une pilule jaune, le PB % dans un carré, le rang centile dans un rond */
 .pbp{white-space:nowrap;display:inline-flex;align-items:baseline;background:var(--or,#FFB81C);color:#1a1200 !important;border-radius:999px;padding:.08em .42em 0;line-height:1.05}
-.pbx{white-space:nowrap;display:inline-flex;align-items:baseline;border:2px solid #7fa3cf;border-radius:.24em;padding:.04em .28em 0;line-height:1.05}
-.pbx i{font-style:normal;font-weight:700;font-size:.6em;margin-left:2px;opacity:.9}
+.pbpc{white-space:nowrap;display:inline-flex;align-items:baseline;border:2px solid #7fa3cf;border-radius:.24em;padding:.04em .28em 0;line-height:1.05}
+.pbpc i{font-style:normal;font-weight:700;font-size:.6em;margin-left:2px;opacity:.9}
 .cnt{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--cc,#5B6B82);color:#06210f !important;min-width:1.55em;height:1.55em;padding:.06em .22em 0;line-height:1;font-style:italic}
 .cnt sup{font-size:.45em;font-weight:800;position:relative;top:-.5em;margin-left:1px;font-style:normal}
 .cent{display:inline-flex;align-items:center;justify-content:center;font:800 13px/1 var(--f-body,system-ui);font-style:normal;height:30px;min-width:30px;padding:0 5px;border-radius:999px;margin-right:7px;vertical-align:middle;letter-spacing:0;color:#06210f}
 .cent sup{font-size:.62em;position:relative;top:-.38em;margin-left:1px}
 .dna-br b .cnt,.dna-dots .cnt{font-size:12px}
-.pbp,.pbx,.cnt{gap:0 !important}.dna-big b .cnt{font-size:44px}.fen-chips .cnt{font-size:12px;text-transform:none;margin-left:4px;vertical-align:middle;display:inline-flex !important;width:auto !important;padding:.1em .3em 0 !important}.dna-big .pbx{background:transparent !important;color:#eef3fa !important;border-color:#7fa3cf}.dna-big strong .pbx{font:800 italic 20px/1 var(--f-display);color:#eef3fa !important;background:transparent !important;border-color:#7fa3cf;vertical-align:middle;display:inline-flex !important}.pbp i,.pbx i{display:inline !important}
+.pbp,.pbpc,.cnt{gap:0 !important}.dna-big b .cnt{font-size:44px}.fen-chips .cnt{font-size:12px;text-transform:none;margin-left:4px;vertical-align:middle;display:inline-flex !important;width:auto !important;padding:.1em .3em 0 !important}.dna-big .pbpc{background:transparent !important;color:#eef3fa !important;border-color:#7fa3cf}.dna-big strong .pbpc{font:800 italic 20px/1 var(--f-display);color:#eef3fa !important;background:transparent !important;border-color:#7fa3cf;vertical-align:middle;display:inline-flex !important}.pbp i,.pbpc i{display:inline !important}
 /* La légende : discrète, ouverte d'un tap */
 /* Le menu du partage */
 #pt-menu{position:fixed;inset:0;z-index:2147483000;background:rgba(3,10,22,.55);display:flex;align-items:flex-end;justify-content:center}
@@ -1325,7 +1325,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=1d5c5e66">
+<link rel="stylesheet" href="carte.css?v=a7b66c36">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -6831,7 +6831,7 @@ const pcIdx = (v) => v == null ? "–" : Math.round(v * 100) + (EN ? "%" : " %")
 // 3 meilleurs. Le chiffre avec le % jaune penché du logo, l'ancienne valeur (« avant ») et la petite courbe.
 // Le PB % d'une stat maison : 0 % = moyen de la ligue, 100 % = le niveau du top 3. Sobre : le % jaune est réservé aux
 // probabilités (probH)
-const pbN = (v) => v == null ? "–" : `<span class="pbx">${v < 0 ? "−" : ""}${Math.abs(v)}<i>%</i></span>`;
+const pbN = (v) => v == null ? "–" : `<span class="pbpc">${v < 0 ? "−" : ""}${Math.abs(v)}<i>%</i></span>`;
 const pbAv = (x) => x?.pcav != null && x.pcav !== x.pc ? ` · ${L("avant", "was")} ${x.pcav < 0 ? "−" : ""}${Math.abs(x.pcav)}${EN ? "%" : " %"}` : "";
 // Les % PuckProb : un point par match joué, depuis le 1er match de la saison (src/pbpct.py, courbe ; les matins d'avant
 // le 11 nov. sont refaits par src/machine.py, remonter)
@@ -11483,8 +11483,8 @@ init().catch(finCharge);
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", function(){ setTimeout(poser, 0); }) : setTimeout(poser, 0);
 })();
 </script>
-<script src="pub.js?v=1d5c5e66" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=1d5c5e66" defer></script>
+<script src="pub.js?v=a7b66c36" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=a7b66c36" defer></script>
 <script src="nav.js?v=fdd4d580c3" defer></script>
 </body>
 </html>
