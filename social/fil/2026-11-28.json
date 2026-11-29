@@ -52,6 +52,25 @@
    "avant": "2026-11-28T22:00-05:00",
    "type": "story",
    "titre": "Story · EDM @ SEA"
+  },
+  {
+   "id": "2026-11-28-vitrine-v2",
+   "quand": "2026-11-28T21:23-05:00",
+   "avant": null,
+   "retard": null,
+   "texte": "PuckProb, c'est des chiffres sur chaque joueur, chaque équipe, chaque soir.\n\nNouveau sur le site :\n· Une fiche pour chaque joueur : PB Player DNA, sa forme, sa domination, ce que son contrat devrait valoir\n· Les équipes et les coachs, avec leurs chiffres\n· Gerry's Mock Draft 2027\n· Partage n'importe quelle page en une image\n\nGratuit, en français et en anglais.\n\nÉcris ton joueur en commentaire : on te sort ses chiffres.\n\nPuckProb puts numbers on every player, every team, every night.\n\nNew on the site:\n· A page for every player: PB Player DNA, his form, his dominance, what his contract should be worth\n· Teams and coaches, with their numbers\n· Gerry's Mock Draft 2027\n· Share any page as one image\n\nFree, in English and French.\n\nDrop your player in the comments: we'll pull his numbers.",
+   "texte_ig": null,
+   "com": "https://puckprob.ca",
+   "com_ig": null,
+   "type": "vitrine",
+   "opt": null,
+   "lien": "https://puckprob.ca",
+   "lien_en": "https://puckprob.ca",
+   "video": "social/fil/2026-11-28/vitrine-v2.mp4",
+   "image": "social/fil/2026-11-28/vitrine-v2.jpg",
+   "images": null,
+   "titre": "PuckProb · Reel vitrine v2 (à épingler)",
+   "fb_seulement": true
   }
  ],
  "ig_pause_jusqu": "2026-11-27T01:08-05:00",
