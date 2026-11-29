@@ -1,6 +1,28 @@
 {
- "maj": "2026-11-29T00:58-05:00",
+ "maj": "2026-11-29T07:54-05:00",
  "articles": [
+  {
+   "jour": "2026-11-29",
+   "cle": "2026-11-29",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Michkov dans les estrades, MacKinnon et Kucherov à l'infirmerie",
+    "en": "Michkov in the press box, MacKinnon and Kucherov on the shelf"
+   },
+   "jusqu": "2026-11-29T12:19",
+   "chapeau": {
+    "fr": "Les Flyers ont laissé Matvei Michkov de côté pour une affaire de discipline, pis la journée a fini à l'urgence : Nathan MacKinnon, Nikita Kucherov et Philipp Grubauer tombent. Grosse fin de semaine le long de la bande.",
+    "en": "The Flyers sat Matvei Michkov over a discipline matter, and the day ended in the ER: Nathan MacKinnon, Nikita Kucherov and Philipp Grubauer go down. A big weekend along the boards."
+   },
+   "vedette": "Matvei Michkov",
+   "vid": "8484387",
+   "veq": "PHI",
+   "par": "claude",
+   "img": true,
+   "auteur": "Bubba Lentir",
+   "section": ""
+  },
   {
    "jour": "2026-11-28",
    "cle": "2026-11-28-habs",

@@ -1,6 +1,6 @@
 {
  "jour": "2026-11-29",
- "maj": "2026-11-29T01:01-05:00",
+ "maj": "2026-11-29T07:55-05:00",
  "publier": true,
  "items": [
   {
@@ -22,6 +22,97 @@
    "avant": null,
    "type": "story",
    "titre": "Story · Fallers"
+  },
+  {
+   "id": "2026-11-29-recap-story-1",
+   "quand": "2026-11-29T08:00-05:00",
+   "story": true,
+   "courte": "matin",
+   "a_8h": true,
+   "decal": 0,
+   "cadre": "social/fil/2026-11-29/recap-story-bilan.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · le bilan d'hier"
+  },
+  {
+   "id": "2026-11-29-recap-story-2",
+   "quand": "2026-11-29T08:01-05:00",
+   "story": true,
+   "courte": "matin",
+   "a_8h": true,
+   "decal": 1,
+   "cadre": "social/fil/2026-11-29/recap-story-series-e.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · chances de séries, l'Est"
+  },
+  {
+   "id": "2026-11-29-recap-story-3",
+   "quand": "2026-11-29T08:02-05:00",
+   "story": true,
+   "courte": "matin",
+   "a_8h": true,
+   "decal": 2,
+   "cadre": "social/fil/2026-11-29/recap-story-series-w.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · chances de séries, l'Ouest"
+  },
+  {
+   "id": "2026-11-29-recap-story-4",
+   "quand": "2026-11-29T08:03-05:00",
+   "story": true,
+   "courte": "matin",
+   "a_8h": true,
+   "decal": 3,
+   "cadre": "social/fil/2026-11-29/recap-story-buteurs.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · les marqueurs d'hier"
+  },
+  {
+   "id": "2026-11-29-recap-story-5",
+   "quand": "2026-11-29T08:04-05:00",
+   "story": true,
+   "courte": "matin",
+   "a_8h": true,
+   "decal": 4,
+   "cadre": "social/fil/2026-11-29/recap-story-gardiens.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · les gardiens d'hier"
+  },
+  {
+   "id": "2026-11-29-matin-fil",
+   "quand": "2026-11-29T08:15-05:00",
+   "image": "social/fil/2026-11-29/2026-11-29-matin-fil.jpg",
+   "images": null,
+   "avant": null,
+   "retard": null,
+   "texte": "PB ON THE WIRE · Michkov dans les estrades, MacKinnon et Kucherov à l'infirmerie\n\nLes Flyers ont laissé Matvei Michkov de côté pour une affaire de discipline, pis la journée a fini à l'urgence : Nathan MacKinnon, Nikita Kucherov et Philipp Grubauer tombent. Grosse fin de semaine le long de la bande.\n\nL'article complet : 1er commentaire.\n\nPB ON THE WIRE · Michkov in the press box, MacKinnon and Kucherov on the shelf\n\nThe Flyers sat Matvei Michkov over a discipline matter, and the day ended in the ER: Nathan MacKinnon, Nikita Kucherov and Philipp Grubauer go down. A big weekend along the boards.\n\nFull article: first comment.",
+   "texte_ig": "PB ON THE WIRE · Michkov dans les estrades, MacKinnon et Kucherov à l'infirmerie\n\nLes Flyers ont laissé Matvei Michkov de côté pour une affaire de discipline, pis la journée a fini à l'urgence : Nathan MacKinnon, Nikita Kucherov et Philipp Grubauer tombent. Grosse fin de semaine le long de la bande.\n\nL'article complet : lien dans la bio.\n\nPB ON THE WIRE · Michkov in the press box, MacKinnon and Kucherov on the shelf\n\nThe Flyers sat Matvei Michkov over a discipline matter, and the day ended in the ER: Nathan MacKinnon, Nikita Kucherov and Philipp Grubauer go down. A big weekend along the boards.\n\nFull article: link in bio.",
+   "com": "Michkov dans les estrades, MacKinnon et Kucherov à l'infirmerie\nhttps://puckprob.ca/fr/sur-le-fil/2026-11-29/\n\nMichkov in the press box, MacKinnon and Kucherov on the shelf\nhttps://puckprob.ca/on-the-wire/2026-11-29/",
+   "com_ig": "Michkov dans les estrades, MacKinnon et Kucherov à l'infirmerie\nLien dans la bio · Link in bio : puckprob.ca/liens\n\nMichkov in the press box, MacKinnon and Kucherov on the shelf",
+   "type": "fil",
+   "opt": {
+    "jour": "2026-11-29"
+   },
+   "lien": "https://puckprob.ca/fr/sur-le-fil/2026-11-29/",
+   "lien_en": "https://puckprob.ca/on-the-wire/2026-11-29/",
+   "titre": "PB On The Wire · Michkov dans les estrades, MacKinnon et Kucherov à l'infirmerie"
+  },
+  {
+   "id": "2026-11-29-matin-fil-story",
+   "quand": "2026-11-29T08:17-05:00",
+   "story": true,
+   "courte": "fil",
+   "sans_fin": true,
+   "suit": "2026-11-29-matin-fil",
+   "cadre": "social/fil/2026-11-29/2026-11-29-matin-fil-story.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · PB On The Wire · Michkov dans les estrades, MacKinnon et Kucherov à l'infirmerie"
   }
  ],
  "ig_pause_jusqu": "2026-11-27T01:08-05:00",
