@@ -1118,8 +1118,22 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .cent{display:inline-flex;align-items:center;justify-content:center;font:800 13px/1 var(--f-body,system-ui);font-style:normal;height:30px;min-width:30px;padding:0 5px;border-radius:999px;margin-right:7px;vertical-align:middle;letter-spacing:0;color:#06210f}
 .cent sup{font-size:.62em;position:relative;top:-.38em;margin-left:1px}
 .dna-br b .cnt,.dna-dots .cnt{font-size:12px}
-.pbp,.pbx,.cnt{gap:0 !important}.dna-big b .cnt{font-size:44px}.fen-chips .cnt{font-size:12px;text-transform:none;margin-left:4px;vertical-align:middle;display:inline-flex !important;width:auto !important;padding:.1em .3em 0 !important}.dna-big strong .pbx{font:800 italic 20px/1 var(--f-display);color:#eef3fa !important;background:transparent !important;border-color:#7fa3cf;vertical-align:middle;display:inline-flex !important}.pbp i,.pbx i{display:inline !important}
+.pbp,.pbx,.cnt{gap:0 !important}.dna-big b .cnt{font-size:44px}.fen-chips .cnt{font-size:12px;text-transform:none;margin-left:4px;vertical-align:middle;display:inline-flex !important;width:auto !important;padding:.1em .3em 0 !important}.dna-big .pbx{background:transparent !important;color:#eef3fa !important;border-color:#7fa3cf}.dna-big strong .pbx{font:800 italic 20px/1 var(--f-display);color:#eef3fa !important;background:transparent !important;border-color:#7fa3cf;vertical-align:middle;display:inline-flex !important}.pbp i,.pbx i{display:inline !important}
 /* La légende : discrète, ouverte d'un tap */
+/* Le menu du partage */
+#pt-menu{position:fixed;inset:0;z-index:2147483000;background:rgba(3,10,22,.55);display:flex;align-items:flex-end;justify-content:center}
+#pt-menu .ptm-b{width:min(520px,100%);background:#0f2c52;color:#eef3fa;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px}
+#pt-menu .ptm-b > b{font:800 italic 22px/1 var(--f-display);text-transform:uppercase;color:var(--or-txt,#FFB81C)}
+#pt-menu .ptm-b > small{color:#9FB3CB;font-weight:600;margin:-4px 0 4px}
+#pt-menu button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#163a66;color:#eef3fa;border:0;border-radius:12px;padding:12px 14px;font:inherit;cursor:pointer}
+#pt-menu button strong{font-size:16px}#pt-menu button span{font-size:12.5px;color:#9FB3CB;word-break:break-all}
+#pt-menu .ptm-x{align-items:center;background:transparent;border:2px solid #2b5288}
+#pt-menu .ptm-etat{margin:2px 0;color:#FFB81C;font-weight:700}
+.pt-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#0A2342;color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;z-index:2147483001}
+.pt-sec{display:inline-flex;align-items:center;gap:6px;margin:4px 0 2px;background:transparent;border:2px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 12px;font:700 13px/1 var(--f-body,system-ui);cursor:pointer}
+.pt-sec svg{width:15px;height:15px}
+.pt-tete{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:inline-flex;align-items:center;justify-content:center;margin-left:6px;cursor:pointer;flex:none}
+.pt-tete svg{width:18px;height:18px}
 .chf{margin:6px 0 8px}.chf summary{cursor:pointer;font:700 14px/1.3 var(--f-body,system-ui);color:var(--or-txt,#FFB81C)}
 .chf ul{list-style:none;margin:8px 0 0;padding:10px 12px;background:#0f2c52;color:#eef3fa;border-radius:10px;font-size:13.5px;line-height:1.4}
 .chf li{margin:6px 0}.chf li > span:first-child{margin-right:6px;font:800 italic 18px/1 var(--f-display)}
@@ -1311,7 +1325,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=9ebfca0c">
+<link rel="stylesheet" href="carte.css?v=1d5c5e66">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -6202,7 +6216,7 @@ async function partager(k){
       const b2 = await new Promise((ok) => c2.toBlob(ok, "image/png"));
       fichiers.push(new File([b2], "puckprob-" + t10.fichier + ".png", { type: "image/png" }));
     }
-    const texte = (info.texte || (info.top ? L("Top 5 ce soir : ", "Top 5 tonight: ") + info.lib : `${info.nom} : ${info.gros} ${info.lib}`)) + " · https://puckprob.ca";
+    const texte = (info.texte || (info.top ? L("Top 5 ce soir : ", "Top 5 tonight: ") + info.lib : `${info.nom} : ${info.gros} ${info.lib}`)) + " · " + lienExact();
     // Certains téléphones refusent plusieurs fichiers : on essaie les deux, sinon la fiche seule
     const lot = navigator.canShare?.({ files: fichiers }) ? fichiers : navigator.canShare?.({ files: [fichier] }) ? [fichier] : null;
     if (lot){
@@ -6985,8 +6999,13 @@ async function enfDna(id, p){
     recu: `${n1(x.recu60)}/60 min`, blocs: `${n1(x.blocs60)}/60 min` };
   const nom = { combats: L("Combats", "Fights"), frappes: L("Mises en échec", "Hits"), penalites: L("Pénalités qui font mal", "Painful penalties"),
     chaos: "Chaos", badass: "Badassness", recu: L("Mises en échec encaissées", "Hits taken"), blocs: L("Tirs bloqués", "Blocked shots") };
-  const barre = (k) => dnaBarre(nom[k], val[k], moi[k], autres(k));
-  const g = rgC(x.rg, Object.keys(ENF.joueurs).length);   // le même que dans la liste In House
+  // Les morceaux qui ont un classement officiel (combats, mises en échec, pénalités, chaos, badassness) : le même rang que
+  // la liste In House quand on la trie par ce morceau ; les autres (encaissées, tirs bloqués) : calculés ici
+  const nEnf = Object.keys(ENF.joueurs).length;
+  const pRg = (k) => x.rk?.[k] ? rgC(x.rk[k], nEnf) : moi[k];
+  const autresM = (k) => { const a = autres(k); return a ? a.map(([sa, v]) => [sa, sa === sc ? pRg(k) : v]) : null; };
+  const barre = (k) => dnaBarre(nom[k], val[k], pRg(k), autresM(k));
+  const g = rgC(x.rg, nEnf);   // le même que dans la liste In House
   const posN = x.pos === "D" ? L("défenseur", "defenseman") : L("attaquant", "forward");
   const top = g == null ? "" : g >= 50 ? L(`Plus physique que ${g} % des patineurs`, `More physical than ${g}% of skaters`) : L(`Moins physique que ${100 - g} % des patineurs`, `Less physical than ${100 - g}% of skaters`);
   const ch = [L("Combats", "Fights"), L("Mises en échec", "Hits"), L("Pénalités", "Penalties"), L("Mêlées", "Scrums")]
@@ -8006,10 +8025,109 @@ async function fenMontrer(o, rendre = true){
   if (p.querySelector(".vide") && !p.querySelector(".wi-carte")) p.innerHTML = `<div class="vide">${L("Rien pour lui ici.", "Nothing for him here.")}</div>`;
 }
 // Partager : l'image de l'onglet ouvert (le même bouton que les fiches d'avant) ; l'Aperçu partage le lien
-function fenPartager(){
-  const b = $(`#fenetre .fen-pane[data-o="${FEN.o}"] [data-pt]`);
-  if (b){ b.click(); return; }
-  const url = location.href, titre = FEN.x?.n || "PuckProb";
+// ---- Le partage (Mitch, 28 nov. 2026 : « le share, c'est la screenshot de la page ouverte avec le lien », « ajoute des
+// options quand tu pèses share ») : partout (la fiche, chaque section, le Gameday), un petit menu à 3 choix :
+//   1. Capture de la page : TOUT ce qui est ouvert (la fiche au complet, ou la section), une bande PuckProb en bas ;
+//   2. Carte PuckProb : la carte dessinée, là où elle existe ;
+//   3. Juste le lien.
+// Le lien est toujours l'adresse EXACTE de ce qui est ouvert (avant : puckprob.ca tout court, qui ramenait au Gameday).
+const PT_PROD = "https://puckprob.ca";
+function lienExact(){
+  const base = /puckprob\.ca$/.test(location.host) ? location.origin : PT_PROD;
+  return base + location.pathname.replace(/index\.html$/, "") + location.hash;
+}
+function ptCible(){
+  if (FEN.ouvert && !$("#fenetre")?.hidden) return { el: $("#fenetre .wi-carte") || $("#fenetre .fen-boite"), titre: FEN.x?.n || "PuckProb",
+    carte: $(`#fenetre .fen-pane[data-o="${FEN.o}"] [data-pt]`) };
+  const sec = PT_SEC || document.querySelector('main section[role="tabpanel"]:not([hidden])') || document.querySelector("main");
+  const t = (sec?.querySelector("h2")?.textContent || $('nav.tabs [aria-selected="true"]')?.textContent || "PuckProb").trim();
+  return { el: sec, titre: t, carte: sec?.querySelector("[data-pt]") };
+}
+let PT_SEC = null, H2I_p = null;
+const chargerH2I = () => H2I_p || (H2I_p = new Promise((ok, ko) => { const sc = document.createElement("script");
+  sc.src = "https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"; sc.onload = () => ok(window.htmlToImage); sc.onerror = () => { H2I_p = null; ko(new Error("capture")); };
+  document.head.appendChild(sc); }));
+const PT_VIDE = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
+async function ptCapture(c){
+  const h2i = await chargerH2I(), el = c.el;
+  // Les longues listes : on garde le haut (les téléphones refusent les images trop hautes)
+  const W = Math.ceil(el.getBoundingClientRect().width), H = Math.min(Math.ceil(el.scrollHeight), 3600);
+  const fond = getComputedStyle(document.body).backgroundColor || "#061a33";
+  const cv = await h2i.toCanvas(el, { pixelRatio: 2, width: W, height: H, backgroundColor: fond, imagePlaceholder: PT_VIDE, cacheBust: false,
+    style: { maxHeight: "none", overflow: "hidden", margin: "0" },
+    filter: (n) => !(n.classList && (n.classList.contains("fen-bar") || n.classList.contains("pt-sec") || n.classList.contains("pt-btn") || n.id === "pt-menu" || n.classList.contains("chf"))) });
+  // La bande PuckProb, avec le lien
+  const B = 150, c2 = document.createElement("canvas"); c2.width = cv.width; c2.height = cv.height + B;
+  const g = c2.getContext("2d"); g.fillStyle = "#0A2342"; g.fillRect(0, 0, c2.width, c2.height); g.drawImage(cv, 0, 0);
+  g.fillStyle = "#FFB81C"; g.fillRect(0, cv.height, c2.width, 8);
+  g.fillStyle = "#FFFFFF"; g.font = "italic 800 52px 'Barlow Condensed', sans-serif"; g.textBaseline = "middle"; g.fillText("PUCKPROB", 36, cv.height + 54);
+  g.fillStyle = "#9FB3CB"; g.font = "600 24px Inter, system-ui, sans-serif";
+  g.fillText(lienExact().replace(/^https?:\/\//, "").slice(0, 70), 36, cv.height + 112);
+  const bl = await new Promise(ok => c2.toBlob(ok, "image/png"));
+  return new File([bl], "puckprob-" + (nrm(c.titre).replace(/ /g, "-").slice(0, 40) || "page") + ".png", { type: "image/png" });
+}
+let PT_PRET = null;
+async function ptEnvoyerFichier(f, titre){
+  const texte = `${titre} · ${lienExact()}`;
+  if (navigator.canShare?.({ files: [f] })){
+    try { await navigator.share({ files: [f], text: texte, title: "PuckProb" }); return "ok"; }
+    catch (e){ if (e.name === "AbortError") return "ok"; if (e.name === "NotAllowedError"){ PT_PRET = { f, titre }; return "encore"; } }
+  }
+  // Ordinateur : l'image se télécharge, le lien est copié
+  const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  navigator.clipboard?.writeText(lienExact()).catch(() => {});
+  return "telecharge";
+}
+function ptMenu(sec){
+  PT_SEC = sec || null;
+  $("#pt-menu")?.remove();
+  const c = ptCible();
+  const m = document.createElement("div"); m.id = "pt-menu"; m.setAttribute("role", "dialog");
+  m.innerHTML = `<div class="ptm-b"><b>${L("Partager", "Share")}</b><small>${c.titre}</small>
+    <button type="button" data-ptm="capture"><strong>${L("Capture de la page", "Page screenshot")}</strong><span>${L("Tout ce qui est ouvert, avec le lien", "Everything that's open, with the link")}</span></button>
+    ${c.carte ? `<button type="button" data-ptm="carte"><strong>${L("Carte PuckProb", "PuckProb card")}</strong><span>${L("Notre carte dessinée, avec le lien", "Our designed card, with the link")}</span></button>` : ""}
+    <button type="button" data-ptm="lien"><strong>${L("Juste le lien", "Just the link")}</strong><span>${lienExact().replace(/^https?:\/\//, "")}</span></button>
+    <p class="ptm-etat" hidden></p>
+    <button type="button" class="ptm-x" data-ptm="x">${L("Annuler", "Cancel")}</button></div>`;
+  document.body.appendChild(m);
+  chargerH2I().catch(() => {});                       // la bibliothèque se charge pendant qu'on choisit
+  const etat = (t) => { const e = m.querySelector(".ptm-etat"); e.hidden = !t; e.textContent = t || ""; };
+  m.onclick = async (e) => {
+    if (e.target === m){ m.remove(); return; }
+    const b = e.target.closest("[data-ptm]"); if (!b) return;
+    const k = b.dataset.ptm;
+    if (k === "x"){ m.remove(); return; }
+    if (k === "lien"){ m.remove();
+      if (navigator.share) navigator.share({ title: c.titre, url: lienExact() }).catch(() => {});
+      else navigator.clipboard?.writeText(lienExact()).then(() => toastPt(L("Lien copié", "Link copied")));
+      return; }
+    if (k === "carte"){ m.remove(); c.carte.click(); return; }
+    if (k === "encore" && PT_PRET){ const r = await ptEnvoyerFichier(PT_PRET.f, PT_PRET.titre); if (r !== "encore"){ PT_PRET = null; m.remove(); } return; }
+    if (k === "capture"){
+      etat(L("Capture en cours…", "Capturing…"));
+      try {
+        const f = await ptCapture(c);
+        const r = await ptEnvoyerFichier(f, c.titre);
+        if (r === "encore"){ etat(""); b.dataset.ptm = "encore"; b.querySelector("strong").textContent = L("Image prête : touche ici pour l'envoyer", "Image ready: tap here to send it"); return; }
+        if (r === "telecharge") toastPt(L("Image téléchargée, lien copié", "Image downloaded, link copied"));
+        m.remove();
+      } catch (err){ etat(L("La capture n'a pas marché ici. Essaie la carte ou le lien.", "The screenshot didn't work here. Try the card or the link.")); }
+    }
+  };
+}
+function toastPt(t){ const d = document.createElement("div"); d.className = "pt-toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 1800); }
+document.addEventListener("click", (e) => { const b = e.target.closest?.("[data-ptsec]"); if (b){ e.preventDefault(); ptMenu(b.closest('section[role="tabpanel"]')); } });
+// Le bouton Partager dans l'en-tête, à côté de la loupe : partage ce qui est ouvert (le Gameday, une section)
+function poserPartageTete(){
+  const h = document.querySelector("header.bug"); if (!h || h.querySelector(".pt-tete")) return;
+  const b = document.createElement("button"); b.type = "button"; b.className = "pt-tete"; b.setAttribute("aria-label", L("Partager", "Share"));
+  b.innerHTML = ICO_PT; b.onclick = () => ptMenu();
+  const l = h.querySelector(".ppf-loupe"); l ? l.after(b) : h.appendChild(b);
+}
+document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", () => setTimeout(poserPartageTete, 50)) : setTimeout(poserPartageTete, 50);
+function fenPartager(){ ptMenu(); }
+function fenPartagerLien(){
+  const url = lienExact(), titre = FEN.x?.n || "PuckProb";
   if (navigator.share) navigator.share({ title: titre, url }).catch(() => {});
   else navigator.clipboard?.writeText(url).then(() => { const u = $("#fenetre .fen-url"); if (u){ const t0 = u.textContent; u.textContent = L("Lien copié", "Link copied"); setTimeout(() => u.textContent = t0, 1500); } });
 }
@@ -8909,6 +9027,7 @@ function fenCadre(k, id, url, corps){
   f.hidden = false;
   f.innerHTML = `<div class="fen-boite"><div class="fen-bar"><button type="button" class="fen-ret">‹ ${L("Retour", "Back")}</button><span class="fen-url">${(location.host || "puckprob.ca") + location.pathname.replace(/index\.html$/, "")}${url}</span></div>${corps}</div>`;
   f.querySelector(".fen-ret").onclick = fenFermer;
+  if (!f.querySelector(".fen-pt")){ const b = document.createElement("button"); b.type = "button"; b.className = "fen-pt"; b.setAttribute("aria-label", L("Partager", "Share")); b.innerHTML = ICO_PT; b.onclick = fenPartager; f.querySelector(".fen-bar")?.appendChild(b); }
   f.scrollTop = 0;
 }
 // Le trophée : ce qu'il récompense en titre (pas le nom avant), puis tous ses gagnants, classés par nombre de fois
@@ -9566,7 +9685,7 @@ const chiffresHTML = () => `<details class="chf"><summary>${L("Comment lire nos 
   <li>${pbN(87)} <b>${L("Le PB % de nos stats maison", "The PB % of our in-house stats")}</b> : ${L("0 % = le joueur moyen de la ligue, 100 % = le niveau des 3 meilleurs. Ça peut dépasser 100 % ou être négatif.", "0% = the league's average player, 100% = the level of the top 3. It can go above 100% or below zero.")}</li>
   <li>${centChip(92)} <b>${L("Le rang centile", "The percentile rank")}</b> : ${L("sa place dans le classement de la stat, de 0 à 100. 92e = devant 92 % des joueurs classés. 100e = le n° 1.", "his place in the stat's ranking, from 0 to 100. 92nd = ahead of 92% of ranked players. 100th = No. 1.")}</li>
   <li><b>${L("Les valeurs", "Values")}</b> : ${L("des dollars, des points, des buts attendus (PBxG) : écrits avec leur unité.", "dollars, points, expected goals (PBxG): written with their unit.")}</li></ul></details>`;
-const titrePB = (pb, ancien) => `<h2>${pb}</h2><p class="st-pb">${ancien}</p>${chiffresHTML()}`;
+const titrePB = (pb, ancien) => `<h2>${pb}</h2><p class="st-pb">${ancien}</p>${chiffresHTML()}<button type="button" class="pt-sec" data-ptsec="1">${ICO_PT}<span>${L("Partager", "Share")}</span></button>`;
 // « Comment lire cette page » : le même petit mode d'emploi en haut de chaque section Stats et Courses
 function lireHTML(gros, tableauEq = true){
   return `<details class="card lire"><summary>${L("Comment lire cette page", "How to read this page")}</summary><ul>
@@ -11364,8 +11483,8 @@ init().catch(finCharge);
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", function(){ setTimeout(poser, 0); }) : setTimeout(poser, 0);
 })();
 </script>
-<script src="pub.js?v=9ebfca0c" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=9ebfca0c" defer></script>
+<script src="pub.js?v=1d5c5e66" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=1d5c5e66" defer></script>
 <script src="nav.js?v=fdd4d580c3" defer></script>
 </body>
 </html>

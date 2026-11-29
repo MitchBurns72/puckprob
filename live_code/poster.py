@@ -369,7 +369,7 @@ def _video_fb_ig(it, donnees, quoi):
     out["fb"], out["video"] = r.get("post_id") or r.get("id"), True
     print(f"  Facebook OK, {quoi} ({out['fb']})")
     out["fb_com"] = _commenter(out["fb"], it.get("com"), "Facebook")
-    if not ig:
+    if not ig or it.get("fb_seulement"):     # « just le post Facebook » (Mitch, 28 nov. 2026 : le reel vitrine à épingler)
         return out
     ok, raison = ig_ok()
     if not ok:
