@@ -3700,6 +3700,38 @@
   "publie": true,
   "quand": "2026-11-29T08:00-05:00"
  },
+ "2026-11-29-recap-story-2": {
+  "fb": "2395540451213925",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · chances de séries, l'Est",
+  "publie": true,
+  "quand": "2026-11-29T08:05-05:00"
+ },
+ "2026-11-29-recap-story-3": {
+  "fb": "1804851550786089",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · chances de séries, l'Ouest",
+  "publie": true,
+  "quand": "2026-11-29T08:05-05:00"
+ },
+ "2026-11-29-recap-story-4": {
+  "fb": "1472914255002561",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · les marqueurs d'hier",
+  "publie": true,
+  "quand": "2026-11-29T08:05-05:00"
+ },
+ "2026-11-29-recap-story-5": {
+  "fb": "1173798078849172",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · les gardiens d'hier",
+  "publie": true,
+  "quand": "2026-11-29T08:06-05:00"
+ },
  "_efface": {
   "jour": "2026-11-19",
   "n": 7,
