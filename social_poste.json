@@ -3640,6 +3640,22 @@
   "publie": true,
   "quand": "2026-11-28T19:50-05:00"
  },
+ "2026-11-28-story-2026020425": {
+  "fb": "4425592681026340",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · SJS @ COL",
+  "publie": true,
+  "quand": "2026-11-28T20:50-05:00"
+ },
+ "2026-11-28-story-2026020426": {
+  "fb": "1629117202590359",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · ANA @ LAK",
+  "publie": true,
+  "quand": "2026-11-28T20:50-05:00"
+ },
  "_efface": {
   "jour": "2026-11-19",
   "n": 7,
