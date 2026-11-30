@@ -3808,6 +3808,14 @@
   "publie": true,
   "quand": "2026-11-30T01:00-05:00"
  },
+ "2026-11-30-nuit-story-down": {
+  "fb": "991529807364268",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Fallers",
+  "publie": true,
+  "quand": "2026-11-30T01:05-05:00"
+ },
  "_efface": {
   "jour": "2026-11-19",
   "n": 7,
