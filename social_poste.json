@@ -3816,6 +3816,22 @@
   "publie": true,
   "quand": "2026-11-30T01:05-05:00"
  },
+ "2026-11-30-matin-fil-story": {
+  "fb": "2014016093094560",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · PB On The Wire · Nylander n'a rien demandé, mais Toronto a un problème de 11,5 M$",
+  "publie": true,
+  "quand": "2026-11-30T08:00-05:00"
+ },
+ "2026-11-30-recap-story-1": {
+  "fb": "1188174197068301",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · le bilan d'hier",
+  "publie": true,
+  "quand": "2026-11-30T08:00-05:00"
+ },
  "_efface": {
   "jour": "2026-11-19",
   "n": 7,
