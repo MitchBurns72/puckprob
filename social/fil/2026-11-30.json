@@ -1,6 +1,6 @@
 {
  "jour": "2026-11-30",
- "maj": "2026-11-30T00:56-05:00",
+ "maj": "2026-11-30T07:47-05:00",
  "publier": true,
  "items": [
   {
@@ -22,6 +22,138 @@
    "avant": null,
    "type": "story",
    "titre": "Story · Fallers"
+  },
+  {
+   "id": "2026-11-30-matin-fil-story",
+   "quand": "2026-11-30T07:53-05:00",
+   "story": true,
+   "courte": "fil",
+   "sans_fin": true,
+   "cadre": "social/fil/2026-11-30/2026-11-30-matin-fil-story.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · PB On The Wire · Nylander n'a rien demandé, mais Toronto a un problème de 11,5 M$"
+  },
+  {
+   "id": "2026-11-30-recap-story-1",
+   "quand": "2026-11-30T08:00-05:00",
+   "story": true,
+   "courte": "matin",
+   "a_8h": true,
+   "decal": 0,
+   "cadre": "social/fil/2026-11-30/recap-story-bilan.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · le bilan d'hier"
+  },
+  {
+   "id": "2026-11-30-recap-story-2",
+   "quand": "2026-11-30T08:01-05:00",
+   "story": true,
+   "courte": "matin",
+   "a_8h": true,
+   "decal": 1,
+   "cadre": "social/fil/2026-11-30/recap-story-series-e.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · chances de séries, l'Est"
+  },
+  {
+   "id": "2026-11-30-recap-story-3",
+   "quand": "2026-11-30T08:02-05:00",
+   "story": true,
+   "courte": "matin",
+   "a_8h": true,
+   "decal": 2,
+   "cadre": "social/fil/2026-11-30/recap-story-series-w.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · chances de séries, l'Ouest"
+  },
+  {
+   "id": "2026-11-30-recap-story-4",
+   "quand": "2026-11-30T08:03-05:00",
+   "story": true,
+   "courte": "matin",
+   "a_8h": true,
+   "decal": 3,
+   "cadre": "social/fil/2026-11-30/recap-story-buteurs.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · les marqueurs d'hier"
+  },
+  {
+   "id": "2026-11-30-recap-story-5",
+   "quand": "2026-11-30T08:04-05:00",
+   "story": true,
+   "courte": "matin",
+   "a_8h": true,
+   "decal": 4,
+   "cadre": "social/fil/2026-11-30/recap-story-gardiens.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · les gardiens d'hier"
+  },
+  {
+   "id": "2026-11-30-habs-matin-fil",
+   "quand": "2026-11-30T08:14-05:00",
+   "image": "social/fil/2026-11-30/2026-11-30-habs-matin-fil.jpg",
+   "images": null,
+   "avant": null,
+   "retard": null,
+   "texte": "HABS ON THE WIRE · Soir de match à Utah : le CH doit stopper l'hémorragie\n\nQuatre défaites de suite, 65,4 % de chances de séries, et un adversaire à la portée ce soir : Utah, 20e de nos Power rankings. Le pouls du CH avant la mise au jeu.\n\nL'article complet : 1er commentaire.\n\nHABS ON THE WIRE · Game night in Utah: the Habs need to stop the bleeding\n\nFour straight losses, a 65.4% playoff prob, and a beatable opponent tonight: Utah, 20th in our Power rankings. The Habs pulse before puck drop.\n\nFull article: first comment.",
+   "texte_ig": "HABS ON THE WIRE · Soir de match à Utah : le CH doit stopper l'hémorragie\n\nQuatre défaites de suite, 65,4 % de chances de séries, et un adversaire à la portée ce soir : Utah, 20e de nos Power rankings. Le pouls du CH avant la mise au jeu.\n\nL'article complet : lien dans la bio.\n\nHABS ON THE WIRE · Game night in Utah: the Habs need to stop the bleeding\n\nFour straight losses, a 65.4% playoff prob, and a beatable opponent tonight: Utah, 20th in our Power rankings. The Habs pulse before puck drop.\n\nFull article: link in bio.",
+   "com": "Soir de match à Utah : le CH doit stopper l'hémorragie\nhttps://puckprob.ca/fr/sur-le-fil/2026-11-30-habs/\n\nGame night in Utah: the Habs need to stop the bleeding\nhttps://puckprob.ca/on-the-wire/2026-11-30-habs/",
+   "com_ig": "Soir de match à Utah : le CH doit stopper l'hémorragie\nLien dans la bio · Link in bio : puckprob.ca/liens\n\nGame night in Utah: the Habs need to stop the bleeding",
+   "type": "fil",
+   "opt": {
+    "jour": "2026-11-30"
+   },
+   "lien": "https://puckprob.ca/fr/sur-le-fil/2026-11-30-habs/",
+   "lien_en": "https://puckprob.ca/on-the-wire/2026-11-30-habs/",
+   "titre": "Habs On The Wire · Soir de match à Utah : le CH doit stopper l'hémorragie"
+  },
+  {
+   "id": "2026-11-30-habs-matin-fil-story",
+   "quand": "2026-11-30T08:16-05:00",
+   "story": true,
+   "courte": "fil",
+   "sans_fin": true,
+   "suit": "2026-11-30-habs-matin-fil",
+   "cadre": "social/fil/2026-11-30/2026-11-30-habs-matin-fil-story.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · Habs On The Wire · Soir de match à Utah : le CH doit stopper l'hémorragie"
+  },
+  {
+   "id": "2026-11-30-matin-074732-8",
+   "quand": "2026-11-30T10:24-05:00",
+   "image": "social/fil/2026-11-30/matin-8.jpg",
+   "images": null,
+   "avant": null,
+   "retard": null,
+   "texte": "PB Dominance Rating : Équipes · En cours · Tous · Tous · Tous · Tous\n1. Caroline  CAR · indice de puissance\n2. Colorado  COL · indice de puissance\n3. Minnesota  MIN · indice de puissance\n4. Tampa Bay  TBL · indice de puissance\n5. Edmonton  EDM · indice de puissance\n6. Dallas  DAL · indice de puissance\n7. Vegas  VGK · indice de puissance\n8. New Jersey  NJD · indice de puissance\n9. Ottawa  OTT · indice de puissance\n10. Boston  BOS · indice de puissance\n\nPB Dominance Rating: Teams · Current · All · All · All · All\n1. Carolina  CAR · power index\n2. Colorado  COL · power index\n3. Minnesota  MIN · power index\n4. Tampa Bay  TBL · power index\n5. Edmonton  EDM · power index\n6. Dallas  DAL · power index\n7. Vegas  VGK · power index\n8. New Jersey  NJD · power index\n9. Ottawa  OTT · power index\n10. Boston  BOS · power index\n\nFR : https://puckprob.ca/fr/ce-soir/#power\nEN : https://puckprob.ca/tonight/#power\n#LNH #NHL #hockey #PuckProb",
+   "texte_ig": "PB Dominance Rating : Équipes · En cours · Tous · Tous · Tous · Tous\n1. Caroline  CAR · indice de puissance\n2. Colorado  COL · indice de puissance\n3. Minnesota  MIN · indice de puissance\n4. Tampa Bay  TBL · indice de puissance\n5. Edmonton  EDM · indice de puissance\n6. Dallas  DAL · indice de puissance\n7. Vegas  VGK · indice de puissance\n8. New Jersey  NJD · indice de puissance\n9. Ottawa  OTT · indice de puissance\n10. Boston  BOS · indice de puissance\n\nPB Dominance Rating: Teams · Current · All · All · All · All\n1. Carolina  CAR · power index\n2. Colorado  COL · power index\n3. Minnesota  MIN · power index\n4. Tampa Bay  TBL · power index\n5. Edmonton  EDM · power index\n6. Dallas  DAL · power index\n7. Vegas  VGK · power index\n8. New Jersey  NJD · power index\n9. Ottawa  OTT · power index\n10. Boston  BOS · power index\n\nLien dans la bio · Link in bio : puckprob.ca/liens\n#LNH #NHL #hockey #PuckProb",
+   "com": "Tout le détail : https://puckprob.ca/fr/ce-soir/#power\n\nAll the details: https://puckprob.ca/tonight/#power",
+   "com_ig": "Lien dans la bio · Link in bio : puckprob.ca/liens\n",
+   "type": "power",
+   "opt": {
+    "mode": "eq"
+   },
+   "lien": "https://puckprob.ca/fr/ce-soir/#power",
+   "lien_en": "https://puckprob.ca/tonight/#power",
+   "titre": "PB Dominance Rating",
+   "diapo": null
+  },
+  {
+   "id": "2026-11-30-story-2026020430",
+   "quand": "2026-11-30T12:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-11-30/story-2026020430.jpg",
+   "avant": "2026-11-30T13:00-05:00",
+   "type": "story",
+   "titre": "Story · OTT @ NSH"
   }
  ],
  "ig_pause_jusqu": "2026-11-27T01:08-05:00",

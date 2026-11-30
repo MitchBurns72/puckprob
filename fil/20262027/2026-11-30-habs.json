@@ -1,0 +1,104 @@
+{
+ "jour": "2026-11-30",
+ "cle": "2026-11-30-habs",
+ "section": "habs",
+ "par": "claude",
+ "auteur": "Gerry Mitchell",
+ "titre": {
+  "fr": "Soir de match à Utah : le CH doit stopper l'hémorragie",
+  "en": "Game night in Utah: the Habs need to stop the bleeding"
+ },
+ "titre_court": {
+  "fr": "Le CH à Utah ce soir",
+  "en": "Habs in Utah tonight"
+ },
+ "chapeau": {
+  "fr": "Quatre défaites de suite, 65,4 % de chances de séries, et un adversaire à la portée ce soir : Utah, 20e de nos Power rankings. Le pouls du CH avant la mise au jeu.",
+  "en": "Four straight losses, a 65.4% playoff prob, and a beatable opponent tonight: Utah, 20th in our Power rankings. The Habs pulse before puck drop."
+ },
+ "corps": {
+  "fr": [
+   {
+    "h": "Le pouls du CH"
+   },
+   {
+    "p": "Le Canadien est 12e de nos **Power rankings**, à 14-9-4, avec 80 buts pour et 85 contre. Nos chances de séries : 65,4 % ce matin, encore un poil plus bas qu'hier. Le sommet de la saison, c'était 84,1 % le 20 novembre. Ça fait mal à écrire, mais c'est ça."
+   },
+   {
+    "p": "Ce soir, c'est Utah. Le Mammoth est 20e de nos Power rankings, à 14-11-3, et il recule aussi (-3 cette semaine). Si notre club veut casser la glissade, c'est le genre de soir où il faut que ça arrive."
+   },
+   {
+    "p": "Le trouble reste le même : les vedettes sont gelées. [[8481540|Cole Caufield]] est encore 607e sur 613 à notre **PB Heat %**, [[8480018|Nick Suzuki]] 589e. [[8477946|Dylan Larkin]], lui, a 2 points en 3 matchs depuis son arrivée. C'est pas encore le sauveur, mais c'est pas lui le problème."
+   },
+   {
+    "p": "Ma prédiction : le CH gagne à Utah ce soir et la séquence s'arrête à quatre. Je l'ai dit hier pour la semaine, je le dis aujourd'hui pour le match. Suivez nos chances de séries jour par jour dans la section **Saison** de PuckProb."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, pour PuckProb.ca"
+   }
+  ],
+  "en": [
+   {
+    "h": "The Habs pulse"
+   },
+   {
+    "p": "The Canadiens are 12th in our **Power rankings**, at 14-9-4, with 80 goals for and 85 against. Our playoff prob: 65.4% this morning, a hair lower than yesterday. The season high was 84.1% on November 20. It hurts to write, but there it is."
+   },
+   {
+    "p": "Tonight it's Utah. The Mammoth are 20th in our Power rankings, at 14-11-3, and sliding too (-3 this week). If our club wants to snap the skid, this is the kind of night it has to happen."
+   },
+   {
+    "p": "The trouble hasn't changed: the stars are frozen. [[8481540|Cole Caufield]] is still 607th of 613 in our **PB Heat %**, [[8480018|Nick Suzuki]] 589th. [[8477946|Dylan Larkin]] has 2 points in 3 games since he arrived. He's not the saviour yet, but he's not the problem either."
+   },
+   {
+    "p": "My prediction: the Habs win in Utah tonight and the streak stops at four. I said it yesterday for the week, I'm saying it today for the game. Follow our playoff probs day by day in PuckProb's **Season** section."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, for PuckProb.ca"
+   }
+  ]
+ },
+ "vedette": {
+  "id": "8481540",
+  "n": "Cole Caufield",
+  "eq": "MTL",
+  "no": 13,
+  "etiquette": {
+   "fr": "Il faut qu'il se réveille",
+   "en": "Time to wake up"
+  },
+  "sous": {
+   "fr": "Montréal · PB Heat % : 607e sur 613",
+   "en": "Montreal · PB Heat %: 607th of 613"
+  },
+  "cases": [
+   {
+    "v": "21",
+    "fr": "pts en 27 PJ",
+    "en": "pts in 27 GP"
+   },
+   {
+    "v": "65,4 %",
+    "v_en": "65.4%",
+    "fr": "chances de séries du CH",
+    "en": "Habs playoff prob"
+   }
+  ]
+ },
+ "points": {
+  "fr": [
+   "4 défaites de suite",
+   "Utah : 20e au Power ranking",
+   "Larkin : 2 pts en 3 matchs"
+  ],
+  "en": [
+   "4 straight losses",
+   "Utah: 20th in Power rankings",
+   "Larkin: 2 pts in 3 games"
+  ]
+ },
+ "ids": [],
+ "depuis": "2026-11-29T12:23",
+ "jusqu": "2026-11-30T12:23",
+ "saison": "20262027"
+}
