@@ -3916,6 +3916,22 @@
   "publie": true,
   "quand": "2026-11-30T17:00-05:00"
  },
+ "2026-11-30-story-2026020431": {
+  "fb": "1167319209630392",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · CAR @ NYR",
+  "publie": true,
+  "quand": "2026-11-30T18:50-05:00"
+ },
+ "2026-11-30-story-2026020432": {
+  "fb": "1161935282888908",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · CBJ @ PIT",
+  "publie": true,
+  "quand": "2026-11-30T18:50-05:00"
+ },
  "_efface": {
   "jour": "2026-11-19",
   "n": 7,
