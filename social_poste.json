@@ -4048,6 +4048,14 @@
   "publie": true,
   "quand": "2026-12-01T14:25-05:00"
  },
+ "2026-12-01-cesoir-story": {
+  "fb": "2932134347169891",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Ce soir, 9 matchs",
+  "publie": true,
+  "quand": "2026-12-01T17:00-05:00"
+ },
  "_efface": {
   "jour": "2026-11-19",
   "n": 7,
