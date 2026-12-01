@@ -4034,6 +4034,20 @@
   "publie": true,
   "quand": "2026-12-01T12:05-05:00"
  },
+ "2026-12-01-tous": {
+  "fb": "1508565075663838_122117400513537152",
+  "fb_com": "122117400513537152_1166405629243452",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "tous",
+  "opt": {
+   "n": 9
+  },
+  "lien": "https://puckprob.ca/fr/ce-soir/",
+  "lien_en": "https://puckprob.ca/tonight/",
+  "titre": "Les 9 matchs du soir · Tonight's 9 games",
+  "publie": true,
+  "quand": "2026-12-01T14:25-05:00"
+ },
  "_efface": {
   "jour": "2026-11-19",
   "n": 7,
