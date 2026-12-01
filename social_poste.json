@@ -4026,6 +4026,14 @@
   "publie": true,
   "quand": "2026-12-01T12:00-05:00"
  },
+ "2026-12-01-matin-fil-story": {
+  "fb": "1021072464386053",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · PB On The Wire · Dans le vestiaire : Matvei Michkov, Cam York, Logan Stankoven (Caroline) est blessé",
+  "publie": true,
+  "quand": "2026-12-01T12:05-05:00"
+ },
  "_efface": {
   "jour": "2026-11-19",
   "n": 7,
