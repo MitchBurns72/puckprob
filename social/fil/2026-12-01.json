@@ -1,118 +1,136 @@
 {
  "jour": "2026-12-01",
- "maj": "2026-12-01T11:45-05:00",
+ "maj": "2026-12-01T13:17-05:00",
  "publier": true,
  "items": [
   {
-   "id": "2026-12-01-nuit-story-up",
-   "quand": "2026-12-01T06:07-05:00",
-   "story": true,
-   "courte": "matin",
-   "cadre": "social/fil/2026-12-01/nuit-up.jpg",
-   "avant": null,
-   "type": "story",
-   "titre": "Story · Gainers"
-  },
-  {
-   "id": "2026-12-01-nuit-story-down",
-   "quand": "2026-12-01T06:09-05:00",
-   "story": true,
-   "courte": "matin",
-   "cadre": "social/fil/2026-12-01/nuit-down.jpg",
-   "avant": null,
-   "type": "story",
-   "titre": "Story · Fallers"
-  },
-  {
-   "id": "2026-12-01-recap-story-1",
-   "quand": "2026-12-01T08:00-05:00",
-   "story": true,
-   "courte": "matin",
-   "a_8h": true,
-   "decal": 0,
-   "cadre": "social/fil/2026-12-01/recap-story-bilan.jpg",
-   "avant": null,
-   "type": "story",
-   "titre": "Story · le bilan d'hier"
-  },
-  {
-   "id": "2026-12-01-recap-story-2",
-   "quand": "2026-12-01T08:01-05:00",
-   "story": true,
-   "courte": "matin",
-   "a_8h": true,
-   "decal": 1,
-   "cadre": "social/fil/2026-12-01/recap-story-series-e.jpg",
-   "avant": null,
-   "type": "story",
-   "titre": "Story · chances de séries, l'Est"
-  },
-  {
-   "id": "2026-12-01-recap-story-3",
-   "quand": "2026-12-01T08:02-05:00",
-   "story": true,
-   "courte": "matin",
-   "a_8h": true,
-   "decal": 2,
-   "cadre": "social/fil/2026-12-01/recap-story-series-w.jpg",
-   "avant": null,
-   "type": "story",
-   "titre": "Story · chances de séries, l'Ouest"
-  },
-  {
-   "id": "2026-12-01-recap-story-4",
-   "quand": "2026-12-01T08:03-05:00",
-   "story": true,
-   "courte": "matin",
-   "a_8h": true,
-   "decal": 3,
-   "cadre": "social/fil/2026-12-01/recap-story-buteurs.jpg",
-   "avant": null,
-   "type": "story",
-   "titre": "Story · les marqueurs d'hier"
-  },
-  {
-   "id": "2026-12-01-recap-story-5",
-   "quand": "2026-12-01T08:04-05:00",
-   "story": true,
-   "courte": "matin",
-   "a_8h": true,
-   "decal": 4,
-   "cadre": "social/fil/2026-12-01/recap-story-gardiens.jpg",
-   "avant": null,
-   "type": "story",
-   "titre": "Story · les gardiens d'hier"
-  },
-  {
-   "id": "2026-12-01-matin-fil",
-   "quand": "2026-12-01T11:56-05:00",
-   "image": "social/fil/2026-12-01/2026-12-01-matin-fil.jpg",
-   "images": null,
+   "id": "2026-12-01-tous",
+   "quand": "2026-12-01T14:24-05:00",
+   "image": "social/fil/2026-12-01/tous-1.jpg",
+   "images": [
+    "social/fil/2026-12-01/tous-1.jpg",
+    "social/fil/2026-12-01/tous-2.jpg",
+    "social/fil/2026-12-01/tous-3.jpg",
+    "social/fil/2026-12-01/tous-4.jpg",
+    "social/fil/2026-12-01/tous-5.jpg",
+    "social/fil/2026-12-01/tous-6.jpg",
+    "social/fil/2026-12-01/tous-7.jpg",
+    "social/fil/2026-12-01/tous-8.jpg",
+    "social/fil/2026-12-01/tous-9.jpg"
+   ],
    "avant": null,
    "retard": null,
-   "texte": "PB ON THE WIRE · Dans le vestiaire : Matvei Michkov, Cam York, Logan Stankoven (Caroline) est blessé\n\nLes dernières 24 heures dans la LNH : 7 joueurs sur la liste des blessés, 1 retour au jeu, 1 joueur au ballottage, 1 rappel ou renvoi dans la Ligue américaine et 10 nouvelles qu'on a lues pour vous.\n\nL'article complet : 1er commentaire.\n\nPB ON THE WIRE · In the room: Matvei Michkov, Cam York, Logan Stankoven (Carolina) is injured\n\nThe last 24 hours in the NHL: 7 players on injured reserve, 1 return from injury, 1 player on waivers, 1 AHL call-up or assignment and 10 stories we read for you.\n\nFull article: first comment.",
-   "texte_ig": "PB ON THE WIRE · Dans le vestiaire : Matvei Michkov, Cam York, Logan Stankoven (Caroline) est blessé\n\nLes dernières 24 heures dans la LNH : 7 joueurs sur la liste des blessés, 1 retour au jeu, 1 joueur au ballottage, 1 rappel ou renvoi dans la Ligue américaine et 10 nouvelles qu'on a lues pour vous.\n\nL'article complet : lien dans la bio.\n\nPB ON THE WIRE · In the room: Matvei Michkov, Cam York, Logan Stankoven (Carolina) is injured\n\nThe last 24 hours in the NHL: 7 players on injured reserve, 1 return from injury, 1 player on waivers, 1 AHL call-up or assignment and 10 stories we read for you.\n\nFull article: link in bio.",
-   "com": "Dans le vestiaire : Matvei Michkov, Cam York, Logan Stankoven (Caroline) est blessé\nhttps://puckprob.ca/fr/sur-le-fil/2026-12-01/\n\nIn the room: Matvei Michkov, Cam York, Logan Stankoven (Carolina) is injured\nhttps://puckprob.ca/on-the-wire/2026-12-01/",
-   "com_ig": "Dans le vestiaire : Matvei Michkov, Cam York, Logan Stankoven (Caroline) est blessé\nLien dans la bio · Link in bio : puckprob.ca/liens\n\nIn the room: Matvei Michkov, Cam York, Logan Stankoven (Carolina) is injured",
-   "type": "fil",
+   "texte": "Les 9 matchs de ce soir : qui gagne, combien de buts, qui marque. Glisse pour tout voir.\nTous les % de chaque joueur : https://puckprob.ca/fr/ce-soir/\n\nTonight's 9 games: who wins, how many goals, who scores. Swipe through them all.\nEvery player's %: https://puckprob.ca/tonight/\n#LNH #NHL #hockey #PuckProb\nPour le divertissement seulement. Pas un conseil de pari. 18+",
+   "texte_ig": "Les 9 matchs de ce soir : qui gagne, combien de buts, qui marque. Glisse pour tout voir.\nLien dans la bio · Link in bio : puckprob.ca/liens\n\nTonight's 9 games: who wins, how many goals, who scores. Swipe through them all.\n#LNH #NHL #hockey #PuckProb\nPour le divertissement seulement. Pas un conseil de pari. 18+",
+   "com": "Tous les % du soir · Tonight's %\nhttps://puckprob.ca/fr/ce-soir/",
+   "com_ig": "Tous les % du soir · Tonight's %\nLien dans la bio · Link in bio : puckprob.ca/liens",
+   "type": "tous",
    "opt": {
-    "jour": "2026-12-01"
+    "n": 9
    },
-   "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-01/",
-   "lien_en": "https://puckprob.ca/on-the-wire/2026-12-01/",
-   "titre": "PB On The Wire · Dans le vestiaire : Matvei Michkov, Cam York, Logan Stankoven (Caroline) est blessé"
+   "lien": "https://puckprob.ca/fr/ce-soir/",
+   "lien_en": "https://puckprob.ca/tonight/",
+   "titre": "Les 9 matchs du soir · Tonight's 9 games"
   },
   {
-   "id": "2026-12-01-matin-fil-story",
-   "quand": "2026-12-01T11:58-05:00",
+   "id": "2026-12-01-story-2026020436",
+   "quand": "2026-12-01T18:50-05:00",
    "story": true,
-   "courte": "fil",
-   "sans_fin": true,
-   "suit": "2026-12-01-matin-fil",
-   "cadre": "social/fil/2026-12-01/2026-12-01-matin-fil-story.jpg",
-   "avant": null,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-01/story-2026020436.jpg",
+   "avant": "2026-12-01T19:00-05:00",
    "type": "story",
-   "titre": "Story · PB On The Wire · Dans le vestiaire : Matvei Michkov, Cam York, Logan Stankoven (Caroline) est blessé"
+   "titre": "Story · CGY @ DET"
+  },
+  {
+   "id": "2026-12-01-story-2026020438",
+   "quand": "2026-12-01T18:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-01/story-2026020438.jpg",
+   "avant": "2026-12-01T19:00-05:00",
+   "type": "story",
+   "titre": "Story · FLA @ NYI"
+  },
+  {
+   "id": "2026-12-01-story-2026020439",
+   "quand": "2026-12-01T18:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-01/story-2026020439.jpg",
+   "avant": "2026-12-01T19:00-05:00",
+   "type": "story",
+   "titre": "Story · VAN @ WSH"
+  },
+  {
+   "id": "2026-12-01-story-2026020437",
+   "quand": "2026-12-01T19:20-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-01/story-2026020437.jpg",
+   "avant": "2026-12-01T19:30-05:00",
+   "type": "story",
+   "titre": "Story · SJS @ NJD"
+  },
+  {
+   "id": "2026-12-01-story-2026020440",
+   "quand": "2026-12-01T19:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-01/story-2026020440.jpg",
+   "avant": "2026-12-01T20:00-05:00",
+   "type": "story",
+   "titre": "Story · COL @ BOS"
+  },
+  {
+   "id": "2026-12-01-story-2026020441",
+   "quand": "2026-12-01T19:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-01/story-2026020441.jpg",
+   "avant": "2026-12-01T20:00-05:00",
+   "type": "story",
+   "titre": "Story · BUF @ EDM"
+  },
+  {
+   "id": "2026-12-01-story-2026020442",
+   "quand": "2026-12-01T21:30-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-01/story-2026020442.jpg",
+   "avant": "2026-12-01T21:40-05:00",
+   "type": "story",
+   "titre": "Story · DAL @ SEA"
+  },
+  {
+   "id": "2026-12-01-story-2026020443",
+   "quand": "2026-12-01T21:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-01/story-2026020443.jpg",
+   "avant": "2026-12-01T22:00-05:00",
+   "type": "story",
+   "titre": "Story · MIN @ ANA"
+  },
+  {
+   "id": "2026-12-01-story-2026020444",
+   "quand": "2026-12-01T21:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-01/story-2026020444.jpg",
+   "avant": "2026-12-01T22:00-05:00",
+   "type": "story",
+   "titre": "Story · VGK @ LAK"
+  },
+  {
+   "id": "2026-12-01-cesoir-story",
+   "quand": "2026-12-01T17:00-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-01/cesoir-story.jpg",
+   "avant": "2026-12-01T19:00-05:00",
+   "type": "story",
+   "titre": "Story · Ce soir, 9 matchs"
   }
  ],
  "ig_pause_jusqu": "2026-11-27T01:08-05:00",
