@@ -4056,6 +4056,30 @@
   "publie": true,
   "quand": "2026-12-01T17:00-05:00"
  },
+ "2026-12-01-story-2026020436": {
+  "fb": "1141959118645343",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · CGY @ DET",
+  "publie": true,
+  "quand": "2026-12-01T18:50-05:00"
+ },
+ "2026-12-01-story-2026020438": {
+  "fb": "2159375124970404",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · FLA @ NYI",
+  "publie": true,
+  "quand": "2026-12-01T18:50-05:00"
+ },
+ "2026-12-01-story-2026020439": {
+  "fb": "1029996369390875",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · VAN @ WSH",
+  "publie": true,
+  "quand": "2026-12-01T18:50-05:00"
+ },
  "_efface": {
   "jour": "2026-11-19",
   "n": 7,
