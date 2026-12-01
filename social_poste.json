@@ -3956,6 +3956,30 @@
   "publie": true,
   "quand": "2026-11-30T21:20-05:00"
  },
+ "2026-12-01-nuit-story-up": {
+  "fb": "2225726208322991",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Gainers",
+  "publie": true,
+  "quand": "2026-12-01T08:00-05:00"
+ },
+ "2026-12-01-nuit-story-down": {
+  "fb": "3098339037195020",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Fallers",
+  "publie": true,
+  "quand": "2026-12-01T08:01-05:00"
+ },
+ "2026-12-01-recap-story-1": {
+  "fb": "1871009290703894",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · le bilan d'hier",
+  "publie": true,
+  "quand": "2026-12-01T08:01-05:00"
+ },
  "_efface": {
   "jour": "2026-11-19",
   "n": 7,
