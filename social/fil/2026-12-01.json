@@ -1,37 +1,8 @@
 {
  "jour": "2026-12-01",
- "maj": "2026-12-01T13:17-05:00",
+ "maj": "2026-12-01T16:56-05:00",
  "publier": true,
  "items": [
-  {
-   "id": "2026-12-01-tous",
-   "quand": "2026-12-01T14:24-05:00",
-   "image": "social/fil/2026-12-01/tous-1.jpg",
-   "images": [
-    "social/fil/2026-12-01/tous-1.jpg",
-    "social/fil/2026-12-01/tous-2.jpg",
-    "social/fil/2026-12-01/tous-3.jpg",
-    "social/fil/2026-12-01/tous-4.jpg",
-    "social/fil/2026-12-01/tous-5.jpg",
-    "social/fil/2026-12-01/tous-6.jpg",
-    "social/fil/2026-12-01/tous-7.jpg",
-    "social/fil/2026-12-01/tous-8.jpg",
-    "social/fil/2026-12-01/tous-9.jpg"
-   ],
-   "avant": null,
-   "retard": null,
-   "texte": "Les 9 matchs de ce soir : qui gagne, combien de buts, qui marque. Glisse pour tout voir.\nTous les % de chaque joueur : https://puckprob.ca/fr/ce-soir/\n\nTonight's 9 games: who wins, how many goals, who scores. Swipe through them all.\nEvery player's %: https://puckprob.ca/tonight/\n#LNH #NHL #hockey #PuckProb\nPour le divertissement seulement. Pas un conseil de pari. 18+",
-   "texte_ig": "Les 9 matchs de ce soir : qui gagne, combien de buts, qui marque. Glisse pour tout voir.\nLien dans la bio · Link in bio : puckprob.ca/liens\n\nTonight's 9 games: who wins, how many goals, who scores. Swipe through them all.\n#LNH #NHL #hockey #PuckProb\nPour le divertissement seulement. Pas un conseil de pari. 18+",
-   "com": "Tous les % du soir · Tonight's %\nhttps://puckprob.ca/fr/ce-soir/",
-   "com_ig": "Tous les % du soir · Tonight's %\nLien dans la bio · Link in bio : puckprob.ca/liens",
-   "type": "tous",
-   "opt": {
-    "n": 9
-   },
-   "lien": "https://puckprob.ca/fr/ce-soir/",
-   "lien_en": "https://puckprob.ca/tonight/",
-   "titre": "Les 9 matchs du soir · Tonight's 9 games"
-  },
   {
    "id": "2026-12-01-story-2026020436",
    "quand": "2026-12-01T18:50-05:00",
