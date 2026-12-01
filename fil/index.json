@@ -1,6 +1,28 @@
 {
- "maj": "2026-12-01T06:02-05:00",
+ "maj": "2026-12-01T11:45-05:00",
  "articles": [
+  {
+   "jour": "2026-12-01",
+   "cle": "2026-12-01",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Dans le vestiaire : Matvei Michkov, Cam York, Logan Stankoven (Caroline) est blessé",
+    "en": "In the room: Matvei Michkov, Cam York, Logan Stankoven (Carolina) is injured"
+   },
+   "jusqu": "2026-12-01T16:44",
+   "chapeau": {
+    "fr": "Les dernières 24 heures dans la LNH : 7 joueurs sur la liste des blessés, 1 retour au jeu, 1 joueur au ballottage, 1 rappel ou renvoi dans la Ligue américaine et 10 nouvelles qu'on a lues pour vous.",
+    "en": "The last 24 hours in the NHL: 7 players on injured reserve, 1 return from injury, 1 player on waivers, 1 AHL call-up or assignment and 10 stories we read for you."
+   },
+   "vedette": "Matvei Michkov",
+   "vid": "8484387",
+   "veq": "PHI",
+   "par": "regles",
+   "img": true,
+   "auteur": "PuckProb.ca",
+   "section": ""
+  },
   {
    "jour": "2026-11-30",
    "cle": "2026-11-30-habs",
