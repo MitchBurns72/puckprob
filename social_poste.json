@@ -4012,6 +4012,20 @@
   "publie": true,
   "quand": "2026-12-01T08:06-05:00"
  },
+ "2026-12-01-matin-fil": {
+  "fb": "1508565075663838_122117359173537152",
+  "fb_com": "122117359173537152_1167578792590382",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "fil",
+  "opt": {
+   "jour": "2026-12-01"
+  },
+  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-01/",
+  "lien_en": "https://puckprob.ca/on-the-wire/2026-12-01/",
+  "titre": "PB On The Wire · Dans le vestiaire : Matvei Michkov, Cam York, Logan Stankoven (Caroline) est blessé",
+  "publie": true,
+  "quand": "2026-12-01T12:00-05:00"
+ },
  "_efface": {
   "jour": "2026-11-19",
   "n": 7,
