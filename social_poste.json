@@ -1,82 +1,4 @@
 {
- "2026-11-09-top-passes": {
-  "fb": "1508565075663838_122106616899537152",
-  "fb_com": "122106616899537152_1140724918342787",
-  "ig": "17910542511331893",
-  "ig_com": "18185148112442304",
-  "type": "top",
-  "opt": {
-   "marche": "passes",
-   "hasard": 0.5
-  },
-  "lien": "https://puckprob.ca/fr/ce-soir/",
-  "lien_en": "https://puckprob.ca/tonight/",
-  "titre": "Top 5 · 1 passe ou plus",
-  "publie": true,
-  "quand": "2026-11-09T16:45-05:00"
- },
- "2026-11-09-match-2026020284": {
-  "fb": "1508565075663838_122106645885537152",
-  "fb_com": "122106645885537152_1604158267619121",
-  "ig": "18120030146004309",
-  "ig_com": "17941005852385612",
-  "type": "match",
-  "opt": {
-   "gameId": 2026020284
-  },
-  "lien": "https://puckprob.ca/fr/ce-soir/#matchs",
-  "lien_en": "https://puckprob.ca/tonight/#games",
-  "titre": "PHI @ VAN",
-  "publie": true,
-  "quand": "2026-11-09T17:45-05:00"
- },
- "2026-11-09-top-tirs3": {
-  "fb": "1508565075663838_122106674685537152",
-  "fb_com": "122106674685537152_4349793258644633",
-  "ig": "18118463278815618",
-  "ig_com": "18138473041639316",
-  "type": "top",
-  "opt": {
-   "marche": "tirs3",
-   "hasard": 0.5
-  },
-  "lien": "https://puckprob.ca/fr/ce-soir/",
-  "lien_en": "https://puckprob.ca/tonight/",
-  "titre": "Top 5 · 3 tirs ou plus",
-  "publie": true,
-  "quand": "2026-11-09T18:30-05:00"
- },
- "2026-11-09-match-2026020285": {
-  "fb": "1508565075663838_122106709419537152",
-  "fb_com": "122106709419537152_1446602324312001",
-  "ig": "18115417094150711",
-  "ig_com": "18190771279414563",
-  "type": "match",
-  "opt": {
-   "gameId": 2026020285
-  },
-  "lien": "https://puckprob.ca/fr/ce-soir/#matchs",
-  "lien_en": "https://puckprob.ca/tonight/#games",
-  "titre": "NYI @ SJS",
-  "publie": true,
-  "quand": "2026-11-09T19:35-05:00"
- },
- "2026-11-10-top-buts": {
-  "fb": "1508565075663838_122107729353537152",
-  "fb_com": "122107729353537152_4595216000724870",
-  "ig": "18573174796073292",
-  "ig_com": "18138483766634957",
-  "type": "top",
-  "opt": {
-   "marche": "buts",
-   "hasard": 0.5
-  },
-  "lien": "https://puckprob.ca/fr/ce-soir/",
-  "lien_en": "https://puckprob.ca/tonight/",
-  "titre": "Top 5 · Marque un but",
-  "publie": true,
-  "quand": "2026-11-10T15:45-05:00"
- },
  "2026-11-10-match-2026020286": {
   "fb": "1508565075663838_122107734729537152",
   "fb_com": "122107734729537152_1968210761231641",
@@ -4019,6 +3941,46 @@
   "titre": "Habs On The Wire · Cinq de suite : le CH reçoit Tampa avec 65,1 %",
   "publie": true,
   "quand": "2026-12-02T08:00-05:00"
+ },
+ "2026-12-02-habs-matin-fil-story": {
+  "fb": "2442704486259399",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Habs On The Wire · Cinq de suite : le CH reçoit Tampa avec 65,1 %",
+  "publie": true,
+  "quand": "2026-12-02T08:05-05:00"
+ },
+ "2026-12-02-recap-story-2": {
+  "fb": "2316597485549580",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · chances de séries, l'Est",
+  "publie": true,
+  "quand": "2026-12-02T08:05-05:00"
+ },
+ "2026-12-02-recap-story-3": {
+  "fb": "1379849620751113",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · chances de séries, l'Ouest",
+  "publie": true,
+  "quand": "2026-12-02T08:05-05:00"
+ },
+ "2026-12-02-recap-story-4": {
+  "fb": "1513819107560143",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · les marqueurs d'hier",
+  "publie": true,
+  "quand": "2026-12-02T08:06-05:00"
+ },
+ "2026-12-02-recap-story-5": {
+  "fb": "1478550787700620",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · les gardiens d'hier",
+  "publie": true,
+  "quand": "2026-12-02T08:06-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
