@@ -1,19 +1,4 @@
 {
- "2026-11-08-match-2026020280": {
-  "fb": "1508565075663838_122105533497537152",
-  "fb_com": "122105533497537152_29049061334748363",
-  "ig": "18115008329628815",
-  "ig_com": "18114758681095500",
-  "type": "match",
-  "opt": {
-   "gameId": 2026020280
-  },
-  "lien": "https://puckprob.ca/fr/ce-soir/#matchs",
-  "lien_en": "https://puckprob.ca/tonight/#games",
-  "titre": "TBL @ WPG",
-  "publie": true,
-  "quand": "2026-11-08T16:30-05:00"
- },
  "2026-11-08-top-passes": {
   "fb": "1508565075663838_122105543559537152",
   "fb_com": "122105543559537152_1462899519320539",
@@ -4072,6 +4057,14 @@
   "titre": "Story · BUF @ EDM",
   "publie": true,
   "quand": "2026-12-01T19:50-05:00"
+ },
+ "2026-12-01-story-2026020442": {
+  "fb": "3146508608878828",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · DAL @ SEA",
+  "publie": true,
+  "quand": "2026-12-01T21:30-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
