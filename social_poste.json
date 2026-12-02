@@ -1,19 +1,4 @@
 {
- "2026-11-10-match-2026020287": {
-  "fb": "1508565075663838_122107747851537152",
-  "fb_com": "122107747851537152_1150047150886169",
-  "ig": "18134548327705048",
-  "ig_com": "17917664151550054",
-  "type": "match",
-  "opt": {
-   "gameId": 2026020287
-  },
-  "lien": "https://puckprob.ca/fr/ce-soir/#matchs",
-  "lien_en": "https://puckprob.ca/tonight/#games",
-  "titre": "MIN @ MTL",
-  "publie": true,
-  "quand": "2026-11-10T16:15-05:00"
- },
  "2026-11-10-top-passes": {
   "fb": "1508565075663838_122107764345537152",
   "fb_com": "122107764345537152_1155182900289560",
@@ -3979,6 +3964,20 @@
   "titre": "Reel · hier soir",
   "publie": true,
   "quand": "2026-12-02T10:25-05:00"
+ },
+ "2026-12-02-tous": {
+  "fb": "1508565075663838_122117718117537152",
+  "fb_com": "122117718117537152_1188367234134461",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "tous",
+  "opt": {
+   "n": 3
+  },
+  "lien": "https://puckprob.ca/fr/ce-soir/",
+  "lien_en": "https://puckprob.ca/tonight/",
+  "titre": "Les 3 matchs du soir · Tonight's 3 games",
+  "publie": true,
+  "quand": "2026-12-02T14:20-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
