@@ -1,0 +1,106 @@
+{
+ "jour": "2026-12-02",
+ "cle": "2026-12-02-habs",
+ "section": "habs",
+ "par": "claude",
+ "auteur": "Gerry Mitchell",
+ "titre": {
+  "fr": "Cinq de suite : le CH reçoit Tampa avec 65,1 %",
+  "en": "Five straight: the Habs host Tampa at 65.1%"
+ },
+ "titre_court": {
+  "fr": "Cinq défaites de suite",
+  "en": "Five straight losses"
+ },
+ "chapeau": {
+  "fr": "Deux buts en trois matchs, une défaite de 0-1 en prolongation à Utah, et nos chances de séries qui fondent. Le Lightning arrive au Centre Bell ce soir.",
+  "en": "Two goals in three games, a 0-1 overtime loss in Utah, and our playoff probs keep melting. The Lightning visit the Bell Centre tonight."
+ },
+ "corps": {
+  "fr": [
+   {
+    "p": "Le pouls du CH : 13e de nos **Power rankings** (-3 cette semaine) et 65,1 % de chances de séries. Il y a sept jours, on était à 74,4 %. Le 20 novembre, au sommet, à 84,1 %. Ça fait mal à écrire, mais c'est ça. Ma prédiction d'une victoire à Utah? Ratée : 0-1 en prolongation."
+   },
+   {
+    "p": "Le relevé des cinq matchs : 3-4 contre Philadelphie, 1-2 contre Los Angeles, 0-6 au Colorado, 2-6 à Vegas, 0-1 à Utah. Six buts pour, dix-neuf contre, et deux buts seulement dans les trois derniers. Le problème est en avant, et il porte des gros numéros. Au **PB Heat %**, sur 617 joueurs classés, [[8481540|Cole Caufield]] est 615e, [[8480018|Nick Suzuki]] 605e et [[8483515|Juraj Slafkovský]] 582e. Pendant ce temps, [[8482964|Arber Xhekaj]] (84e), [[8481618|Alex Newhook]] (135e) et [[8478133|Jake Evans]] (146e) tiennent la baraque."
+   },
+   {
+    "p": "En passant, [The Hockey Writers](https://thehockeywriters.com/revisiting-the-alexandre-carrier-trade-between-the-canadiens-and-the-predators/) revient sur l'échange d'[[8478851|Alexandre Carrier]]. Huit points en 28 matchs, et notre **PB Market Value** le place à 0,8 M$ pour un contrat de 3,8 M$. C'est pas lui qui va régler la panne de buts."
+   },
+   {
+    "p": "Ce soir, Tampa : 4e de nos Power rankings, 7,3 % de chances de Coupe. Pas le client idéal pour se remettre sur pied. Ma prédiction tient quand même : la séquence casse cette semaine, mais on sera encore sous 70 % le 6 décembre."
+   },
+   {
+    "p": "Le détail de la forme de chaque joueur du CH est dans la section **Power rankings · Joueurs** de PuckProb."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, pour PuckProb.ca"
+   }
+  ],
+  "en": [
+   {
+    "p": "The Habs pulse: 13th in our **Power rankings** (-3 this week) and a 65.1% playoff prob. Seven days ago, we were at 74.4%. On November 20, at the peak, 84.1%. It hurts to write, but there it is. My call for a win in Utah? Missed: 0-1 in overtime."
+   },
+   {
+    "p": "The five-game ledger: 3-4 vs Philadelphia, 1-2 vs Los Angeles, 0-6 in Colorado, 2-6 in Vegas, 0-1 in Utah. Six goals for, nineteen against, and just two goals in the last three. The problem is up front, and it wears big numbers. In **PB Heat %**, out of 617 ranked players, [[8481540|Cole Caufield]] is 615th, [[8480018|Nick Suzuki]] 605th and [[8483515|Juraj Slafkovský]] 582nd. Meanwhile, [[8482964|Arber Xhekaj]] (84th), [[8481618|Alex Newhook]] (135th) and [[8478133|Jake Evans]] (146th) are holding the fort."
+   },
+   {
+    "p": "On a side note, [The Hockey Writers](https://thehockeywriters.com/revisiting-the-alexandre-carrier-trade-between-the-canadiens-and-the-predators/) looks back at the [[8478851|Alexandre Carrier]] trade. Eight points in 28 games, and our **PB Market Value** has him at $0.8M on a $3.8M contract. He's not the one who'll fix the scoring drought."
+   },
+   {
+    "p": "Tonight, Tampa: 4th in our Power rankings, 7.3% Cup prob. Not the ideal opponent to get back on your feet. My call still stands: the streak breaks this week, but we'll still be under 70% on December 6."
+   },
+   {
+    "p": "Every Habs player's form is in the **Power rankings · Players** section of PuckProb."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, for PuckProb.ca"
+   }
+  ]
+ },
+ "vedette": {
+  "id": "8481540",
+  "n": "Cole Caufield",
+  "eq": "MTL",
+  "no": 13,
+  "etiquette": {
+   "fr": "Le moteur en panne",
+   "en": "Engine trouble"
+  },
+  "sous": {
+   "fr": "Canadien · 615e sur 617 au PB Heat %",
+   "en": "Canadiens · 615th of 617 in PB Heat %"
+  },
+  "cases": [
+   {
+    "v": "21",
+    "fr": "pts en 28 PJ",
+    "en": "pts in 28 GP"
+   },
+   {
+    "v": "65,1 %",
+    "v_en": "65.1%",
+    "fr": "chances de séries du CH",
+    "en": "Habs playoff prob"
+   }
+  ]
+ },
+ "points": {
+  "fr": [
+   "6 buts pour, 19 contre en 5 matchs",
+   "Séries : 84,1 % le 20 nov., 65,1 % ce matin",
+   "Ce soir : Tampa, 4e de nos Power rankings"
+  ],
+  "en": [
+   "6 goals for, 19 against in 5 games",
+   "Playoffs: 84.1% Nov. 20, 65.1% this morning",
+   "Tonight: Tampa, 4th in our Power rankings"
+  ]
+ },
+ "ids": [
+  "n:924cbb724a6f"
+ ],
+ "depuis": "2026-12-01T16:44",
+ "jusqu": "2026-12-02T12:17",
+ "saison": "20262027"
+}

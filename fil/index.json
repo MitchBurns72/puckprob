@@ -1,6 +1,50 @@
 {
- "maj": "2026-12-02T00:48-05:00",
+ "maj": "2026-12-02T07:28-05:00",
  "articles": [
+  {
+   "jour": "2026-12-02",
+   "cle": "2026-12-02-habs",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Cinq de suite : le CH reçoit Tampa avec 65,1 %",
+    "en": "Five straight: the Habs host Tampa at 65.1%"
+   },
+   "jusqu": "2026-12-02T12:17",
+   "chapeau": {
+    "fr": "Deux buts en trois matchs, une défaite de 0-1 en prolongation à Utah, et nos chances de séries qui fondent. Le Lightning arrive au Centre Bell ce soir.",
+    "en": "Two goals in three games, a 0-1 overtime loss in Utah, and our playoff probs keep melting. The Lightning visit the Bell Centre tonight."
+   },
+   "vedette": "Cole Caufield",
+   "vid": "8481540",
+   "veq": "MTL",
+   "par": "claude",
+   "img": true,
+   "auteur": "Gerry Mitchell",
+   "section": "habs"
+  },
+  {
+   "jour": "2026-12-02",
+   "cle": "2026-12-02",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Seattle tire le premier : 19 M$ sur la table pour Edvinsson",
+    "en": "Seattle fires first: $19M on the table for Edvinsson"
+   },
+   "jusqu": "2026-12-02T12:17",
+   "chapeau": {
+    "fr": "Le Kraken a déposé une offre hostile de deux ans sur Simon Edvinsson, et c'est maintenant à Detroit de décider. Pendant ce temps, le dossier Michkov sent le réchauffé à Philadelphie et les Rangers magasinent un vétéran.",
+    "en": "The Kraken dropped a two-year offer sheet on Simon Edvinsson, and now it's Detroit's call. Meanwhile, the Michkov file is simmering in Philadelphia and the Rangers are shopping for a veteran."
+   },
+   "vedette": "Matthew Schaefer",
+   "vid": "8485366",
+   "veq": "NYI",
+   "par": "claude",
+   "img": true,
+   "auteur": "Cloud Talbot",
+   "section": ""
+  },
   {
    "jour": "2026-12-01",
    "cle": "2026-12-01",
