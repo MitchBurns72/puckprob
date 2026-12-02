@@ -1,19 +1,4 @@
 {
- "2026-11-10-match-2026020286": {
-  "fb": "1508565075663838_122107734729537152",
-  "fb_com": "122107734729537152_1968210761231641",
-  "ig": "18101306663407297",
-  "ig_com": "18021623060937690",
-  "type": "match",
-  "opt": {
-   "gameId": 2026020286
-  },
-  "lien": "https://puckprob.ca/fr/ce-soir/#matchs",
-  "lien_en": "https://puckprob.ca/tonight/#games",
-  "titre": "COL @ TOR",
-  "publie": true,
-  "quand": "2026-11-10T15:55-05:00"
- },
  "2026-11-10-match-2026020287": {
   "fb": "1508565075663838_122107747851537152",
   "fb_com": "122107747851537152_1150047150886169",
@@ -3981,6 +3966,19 @@
   "titre": "Story · les gardiens d'hier",
   "publie": true,
   "quand": "2026-12-02T08:06-05:00"
+ },
+ "2026-12-02-recap-reel": {
+  "fb": "28667591389581603",
+  "video": true,
+  "fb_com": "28667591389581603_29450946107888380",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "recap",
+  "opt": {},
+  "lien": "https://puckprob.ca/fr/coupe-stanley/",
+  "lien_en": "https://puckprob.ca/stanley-cup/",
+  "titre": "Reel · hier soir",
+  "publie": true,
+  "quand": "2026-12-02T10:25-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
