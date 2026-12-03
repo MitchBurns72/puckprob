@@ -1,19 +1,4 @@
 {
- "2026-11-10-match-2026020291": {
-  "fb": "1508565075663838_122107791045537152",
-  "fb_com": "122107791045537152_1685620562907597",
-  "ig": "17873655702643553",
-  "ig_com": "17989505769102199",
-  "type": "match",
-  "opt": {
-   "gameId": 2026020291
-  },
-  "lien": "https://puckprob.ca/fr/ce-soir/#matchs",
-  "lien_en": "https://puckprob.ca/tonight/#games",
-  "titre": "NJD @ WPG",
-  "publie": true,
-  "quand": "2026-11-10T17:25-05:00"
- },
  "2026-11-10-match-2026020289": {
   "fb": "1508565075663838_122107810857537152",
   "fb_com": "122107810857537152_4674019512887607",
@@ -3963,6 +3948,14 @@
   "titre": "Story · TBL @ MTL",
   "publie": true,
   "quand": "2026-12-02T19:20-05:00"
+ },
+ "2026-12-02-story-2026020446": {
+  "fb": "1128824679982794",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · PIT @ STL",
+  "publie": true,
+  "quand": "2026-12-02T19:50-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
