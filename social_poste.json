@@ -1,12 +1,4 @@
 {
- "2026-11-11-story-2026020293": {
-  "fb": "2205533736725197",
-  "ig": "sauté : Instagram en pause jusqu'à 12/11 14:00 (blocage)",
-  "type": "story",
-  "titre": "Story · TBL @ BUF",
-  "publie": true,
-  "quand": "2026-11-11T18:50-05:00"
- },
  "2026-11-11-match-2026020297": {
   "fb": "1508565075663838_122108963595537152",
   "fb_com": "122108963595537152_1149150584295426",
@@ -3888,6 +3880,21 @@
   "titre": "Story · les gardiens d'hier",
   "publie": true,
   "quand": "2026-12-03T08:06-05:00"
+ },
+ "2026-12-03-matin-074705-1": {
+  "fb": "1508565075663838_122117981445537152",
+  "fb_com": "122117981445537152_1446101297607101",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "salaires",
+  "opt": {
+   "jaser": true,
+   "hasard": 0.2912419561547397
+  },
+  "lien": "https://puckprob.ca/fr/ce-soir/#salaires",
+  "lien_en": "https://puckprob.ca/tonight/#salaries",
+  "titre": "Kirill Kaprizov",
+  "publie": true,
+  "quand": "2026-12-03T10:20-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
