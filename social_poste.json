@@ -1,19 +1,4 @@
 {
- "2026-11-10-match-2026020289": {
-  "fb": "1508565075663838_122107810857537152",
-  "fb_com": "122107810857537152_4674019512887607",
-  "ig": "18029875721699753",
-  "ig_com": "18159648910515317",
-  "type": "match",
-  "opt": {
-   "gameId": 2026020289
-  },
-  "lien": "https://puckprob.ca/fr/ce-soir/#matchs",
-  "lien_en": "https://puckprob.ca/tonight/#games",
-  "titre": "FLA @ CBJ",
-  "publie": true,
-  "quand": "2026-11-10T17:45-05:00"
- },
  "2026-11-10-top-tirs3": {
   "fb": "1508565075663838_122107831389537152",
   "fb_com": "122107831389537152_1655024759650748",
@@ -3956,6 +3941,14 @@
   "titre": "Story · PIT @ STL",
   "publie": true,
   "quand": "2026-12-02T19:50-05:00"
+ },
+ "2026-12-02-story-2026020447": {
+  "fb": "1664198228782894",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · WPG @ UTA",
+  "publie": true,
+  "quand": "2026-12-02T21:20-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
