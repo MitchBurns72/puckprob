@@ -1,6 +1,50 @@
 {
- "maj": "2026-12-03T03:20-05:00",
+ "maj": "2026-12-03T07:46-05:00",
  "articles": [
+  {
+   "jour": "2026-12-03",
+   "cle": "2026-12-03-habs",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Six de suite : Caufield dernier de la ligue au PB Heat %",
+    "en": "Six straight: Caufield last in the league in PB Heat %"
+   },
+   "jusqu": "2026-12-03T12:19",
+   "chapeau": {
+    "fr": "Une 6e défaite de suite contre Tampa, sept buts en six matchs, et nos chances de séries qui tombent à 59,3 %. Berard redescend au Rocket, Condotta passe au ballottage.",
+    "en": "A sixth straight loss against Tampa, seven goals in six games, and our playoff prob down to 59.3%. Berard heads back to Laval, Condotta hits waivers."
+   },
+   "vedette": "Cole Caufield",
+   "vid": "8481540",
+   "veq": "MTL",
+   "par": "claude",
+   "img": true,
+   "auteur": "Gerry Mitchell",
+   "section": "habs"
+  },
+  {
+   "jour": "2026-12-03",
+   "cle": "2026-12-03",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Michkov et Martone : Philadelphie veut tourner la page",
+    "en": "Michkov and Martone: Philly wants to turn the page"
+   },
+   "jusqu": "2026-12-03T12:19",
+   "chapeau": {
+    "fr": "Le nom de l'autre gars dans la chicane de Michkov est sorti, et les Flyers veulent passer à autre chose. Ailleurs, le calepin déborde de rappels et de renvois, pis j'ai deux prédictions à régler, une bonne et une mauvaise.",
+    "en": "The other name in the Michkov dust-up is out, and the Flyers want to move on. Elsewhere, the notebook is full of call-ups and send-downs, and I've got two predictions to settle, one right and one wrong."
+   },
+   "vedette": "Matvei Michkov",
+   "vid": "8484387",
+   "veq": "PHI",
+   "par": "claude",
+   "img": true,
+   "auteur": "Bubba Lentir",
+   "section": ""
+  },
   {
    "jour": "2026-12-02",
    "cle": "2026-12-02-habs",

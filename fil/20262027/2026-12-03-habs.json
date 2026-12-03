@@ -1,0 +1,107 @@
+{
+ "jour": "2026-12-03",
+ "cle": "2026-12-03-habs",
+ "section": "habs",
+ "par": "claude",
+ "auteur": "Gerry Mitchell",
+ "titre": {
+  "fr": "Six de suite : Caufield dernier de la ligue au PB Heat %",
+  "en": "Six straight: Caufield last in the league in PB Heat %"
+ },
+ "titre_court": {
+  "fr": "Six défaites de suite",
+  "en": "Six straight losses"
+ },
+ "chapeau": {
+  "fr": "Une 6e défaite de suite contre Tampa, sept buts en six matchs, et nos chances de séries qui tombent à 59,3 %. Berard redescend au Rocket, Condotta passe au ballottage.",
+  "en": "A sixth straight loss against Tampa, seven goals in six games, and our playoff prob down to 59.3%. Berard heads back to Laval, Condotta hits waivers."
+ },
+ "corps": {
+  "fr": [
+   {
+    "p": "Le pouls du CH : 13e de nos **Power rankings** (-3 cette semaine) et 59,3 % de chances de séries. Il y a sept jours, 69,2 %. Le 20 novembre, 84,1 %. Six défaites de suite : 3-4 contre Philadelphie, 1-2 contre Los Angeles, 0-6 au Colorado, 2-6 à Vegas, 0-1 en prolongation à Utah, 1-2 contre Tampa. Sept buts pour, vingt et un contre. J'ai usé des télés pour moins que ça."
+   },
+   {
+    "p": "Le problème a pas changé d'adresse. Au **PB Heat %**, sur 626 joueurs classés, [[8481540|Cole Caufield]] est maintenant dernier. Dernier de la ligue. [[8480018|Nick Suzuki]] est 593e, [[8483515|Juraj Slafkovský]] 581e. Les gars qui tiennent : [[8482964|Arber Xhekaj]] (81e), [[8483457|Lane Hutson]] (100e) et [[8481618|Alex Newhook]] (124e). Quand ta défense produit plus que ton premier trio, c'est que le moteur tousse."
+   },
+   {
+    "p": "Au Rocket : [[8482132|Brett Berard]] redescend à Laval après le voyage de trois matchs ([RDS](https://www.rds.ca/hockey/canadiens/article/brett-berard-cede-au-rocket/)). Lucas Condotta, pas encore joué cette saison à cause d'une blessure, est réactivé et soumis au ballottage ([Daily Faceoff](https://www.dailyfaceoff.com/news/montreal-canadiens-place-lucas-condotta-waivers-nhl))."
+   },
+   {
+    "p": "Samedi, la Floride au Centre Bell, 78,8 % de chances de séries. Ma prédiction du 29 novembre, la séquence qui casse cette semaine, joue sa dernière carte. Je la maintiens : on gagne samedi. Le « sous 70 % le 6 décembre », lui, c'est déjà dans la poche, malheureusement."
+   },
+   {
+    "p": "La forme de chaque joueur du CH est dans la section **Power rankings · Joueurs** de PuckProb."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, pour PuckProb.ca"
+   }
+  ],
+  "en": [
+   {
+    "p": "The Habs pulse: 13th in our **Power rankings** (-3 this week) and a 59.3% playoff prob. Seven days ago, 69.2%. On Nov. 20, 84.1%. Six straight losses: 3-4 vs Philadelphia, 1-2 vs Los Angeles, 0-6 in Colorado, 2-6 in Vegas, 0-1 in overtime in Utah, 1-2 vs Tampa. Seven goals for, twenty-one against. I've worn out TVs over less."
+   },
+   {
+    "p": "The problem hasn't moved. In **PB Heat %**, out of 626 ranked players, [[8481540|Cole Caufield]] is now last. Last in the league. [[8480018|Nick Suzuki]] is 593rd, [[8483515|Juraj Slafkovský]] 581st. The ones holding up: [[8482964|Arber Xhekaj]] (81st), [[8483457|Lane Hutson]] (100th) and [[8481618|Alex Newhook]] (124th). When your defence outproduces your top line, the engine is coughing."
+   },
+   {
+    "p": "Down in Laval: [[8482132|Brett Berard]] heads back to the Rocket after the three-game road trip ([RDS](https://www.rds.ca/hockey/canadiens/article/brett-berard-cede-au-rocket/)). Lucas Condotta, who hasn't played this season because of an injury, is activated and placed on waivers ([Daily Faceoff](https://www.dailyfaceoff.com/news/montreal-canadiens-place-lucas-condotta-waivers-nhl))."
+   },
+   {
+    "p": "Saturday, Florida at the Bell Centre, with a 78.8% playoff prob. My Nov. 29 call, the streak breaking this week, is down to its last card. I'm sticking with it: we win Saturday. The \"under 70% on Dec. 6\" part, sadly, is already in the bag."
+   },
+   {
+    "p": "Every Habs player's form is in the **Power rankings · Players** section of PuckProb."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, for PuckProb.ca"
+   }
+  ]
+ },
+ "vedette": {
+  "id": "8481540",
+  "n": "Cole Caufield",
+  "eq": "MTL",
+  "no": 13,
+  "etiquette": {
+   "fr": "Dernier au PB Heat %",
+   "en": "Last in PB Heat %"
+  },
+  "sous": {
+   "fr": "Canadien · 626e sur 626 au PB Heat %",
+   "en": "Canadiens · 626th of 626 in PB Heat %"
+  },
+  "cases": [
+   {
+    "v": "21",
+    "fr": "pts en 29 PJ",
+    "en": "pts in 29 GP"
+   },
+   {
+    "v": "59,3 %",
+    "v_en": "59.3%",
+    "fr": "chances de séries du CH",
+    "en": "Habs playoff prob"
+   }
+  ]
+ },
+ "points": {
+  "fr": [
+   "7 buts pour, 21 contre en 6 matchs",
+   "Berard au Rocket, Condotta au ballottage",
+   "Samedi : la Floride au Centre Bell"
+  ],
+  "en": [
+   "7 goals for, 21 against in 6 games",
+   "Berard to Laval, Condotta on waivers",
+   "Saturday: Florida at the Bell Centre"
+  ]
+ },
+ "ids": [
+  "n:56066c3d4697",
+  "e6ca4215f56b"
+ ],
+ "depuis": "2026-12-02T12:17",
+ "jusqu": "2026-12-03T12:19",
+ "saison": "20262027"
+}
