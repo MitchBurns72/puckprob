@@ -1,12 +1,4 @@
 {
- "2026-11-11-story-2026020294": {
-  "fb": "1444718520496072",
-  "ig": "sauté : Instagram en pause jusqu'à 12/11 14:00 (blocage)",
-  "type": "story",
-  "titre": "Story · NYR @ CGY",
-  "publie": true,
-  "quand": "2026-11-11T19:20-05:00"
- },
  "2026-11-11-story-2026020295": {
   "fb": "1447783870220785",
   "ig": "sauté : Instagram en pause jusqu'à 12/11 14:00 (blocage)",
@@ -3895,6 +3887,14 @@
   "titre": "Les 10 matchs du soir · Tonight's 10 games",
   "publie": true,
   "quand": "2026-12-03T14:20-05:00"
+ },
+ "2026-12-03-cesoir-story": {
+  "fb": "40336724499304683",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Ce soir, 10 matchs",
+  "publie": true,
+  "quand": "2026-12-03T17:00-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
