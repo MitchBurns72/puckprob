@@ -1342,7 +1342,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=7e22db48">
+<link rel="stylesheet" href="carte.css?v=ae14b909">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -5368,13 +5368,13 @@ async function pbxVue(el, q, jeton = WI_JETON, seul = false){
   const basBon = ["bpg", "ba", "age", "rev", "bcf"].includes(tri.k);
   const asc = S.px_ord ? S.px_ord === "asc" : basBon;
   L_.sort((x, y) => (asc ? 1 : -1) * (val(x, tri) - val(y, tri)) || (y.pj - x.pj));
-  clReg("pbs", L_, `${t}|${mode}|${lig}`, { t, catL, catK, val, st, tri, asc, lig, ageOk });
+  clReg("pbs", L_, `${t}|${mode}|${lig}`, { t, catL, catK, val, st, tri, asc, lig, ageOk, mode });
   if (seul) return;
   const N = pbxN(), total = L_.length;
   const unite = st.u || "";
   const lignes = L_.slice(0, N).map((x, k) => {
     const et = L("réel", "real");
-    const pjTxt = `${nW(x.pj)} ${L("matchs", "games")}`;
+    const pjTxt = mode === "8" && x.v?.pj != null ? `${nW(x.v.pj)} ${L("matchs PB Era", "PB Era games")} (${L("réels", "real")} ${nW(x.pj)})` : `${nW(x.pj)} ${L("matchs", "games")}`;
     const quand = lig === "rec" ? pbxNomS(x.s) : (x.de === x.a ? pbxNomS(x.de) : `${x.de.slice(0, 4)}-${String(+x.a.slice(0, 4) + 1).slice(2)}`);
     const sous = [st.k !== "age" && mode !== "r" ? `${et} ${pbxF(st, x.vr[st.k])}` : "",
       tri.k !== st.k ? `${tri.k === "age" ? L("âge", "age") : L(tri.fr, tri.en).toLowerCase()} ${pbxF(tri, val(x, tri))}` : "",
@@ -12043,14 +12043,18 @@ CLA.pbs = (mode, X) => {
     h: (x) => `${ech(x.n)}<small class="cl-s">${x.eq || ""}${x.pos && t !== "g" ? " · " + x.pos : ""}${per(x) ? " · " + per(x) : ""}</small>` };
   const stats = X.catL.filter(c => c.k !== "pj"), ks = new Set(stats.map(c => "s_" + c.k));
   const age = { k: "s_age", fr: "Âge", en: "Age", asc: true, v: (x) => x.v?.age, h: (x) => x.v?.age ?? "–" };
-  const vue = (L0) => ["n", "pj", ...L0.filter(k => k && k !== "pj").map(k => "s_" + k).filter(k => ks.has(k))];
+  // (PB Era · 82 PJ : ses matchs ramenés à 82 par saison, comme ses stats ; les vrais matchs juste à côté)
+  const pj8 = (x) => Math.round(x.v?.pj ?? x.pj);
+  const PJ = X.mode === "8" ? ["pj", "pjr"] : ["pj"];
+  const vue = (L0) => ["n", ...PJ, ...L0.filter(k => k && k !== "pj").map(k => "s_" + k).filter(k => ks.has(k))];
   const sel = typeof pbxXs === "function" ? pbxXs(t) : [];
   return { cat: "P.B Stats DB", titre: t === "g" ? L("Les gardiens", "Goalies") : L("Les patineurs", "Skaters"), quoi: t === "g" ? ["les gardiens", "the goalies"] : ["les patineurs", "the skaters"],
     nom: X.lig === "rec" ? ["saison", "saisons", "season", "seasons"] : t === "g" ? G_ : J_, fem: X.lig === "rec", ouvrir: (x) => ouvrirJoueur(x.id),
     tri: X.tri?.k === "pj" ? "pj" : "s_" + (X.tri?.k || "p"), asc: !!X.asc,
-    cols: [nomC, { k: "pj", fr: "PJ", en: "GP", v: (x) => x.pj, h: (x) => nW(Math.round(x.pj)) }, ...stats.map(colS), ...(X.ageOk ? [age] : [])],
+    cols: [nomC, X.mode === "8" ? { k: "pj", fr: "PJ PB Era", en: "PB Era GP", v: pj8, h: (x) => nW(pj8(x)) } : { k: "pj", fr: "PJ", en: "GP", v: (x) => x.pj, h: (x) => nW(Math.round(x.pj)) },
+      ...(X.mode === "8" ? [{ k: "pjr", fr: "PJ réels", en: "Real GP", v: (x) => x.pj, h: (x) => nW(Math.round(x.pj)) }] : []), ...stats.map(colS), ...(X.ageOk ? [age] : [])],
     lentilles: [...(sel.filter(Boolean).length ? [["Ta sélection", "Your picks", vue(sel)]] : []), ...(PBX_PRE[t] || []).map(p => [p[1], p[2], vue(p[3].split(","))]),
-      ["Tout", "All", ["n", "pj", ...stats.map(c => "s_" + c.k), ...(X.ageOk ? ["s_age"] : [])]]] };
+      ["Tout", "All", ["n", ...PJ, ...stats.map(c => "s_" + c.k), ...(X.ageOk ? ["s_age"] : [])]]] };
 };
 
 
@@ -12503,8 +12507,8 @@ new MutationObserver(() => { clearTimeout(boutons.t); boutons.t = setTimeout(bou
 })();
 </script>
 
-<script src="pub.js?v=7e22db48" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=7e22db48" defer></script>
+<script src="pub.js?v=ae14b909" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=ae14b909" defer></script>
 <script src="nav.js?v=3b8c1c00c3" defer></script>
 </body>
 </html>
