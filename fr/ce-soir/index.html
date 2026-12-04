@@ -467,28 +467,14 @@ table.cl2-g .cut{border-left:3px solid #C8102E}
 .fen-co .co-ico.co-ph i{position:absolute;right:-8px;bottom:-8px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4);display:grid;place-items:center;overflow:hidden}
 .fen-co .co-ico.co-ph i img{width:24px!important;height:24px!important;object-fit:contain!important;border-radius:0!important}
 .co-parc{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
-.cb-v2{display:inline-block;vertical-align:middle;margin-left:6px;background:var(--or,#FFB81C);color:#0A1626;font:800 italic 14px/1 "Barlow Condensed",var(--f-body);padding:3px 7px;border-radius:5px}
 .cb-p{color:var(--good)} .cb-n{color:var(--bad)}
-.cb-pod{display:block;position:relative;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card,var(--surface));border:1px solid var(--line);border-left:4px solid var(--eq);border-radius:12px;padding:12px 14px 12px 48px;margin:0 0 8px;cursor:pointer}
-.cb-pod .cb-rg{position:absolute;left:14px;top:10px;font:800 italic 30px/1 "Barlow Condensed",var(--f-body);color:var(--or,#FFB81C)}
-.cb-pod .cb-nm{display:flex;align-items:center;gap:8px;font:700 21px/1.1 "Barlow Condensed",var(--f-body);text-transform:uppercase}
-.cb-pod .cb-nm img{width:26px;height:26px;object-fit:contain}
-.cb-gros{display:flex;align-items:baseline;gap:8px;margin:6px 0 8px}
-.cb-gros b{font:800 italic 42px/1 "Barlow Condensed",var(--f-body)} .cb-gros small{color:var(--muted);font:600 13px var(--f-body)}
-.cb-gros i{margin-left:auto;font:700 16px/1 "Barlow Condensed",var(--f-body);font-style:normal;background:#8896A633;color:inherit;padding:4px 10px;border-radius:14px}
-.cb-parts{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;margin-top:6px;font:600 12px var(--f-body);color:var(--muted);text-transform:none}
-.cb-parts b{font:700 15px/1 "Barlow Condensed",var(--f-body);color:var(--ink);text-align:right;min-width:38px}
 .cb-bar{position:relative;display:block;height:8px;border-radius:4px;background:#8896A633}
 .cb-bar::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#8896A6}
 .cb-bar i{position:absolute;top:0;bottom:0;border-radius:4px} .cb-bar i.cb-p{background:var(--good)} .cb-bar i.cb-n{background:var(--bad)}
-.wi-l .v .cb-p,.wi-l .v .cb-n{font:inherit}
-.cb-res b{font:800 italic 26px/1 "Barlow Condensed",var(--f-body)}
 .cb-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 12px var(--f-body);color:var(--muted);margin:0 0 6px}
 .cb-leg i,.cb-axe i.cb-o,.cb-axe i.cb-f{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-2px;margin-right:5px}
 .cb-o{border:3px solid #8896A6;background:transparent;box-sizing:border-box} .cb-f{background:var(--ice)}
 .cb-sai{background:var(--card,var(--surface));border:1px solid var(--line);border-radius:10px;padding:2px 12px}
-.cb-mini{display:flex;flex-direction:column;gap:4px;margin-top:6px;max-width:170px}
-.cb-legl{margin:4px 2px 8px;font:500 12px var(--f-body);color:var(--muted)}
 .cb-sl{display:grid;grid-template-columns:84px 1fr 54px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .cb-sl:last-child{border-bottom:0}
 .cb-an{font:700 16px/1.05 "Barlow Condensed",var(--f-body)} .cb-an small{display:block;font:500 11px var(--f-body);color:var(--muted)} .cb-an em{color:var(--or,#FFB81C);font-style:normal}
@@ -1356,7 +1342,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=0da4ddef">
+<link rel="stylesheet" href="carte.css?v=c6af8ca5">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -1523,19 +1509,25 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
     <div class="ctrls"><div class="row" id="f-coach-v"></div><div class="row" id="f-coach"></div><div class="row"><input id="coach-q" type="search" autocomplete="off"></div><div id="fe-coach"></div><div class="row sai-r" id="sai-coach"></div></div>
     <div id="coach"></div>
   </section>
+  <!-- Tous nos chiffres maison (le tableau maître, Mitch, 4 déc. 2026) : pas de page leaders, seulement la barre de filtres
+       standard (position, recherche, équipe, bassin de joueurs) qui va dans son tableau complet -->
+  <section id="p-tout" hidden>
+    <div class="ctrls"><div class="row" id="f-tout-pos"></div><div class="row"><input id="tout-q" type="search" autocomplete="off"></div><div id="fe-tout"></div><div id="xg-tout" class="xg"></div></div>
+    <div id="tout"></div>
+  </section>
   <!-- PB Heat Index (Mitch, 20 nov. 2026) : la forme des 10 derniers matchs, le top 100 (src/forme.py -> docs/forme.json) -->
   <section id="p-forme" role="tabpanel" aria-labelledby="t-forme" hidden>
-    <div class="ctrls"><div class="row" id="f-forme"></div><div class="row" id="f-forme-pos"></div><div class="row" id="f-forme-role"></div><div id="fe-forme"></div></div>
+    <div class="ctrls"><div class="row" id="f-forme"></div><div class="row" id="f-forme-pos"></div><div class="row" id="f-forme-role"></div><div class="row"><input id="forme-q" type="search" autocomplete="off"></div><div id="fe-forme"></div><div id="xg-forme" class="xg"></div></div>
     <div id="forme"></div>
   </section>
   <!-- PB Player DNA (Mitch, 27 nov. 2026 : « dans nos In House, avec les graphs et les changements de jour en jour ») -->
   <section id="p-dna" role="tabpanel" aria-labelledby="t-dna" hidden>
-    <div class="ctrls"><div class="row" id="f-dna"></div><div class="row" id="f-dna-pos"></div><div class="row" id="f-dna-st"></div><div id="fe-dna"></div></div>
+    <div class="ctrls"><div class="row" id="f-dna"></div><div class="row" id="f-dna-pos"></div><div class="row" id="f-dna-st"></div><div class="row"><input id="dna-q" type="search" autocomplete="off"></div><div id="fe-dna"></div><div id="xg-dna" class="xg"></div></div>
     <div id="dna"></div>
   </section>
   <!-- PB Dev % (Mitch, 21 nov. 2026) : les jeunes vs leur rang de repêchage, les coachs et les équipes qui développent (src/dev.py -> docs/dev.json) -->
   <section id="p-dev" role="tabpanel" aria-labelledby="t-dev" hidden>
-    <div class="ctrls"><div class="row" id="f-dev-v"></div><div class="row" id="f-dev-t"></div><div class="row" id="f-dev-pos"></div><div class="row" id="f-dev-rep"></div><div class="row" id="f-dev-deb"></div><div class="row"><input id="dev-q" type="search" autocomplete="off"></div><div id="fe-dev"></div></div>
+    <div class="ctrls"><div class="row" id="f-dev-v"></div><div class="row" id="f-dev-t"></div><div class="row" id="f-dev-pos"></div><div class="row" id="f-dev-rep"></div><div class="row" id="f-dev-deb"></div><div class="row"><input id="dev-q" type="search" autocomplete="off"></div><div id="fe-dev"></div><div id="xg-dev" class="xg"></div></div>
     <div id="dev"></div>
   </section>
   <!-- PB On The Wire (Mitch, 20 nov. 2026) : l'article du jour, les dernières 24 h de la LNH (src/sur_le_fil.py -> docs/fil/) -->
@@ -4112,7 +4104,7 @@ document.addEventListener("click", (e) => {
   // PB Stats : plusieurs équipes à la fois (la loupe au complet)
   if (cle === "px_eq"){ const L0 = pbxListe(S.px_eq), t = b.dataset.t; S.px_eq = (L0.includes(t) ? L0.filter(x => x !== t) : [...L0, t]).join(","); S.px_n = ""; whatif(); return; }
   S[cle] = S[cle] === b.dataset.t ? "" : b.dataset.t;
-  ({ fe_rum: () => rumOnglet(), fe_trx: () => trxOnglet(), fe_fa: () => faOnglet(), fe_wi: () => whatif(), fe_sal: () => salaires(), fe_enf: () => enforcers(), fe_prj: () => projections(), fe_duo: () => duos(), fe_gcr: () => gcrOnglet(), fe_arb: () => arbOnglet(), fe_coach: () => coachOnglet(), fe_pwr: () => pwrOnglet(), fe_forme: () => formeOnglet(), fe_dev: () => devOnglet(), fe_dna: () => dnaOnglet() })[cle]?.();
+  ({ fe_rum: () => rumOnglet(), fe_trx: () => trxOnglet(), fe_fa: () => faOnglet(), fe_wi: () => whatif(), fe_sal: () => salaires(), fe_enf: () => enforcers(), fe_prj: () => projections(), fe_duo: () => duos(), fe_gcr: () => gcrOnglet(), fe_arb: () => arbOnglet(), fe_coach: () => coachOnglet(), fe_pwr: () => pwrOnglet(), fe_forme: () => formeOnglet(), fe_dev: () => devOnglet(), fe_dna: () => dnaOnglet(), fe_tout: () => window.toutOnglet?.() })[cle]?.();
   // Garder la pastille choisie visible dans la rangée (sans faire sauter la page)
   const choisie = document.querySelector(`.peq[data-fe="${cle}"][aria-pressed="true"]`);
   if (choisie) choisie.parentElement.scrollLeft = choisie.offsetLeft - choisie.parentElement.clientWidth / 2;
@@ -4354,6 +4346,8 @@ async function whatif(){
   if (jeton !== WI_JETON) return;
   pbxTiroir(catX);
   if (pbxActif()) return pbxVue(el, q, jeton);
+  // Le tableau complet ouvert sur P.B Stats DB : ses joueurs avec ces filtres (le moteur de la loupe, sans dessiner)
+  if (window.CL_?.cle === "pbs") window.clPbsLignes?.();
   // Les équipes de la loupe, AVANT les vues de PB Stats au complet (avant : elles n'étaient faites qu'en « tous les
   // temps », et l'équipe choisie n'agissait pas par saison, décennie ou équipe ; Mitch, 14 nov. 2026)
   $("#fe-wi").innerHTML = filtreEqHTML("fe_wi", [...new Set(Object.values(WT().j).filter(x => x.act).map(x => x.eq))].filter(Boolean).sort());
@@ -4669,9 +4663,12 @@ async function dnaOnglet(){
   // Un joueur échangé a « DET,MTL » : une pastille par équipe, et il sort sous ses deux équipes
   const eqs_ = (x) => String(x.eq || "").split(",").filter(Boolean);
   $("#fe-dna").innerHTML = filtreEqHTML("fe_dna", [...new Set(tous.flatMap(eqs_))].sort());
-  let J = tous.filter(x => !feq || eqs_(x).includes(feq));
+  const q = nrm($("#dna-q")?.value || ""); $("#dna-q").placeholder = L("Chercher un joueur", "Search a player"); xgMaj("dna");
+  let J = tous.filter(x => (!feq || eqs_(x).includes(feq)) && (q.length < 2 || nrm(x.n).includes(q)) && xgOk("dna", x, pos === "G"));
   if (v === "top" || st !== "_dna") J = J.filter(x => pcS(x) != null).sort((a, b) => ord === "asc" ? pcS(a) - pcS(b) : pcS(b) - pcS(a));
   else J = J.filter(x => dnaEcart(x)).sort((a, b) => v === "up" ? dnaEcart(b) - dnaEcart(a) : dnaEcart(a) - dnaEcart(b));
+  // La stat choisie dans le menu (autre que PB Player DNA) : sa colonne dans le tableau complet
+  clReg("dna", J, pos, st === "_dna" ? null : { k: "st", fr: (opts.find(o => o[0] === st) || [])[1] || st, v: pcS });
   J = J.slice(0, 100);
   // Les places gagnées depuis hier : sur le classement complet de la position (pas filtré par équipe)
   const mv = v === "top" && !feq && st === "_dna" && ord === "desc" ? mvtListe(J, x => x.id, x => x.dna, dnaEcart) : {};
@@ -5233,7 +5230,7 @@ function pbxPjOk(pj){
   return { lt: pj < n, le: pj <= n, eq: pj === n, ge: pj >= n, gt: pj > n }[op] ?? true;
 }
 // La vue du moteur
-async function pbxVue(el, q, jeton = WI_JETON){
+async function pbxVue(el, q, jeton = WI_JETON, seul = false){
   const vieux = () => jeton !== WI_JETON;
   const cat = await pbxCat();
   if (vieux()) return;
@@ -5358,6 +5355,8 @@ async function pbxVue(el, q, jeton = WI_JETON){
   const basBon = ["bpg", "ba", "age", "rev", "bcf"].includes(tri.k);
   const asc = S.px_ord ? S.px_ord === "asc" : basBon;
   L_.sort((x, y) => (asc ? 1 : -1) * (val(x, tri) - val(y, tri)) || (y.pj - x.pj));
+  clReg("pbs", L_, `${t}|${mode}|${lig}`, { t, catL, catK, val, st, tri, asc, lig, ageOk });
+  if (seul) return;
   const N = pbxN(), total = L_.length;
   const unite = st.u || "";
   const lignes = L_.slice(0, N).map((x, k) => {
@@ -5767,6 +5766,15 @@ function wiAvecEq(m, t, x, eq, reel = S.wir === "r"){
 // classée du pire au meilleur (Arbitres : 1 = celui que les arbitres aiment le moins).
 const ECHELLE_COTE = [[0.01, "A+"], [0.03, "A"], [0.07, "A-"], [0.13, "B+"], [0.22, "B"], [0.33, "B-"], [0.46, "C+"], [0.6, "C"], [0.74, "C-"], [0.86, "D+"], [0.94, "D"], [9, "D-"]];
 const COTE = { n: 0, inv: false };
+// Le tableau complet de chaque stat (Mitch, 4 déc. 2026 : « le see full table, c'est même pas les mêmes filtres que les
+// leaders... faut pouvoir voir les mêmes choses ») : la page leaders y dépose TOUTES les lignes qui passent SES filtres
+// (sans sa limite d'affichage), dans son ordre, avec son mode (la vue choisie) ; le tableau complet lit ça. Mêmes
+// filtres, par construction : c'est la même barre « Filtres » qui sert aux deux.
+const CLF = {};
+function clReg(k, rows, mode = "", extra = null){
+  CLF[k] = { rows: rows || [], mode: String(mode ?? ""), extra };
+  document.dispatchEvent(new CustomEvent("clreg", { detail: k }));
+}
 function centChip(p, n){
   if (p == null) return "";
   return `<span class="cent" style="background:${dnaCoul(p)}" title="${L("Rang centile", "Percentile rank")}${n ? ` · ${L("parmi", "among")} ${n}` : ""}">${centNb(p)}<sup>${centSuf(p)}</sup></span>`;
@@ -6630,12 +6638,19 @@ async function salaires(){
   let corps;
   if (mode === "eq" && q.length < 2){
     const mx = Math.max(...SAL.equipes.map(e => e.masse));
+    clReg("sal", SAL.equipes.filter(e => !feq || e.t === feq), "eq");
     corps = SAL.equipes.filter(e => !feq || e.t === feq).map((e, i) => `<button class="wi-l sal-eq" data-eq="${e.t}" data-c="${e.t}" style="${eqV(e.t)}"><span class="rg">${i + 1}${mvtHTML(e.dr)}</span>
       <span class="nm">${NOMS_EQ[e.t] || e.t}<small>${e.top.map(k => J[k + "j"]?.n || J[k + "g"]?.n).filter(Boolean).join(", ")}</small></span>
       <span class="v">${mD(e.masse)}${ecartHTML(e.dm, mD, 1, 50000)}<small>${e.ecart >= 0 ? "+" : "−"}${mD(Math.abs(e.ecart))} ${L("vs plafond", "vs cap")}</small></span></button>`).join("");
     corps = `<p class="aide">${L(`Masse salariale ajustée : la somme des salaires mérités de ses ${R.contrats} joueurs les plus utilisés cette saison. Au-dessus du plafond = ses joueurs valent plus que ce que la ligue permet de payer.`, `Adjusted payroll: the sum of the deserved salaries of its ${R.contrats} most-used players this season. Above the cap = its players are worth more than the league allows a team to pay.`)}</p>` + corps;
   } else {
     let L2 = Object.values(J).filter(x => (!feq || x.eq === feq) && xgOk("sal", x)).sort((a, b) => a.rg - b.rg);
+    // Le tableau complet : les mêmes filtres, sans la limite d'affichage (la vue choisie, puis la recherche)
+    { let T = L2;
+      if (mode === "att") T = T.filter(x => x.t === "j" && x.pos !== "D"); else if (mode === "def") T = T.filter(x => x.pos === "D"); else if (mode === "gar") T = T.filter(x => x.t === "g");
+      else if (SAL_CONTRATS[mode]) T = T.filter(x => x.vrai && (mode !== "rend" || x.vrai >= REND_MIN)).sort({ affaire: (a, b) => b.diff - a.diff, trop: (a, b) => a.diff - b.diff, rend: (a, b) => b.rend - a.rend }[mode]);
+      if (q.length >= 2) T = T.filter(x => nrm(x.n).includes(q));
+      clReg("sal", T, mode); }
     if (q.length >= 2) L2 = L2.filter(x => nrm(x.n).includes(q)).slice(0, 60);
     else if (mode === "att") L2 = L2.filter(x => x.t === "j" && x.pos !== "D").slice(0, 100);
     else if (mode === "def") L2 = L2.filter(x => x.pos === "D").slice(0, 100);
@@ -6829,9 +6844,9 @@ async function enforcers(){
   $("#fe-enf").innerHTML = filtreEqHTML("fe_enf", [...new Set(Object.values(ENF.joueurs).map(x => x.eq))].filter(Boolean).sort()); xgMaj("enf");
   // Recherche ou équipe choisie : tous les joueurs de l'onglet (pas seulement le top 50), triés selon le classement choisi
   const val = (x) => mode === "score" ? x.score : (x.r?.[mode] ?? 0);
-  const ids = (q.length >= 2 || feq || xgActif("enf"))
-    ? Object.values(ENF.joueurs).filter(x => (q.length < 2 || nrm(x.n).includes(q)) && (!feq || x.eq === feq) && xgOk("enf", x)).sort((a, b) => val(b) - val(a)).slice(0, 60).map(x => x.id)
-    : (ENF.ordres[mode] || []);
+  const tousE = Object.values(ENF.joueurs).filter(x => (q.length < 2 || nrm(x.n).includes(q)) && (!feq || x.eq === feq) && xgOk("enf", x)).sort((a, b) => val(b) - val(a));
+  clReg("enf", tousE, mode);
+  const ids = (q.length >= 2 || feq || xgActif("enf")) ? tousE.slice(0, 60).map(x => x.id) : (ENF.ordres[mode] || []);
   Object.assign(COTE, { n: Object.keys(ENF.joueurs).length, inv: false });
   const lignes = ids.map(id => enfLigne(ENF.joueurs[id], mode)).join("") || `<div class="card"><div class="vide">${L("Aucun joueur trouvé.", "No player found.")}</div></div>`;
   const W = ENF.poids || {};
@@ -7128,9 +7143,9 @@ async function projections(){
   const mode = S.prj || "pts", q = nrm($("#prj-q").value), feq = S.fe_prj || "";
   $("#fe-prj").innerHTML = filtreEqHTML("fe_prj", [...new Set(Object.values(PRJ.joueurs).map(x => x.eq))].filter(Boolean).sort()); xgMaj("prj");
   if (PRJ_G.has(mode) && PRJ.gardiens?.length) return projectionsG(el, mode, q, feq);
-  const ids = (q.length >= 2 || feq || xgActif("prj"))
-    ? Object.values(PRJ.joueurs).filter(x => (q.length < 2 || nrm(x.n).includes(q)) && (!feq || x.eq === feq) && xgOk("prj", x)).sort((a, b) => a.rg[mode] - b.rg[mode]).slice(0, 60).map(x => x.id)
-    : PRJ.ordres[mode];
+  const tousP = Object.values(PRJ.joueurs).filter(x => (q.length < 2 || nrm(x.n).includes(q)) && (!feq || x.eq === feq) && xgOk("prj", x)).sort((a, b) => a.rg[mode] - b.rg[mode]);
+  clReg("prj", tousP, mode);
+  const ids = (q.length >= 2 || feq || xgActif("prj")) ? tousP.slice(0, 60).map(x => x.id) : PRJ.ordres[mode];
   const tete = `<div class="cp-tete">${titrePB("PB Season Projections", L("Projections de fin de saison", "End-of-season projections"))}<p>${L(
     "Où chaque joueur va finir la saison, en buts, passes, points et minutes de pénalité. Un départ en feu ne fait presque jamais une saison de 130 points : la chance finit par se calmer. Alors on mélange son rythme de cette saison avec ce qu'il a fait les deux saisons d'avant. En octobre, son passé pèse plus ; plus la saison avance, plus c'est sa saison à lui qui parle. On tient aussi compte des matchs qu'il lui reste et de ceux qu'il manque d'habitude. Touche un joueur pour son graphique de la saison.",
     "Where each player will finish the season, in goals, assists, points and penalty minutes. A hot start almost never turns into a 130-point season: luck eventually cools off. So we blend his pace this season with what he did the previous two seasons. In October his past weighs more; the further the season goes, the more his own season speaks. We also account for the games he has left and the ones he usually misses. Tap a player for his season chart.")}</p></div>${lireHTML(L("ce qu'il devrait avoir à la fin de la saison.", "what he should have at the end of the season."))}`;
@@ -7154,7 +7169,9 @@ async function projections(){
 // Les gardiens : victoires, arrêts et moyenne de fin de saison (src/projections.py, gardiens())
 function projectionsG(el, mode, q, feq){
   const inv = mode !== "v";               // le % d'arrêts et la moyenne : pas de total par équipe
-  const liste = PRJ.gardiens.filter(x => x.rg?.[mode] && (q.length < 2 || nrm(x.n).includes(q)) && (!feq || x.eq === feq) && xgOk("prj", x, true)).sort((a, b) => a.rg[mode] - b.rg[mode]).slice(0, 60);
+  const tousG = PRJ.gardiens.filter(x => x.rg?.[mode] && (q.length < 2 || nrm(x.n).includes(q)) && (!feq || x.eq === feq) && xgOk("prj", x, true)).sort((a, b) => a.rg[mode] - b.rg[mode]);
+  clReg("prj", tousG, "g:" + mode);
+  const liste = tousG.slice(0, 60);
   const n = PRJ.gardiens.filter(x => x.rg?.[mode]).length;
   Object.assign(COTE, { n, inv: false });
   const val = (x) => mode === "mba" ? bpg2(x.proj.mba) : mode === "sv" ? sv3(x.proj.sv) : x.proj[mode].toLocaleString(LANG);
@@ -7324,7 +7341,9 @@ async function duos(){
   const L0 = duoListe(mode);
   $("#fe-duo").innerHTML = filtreEqHTML("fe_duo", [...new Set(L0.map(x => x.eq))].filter(Boolean).sort());
   const cleTri = { ch: (x) => -x.ch, pe: (x) => -x.pe, min: (x) => -x.min, gf: (x) => -x.gf }[tri];
-  const liste = L0.filter(x => (!feq || x.eq === feq) && (q.length < 2 || x.j.some(j => nrm(j[1]).includes(q)))).sort((a, b) => cleTri(a) - cleTri(b)).slice(0, 60);
+  const tousD = L0.filter(x => (!feq || x.eq === feq) && (q.length < 2 || x.j.some(j => nrm(j[1]).includes(q)))).sort((a, b) => cleTri(a) - cleTri(b));
+  clReg("duo", tousD, mode);
+  const liste = tousD.slice(0, 60);
   const tete = `<div class="cp-tete">${titrePB("PB Chemistry %", mode === "trios" ? L("Les trios", "The lines") : mode === "paires" ? L("Les paires de défenseurs", "The defense pairs") : L("Les duos", "The duos"))}<p>${L(
     `Les coéquipiers qui sont meilleurs ENSEMBLE que chacun de leur bord, à 5 contre 5. Quand ils sont sur la glace en même temps, qui a la rondelle et les bonnes chances, eux ou l'adversaire ? On compare avec ce qui se passe quand chacun joue sans l'autre. Si ensemble ils contrôlent le jeu beaucoup plus que séparés, c'est de la chimie. +8 = ensemble, ils ont 8 points de % de plus du jeu de leur bord. Un duo qui a peu joué ensemble est gardé près de 0 tant qu'on n'en sait pas assez. Touche un ${mode === "trios" ? "trio" : "duo"} pour le détail.`,
     `Teammates who are better TOGETHER than each on their own, at 5-on-5. When they're on the ice at the same time, who has the puck and the good chances, them or the opponent? We compare with what happens when each one plays without the other. If together they control the play much more than apart, that's chemistry. +8 = together, they have 8 more percentage points of the play on their side. A duo that hasn't played much together is kept near 0 until we know enough. Tap a ${mode === "trios" ? "line" : "duo"} for the details.`)}</p></div>${lireHTML(L("la chimie : combien ils sont meilleurs ensemble que séparés.", "chemistry: how much better they are together than apart."))}`;
@@ -7542,14 +7561,17 @@ async function formeOnglet(){
   const sens = S.forme_s || "chaud", pos = S.forme_pos || "";
   $("#f-forme").innerHTML = [["chaud", "Les plus chauds", "Hottest"], ["froid", "Les plus froids", "Coldest"]].map(([k, f_, e_]) => `<button class="chip big" data-forme="${k}" aria-pressed="${sens === k}">${L(f_, e_)}</button>`).join("");
   $("#f-forme-pos").innerHTML = [["", "Tous", "All"], ["F", "Avants", "Forwards"], ["D", "Défenseurs", "Defensemen"]].map(([k, f_, e_]) => `<button class="chip" data-formep="${k}" aria-pressed="${pos === k}">${L(f_, e_)}</button>`).join("");
-  const feq = S.fe_forme || "", role = S.forme_role || "";
+  const feq = S.fe_forme || "", role = S.forme_role || "", q = nrm($("#forme-q")?.value || "");
+  $("#forme-q").placeholder = L("Chercher un joueur", "Search a player"); xgMaj("forme");
   $("#fe-forme").innerHTML = filtreEqHTML("fe_forme", [...new Set(Object.values(FORME.joueurs).map(x => x.eq))].sort());
   // Le rôle (Mitch, 21 nov. : « séparable dans le filtre comme les autres stats », position ET rôle) : les rôles de la
   // position choisie seulement
   const roles = [...new Set(Object.values(FORME.joueurs).filter(x => !pos || x.pos === pos).map(x => x.role))].filter(r => FORME_ROLE[r]);
   $("#f-forme-role").innerHTML = `<span class="lbl">${L("Rôle", "Role")}</span>` + [["", ["Tous", "All"]], ...roles.map(r => [r, FORME_ROLE[r]])].map(([k, n]) => `<button class="chip" data-former="${k}" aria-pressed="${role === k}">${L(...n)}</button>`).join("");
-  const J = Object.entries(FORME.joueurs).map(([id, f]) => ({ id, ...f })).filter(x => (!pos || x.pos === pos) && (!feq || x.eq === feq) && (!role || x.role === role))
-    .sort((a, b) => sens === "chaud" ? b.idx - a.idx : a.idx - b.idx).slice(0, 100);
+  const Jf = Object.entries(FORME.joueurs).map(([id, f]) => ({ id, ...f })).filter(x => (!pos || x.pos === pos) && (!feq || x.eq === feq) && (!role || x.role === role) && xgOk("forme", x)
+    && (q.length < 2 || nrm(x.n).includes(q))).sort((a, b) => sens === "chaud" ? b.idx - a.idx : a.idx - b.idx);
+  clReg("forme", Jf, sens);
+  const J = Jf.slice(0, 100);
   const no = (x) => (typeof fenPrj === "function" && fenPrj(x.id)?.no) || "";
   // Les places gagnées depuis le dernier soir : seulement sur le classement de toute la ligue (pas filtré)
   const glob = !pos && !feq && !role;
@@ -7592,6 +7614,7 @@ async function devOnglet(){
     chips("#f-dev-rep", "dev_rep", [["", ["Tous", "All"]], ["r1", ["1re ronde", "1st round"]], ["r2", ["2e ronde", "2nd round"]], ["r3", ["3e ronde et +", "3rd round +"]], ["nd", ["Jamais repêchés", "Undrafted"]]], rep);
     chips("#f-dev-deb", "dev_deb", [["", ["Ses 5 premières saisons", "First 5 seasons"]], ["1", ["Recrues (1re saison)", "Rookies (1st season)"]], ["2", ["2 premières saisons", "First 2 seasons"]], ["3", ["3 premières saisons", "First 3 seasons"]]], deb);
   } else { $("#f-dev-pos").innerHTML = ""; $("#f-dev-rep").innerHTML = ""; $("#f-dev-deb").innerHTML = ""; }
+  if (v === "j") xgMaj("dev"); else if ($("#xg-dev")) $("#xg-dev").innerHTML = "";
   const titre = { j: L("Les jeunes vs leur rang de repêchage", "Youngsters vs their draft slot"), c: L("Les coachs qui développent", "The coaches who develop"), e: L("Les équipes qui développent", "The teams that develop") }[v];
   const tete = `<div class="cp-tete">${titrePB("PB Dev %", titre)}<p>${L(
     `Chaque joueur dans ses ${DEV?.n_max || 5} premières saisons comparé à ce qu'on attend d'un joueur repêché au même rang, à la même position et à la même saison de carrière, sur deux volets : l'offense (ses points, ajustés à l'époque) et le temps de glace (la confiance que son coach lui donne, désavantage numérique et fins de match compris). Les coachs et les équipes : toutes les recrues qui ont commencé leur carrière chez eux depuis 2014-15. 0 % = exactement l'attendu de leur rang, 100 % = le niveau des 3 meilleurs.`,
@@ -7601,10 +7624,11 @@ async function devOnglet(){
   $("#fe-dev").innerHTML = filtreEqHTML("fe_dev", [...new Set(Object.entries(src).map(([k, x]) => v === "e" ? k : x.eq))].filter(Boolean).sort());
   const nDeb = (x) => +DEV.saison.slice(0, 4) - +x.deb.slice(0, 4) + 1;
   let L_ = Object.entries(src).map(([k, x]) => ({ k, ...x }));
-  if (v === "j") L_ = L_.filter(x => (!pos || x.pos === pos) && (!rep || x.tr === rep) && (!deb || nDeb(x) <= +deb) && (!feq || x.eq === feq) && (q.length < 2 || nrm(x.n).includes(q)));
+  if (v === "j") L_ = L_.filter(x => (!pos || x.pos === pos) && (!rep || x.tr === rep) && (!deb || nDeb(x) <= +deb) && (!feq || x.eq === feq) && (q.length < 2 || nrm(x.n).includes(q)) && xgOk("dev", { ...x, id: x.k }));
   else if (v === "c") L_ = L_.filter(x => (!feq || CO_EQ?.[x.id] === feq) && (q.length < 2 || nrm(x.n).includes(q)));
   else L_ = L_.filter(x => (!feq || x.k === feq) && (q.length < 2 || nrm(`${x.k} ${NOMS_EQ[x.k] || ""}`).includes(q)));
   L_.sort((a, b) => b["p" + t] - a["p" + t]);
+  clReg("dev", L_, v + ":" + t);
   const tot = Object.keys(src).length;
   const val = (x, r) => `<span class="v">${coteHTML(x["r" + t], tot, false)}${pbN(x["p" + t])}${AB("PBDV")}<small>PB Dev % · ${L(...DEV_T[t])}</small>${devSpark(x, t)}</span>`;
   const lignes = L_.map((x, i) => {
@@ -7629,7 +7653,7 @@ document.addEventListener("click", (e) => {
   const r = e.target.closest?.("#dev .dv-l[data-pid]"); if (r){ ouvrirJoueur(r.dataset.pid); return; }
   const t = e.target.closest?.("#dev .dv-e[data-eq]"); if (t){ ouvrirEquipe(t.dataset.eq); }
 });
-document.addEventListener("input", (e) => { if (e.target.id === "dev-q") devOnglet(); });
+document.addEventListener("input", (e) => { if (e.target.id === "dev-q") devOnglet(); if (e.target.id === "forme-q") formeOnglet(); if (e.target.id === "dna-q") dnaOnglet(); });
 
 // ---- PB On The Wire (Mitch, 20 nov. 2026 : « un résumé des dernières 24 h comme un article de nouvelles... une
 // section à côté de Nouvelles, un article par jour ») : docs/fil/index.json (la liste) + docs/fil/<saison>/<jour>.json.
@@ -8834,7 +8858,9 @@ document.addEventListener("click", (e) => {
 const XG = {
   sal: { pos: ["F", "D", "G"], rendre: () => salaires() }, enf: { pos: ["F", "D"], rendre: () => enforcers() },
   prj: { pos: ["F", "D"], rendre: () => projections() }, gcr: { pos: null, rendre: () => gcrOnglet() },
-  arb: { pos: ["F", "D"], rendre: () => arbOnglet() }, pwr: { pos: ["F", "D", "G"], rendre: () => pwrOnglet() }, fa: { pos: null, rendre: () => faOnglet() } };
+  arb: { pos: ["F", "D"], rendre: () => arbOnglet() }, pwr: { pos: ["F", "D", "G"], rendre: () => pwrOnglet() }, fa: { pos: null, rendre: () => faOnglet() },
+  forme: { pos: null, rendre: () => formeOnglet() }, dna: { pos: null, rendre: () => dnaOnglet() }, dev: { pos: null, rendre: () => devOnglet() },
+  tout: { pos: null, rendre: () => window.toutOnglet?.() } };
 const XG_NAT = ["CAN", "USA", "SWE", "FIN", "RUS", "CZE", "SVK", "GER", "SUI", "DEN", "LAT", "AUT", "NOR", "SLO", "BLR", "FRA"];
 const XG_AGE = [["", "Tous", "All"], ["-23", "23 et -", "23 and under"], ["24-29", "24 à 29", "24 to 29"], ["30-34", "30 à 34", "30 to 34"], ["35-", "35 et +", "35 and over"]];
 const XG_PJ = [["", "Tous", "All"], ["10", "10+", "10+"], ["20", "20+", "20+"], ["40", "40+", "40+"]];
@@ -9264,7 +9290,20 @@ function coachApercu(id, x){
 }
 function coachImpact(x){
   if (x.b == null) return `<div class="vide">${L("Pas encore assez de matchs derrière un banc.", "Not enough games behind a bench yet.")}</div>`;
-  return `${coachTuilesV2(x)}<section class="fen-s"><h3>${L("Saison par saison", "Season by season")}</h3>${coachImpactSaisons(x)}</section>`;
+  const cx = coachX(x.id), Ls = (CO.par_saison[cx?.sc || CO.saison]?.coachs || []).filter(y => y.b != null), N = Ls.length;
+  const RG = rangsCentiles(Ls, { jeu: (y) => y.jeu, res: (y) => y.res }), m = RG[String(x.id)] || {};
+  const g = rgC(x.rg, N);
+  const top = g == null ? "" : g >= 50 ? L(`Devant ${g} % des coachs`, `Ahead of ${g}% of coaches`) : L(`Derrière ${100 - g} % des coachs`, `Behind ${100 - g}% of coaches`);
+  const sp = x.ph?.length > 1 ? spark(x.ph, false, L("Son PB Coach Boost %, saison par saison", "His PB Coach Boost %, season by season"), spkPc) : "";
+  return `<section class="fen-s">${dnaHaut("PB Coach Boost %", `${L("n°", "#")} ${x.rg} ${L("sur", "of")} ${N} ${L("coachs", "coaches")}${cx?.ancien ? ` · ${sai2(cx.sc)}` : ""}`, g,
+      `PB Coach Boost % : ${pbN(x.pc)}${AB("PBCB")}`, `${top}${x.pcav != null && x.pcav !== x.pc ? L(` · saison d'avant ${pbTxt(x.pcav)}`, ` · season before ${pbTxt(x.pcav)}`) : ""}`,
+      L("Rang centile parmi les coachs : 100 = celui qui fait le plus gagner son club, la ligne blanche = la médiane.", "Percentile among coaches: 100 = the one who lifts his club the most, the white line = the median."))}
+    ${dnaCourbe(L("Son PB % saison par saison", "His PB % season by season"), sp)}
+    <div class="dna-g">${L("Les deux morceaux", "The two parts")}</div>
+    ${dnaBarre(L("Contrôle du jeu", "Game control"), L(`${cbB(x.jeu)} buts par saison`, `${cbB(x.jeu)} goals per season`), m.jeu, null)}
+    ${dnaBarre(L("Résultats", "Results"), L(`${cbB(x.res)} buts par saison`, `${cbB(x.res)} goals per season`), m.res, null)}
+    ${dnaCases([[L("Buts par saison", "Goals per season"), cbB(x.b), L("vs son alignement", "vs his roster")], [L("Saisons", "Seasons"), x.nsai, ""], [L("Matchs", "Games"), x.pj, ""]])}</section>
+    <section class="fen-s"><h3>${L("Saison par saison", "Season by season")}</h3>${coachImpactSaisons(x)}</section>`;
 }
 function coachRecrues(x){
   const dv = x.dev;
@@ -9781,6 +9820,7 @@ async function pwrOnglet(){
     // ce que les vrais buts en disent (au-dessus ou en dessous de leurs chances)
     const E = Object.entries(PBXG.idx.e).map(([t, e]) => ({ t, pj: e[0], bp: e[1], xp: e[2], bc: e[3], xc: e[4], d: e[2] - e[4] }))
       .filter(x => garde(x.t, nomEq(x.t) + " " + x.t)).sort((a, b) => b.d - a.d);
+    clReg("pwr", E, "x");
     const sg = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + n1v(Math.abs(v));
     lignes = `<div class="cp-tete">${titrePB("PBxG", L("Power rankings · PBxG", "Power rankings · PBxG"))}<p>${L("Les équipes classées par différentiel de PBxG : les buts attendus qu'elles se créent, moins ceux qu'elles donnent. Ça dit qui contrôle vraiment le jeu, peu importe la chance. Toucher une équipe ouvre sa carte des tirs.",
       "Teams ranked by PBxG differential: the expected goals they create, minus the ones they give up. It says who really controls play, luck aside. Tap a team for its shot chart.")}</p></div>` + E.map((x, i) =>
@@ -9793,13 +9833,15 @@ async function pwrOnglet(){
   }
   if (mode === "eq"){
     Object.assign(COTE, { n: PWR.equipes.length, inv: false });
-    lignes = PWR.equipes.filter(x => garde(x.t, nomEq(x.t) + " " + x.t)).map(x => { const [v, d, p] = x.fiche || [0, 0, 0], diff = x.bp - x.bc;
+    const LE = PWR.equipes.filter(x => garde(x.t, nomEq(x.t) + " " + x.t)); clReg("pwr", LE, "eq");
+    lignes = LE.map(x => { const [v, d, p] = x.fiche || [0, 0, 0], diff = x.bp - x.bc;
       return `<div class="wi-l wi-r pwr-e" data-c="${x.t}" style="${eqV(x.t)}"><span class="rg">${x.rg}${pwrMv(x)}</span><img class="lg" src="${LOGO(x.t)}" alt="" loading="lazy">
         <span class="nm">${nomEq(x.t)}<small>${v}-${d}-${p} · ${x.pts} pts ${L("en", "in")} ${x.pj} ${L("matchs", "games")}</small><span class="wi-st">${L("buts", "goals")} ${x.bp}-${x.bc} (${diff > 0 ? "+" : ""}${diff}) · ${L("projeté", "projected")} ${Math.round(x.proj)} pts · ${L("Coupe", "Cup")} ${pc1(x.p_coupe)} %</span></span>
         <span class="v">${coteHTML(x.rg)}${x.pc != null ? pbN(x.pc) : x.idx ?? "–"}${AB("PBDR")}<small>${L("indice de puissance", "power index")}${pbAv(x)}</small>${pbSpark(x)}</span></div>`; }).join("");
   } else if (mode === "g"){
     Object.assign(COTE, { n: PWR.n_gardiens || PWR.gardiens.length, inv: false });
     const LG = PWR.gardiens.filter(x => garde(x.eq, x.n) && xgOk("pwr", x, true)), nG = vpN("pwr-g", 20, LG.length);
+    clReg("pwr", LG, "g");
     lignes = LG.slice(0, nG).map(x => `<div class="wi-l wi-r pwr-j" data-c="${x.eq}" data-pid="${x.id ?? ""}" style="${eqV(x.eq)}"><span class="rg">${x.rg}${pwrMv(x)}</span><span class="wi-rond" style="${eqV(x.eq)}">${plaqueIn(x.no, x.n, "G")}</span>
         <span class="nm">${nomP(x.n, "g")}<small>${x.eq} · ${x.v} ${L("V", "W")} ${L("en", "in")} ${x.pj} ${L("départs", "starts")} · ${sv3(x.sv)}${x.mba != null ? ` · ${bpg2(x.mba)} ${L("moy.", "GAA")}` : ""}</small><span class="wi-st">${L("forme : ", "form: ")}${sv3(x.sv5)} ${L("en", "in")} ${x.n5} ${L("départs", "starts")} (${x.v5} ${L("V", "W")})${x.gcr != null ? ` · PBGC ${x.gcr}` : ""}</span></span>
         <span class="v">${coteHTML(x.rg)}${x.pc != null ? pbN(x.pc) : x.idx ?? "–"}${AB("PBDR")}<small>${L("indice de puissance", "power index")}${pbAv(x)}</small>${pbSpark(x)}</span></div>`).join("") + vpBtn("pwr-g", nG, LG.length);
@@ -9807,6 +9849,7 @@ async function pwrOnglet(){
     const LJ = mode === "r" ? PWR.recrues : PWR.joueurs;
     Object.assign(COTE, { n: (mode === "r" ? PWR.n_recrues : PWR.n_classes) || 500, inv: false });
     const LJf = LJ.filter(x => garde(x.eq, x.n) && (mode === "eq" || xgOk("pwr", x))), kJ = "pwr-" + mode, nJ = vpN(kJ, mode === "r" ? 15 : 25, LJf.length);
+    clReg("pwr", LJf, mode);
     lignes = LJf.slice(0, nJ).map(x => { const [b, a, n] = x.forme || [0, 0, 0], c = x.c || {};
       return `<div class="wi-l wi-r pwr-j" data-c="${x.eq}" data-pid="${x.id ?? ""}" style="${eqV(x.eq)}"><span class="rg">${x.rg}${pwrMv(x)}</span><span class="wi-rond" style="${eqV(x.eq)}">${plaqueIn(x.no, x.n, x.pos)}</span>
         <span class="nm">${nomP(x.n, "j")}<small>${x.eq} · ${c.b ?? 0} B · ${c.a ?? 0} A · ${c.pts ?? 0} PTS ${L("en", "in")} ${x.pj} ${L("matchs", "games")}</small><span class="wi-st">${L("forme : ", "form: ")}${b} B, ${a} A ${L("en", "in")} ${n} ${L("matchs", "games")} · ${L("projeté", "projected")} ${x.proj} pts · ${L("mérite", "deserves")} ${mD(x.s)}</span></span>
@@ -9839,6 +9882,7 @@ async function arbOnglet(){
   const etat = (x, e) => x.etats?.[e]?.[4] ?? 0;
   const cle = { bas: (x) => x.net, haut: (x) => -x.net, ob: (x) => -x.ob60, pr: (x) => -x.pr60, avance: (x) => etat(x, "avance"), retard: (x) => etat(x, "retard") }[tri];
   const liste = ARB.joueurs.filter(x => (!feq || x.eq === feq) && (q.length < 2 || nrm(x.n).includes(q)) && xgOk("arb", x)).sort((a, b) => cle(a) - cle(b));
+  clReg("arb", liste, tri);
   const val = (x) => tri === "ob" ? [n1a(x.ob60), L("obtenues / 60 min", "drawn / 60 min")] : tri === "pr" ? [n1a(x.pr60), L("prises / 60 min", "taken / 60 min")]
     : tri === "avance" || tri === "retard" ? [sg2(etat(x, tri)), tri === "avance" ? L("quand son équipe mène", "when his team leads") : L("quand son équipe tire de l'arrière", "when his team trails")]
     : [sg2(x.net), L("vs attendu, par heure", "vs expected, per hour")];
@@ -9956,12 +10000,11 @@ const coSai = () => (S.cosai && CO?.par_saison?.[S.cosai]) ? S.cosai : CO?.saiso
 // La V2 (Mitch, 4 déc. 2026 : « le but c'est de voir si un coach a un impact ou pas sur un club » ; « tu peux
 // l'enlever la v1 ») : src/coach2.py écrit dans coach.json, pour chaque coach, b (buts par saison gagnés ou perdus
 // par rapport à ce que ses alignements devaient donner), jeu (le contrôle du jeu) + res (les résultats), pc (PB %),
-// imp (le détail par saison). Maquette approuvée : le top 3 en grandes cartes, puis la liste avec ses deux barres.
+// imp (le détail par saison). La liste suit le gabarit de toutes nos stats (Mitch, 4 déc. 2026 : « tu l'as même pas
+// faite standard aux autres ») : la rangée, le gros PB %, son abréviation, « avant », la courbe, le rang centile.
 const cbB = (v) => v == null ? "–" : (v > 0.05 ? "+" : v < -0.05 ? "−" : "") + n1(Math.abs(v));
 const cbCl = (v) => (v ?? 0) >= 0 ? "cb-p" : "cb-n";
 const cbBarre = (v, mx = 30) => `<span class="cb-bar"><i class="${cbCl(v)}" style="${(v ?? 0) >= 0 ? "left" : "right"}:50%;width:${Math.min(50, Math.abs(v || 0) / mx * 50)}%"></i></span>`;
-const cbMini = (x) => `<span class="cb-mini">${cbBarre(x.jeu)}${cbBarre(x.res)}</span>`;
-const cbParts = (x) => `<span class="cb-parts"><span>${L("Contrôle du jeu", "Game control")}</span>${cbBarre(x.jeu)}<b>${cbB(x.jeu)}</b><span>${L("Résultats", "Results")}</span>${cbBarre(x.res)}<b>${cbB(x.res)}</b></span>`;
 async function coachOnglet(){
   const el = $("#coach");
   if (!CO){ el.innerHTML = `<div class="card"><div class="vide">${L("Chargement…", "Loading…")}</div></div>`; await chargerCoach(); }
@@ -9983,21 +10026,18 @@ async function coachOnglet(){
   const classes = tous.filter(x => x.b != null).sort((a, b) => b.b - a.b);
   const rang = Object.fromEntries(classes.map((x, i) => [x.id, i + 1]));
   const liste = classes.filter(x => (!feq || x.eq === feq) && (q.length < 2 || nrm(x.n).includes(q)));
-  const tete = `<div class="cp-tete">${titrePB(`PB Coach Boost % <span class="cb-v2">V2</span>`, L("Les coachs", "The coaches"))}<p>${L(
+  const tete = `<div class="cp-tete">${titrePB("PB Coach Boost %", L("Les coachs", "The coaches"))}<p>${L(
     "Combien de buts par saison un coach fait gagner (ou perdre) à son club, par rapport à ce que son alignement devait donner. Deux morceaux : le contrôle du jeu et les résultats. 0 % = un coach moyen, 100 % = le niveau des 3 meilleurs.",
     "How many goals per season a coach wins (or costs) his club, compared with what his roster should have produced. Two parts: game control and results. 0% = an average coach, 100% = the level of the top 3.")}</p></div>`;
-  const podium = !feq && q.length < 2 ? liste.slice(0, 3) : [];
-  const cartes = podium.map(x => `<button class="cb-pod co-c" data-id="${x.id}" data-c="${x.eq}" style="${eqV(x.eq)}"><span class="cb-rg">${rang[x.id]}</span>
-      <span class="cb-nm"><img class="lg" src="${LOGO(x.eq)}" alt="" loading="lazy">${nomP(x.n, "c")}${sc === CO.saison ? mvtHTML(x.dr) : ""}</span>
-      <span class="cb-gros"><b class="${cbCl(x.b)}">${cbB(x.b)}</b><small>${L("buts / saison", "goals / season")}</small><i>${pbTxt(x.pc)}</i></span>${cbParts(x)}</button>`).join("");
-  const lignes = liste.slice(podium.length).map(x => { const r = rang[x.id];
+  Object.assign(COTE, { n: classes.length, inv: false });
+  const lignes = liste.map(x => { const r = rang[x.id];
     return `<button class="wi-l wi-r co-c" data-id="${x.id}" data-c="${x.eq}" style="${eqV(x.eq)}"><span class="rg">${r}${sc === CO.saison ? mvtHTML(x.dr) : ""}</span><img class="lg" src="${LOGO(x.eq)}" alt="" loading="lazy">
-      <span class="nm">${nomP(x.n, "c")}<small>${x.eq} · ${x.nsai} ${L(x.nsai > 1 ? "saisons" : "saison", x.nsai > 1 ? "seasons" : "season")} · ${x.pj} ${L("matchs", "games")}</small>${cbMini(x)}</span>
-      <span class="v">${coteHTML(r, classes.length, false)}<span class="${cbCl(x.b)}">${cbB(x.b)}</span>${AB("PBCB")}<small>${L("buts / saison", "goals / season")} · ${pbTxt(x.pc)}</small>${x.ph?.length > 1 ? spark(x.ph, false, L("Saison par saison", "Season by season"), spkPc) : ""}</span></button>`; }).join("");
+      <span class="nm">${nomP(x.n, "c")}<small>${x.eq} · ${x.nsai} ${L(x.nsai > 1 ? "saisons" : "saison", x.nsai > 1 ? "seasons" : "season")} · ${x.pj} ${L("matchs", "games")}</small><span class="wi-st">${cbB(x.b)} ${L("buts par saison", "goals per season")} · ${L("contrôle du jeu", "game control")} ${cbB(x.jeu)} · ${L("résultats", "results")} ${cbB(x.res)}</span></span>
+      <span class="v">${coteHTML(r)}${pbN(x.pc)}${AB("PBCB")}<small>PB Coach Boost %${pbAv(x)}</small>${x.ph?.length > 1 ? spark(x.ph, false, L("Saison par saison", "Season by season"), spkPc) : ""}</span></button>`; }).join("")
+    || `<div class="card"><div class="vide">${L("Aucun coach trouvé.", "No coach found.")}</div></div>`;
+  clReg("coach", liste, "boost");
   const maj = CO.maj ? new Date(CO.maj + "T12:00").toLocaleDateString(LANG, { day: "numeric", month: "long", year: "numeric" }) : "";
-  const leg = lignes ? `<p class="cb-legl">${L("Les deux barres : en haut le contrôle du jeu, en bas les résultats.", "The two bars: game control on top, results below.")}</p>` : "";
-  el.innerHTML = tete + (cartes || lignes ? cartes + leg + lignes : `<div class="card"><div class="vide">${L("Aucun coach trouvé.", "No coach found.")}</div></div>`)
-    + `<p class="aide">${sc === CO.saison ? L("La saison en cours bouge encore. ", "The current season still moves. ") : ""}${L("Source : feuilles de match et statistiques par club de la ligue. Mis à jour le", "Source: league game sheets and club stats. Updated")} ${maj}.</p>`;
+  el.innerHTML = tete + lignes + `<p class="aide">${sc === CO.saison ? L("La saison en cours bouge encore. ", "The current season still moves. ") : ""}${L("Source : feuilles de match et statistiques par club de la ligue. Mis à jour le", "Source: league game sheets and club stats. Updated")} ${maj}.</p>`;
   ptListeTab("p-coach");
 }
 function coachDevOnglet(el){
@@ -10006,6 +10046,7 @@ function coachDevOnglet(el){
   $("#fe-coach").innerHTML = filtreEqHTML("fe_coach", [...new Set(tous.map(x => x.eq))].filter(Boolean).sort());
   const classes = tous.filter(x => x.dev).sort((a, b) => b.dev.ec - a.dev.ec);
   const liste = classes.filter(x => (!feq || x.eq === feq) && (q.length < 2 || nrm(x.n).includes(q)));
+  clReg("coach", liste, "dev");
   const tete = `<div class="cp-tete">${titrePB("PB Coach Dev %", L("Les coachs qui développent", "The coaches who develop"))}<p>${L(
     "Les joueurs qui ont commencé leur carrière avec un coach (depuis 2014-15) : leurs points avec lui, comparés à ceux des joueurs repêchés au même rang, à la même position et à la même saison de carrière. 0 % = exactement ce qu'on attend de leur rang, 100 % = le niveau des 3 meilleurs.",
     "Players who started their careers with a coach (since 2014-15): their points with him, compared with players drafted at the same slot, same position and same career season. 0% = exactly what their draft slot predicts, 100% = the level of the top 3.")}</p></div>`;
@@ -10021,13 +10062,10 @@ function coachCarte(id){
   const sc = coSai(), x = CO?.par_saison?.[sc]?.coachs?.find(y => y.id === id); if (!x || x.b == null) return;
   const m = eqCible("coach", x.eq); if (!m) return;     // la fenêtre de son équipe, onglet Coach
   m.innerHTML = `<div class="wi-carte" role="dialog" aria-modal="true" aria-label="${x.n}" style="${eqV(x.eq)}"><header><div class="wi-hd"><img class="lg" src="${LOGO(x.eq)}" alt="" style="width:46px;height:46px"><div><b>${nomP(x.n, "c")}</b><span>${NOMS_EQ[x.eq] || x.eq} · ${coSaiTxt(sc)} · ${x.nsai} ${L(x.nsai > 1 ? "saisons comme coach" : "saison comme coach", x.nsai > 1 ? "seasons as coach" : "season as coach")}</span></div></div><button type="button" class="wi-x" aria-label="${L("Fermer", "Close")}">×</button></header>
-    ${coachTuilesV2(x)}<div style="padding:4px 14px 14px">${coachImpactSaisons(x)}</div></div>`;
+    <div style="padding:4px 14px 14px">${coachImpact(x)}</div></div>`;
   ptCarte(m, Object.assign({}, x, { rg: null, dr: null, h: x.ph }), pbTxt(x.pc), "PBCB · PB Coach Boost %", `${x.eq} · ${coSaiTxt(sc)}`);
   m.hidden = false;
 }
-// Les 4 tuiles de la V2 : la note en buts, ses deux morceaux, son PB %
-const coachTuilesV2 = (x) => `<div class="wi-res cb-res"><div><b class="${cbCl(x.b)}">${cbB(x.b)}</b><span>${L("buts par saison", "goals per season")}</span></div><div><b>${pbTxt(x.pc)}</b><span>PB Coach Boost %</span></div>
-  <div><b class="${cbCl(x.jeu)}">${cbB(x.jeu)}</b><span>${L("contrôle du jeu", "game control")}</span></div><div><b class="${cbCl(x.res)}">${cbB(x.res)}</b><span>${L("résultats", "results")}</span></div></div>`;
 // Saison par saison (la maquette) : le rond vide = le différentiel que son alignement devait donner (sur 82 matchs,
 // par rapport à la moyenne de la ligue), le rond plein = ce que le club a fait ; à droite, l'écart
 function coachImpactSaisons(x){
@@ -10058,6 +10096,7 @@ async function gcrOnglet(){
   $("#fe-gcr").innerHTML = filtreEqHTML("fe_gcr", [...new Set(GCR.gardiens.map(x => x.eq))].filter(Boolean).sort()); xgMaj("gcr");
   const cle = { gcr: (x) => -x.gcr, gsax: (x) => -x.gsax, conf: (x) => -(x.conf ?? -99), coach: (x) => -(x.coach ?? 0) }[tri];
   const liste = GCR.gardiens.filter(x => (!feq || x.eq === feq) && (q.length < 2 || nrm(x.n).includes(q)) && xgOk("gcr", x, true)).sort((a, b) => cle(a) - cle(b));
+  clReg("gcr", liste, tri);
   const P = GCR.poids || {};
   const tete = `<div class="cp-tete">${titrePB("PB Goalie Confidence %", L("Gardiens", "Goalies"))}<p>${L(
     "Les gardiens en qui on a le plus confiance. Trois choses comptent. Un : il arrête plus de buts que prévu, compte tenu de la qualité des tirs qu'il reçoit (un tir de la ligne bleue et un tir seul devant le filet, ce n'est pas pareil). Deux : son équipe joue en confiance devant lui ; les mêmes joueurs laissent moins de belles chances quand c'est lui dans le filet plutôt que l'autre gardien. Trois : son coach lui fait confiance et lui donne les matchs. PB Goalie Confidence % : 0 % = un gardien moyen, 100 % = le niveau des 3 meilleurs (le n° 1 peut dépasser). Chaque morceau a aussi son propre classement en %. Touche un gardien pour le détail.",
@@ -10168,7 +10207,9 @@ function duosUnites(el, mode, tri, q, feq){
   const L0 = U?.liste || [];
   $("#fe-duo").innerHTML = filtreEqHTML("fe_duo", [...new Set(L0.map(x => x.eq))].filter(Boolean).sort());
   const cle = { ch: (x) => -x.note, pe: (x) => -x.brut, min: (x) => -x.min, gf: (x) => -x.gf }[tri] || ((x) => -x.note);
-  const liste = L0.filter(x => (!feq || x.eq === feq) && (q.length < 2 || x.j.some(j => nrm(j[1]).includes(q)))).sort((a, b) => cle(a) - cle(b)).slice(0, 60);
+  const tousU = L0.filter(x => (!feq || x.eq === feq) && (q.length < 2 || x.j.some(j => nrm(j[1]).includes(q)))).sort((a, b) => cle(a) - cle(b));
+  clReg("duo", tousU, "u:" + sit + ":" + (U?.genre || ""));
+  const liste = tousU.slice(0, 60);
   const taux = U?.genre === "taux";
   const titre = { u5: L("Les trios complets", "Full units"), pp: L("L'avantage numérique", "The power play"), u44: L("Le 4 contre 4", "4-on-4"), ot: L("La prolongation", "Overtime") }[mode];
   const tete = `<div class="cp-tete"><h2>${titre}${mode === "pp" ? " · " + L(...SIT_NOM[sit]) : ""}</h2><p>${mode === "u5"
@@ -11331,17 +11372,26 @@ init().catch(finCharge);
   // Plus de boutons au-dessus des listes (Mitch, 20 nov. 2026 : « qu'il n'y ait plus de boutons et que ça soit tout
   // dans le filtre ») : chaque section n'a plus que sa loupe ; seul le toggle Réel / PB Era de PB Stats reste dehors.
   var GARDE = { "p-joueurs": [], "p-coupe": [], "p-whatif": ["f-wir", "f-wityp"], "p-salaires": [], "p-enf": [], "p-prj": [], "p-duo": [], "p-gcr": [], "p-arb": [],
-    "p-coach": [], "p-rum": [], "p-wire": [], "p-forme": [], "p-dev": [], "p-trx": [], "p-cls": [], "p-fa": [], "p-gmd": [], "p-dna": [], "p-pwr": [], "p-matchs": [], "p-bets": ["f-bets"] };
+    "p-coach": [], "p-tout": [], "p-rum": [], "p-wire": [], "p-forme": [], "p-dev": [], "p-trx": [], "p-cls": [], "p-fa": [], "p-gmd": [], "p-dna": [], "p-pwr": [], "p-matchs": [], "p-bets": ["f-bets"] };
   // Le nom de chaque rangée dans le panneau (celles qui n'ont pas déjà leur étiquette)
   var LBL = { "f-marche": ["Marché", "Market"], "f-troph": ["Afficher", "Show"], "f-sal": ["Afficher", "Show"], "f-enf": ["Afficher", "Show"], "f-prj": ["Afficher", "Show"],
     "f-duo": ["Afficher", "Show"], "f-cls": ["Vue", "View"], "f-dev-v": ["Vue", "View"], "f-dev-t": ["Classer par", "Rank by"], "f-dev-pos": ["Position", "Position"], "f-dev-rep": ["Repêchage", "Draft"], "f-dev-deb": ["Débuts", "Debut"], "f-fa": ["Contrat", "Contract"], "f-dna": ["Afficher", "Show"], "f-dna-pos": ["Position", "Position"], "f-dna-st": ["Stat", "Stat"], "f-trx": ["Type", "Type"], "f-pwr": ["Afficher", "Show"] };
+  // Un menu dans une partie cachée du panneau (une option qui n'agit pas dans cette vue, les cases de stats de P.B Stats
+  // DB) : pas un filtre, pas dans le résumé (Mitch, 4 déc. 2026 : le résumé listait « 25 · 100 · Matchs · Buts… »)
+  function cache(sh, x){
+    var h = x.parentElement && x.parentElement.closest("[hidden]"); if (h && h !== sh && sh.contains(h)) return true;
+    if (x.closest("#px-xs, #px-xsp")) return true;      // le choix des colonnes, pas un filtre
+    // Le menu d'un − / + (l'âge, les matchs) quand sa rangée est à « Tous » : la valeur attend, elle ne filtre pas
+    var r = x.closest(".row"), c0 = r && r.querySelector(":scope > button.chip[aria-pressed]");
+    return !!(x.classList.contains("c3-n") && c0 && c0.getAttribute("aria-pressed") === "true");
+  }
   function contenu(sh){ return !!sh.querySelector("input,select,button.chip,.peq,[id^='fe-']:not(:empty)"); }
   // Combien de filtres actifs dans le panneau : texte cherché, équipe choisie, menu changé, pastille autre que la 1re
   function compte(sh){
     var n = 0;
     sh.querySelectorAll("input[type=search]").forEach(function(i){ if (i.value.trim()) n++; });
     sh.querySelectorAll(".peq[aria-pressed='true']").forEach(function(){ n++; });
-    sh.querySelectorAll("select:not(.c3-m)").forEach(function(x){ if (x.selectedIndex > 0 && !x.closest(".px-eqcache")) n++; });
+    sh.querySelectorAll("select:not(.c3-m)").forEach(function(x){ if (x.selectedIndex > 0 && !x.closest(".px-eqcache") && !cache(sh, x)) n++; });
     sh.querySelectorAll(".row").forEach(function(r){
       if (r.hidden || r.classList.contains("px-eqcache")) return;
       // Une rangée qui donne son propre résumé (data-resume) compte seulement quand ce résumé n'est pas vide
@@ -11354,13 +11404,14 @@ init().catch(finCharge);
   // Ce qui est choisi dans le panneau, en mots (Mitch, 14 nov. 2026 : « je veux voir ce qui a été sélectionné ») :
   // la recherche, l'équipe, les menus, chaque rangée de pastilles qui n'est pas sur son 1er choix. Une rangée peut
   // donner son propre résumé (data-resume, ex. l'âge de PB Stats : « Âge ≤ 21 »).
-  function resume(sh){
+  function resume(sh, sauf){
     var out = [];
     sh.querySelectorAll("input[type=search]").forEach(function(i){ if (i.value.trim()) out.push("« " + i.value.trim() + " »"); });
     sh.querySelectorAll(".peq[aria-pressed='true']").forEach(function(b){ out.push(b.getAttribute("data-t") || b.textContent.trim()); });
-    sh.querySelectorAll("select:not(.c3-m)").forEach(function(x){ if (x.selectedIndex > 0 && !x.closest(".px-eqcache")) out.push(x.options[x.selectedIndex].text); });
+    sh.querySelectorAll("select:not(.c3-m)").forEach(function(x){ if (x.selectedIndex > 0 && !x.closest(".px-eqcache") && !cache(sh, x)) out.push(x.options[x.selectedIndex].text); });
     sh.querySelectorAll(".row").forEach(function(r){
       if (r.hidden || r.classList.contains("px-eqcache")) return;   // une option cachée dans cette vue n'agit pas
+      if (sauf && sauf.test(r.id || "")) return;
       if (r.hasAttribute("data-resume")){ if (r.getAttribute("data-resume")) out.push(r.getAttribute("data-resume")); return; }
       var c = [].filter.call(r.children, function(e){ return e.matches && e.matches("button.chip[aria-pressed]"); });
       if (c.length < 2 || c[0].getAttribute("aria-pressed") === "true") return;
@@ -11373,6 +11424,7 @@ init().catch(finCharge);
     return out;
   }
   function ech(t){ return String(t).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  window.c3Resume = resume;            // le tableau complet en fait sa phrase « Tu regardes : … »
   var tous = [];
   // Combien la liste affiche, au début du résumé (Mitch, 21 nov. 2026 : « ajoute le nombre de joueurs affichés dans
   // tous les filtres ») : les rangées visibles de la section, nommées selon ce qu'elles sont.
@@ -11385,6 +11437,8 @@ init().catch(finCharge);
     duo: ["duo", "duos", "duo", "duos"], r: ["nouvelle", "nouvelles", "story", "stories"], t: ["transaction", "transactions", "transaction", "transactions"],
     m: ["match", "matchs", "game", "games"] };
   function combien(o){
+    // Dans un tableau complet : le nombre de lignes du tableau (toutes celles qui passent les filtres)
+    if (o.sh.closest(".cl") && window.c3Combien){ var z = window.c3Combien(o.sec.id); if (z) return z; }
     var L = LIGNES[o.sec.id]; if (!L) return "";
     var rs = [].filter.call(o.sec.querySelectorAll(L[0]), function(e){ return e.offsetParent !== null && !e.closest(".c3-sh"); });
     if (!rs.length) return "";
@@ -11451,7 +11505,7 @@ init().catch(finCharge);
       // relançait maj toutes les 60 ms sans arrêt (la page ramait sur la tablette, les pastilles ne répondaient plus)
       if (bb.textContent !== String(n || "")) bb.textContent = n || "";
       if (bb.hidden !== !n) bb.hidden = !n;
-      if (o.sec.hidden) return;                       // une section fermée : rien à recompter
+      if (o.sec.hidden && !o.sh.closest(".cl")) return;  // une section fermée : rien à recompter (sauf dans un tableau complet)
       // Réécrit seulement quand ça change (sinon l'observateur plus bas relancerait maj sans arrêt)
       var t = a ? resume(o.sh) : [], nb = a ? combien(o) : "";
       if (nb) t.unshift(nb);
@@ -11484,7 +11538,7 @@ init().catch(finCharge);
       setTimeout(maj, 50);
     };
     document.addEventListener("keydown", esc);
-    o.sec.appendChild(v); o.sh.hidden = false;
+    (o.sh.closest(".cl") || o.sec).appendChild(v); o.sh.hidden = false;
   }
   function poser(){
     Object.keys(GARDE).forEach(function(id){
@@ -11574,6 +11628,8 @@ html.cl-ouvert{overflow:hidden}
 .cl-tab td .rg{display:inline-block;min-width:22px;color:var(--muted);font-weight:700}
 .cl-tab .pbpc,.cl-tab .pbp{font-size:15px}.cl-tab .cnt{font-size:12px}
 .cl-tab .bon{color:var(--good)}.cl-tab .mauv{color:var(--bad)}
+.cl .ctrls.c3{position:static;padding:0;background:none;color:#EAF1F8}   /* la même couleur que dans la page (le fond du site reste foncé) */
+.cl-filtres:empty{display:none}
 .cl-plus{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px;font:700 14px var(--f-body);cursor:pointer}
 .cl-aide{margin:0;color:var(--muted);font-size:12.5px}
 .cl-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:4px 0 12px;padding:11px;border:0;border-radius:10px;background:var(--or,#FFB81C);color:#0A2342;font:800 italic 16.5px var(--f-display);text-transform:uppercase;letter-spacing:.02em;cursor:pointer}
@@ -11619,7 +11675,7 @@ async function lire(f){ try { return await (await fetch(urlSai(f) + "?v=" + (D?.
 const listeDe = (x) => !x ? [] : Array.isArray(x) ? x : Object.values(x);
 
 // ---- L'état du Classeur ----------------------------------------------------------------------------------------
-const CL = { cfg: null, lignes: [], tri: null, asc: false, lent: 0, eq: "", pos: "", m: {}, q: "", n: 60 };
+const CL = { cfg: null, lignes: [], tri: null, asc: false, lent: 0, eq: "", pos: "", m: {}, q: "", n: 60, cle: null };
 window.CL_ = CL;
 
 // Les colonnes d'une lentille ; la 1re lentille par défaut
@@ -11651,6 +11707,7 @@ function phrase(n){
 }
 
 function rendre(){
+  if (CL.cle) return rendreSec();
   const c = CL.cfg, el = document.getElementById("cl"); if (!el || !c) return;
   const L2 = filtrer(), cols = colsVues(), k = triCol();
   const eqs = [...new Set(CL.lignes.flatMap(x => [x.eq, ...(x.eqs || [])]).filter(Boolean))].sort((a, b) => nomEq(a).localeCompare(nomEq(b)));
@@ -11676,6 +11733,8 @@ function rendre(){
 }
 
 async function ouvrir(cle, opts = {}){
+  if (CL.cle) remettre();
+  if (CL_SEC[cle]) return ouvrirSec(cle);
   const A = CLA[cle]; if (!A) return;
   let el = document.getElementById("cl");
   if (!el){
@@ -11692,6 +11751,7 @@ async function ouvrir(cle, opts = {}){
   rendre(); el.scrollTop = 0;
 }
 function fermer(){
+  remettre();
   const el = document.getElementById("cl"); if (el){ el.hidden = true; el.innerHTML = ""; } document.documentElement.classList.remove("cl-ouvert");
   // Le lien d'une séquence (#sequence/...) s'en va avec elle : l'adresse d'avant revient
   if (typeof SQ !== "undefined" && SQ.prev != null){ const h = /^#sequence\//.test(SQ.prev) ? "" : SQ.prev; SQ.prev = null; try { history.replaceState(null, "", location.pathname + location.search + h); } catch (e) {} }
@@ -11725,6 +11785,89 @@ document.addEventListener("change", (e) => {
 document.addEventListener("input", (e) => { if (e.target.matches?.("#cl .cl-q")){ CL.q = e.target.value; const p = e.target.selectionStart; rendre(); const i = document.querySelector("#cl .cl-q"); if (i){ i.focus(); try { i.setSelectionRange(p, p); } catch (_){} } } });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.getElementById("cl") && !document.getElementById("cl").hidden) fermer(); });
 
+// ---- Le tableau complet d'une stat : la MÊME barre de filtres que sa page leaders ---------------------------------
+// (Mitch, 4 déc. 2026 : « le see full table, c'est même pas les mêmes filtres que les leaders ; j'aime comment les
+// filtres sont placés, je ferais la même chose pour In House pis Stats DB ; faut pouvoir voir les mêmes choses »).
+// À l'ouverture, la barre « Filtres » de la section (.ctrls, avec son tiroir) est DÉPLACÉE dans le tableau ; à la
+// fermeture, elle retourne à sa place. Un seul jeu de filtres pour les deux vues : ce qui est choisi dans le tableau
+// reste choisi dans la page, et l'inverse. La page se redessine à chaque choix et redépose ses lignes (clReg) ; le
+// tableau se redessine avec elles.
+const CL_SEC = { pwr: "p-pwr", forme: "p-forme", dna: "p-dna", sal: "p-salaires", enf: "p-enf", prj: "p-prj", gcr: "p-gcr", dev: "p-dev",
+  duo: "p-duo", arb: "p-arb", coach: "p-coach", pbs: "p-whatif", tout: "p-tout" };
+function cadre(){
+  let el = document.getElementById("cl");
+  if (!el){
+    el = document.createElement("div"); el.id = "cl"; el.className = "cl"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
+    document.body.appendChild(el);
+  }
+  el.innerHTML = `<div class="cl-in"><div class="cl-bar"><div class="t"><small>…</small><h2>${L("Chargement…", "Loading…")}</h2></div>
+    <button type="button" data-clpt="1" aria-label="${L("Partager", "Share")}">${L("Partager", "Share")}</button><button type="button" data-clx="1" aria-label="${L("Fermer", "Close")}">✕</button></div>
+    <div class="cl-filtres"></div><div class="cl-zone"></div></div>`;
+  el.hidden = false; document.documentElement.classList.add("cl-ouvert");
+  return el;
+}
+// P.B Stats DB : les lignes viennent du moteur de la loupe (pbxVue) ; quand la page montre une autre vue (les records,
+// une équipe...), on le fait rouler quand même, sans dessiner, pour que le tableau ait ses joueurs
+function pbsLignes(){ if (typeof pbxVue === "function") pbxVue(document.createElement("div"), nrm($("#wi-q")?.value || ""), WI_JETON, true); }
+window.clPbsLignes = pbsLignes;
+async function ouvrirSec(cle){
+  const el = cadre(), sec = document.getElementById(CL_SEC[cle]), ct = sec?.querySelector(":scope > .ctrls");
+  Object.assign(CL, { cle, cfg: null, mode: null, lignes: [], tri: null, asc: false, lent: 0, n: 60, ct: null, ph: null });
+  if (ct){ CL.ph = document.createComment("filtres"); ct.before(CL.ph); el.querySelector(".cl-filtres").appendChild(ct); CL.ct = ct; }
+  el.scrollTop = 0;
+  if (cle === "tout") await toutOnglet();
+  else if (cle === "pbs") pbsLignes();
+  rendreSec();
+}
+function remettre(){
+  if (CL.ct){ const sh = CL.ct.querySelector(".c3-sh"); if (sh) sh.hidden = true; CL.ct.classList.remove("c3-ouvert"); }
+  if (CL.ct && CL.ph?.parentNode) CL.ph.replaceWith(CL.ct);
+  CL.ct = null; CL.ph = null; CL.cle = null;
+}
+// Le tri des lignes (colonne touchée, sinon le tri de la page)
+function trier(L0){
+  const k = triCol(), dir = CL.asc ? 1 : -1;
+  return L0.slice().sort((a, b) => { const va = k.v(a), vb = k.v(b);
+    if (va == null && vb == null) return 0; if (va == null) return 1; if (vb == null) return -1;
+    return (typeof va === "string" ? va.localeCompare(vb) : va - vb) * dir; });
+}
+// « Tu regardes : … » : ce que la page affiche, ses filtres (le résumé de la barre), le tri, combien
+function phraseSec(n){
+  const c = CL.cfg, k = triCol(), sh = CL.ct?.querySelector(".c3-sh");
+  const parts = sh && window.c3Resume ? window.c3Resume(sh, /^px-xs/) : [];      // (le choix des colonnes de P.B Stats DB n'est pas un filtre)
+  return `${L("Tu regardes :", "You're looking at:")} <b>${L(c.quoi[0], c.quoi[1])}</b>${parts.length ? " · " + ech(parts.join(" · ")) : ""}, ${c.fem ? L("triées par", "sorted by") : L("triés par", "sorted by")} <b>${L(k.fr, k.en)}</b> `
+    + `(${CL.asc ? L("du plus bas", "lowest first") : L("du plus haut", "highest first")}) · ${n} ${n > 1 ? L(c.nom[1], c.nom[3]) : L(c.nom[0], c.nom[2])}.`;
+}
+function rendreSec(){
+  const el = document.getElementById("cl"); if (!el || el.hidden || !CL.cle) return;
+  const zone = el.querySelector(".cl-zone"), R = CLF[CL.cle];
+  if (!R){ zone.innerHTML = `<div class="card"><div class="vide">${L("Chargement…", "Loading…")}</div></div>`; return; }
+  const c = CLA[CL.cle](R.mode, R.extra);
+  if (!c){ zone.innerHTML = `<div class="card"><div class="vide">${L("Ce tableau arrive au prochain calcul.", "This table arrives with the next update.")}</div></div>`; return; }
+  // Une autre vue choisie dans la page (Équipes, Gardiens, Contrats...) : ses colonnes et son tri de départ
+  const sig = R.mode + "|" + (R.extra?.k || "") + "|" + (R.extra?.tri?.k || "");
+  CL.cfg = c;
+  // (la 1re vue de colonnes qui montre la colonne du tri : le tri de la page se voit dans le tableau)
+  if (CL.mode !== sig){ CL.mode = sig; CL.tri = c.tri; CL.asc = !!c.asc; CL.n = 60; CL.lent = Math.max(0, (c.lentilles || []).findIndex(l => l[2].includes(c.tri))); }
+  if (!c.cols.some(x => x.k === CL.tri)){ CL.tri = c.tri; CL.asc = !!c.asc; }
+  if (c.lentilles && CL.lent >= c.lentilles.length) CL.lent = 0;
+  CL.lignes = R.rows;
+  el.querySelector(".cl-bar small").textContent = c.cat; el.querySelector(".cl-bar h2").textContent = c.titre;
+  const L2 = trier(R.rows), cols = colsVues(), k = triCol();
+  const tete = cols.map(x => `<th data-tri="${x.k}"${x.k === k.k ? ` aria-sort="${CL.asc ? "ascending" : "descending"}"` : ""}>${L(x.fr, x.en)}${x.k === k.k ? (CL.asc ? " ▲" : " ▼") : ""}</th>`).join("");
+  const corps = L2.slice(0, CL.n).map((x, i) => `<tr data-i="${CL.lignes.indexOf(x)}">${cols.map((col, j) => `<td>${j === 0 ? `<span class="rg">${i + 1}</span>` : ""}${col.h ? col.h(x) : (col.v(x) == null ? "–" : col.v(x))}</td>`).join("")}</tr>`).join("");
+  zone.innerHTML = `<p class="cl-tu">${phraseSec(L2.length)}</p>
+    ${c.lentilles?.length > 1 ? `<div class="cl-lent" role="group" aria-label="${L("Colonnes", "Columns")}">${c.lentilles.map((l, i) => `<button type="button" data-lent="${i}" aria-pressed="${i === CL.lent}">${L(l[0], l[1])}</button>`).join("")}</div>` : ""}
+    <div class="cl-tab"><table><thead><tr>${tete}</tr></thead><tbody>${corps || `<tr><td colspan="${cols.length}">${L("Personne avec ces filtres.", "Nobody with these filters.")}</td></tr>`}</tbody></table></div>
+    ${L2.length > CL.n ? `<button type="button" class="cl-plus" data-plus="1">${L("Voir", "Show")} ${Math.min(60, L2.length - CL.n)} ${L("de plus", "more")} (${CL.n} ${L("sur", "of")} ${L2.length})</button>` : ""}
+    <p class="cl-aide">${L("Les filtres sont les mêmes que dans la page de la stat. Touche le titre d'une colonne pour trier · glisse le tableau de côté pour les autres colonnes · touche une ligne pour la fiche.", "The filters are the same as on the stat's page. Tap a column title to sort · swipe the table sideways for more columns · tap a row for the profile.")}${c.note ? " " + L(c.note[0], c.note[1]) : ""}</p>`;
+}
+// La page a redéposé ses lignes (un filtre a changé) : le tableau suit
+let CL_T = 0;
+document.addEventListener("clreg", (e) => { if (CL.cle && e.detail === CL.cle){ cancelAnimationFrame(CL_T); CL_T = requestAnimationFrame(rendreSec); } });
+// Le compte dans la barre « Filtres » quand elle est dans le tableau : les lignes du tableau (pas celles affichées dans la page)
+window.c3Combien = (secId) => { if (!CL.cle || CL_SEC[CL.cle] !== secId || !CLF[CL.cle] || !CL.cfg) return null; const n = CLF[CL.cle].rows.length, c = CL.cfg; return n + " " + (n > 1 ? L(c.nom[1], c.nom[3]) : L(c.nom[0], c.nom[2])); };
+
 // ---- Les colonnes qu'on réutilise -----------------------------------------------------------------------------
 const C_NOM = { k: "n", fr: "Joueur", en: "Player", fixe: true, asc: true, v: (x) => x.n, h: (x) => `${ech(x.n)}<small class="cl-s">${x.eq || ""}${x.pos ? " · " + (x.pos === "G" ? "G" : x.pos) : ""}</small>` };
 const C_PJ = { k: "pj", fr: "PJ", en: "GP", v: (x) => x.pj };
@@ -11732,12 +11875,34 @@ const ouvrirJ = (x) => ouvrirJoueur(x.id);
 const colPB = (k, fr, en, f) => ({ k, fr, en, v: f, h: (x) => f(x) == null ? "–" : pbN(f(x)) });
 const colM = (k, fr, en, f) => ({ k, fr, en, v: f, h: (x) => f(x) == null ? "–" : mD(f(x)) });
 
-// ---- Les adaptateurs : une stat -> ses lignes et ses colonnes ----------------------------------------------------
+// ---- Les adaptateurs : une stat -> ses colonnes, selon la vue choisie dans SA page leaders -------------------------
+// (Mitch, 4 déc. 2026 : « le see full table, c'est même pas les mêmes filtres que les leaders... faut pouvoir voir les
+// mêmes choses ») : les LIGNES viennent de la page leaders (CLF[clé], déposées par clReg : tout ce qui passe ses filtres,
+// sans sa limite d'affichage) ; l'adaptateur donne seulement les colonnes, les vues de colonnes (lentilles), le tri de
+// départ (celui de la page) et les mots, selon le mode (la vue choisie dans la page : Équipes, Gardiens, Contrats...).
 const CLA = {};
 window.CLA_ = CLA;
+const nomE = (x) => nomEq(x.t || x.k);
+const C_EQ = { k: "n", fr: "Équipe", en: "Team", fixe: true, asc: true, v: (x) => nomE(x), h: (x) => `${ech(nomE(x))}<small>${x.t || x.k}</small>` };
+const C_COACH = { k: "n", fr: "Coach", en: "Coach", fixe: true, asc: true, v: (x) => x.n, h: (x) => `${ech(x.n)}<small>${x.eq || ""}</small>` };
+const C_DR = (fr = "Hier", en = "Yesterday") => ({ k: "dr", fr, en, v: (x) => x.dr, h: (x) => x.dr == null ? "–" : `<span class="${x.dr > 0 ? "bon" : x.dr < 0 ? "mauv" : ""}">${x.dr > 0 ? "▲" : x.dr < 0 ? "▼" : "="}${x.dr ? Math.abs(x.dr) : ""}</span>` });
+const J_ = ["joueur", "joueurs", "player", "players"], E_ = ["équipe", "équipes", "team", "teams"], G_ = ["gardien", "gardiens", "goalie", "goalies"];
+const ouvrirE = (x) => ouvrirEquipe(x.t || x.k);
+const ouvrirIdk = (x) => ouvrirJoueur(x.id ?? x.k);
 
-// Tous nos chiffres maison, un joueur par ligne (le tableau maître des In House Stats)
-CLA.tout = async () => {
+// Tous nos chiffres maison, un joueur par ligne : sa propre barre de filtres standard (section p-tout, plus bas)
+CLA.tout = () => ({ cat: "PB In House Stats", titre: L("Tous nos chiffres maison", "All our in-house numbers"), quoi: ["tous les joueurs", "every player"], nom: J_, tri: "dom", ouvrir: ouvrirJ,
+  cols: [C_NOM, C_PJ, { k: "pts", fr: "PTS", en: "PTS", v: (x) => x.pts },
+    colPB("dom", "Dominance", "Dominance", (x) => x.dom), colPB("heat", "Heat", "Heat", (x) => x.heat), { k: "dna", fr: "ADN", en: "DNA", v: (x) => x.dna, h: (x) => x.dna == null ? "–" : nF(x.dna, 1) },
+    colM("val", "Valeur", "Value", (x) => x.val), colM("vrai", "Contrat", "Contract", (x) => x.vrai),
+    { k: "diff", fr: "Écart", en: "Gap", v: (x) => x.diff, h: (x) => x.diff == null ? "–" : `<span class="${x.diff >= 0 ? "bon" : "mauv"}">${x.diff >= 0 ? "+" : "−"}${mD(Math.abs(x.diff))}</span>` },
+    colPB("intim", "Intimidation", "Intimidation", (x) => x.intim), colPB("dev", "Dev", "Dev", (x) => x.dev), { k: "ppts", fr: "PTS projetés", en: "Proj. PTS", v: (x) => x.ppts }],
+  lentilles: [["Vue d'ensemble", "Overview", ["n", "dom", "heat", "dna", "val"]], ["Forme", "Form", ["n", "pj", "pts", "heat", "dom", "ppts"]],
+    ["Valeur", "Value", ["n", "val", "vrai", "diff", "dom"]], ["Tout", "All", ["n", "pj", "pts", "dom", "heat", "dna", "val", "vrai", "diff", "intim", "dev", "ppts"]]] });
+// Les lignes de « Tous nos chiffres » (chargées une fois), filtrées par sa barre
+let TOUT0 = null;
+async function toutBase(){
+  if (TOUT0) return TOUT0;
   const [P, F, Dn, Sa, Ph, Pr, Dv] = await Promise.all(["power.json", "forme.json", "dna.json", "salaires.json", "physique.json", "projections.json", "dev.json"].map(lire));
   const J = {};
   const prendre = (id, n, eq, pos) => (J[id] ||= { id: String(id), n, eq, pos });
@@ -11745,167 +11910,202 @@ CLA.tout = async () => {
   listeDe(P?.gardiens).forEach(x => Object.assign(prendre(x.id, x.n, x.eq, "G"), { dom: x.pc, domrg: x.rg, pj: x.pj }));
   Object.entries(F?.joueurs || {}).forEach(([id, x]) => Object.assign(prendre(id, x.n, x.eq, x.pos), { heat: x.pc }));
   listeDe(Dn?.joueurs).forEach(x => Object.assign(prendre(x.id, x.n, x.eq, x.pos), { dna: x.dna }));
-  listeDe(Sa?.joueurs).forEach(x => Object.assign(prendre(x.id, x.n, x.eq, x.t === "g" ? "G" : x.pos), { val: x.s, vrai: x.vrai, diff: x.vrai ? x.diff : null, rend: x.vrai ? x.rend : null }));
+  listeDe(Sa?.joueurs).forEach(x => Object.assign(prendre(x.id, x.n, x.eq, x.t === "g" ? "G" : x.pos), { val: x.s, vrai: x.vrai, diff: x.vrai ? x.diff : null }));
   listeDe(Ph?.joueurs).forEach(x => Object.assign(prendre(x.id, x.n, x.eq, x.pos), { intim: x.pc }));
   listeDe(Pr?.joueurs).forEach(x => Object.assign(prendre(x.id, x.n, x.eq, x.pos), { ppts: x.proj?.pts, pts: J[x.id]?.pts ?? x.c?.pts, pj: J[x.id]?.pj ?? x.pj }));
   Object.entries(Dv?.j || {}).forEach(([id, x]) => Object.assign(prendre(id, x.n, x.eq, x.pos), { dev: x.pg }));
-  return { cat: "PB In House Stats", titre: L("Tous nos chiffres maison", "All our in-house numbers"), quoi: ["tous les joueurs", "every player"], nom: ["joueur", "joueurs", "player", "players"],
-    lignes: Object.values(J).filter(x => x.n && (x.dom != null || x.heat != null || x.val != null)), tri: "dom", positions: ["F", "D", "G"], ouvrir: ouvrirJ,
-    cols: [C_NOM, C_PJ, { k: "pts", fr: "PTS", en: "PTS", v: (x) => x.pts },
-      colPB("dom", "Dominance", "Dominance", (x) => x.dom), colPB("heat", "Heat", "Heat", (x) => x.heat), { k: "dna", fr: "ADN", en: "DNA", v: (x) => x.dna, h: (x) => x.dna == null ? "–" : nF(x.dna, 1) },
-      colM("val", "Valeur", "Value", (x) => x.val), colM("vrai", "Contrat", "Contract", (x) => x.vrai),
-      { k: "diff", fr: "Écart", en: "Gap", v: (x) => x.diff, h: (x) => x.diff == null ? "–" : `<span class="${x.diff >= 0 ? "bon" : "mauv"}">${x.diff >= 0 ? "+" : "−"}${mD(Math.abs(x.diff))}</span>` },
-      colPB("intim", "Intimidation", "Intimidation", (x) => x.intim), colPB("dev", "Dev", "Dev", (x) => x.dev), { k: "ppts", fr: "PTS projetés", en: "Proj. PTS", v: (x) => x.ppts }],
-    lentilles: [["Vue d'ensemble", "Overview", ["n", "dom", "heat", "dna", "val"]], ["Forme", "Form", ["n", "pj", "pts", "heat", "dom", "ppts"]],
-      ["Valeur", "Value", ["n", "val", "vrai", "diff", "dom"]], ["Tout", "All", ["n", "pj", "pts", "dom", "heat", "dna", "val", "vrai", "diff", "intim", "dev", "ppts"]]] };
-};
+  return (TOUT0 = Object.values(J).filter(x => x.n && (x.dom != null || x.heat != null || x.val != null)));
+}
+async function toutOnglet(){
+  const T = await toutBase(), pos = S.tout_pos || "", feq = S.fe_tout || "", q = nrm($("#tout-q")?.value || "");
+  $("#tout-q").placeholder = L("Chercher un joueur", "Search a player");
+  $("#f-tout-pos").innerHTML = `<span class="lbl">${L("Position", "Position")}</span>` + [["", "Tous", "All"], ["F", "Attaquants", "Forwards"], ["D", "Défenseurs", "Defensemen"], ["G", "Gardiens", "Goalies"]]
+    .map(([k, fr, en]) => `<button class="chip" data-toutp="${k}" aria-pressed="${pos === k}">${L(fr, en)}</button>`).join("");
+  $("#fe-tout").innerHTML = filtreEqHTML("fe_tout", [...new Set(T.map(x => x.eq))].filter(Boolean).sort());
+  xgMaj("tout");
+  clReg("tout", T.filter(x => (!pos || POS(x.pos) === pos) && (!feq || x.eq === feq) && (q.length < 2 || nrm(x.n).includes(q)) && xgOk("tout", x, x.pos === "G"))
+    .sort((a, b) => (b.dom ?? -1e9) - (a.dom ?? -1e9)), pos);
+}
+window.toutOnglet = toutOnglet;
+document.addEventListener("click", (e) => { const b = e.target.closest?.("[data-toutp]"); if (b){ S.tout_pos = b.dataset.toutp; toutOnglet(); } });
+document.addEventListener("input", (e) => { if (e.target.id === "tout-q") toutOnglet(); });
 
-// PB Dominance Rating : tous les joueurs (ou les gardiens, les recrues)
-CLA.pwr = async () => {
-  const P = await lire("power.json"); if (!P) return null;
-  const J = [...listeDe(P.joueurs).map(x => ({ ...x, grp: "j" })), ...listeDe(P.gardiens).map(x => ({ ...x, pos: "G", grp: "g" }))];
-  const rec = new Set(listeDe(P.recrues).map(x => String(x.id)));
-  J.forEach(x => { x.id = String(x.id); x.rec = rec.has(x.id); });
-  return { cat: "PB In House Stats", titre: "PB Dominance Rating", quoi: ["tous les joueurs", "every player"], nom: ["joueur", "joueurs", "player", "players"],
-    lignes: J, tri: "pc", positions: ["F", "D", "G"], ouvrir: ouvrirJ,
-    menus: [{ k: "rec", fr: "Recrues", en: "Rookies", tous: ["Tous", "All"], opts: [["r", "Recrues seulement", "Rookies only"]], test: (x) => x.rec }],
-    cols: [C_NOM, C_PJ, colPB("pc", "Dominance", "Dominance", (x) => x.pc),
-      { k: "dr", fr: "Semaine", en: "Week", v: (x) => x.dr, h: (x) => x.dr == null ? "–" : `<span class="${x.dr > 0 ? "bon" : x.dr < 0 ? "mauv" : ""}">${x.dr > 0 ? "▲" : x.dr < 0 ? "▼" : "="}${x.dr ? Math.abs(x.dr) : ""}</span>` },
+// PB Dominance Rating : ses 5 vues (équipes, joueurs, gardiens, recrues, PBxG)
+CLA.pwr = (mode) => {
+  if (mode === "eq") return { cat: "PB In House Stats", titre: "PB Dominance Rating", quoi: ["les équipes", "the teams"], nom: E_, fem: true, tri: "pc", ouvrir: ouvrirE,
+    cols: [C_EQ, C_PJ, colPB("pc", "Dominance", "Dominance", (x) => x.pc), C_DR("Semaine", "Week"), { k: "pts", fr: "PTS", en: "PTS", v: (x) => x.pts },
+      { k: "fiche", fr: "Fiche", en: "Record", v: (x) => x.fiche?.[0], h: (x) => x.fiche ? x.fiche.join("-") : "–" }, { k: "bp", fr: "BP", en: "GF", v: (x) => x.bp }, { k: "bc", fr: "BC", en: "GA", asc: true, v: (x) => x.bc },
+      { k: "diff", fr: "Diff.", en: "Diff.", v: (x) => x.bp - x.bc, h: (x) => sg(x.bp - x.bc) }, { k: "proj", fr: "PTS projetés", en: "Proj. PTS", v: (x) => x.proj == null ? null : Math.round(x.proj) },
+      { k: "cup", fr: "Coupe", en: "Cup", v: (x) => x.p_coupe, h: (x) => x.p_coupe == null ? "–" : nF(x.p_coupe, 1) + (EN ? "%" : " %") }],
+    lentilles: [["Classement", "Ranking", ["n", "pc", "dr", "pts", "proj"]], ["Buts", "Goals", ["n", "pj", "fiche", "bp", "bc", "diff"]], ["Tout", "All", ["n", "pj", "pc", "dr", "fiche", "pts", "bp", "bc", "diff", "proj", "cup"]]] };
+  if (mode === "x") return { cat: "PB In House Stats", titre: "PBxG", quoi: ["les équipes", "the teams"], nom: E_, fem: true, tri: "d", ouvrir: ouvrirE,
+    cols: [C_EQ, C_PJ, { k: "d", fr: "Diff. PBxG", en: "PBxG diff.", v: (x) => x.d, h: (x) => sg(x.d, 1) }, { k: "xp", fr: "PBxG pour", en: "PBxG for", v: (x) => x.xp, h: (x) => nF(x.xp, 1) },
+      { k: "xc", fr: "PBxG contre", en: "PBxG against", asc: true, v: (x) => x.xc, h: (x) => nF(x.xc, 1) }, { k: "bp", fr: "BP", en: "GF", v: (x) => x.bp }, { k: "bc", fr: "BC", en: "GA", asc: true, v: (x) => x.bc },
+      { k: "fin", fr: "Finition", en: "Finishing", v: (x) => x.bp - x.xp, h: (x) => sg(x.bp - x.xp, 1) }, { k: "gar", fr: "Gardiens", en: "Goalies", v: (x) => x.xc - x.bc, h: (x) => sg(x.xc - x.bc, 1) }],
+    lentilles: [["PBxG", "PBxG", ["n", "d", "xp", "xc"]], ["Tout", "All", ["n", "pj", "d", "xp", "xc", "bp", "bc", "fin", "gar"]]] };
+  if (mode === "g") return { cat: "PB In House Stats", titre: "PB Dominance Rating", quoi: ["les gardiens", "the goalies"], nom: G_, tri: "pc", ouvrir: ouvrirJ,
+    cols: [{ ...C_NOM, fr: "Gardien", en: "Goalie" }, C_PJ, colPB("pc", "Dominance", "Dominance", (x) => x.pc), C_DR("Semaine", "Week"), { k: "v", fr: "Vict.", en: "Wins", v: (x) => x.v },
+      { k: "sv", fr: "% arr.", en: "SV%", v: (x) => x.sv, h: (x) => x.sv == null ? "–" : sv3(x.sv) }, { k: "sv5", fr: "% arr. forme", en: "SV% form", v: (x) => x.sv5, h: (x) => x.sv5 == null ? "–" : sv3(x.sv5) },
+      { k: "mba", fr: "Moy.", en: "GAA", asc: true, v: (x) => x.mba, h: (x) => x.mba == null ? "–" : nF(x.mba, 2) }, { k: "gcr", fr: "PBGC", en: "PBGC", v: (x) => x.gcr }],
+    lentilles: [["Classement", "Ranking", ["n", "pc", "dr", "v", "sv"]], ["Tout", "All", ["n", "pj", "pc", "dr", "v", "sv", "sv5", "mba", "gcr"]]] };
+  return { cat: "PB In House Stats", titre: "PB Dominance Rating", quoi: mode === "r" ? ["les recrues", "the rookies"] : ["les patineurs", "the skaters"], nom: mode === "r" ? ["recrue", "recrues", "rookie", "rookies"] : J_, fem: mode === "r", tri: "pc", ouvrir: ouvrirJ,
+    cols: [C_NOM, C_PJ, colPB("pc", "Dominance", "Dominance", (x) => x.pc), C_DR("Semaine", "Week"),
       { k: "pts", fr: "PTS", en: "PTS", v: (x) => x.c?.pts }, { k: "b", fr: "B", en: "G", v: (x) => x.c?.b }, { k: "a", fr: "A", en: "A", v: (x) => x.c?.a },
-      { k: "f5", fr: "PTS 5 dern.", en: "PTS last 5", v: (x) => x.forme ? x.forme[0] + x.forme[1] : null },
-      { k: "proj", fr: "Projeté", en: "Projected", v: (x) => x.proj == null ? null : Math.round(x.proj) },
-      { k: "sv", fr: "% arr.", en: "SV%", v: (x) => x.sv, h: (x) => x.sv == null ? "–" : sv3(x.sv) }, { k: "v", fr: "Vict.", en: "Wins", v: (x) => x.v }],
-    lentilles: [["Classement", "Ranking", ["n", "pc", "dr", "pts", "proj"]], ["Production", "Scoring", ["n", "pj", "b", "a", "pts", "f5", "pc"]],
-      ["Gardiens", "Goalies", ["n", "pj", "v", "sv", "pc", "dr"]], ["Tout", "All", ["n", "pj", "pc", "dr", "b", "a", "pts", "f5", "proj", "sv", "v"]]] };
+      { k: "f5", fr: "PTS forme", en: "PTS form", v: (x) => x.forme ? x.forme[0] + x.forme[1] : null },
+      { k: "proj", fr: "Projeté", en: "Projected", v: (x) => x.proj == null ? null : Math.round(x.proj) }],
+    lentilles: [["Classement", "Ranking", ["n", "pc", "dr", "pts", "proj"]], ["Production", "Scoring", ["n", "pj", "b", "a", "pts", "f5", "pc"]], ["Tout", "All", ["n", "pj", "pc", "dr", "b", "a", "pts", "f5", "proj"]]] };
 };
 
-// PB Heat %
-CLA.forme = async () => {
-  const F = await lire("forme.json"); if (!F) return null;
-  const J = Object.entries(F.joueurs || {}).map(([id, x]) => ({ ...x, id }));
-  return { cat: "PB In House Stats", titre: "PB Heat %", quoi: ["tous les joueurs", "every player"], nom: ["joueur", "joueurs", "player", "players"],
-    lignes: J, tri: "pc", positions: ["F", "D"], ouvrir: ouvrirJ, note: ["Les colonnes « 10 dern. » : ses 10 derniers matchs ; « saison » : toute sa saison.", "\"Last 10\" columns: his last 10 games; \"season\": his whole season."],
-    cols: [C_NOM, C_PJ, colPB("pc", "Heat", "Heat", (x) => x.pc), { k: "dr", fr: "Hier", en: "Yesterday", v: (x) => x.dr, h: (x) => x.dr == null ? "–" : `<span class="${x.dr > 0 ? "bon" : x.dr < 0 ? "mauv" : ""}">${x.dr > 0 ? "▲" : x.dr < 0 ? "▼" : "="}${x.dr ? Math.abs(x.dr) : ""}</span>` },
-      { k: "p10", fr: "PTS/PJ 10 dern.", en: "PTS/GP last 10", v: (x) => x.pts?.[0], h: (x) => nF(x.pts?.[0], 2) }, { k: "ps", fr: "PTS/PJ saison", en: "PTS/GP season", v: (x) => x.pts?.[1], h: (x) => nF(x.pts?.[1], 2) },
-      { k: "x10", fr: "PBxG 10 dern.", en: "PBxG last 10", v: (x) => x.ixg?.[0], h: (x) => nF(x.ixg?.[0], 2) }, { k: "t10", fr: "Tirs 10 dern.", en: "Shots last 10", v: (x) => x.sog?.[0], h: (x) => nF(x.sog?.[0], 1) },
-      { k: "toi", fr: "Min. 10 dern.", en: "TOI last 10", v: (x) => x.toi?.[0], h: (x) => nF(x.toi?.[0], 1) }],
-    lentilles: [["Forme", "Form", ["n", "pc", "dr", "p10", "ps"]], ["Attaque", "Offense", ["n", "pc", "p10", "x10", "t10"]], ["Tout", "All", ["n", "pj", "pc", "dr", "p10", "ps", "x10", "t10", "toi"]]] };
-};
+// PB Heat % (les plus chauds ou les plus froids)
+CLA.forme = (mode) => ({ cat: "PB In House Stats", titre: "PB Heat %", quoi: ["les joueurs", "the players"], nom: J_, tri: "pc", asc: mode === "froid", ouvrir: ouvrirJ,
+  note: ["« 10 dern. » : ses 10 derniers matchs ; « saison » : toute sa saison.", "\"Last 10\": his last 10 games; \"season\": his whole season."],
+  cols: [C_NOM, C_PJ, colPB("pc", "Heat", "Heat", (x) => x.pc), C_DR(),
+    { k: "p10", fr: "PTS/PJ 10 dern.", en: "PTS/GP last 10", v: (x) => x.pts?.[0], h: (x) => nF(x.pts?.[0], 2) }, { k: "ps", fr: "PTS/PJ saison", en: "PTS/GP season", v: (x) => x.pts?.[1], h: (x) => nF(x.pts?.[1], 2) },
+    { k: "x10", fr: "PBxG 10 dern.", en: "PBxG last 10", v: (x) => x.ixg?.[0], h: (x) => nF(x.ixg?.[0], 2) }, { k: "t10", fr: "Tirs 10 dern.", en: "Shots last 10", v: (x) => x.sog?.[0], h: (x) => nF(x.sog?.[0], 1) },
+    { k: "toi", fr: "Min. 10 dern.", en: "TOI last 10", v: (x) => x.toi?.[0], h: (x) => nF(x.toi?.[0], 1) }],
+  lentilles: [["Forme", "Form", ["n", "pc", "dr", "p10", "ps"]], ["Attaque", "Offense", ["n", "pc", "p10", "x10", "t10"]], ["Tout", "All", ["n", "pj", "pc", "dr", "p10", "ps", "x10", "t10", "toi"]]] });
 
-// PB Player DNA
-CLA.dna = async () => {
-  const Dn = await lire("dna.json"); if (!Dn) return null;
-  const J = listeDe(Dn.joueurs).map(x => ({ ...x, id: String(x.id) }));
+// PB Player DNA (la stat choisie dans le menu de la page devient une colonne, triée)
+CLA.dna = (mode, extra) => {
   const M = [["m0", "Attaque", "Offense"], ["m1", "Défense", "Defense"], ["m2", "Impact", "Impact"]];
-  return { cat: "PB In House Stats", titre: "PB Player DNA", quoi: ["tous les joueurs", "every player"], nom: ["joueur", "joueurs", "player", "players"],
-    lignes: J, tri: "dna", positions: ["F", "D", "G"], ouvrir: ouvrirJ,
-    cols: [C_NOM, C_PJ, { k: "dna", fr: "ADN", en: "DNA", v: (x) => x.dna, h: (x) => x.dna == null ? "–" : cent(x.dna, 1) },
+  const st = extra ? [{ k: "st", fr: extra.fr, en: extra.fr, v: extra.v, h: (x) => extra.v(x) == null ? "–" : cent(extra.v(x)) }] : [];
+  return { cat: "PB In House Stats", titre: "PB Player DNA", quoi: mode === "G" ? ["les gardiens", "the goalies"] : mode === "D" ? ["les défenseurs", "the defensemen"] : ["les attaquants", "the forwards"],
+    nom: mode === "G" ? G_ : J_, tri: extra ? "st" : "dna", ouvrir: ouvrirJ,
+    cols: [C_NOM, C_PJ, ...st, { k: "dna", fr: "ADN", en: "DNA", v: (x) => x.dna, h: (x) => x.dna == null ? "–" : cent(x.dna, 1) },
       ...M.map(([k, fr, en], i) => ({ k, fr, en, v: (x) => x.m?.[i], h: (x) => x.m?.[i] == null ? "–" : cent(x.m[i]) }))],
-    lentilles: [["Vue d'ensemble", "Overview", ["n", "dna", "m0", "m1", "m2"]], ["Tout", "All", ["n", "pj", "dna", "m0", "m1", "m2"]]] };
+    lentilles: [["Vue d'ensemble", "Overview", ["n", ...(extra ? ["st"] : []), "dna", "m0", "m1", "m2"]], ["Tout", "All", ["n", "pj", ...(extra ? ["st"] : []), "dna", "m0", "m1", "m2"]]] };
 };
 
-// PB Market Value
-CLA.sal = async () => {
-  const Sa = await lire("salaires.json"); if (!Sa) return null;
-  const J = listeDe(Sa.joueurs).map(x => ({ ...x, id: String(x.id), pos: x.t === "g" ? "G" : x.pos, eqs: (x.eqs || []).map(e => e[0]) }));
-  return { cat: "PB In House Stats", titre: "PB Market Value", quoi: ["tous les joueurs", "every player"], nom: ["joueur", "joueurs", "player", "players"],
-    lignes: J, tri: "s", positions: ["F", "D", "G"], ouvrir: ouvrirJ,
+// PB Market Value (la vue : top, attaquants, défenseurs, gardiens, contrats, équipes)
+CLA.sal = (mode) => {
+  if (mode === "eq") return { cat: "PB In House Stats", titre: "PB Market Value", quoi: ["les équipes", "the teams"], nom: E_, fem: true, tri: "masse", ouvrir: ouvrirE,
+    cols: [C_EQ, colM("masse", "Masse ajustée", "Adjusted payroll", (x) => x.masse), { k: "ecart", fr: "vs plafond", en: "vs cap", v: (x) => x.ecart, h: (x) => `<span class="${x.ecart >= 0 ? "bon" : "mauv"}">${x.ecart >= 0 ? "+" : "−"}${mD(Math.abs(x.ecart))}</span>` },
+      { k: "dm", fr: "Depuis hier", en: "Since yesterday", v: (x) => x.dm, h: (x) => x.dm == null ? "–" : `${x.dm >= 0 ? "+" : "−"}${mD(Math.abs(x.dm))}` }],
+    lentilles: [["Tout", "All", ["n", "masse", "ecart", "dm"]]] };
+  const tri = { affaire: ["diff", false], trop: ["diff", true], rend: ["rend", false] }[mode] || ["s", false];
+  return { cat: "PB In House Stats", titre: "PB Market Value", quoi: mode === "gar" ? ["les gardiens", "the goalies"] : mode === "def" ? ["les défenseurs", "the defensemen"] : mode === "att" ? ["les attaquants", "the forwards"] : ["les joueurs", "the players"],
+    nom: mode === "gar" ? G_ : J_, tri: tri[0], asc: tri[1], ouvrir: (x) => ouvrirJoueur(String(x.id).replace(/[jg]$/, "")),
     cols: [C_NOM, C_PJ, colM("s", "Valeur", "Value", (x) => x.s), colM("vrai", "Contrat", "Contract", (x) => x.vrai),
       { k: "diff", fr: "Écart", en: "Gap", v: (x) => x.vrai ? x.diff : null, h: (x) => !x.vrai ? "–" : `<span class="${x.diff >= 0 ? "bon" : "mauv"}">${x.diff >= 0 ? "+" : "−"}${mD(Math.abs(x.diff))}</span>` },
-      { k: "rend", fr: "Rendement", en: "Return", v: (x) => x.vrai >= 2e6 ? x.rend : null, h: (x) => x.vrai >= 2e6 && x.rend != null ? Math.round(x.rend * 100) + (EN ? "%" : " %") : "–" },
+      { k: "rend", fr: "Rendement", en: "Return", v: (x) => x.vrai ? x.rend : null, h: (x) => x.vrai && x.rend != null ? Math.round(x.rend * 100) + (EN ? "%" : " %") : "–" },
       { k: "pts", fr: "PTS", en: "PTS", v: (x) => x.t === "g" ? null : (x.b || 0) + (x.a || 0) }, { k: "toi", fr: "Min./PJ", en: "TOI/GP", v: (x) => x.toi, h: (x) => nF(x.toi, 1) },
       { k: "ds", fr: "Depuis hier", en: "Since yesterday", v: (x) => x.ds, h: (x) => x.ds == null ? "–" : `<span class="${x.ds > 0 ? "bon" : x.ds < 0 ? "mauv" : ""}">${x.ds >= 0 ? "+" : "−"}${mD(Math.abs(x.ds))}</span>` }],
     lentilles: [["Valeur", "Value", ["n", "s", "ds", "pts"]], ["Contrat", "Contract", ["n", "s", "vrai", "diff", "rend"]], ["Tout", "All", ["n", "pj", "pts", "toi", "s", "ds", "vrai", "diff", "rend"]]] };
 };
 
-// PB Intimidation %
-CLA.enf = async () => {
-  const Ph = await lire("physique.json"); if (!Ph) return null;
-  const J = listeDe(Ph.joueurs).map(x => ({ ...x, id: String(x.id), eqs: (x.eqs || []).map(e => e[0]) }));
-  return { cat: "PB In House Stats", titre: "PB Intimidation %", quoi: ["tous les joueurs", "every player"], nom: ["joueur", "joueurs", "player", "players"],
-    lignes: J, tri: "pc", positions: ["F", "D"], ouvrir: ouvrirJ,
-    cols: [C_NOM, C_PJ, colPB("pc", "Intimidation", "Intimidation", (x) => x.pc), { k: "comb", fr: "Combats", en: "Fights", v: (x) => x.comb },
-      { k: "pen", fr: "Pénalités", en: "Penalties", v: (x) => x.pen }, { k: "fr60", fr: "Mises en échec/60", en: "Hits/60", v: (x) => x.fr60, h: (x) => nF(x.fr60, 1) },
+// PB Intimidation % (le classement choisi : le % au complet, ou un de ses morceaux)
+CLA.enf = (mode) => {
+  const mor = Object.keys(ENF_MODES).filter(k => k !== "score");
+  const cM = mor.map(k => colPB("m_" + k, ENF_MODES[k][0], ENF_MODES[k][1], (x) => x.pcs?.[k]));
+  return { cat: "PB In House Stats", titre: "PB Intimidation %", quoi: ["les joueurs", "the players"], nom: J_, tri: mode === "score" ? "pc" : "m_" + mode, ouvrir: ouvrirJ,
+    cols: [C_NOM, C_PJ, colPB("pc", "Intimidation", "Intimidation", (x) => x.pc), ...cM, { k: "comb", fr: "Combats (nombre)", en: "Fights (count)", v: (x) => x.comb },
+      { k: "pen", fr: "Pénalités (nombre)", en: "Penalties (count)", v: (x) => x.pen }, { k: "fr60", fr: "Mises en échec/60", en: "Hits/60", v: (x) => x.fr60, h: (x) => nF(x.fr60, 1) },
       { k: "b60", fr: "Bloqués/60", en: "Blocks/60", v: (x) => x.blocs60, h: (x) => nF(x.blocs60, 1) }, { k: "poids", fr: "Poids (lb)", en: "Weight (lb)", v: (x) => x.poids },
       { k: "toi", fr: "Min./PJ", en: "TOI/GP", v: (x) => x.toi, h: (x) => nF(x.toi, 1) }],
-    lentilles: [["Intimidation", "Intimidation", ["n", "pc", "comb", "fr60", "pen"]], ["Physique", "Physical", ["n", "fr60", "b60", "poids", "pc"]], ["Tout", "All", ["n", "pj", "pc", "comb", "pen", "fr60", "b60", "poids", "toi"]]] };
+    lentilles: [["Intimidation", "Intimidation", ["n", "pc", ...(mode !== "score" ? ["m_" + mode] : []), "comb", "fr60", "pen"]], ["Les morceaux", "The parts", ["n", "pc", ...cM.map(c => c.k)]],
+      ["Physique", "Physical", ["n", "fr60", "b60", "poids", "pc"]], ["Tout", "All", ["n", "pj", "pc", ...cM.map(c => c.k), "comb", "pen", "fr60", "b60", "poids", "toi"]]] };
 };
 
-// PB Season Projections
-CLA.prj = async () => {
-  const Pr = await lire("projections.json"); if (!Pr) return null;
-  const J = listeDe(Pr.joueurs).map(x => ({ ...x, id: String(x.id), eqs: (x.eqs || []).map(e => e[0]) }));
+// PB Season Projections (la stat choisie ; les gardiens : victoires, % d'arrêts, moyenne)
+CLA.prj = (mode) => {
+  if (mode.startsWith("g:")){ const m = mode.slice(2), st = [["v", "Vict.", "Wins", false], ["sv", "% arr.", "SV%", false], ["mba", "Moy.", "GAA", true]];
+    const fmt = (k, v) => v == null ? "–" : k === "sv" ? sv3(v) : k === "mba" ? nF(v, 2) : nF(v);
+    return { cat: "PB In House Stats", titre: "PB Season Projections", quoi: ["les gardiens", "the goalies"], nom: G_, tri: "p" + m, asc: m === "mba", ouvrir: ouvrirJ,
+      cols: [{ ...C_NOM, fr: "Gardien", en: "Goalie" }, { k: "pj", fr: "PJ", en: "GP", v: (x) => x.c?.pj ?? x.pj }, ...st.map(([k, fr, en, a]) => ({ k, fr, en, asc: a, v: (x) => x.c?.[k], h: (x) => fmt(k, x.c?.[k]) })),
+        ...st.map(([k, fr, en, a]) => ({ k: "p" + k, fr: fr + " proj.", en: "Proj. " + en, asc: a, v: (x) => x.proj?.[k], h: (x) => fmt(k, x.proj?.[k]) }))],
+      lentilles: [["Tout", "All", ["n", "pj", "v", "sv", "mba", "pv", "psv", "pmba"]]] }; }
   const st = [["b", "B", "G"], ["a", "A", "A"], ["pts", "PTS", "PTS"], ["pim", "PIM", "PIM"], ["pm", "+/-", "+/-"]];
-  return { cat: "PB In House Stats", titre: "PB Season Projections", quoi: ["tous les joueurs", "every player"], nom: ["joueur", "joueurs", "player", "players"],
-    lignes: J, tri: "ppts", positions: ["F", "D"], ouvrir: ouvrirJ, note: ["« Proj. » : où il finira la saison selon nous.", "\"Proj.\": where we think he'll finish the season."],
+  return { cat: "PB In House Stats", titre: "PB Season Projections", quoi: ["les joueurs", "the players"], nom: J_, tri: st.some(z => z[0] === mode) ? "p" + mode : "ppts", ouvrir: ouvrirJ,
+    note: ["« proj. » : où il finira la saison selon nous.", "\"Proj.\": where we think he'll finish the season."],
     cols: [C_NOM, C_PJ, ...st.map(([k, fr, en]) => ({ k, fr, en, v: (x) => x.c?.[k] })), ...st.map(([k, fr, en]) => ({ k: "p" + k, fr: fr + " proj.", en: "Proj. " + en, v: (x) => x.proj?.[k] }))],
     lentilles: [["Points", "Points", ["n", "pj", "pts", "ppts", "pb", "pa"]], ["Aujourd'hui", "Today", ["n", "pj", "b", "a", "pts", "pim", "pm"]], ["Fin de saison", "Season end", ["n", "pb", "pa", "ppts", "ppim", "ppm"]],
       ["Tout", "All", ["n", "pj", "b", "a", "pts", "pim", "pm", "pb", "pa", "ppts", "ppim", "ppm"]]] };
 };
 
-// PB Goalie Confidence %
-CLA.gcr = async () => {
-  const G = await lire("gcr.json"); if (!G) return null;
-  const J = listeDe(G.gardiens).map(x => ({ ...x, id: String(x.id), pos: "G" }));
-  return { cat: "PB In House Stats", titre: "PB Goalie Confidence %", quoi: ["tous les gardiens", "every goalie"], nom: ["gardien", "gardiens", "goalie", "goalies"], cherche: ["Chercher un gardien", "Search a goalie"],
-    lignes: J, tri: "pc", ouvrir: ouvrirJ,
-    cols: [{ ...C_NOM, fr: "Gardien", en: "Goalie" }, C_PJ, colPB("pc", "Confiance", "Confidence", (x) => x.pc), { k: "sv", fr: "% arr.", en: "SV%", v: (x) => x.sv, h: (x) => sv3(x.sv) },
-      { k: "xsv", fr: "% arr. attendu", en: "Exp. SV%", v: (x) => x.xsv, h: (x) => sv3(x.xsv) }, { k: "gsax", fr: "Buts sauvés", en: "GSAx", v: (x) => x.gsax, h: (x) => sg(x.gsax, 1) },
-      colPB("cconf", "Équipe devant", "Team in front", (x) => x.pcs?.conf), colPB("ccoach", "Coach", "Coach", (x) => x.pcs?.coach),
-      { k: "fiche", fr: "Fiche", en: "Record", v: (x) => x.fiche?.[0], h: (x) => x.fiche ? x.fiche.join("-") : "–" }],
-    lentilles: [["Confiance", "Confidence", ["n", "pc", "cconf", "ccoach", "gsax"]], ["Arrêts", "Saves", ["n", "pj", "sv", "xsv", "gsax", "fiche"]], ["Tout", "All", ["n", "pj", "pc", "sv", "xsv", "gsax", "cconf", "ccoach", "fiche"]]] };
+// PB Goalie Confidence % (le tri choisi : PBGC ou un de ses trois morceaux)
+CLA.gcr = (mode) => ({ cat: "PB In House Stats", titre: "PB Goalie Confidence %", quoi: ["les gardiens", "the goalies"], nom: G_, ouvrir: ouvrirJ,
+  tri: { gsax: "gsax", conf: "cconf", coach: "ccoach" }[mode] || "pc",
+  cols: [{ ...C_NOM, fr: "Gardien", en: "Goalie" }, C_PJ, colPB("pc", "Confiance", "Confidence", (x) => x.pc), { k: "sv", fr: "% arr.", en: "SV%", v: (x) => x.sv, h: (x) => sv3(x.sv) },
+    { k: "xsv", fr: "% arr. attendu", en: "Exp. SV%", v: (x) => x.xsv, h: (x) => sv3(x.xsv) }, { k: "gsax", fr: "Buts sauvés", en: "GSAx", v: (x) => x.gsax, h: (x) => sg(x.gsax, 1) },
+    colPB("cconf", "Équipe devant", "Team in front", (x) => x.pcs?.conf), colPB("ccoach", "Coach", "Coach", (x) => x.pcs?.coach),
+    { k: "fiche", fr: "Fiche", en: "Record", v: (x) => x.fiche?.[0], h: (x) => x.fiche ? x.fiche.join("-") : "–" }],
+  lentilles: [["Confiance", "Confidence", ["n", "pc", "cconf", "ccoach", "gsax"]], ["Arrêts", "Saves", ["n", "pj", "sv", "xsv", "gsax", "fiche"]], ["Tout", "All", ["n", "pj", "pc", "sv", "xsv", "gsax", "cconf", "ccoach", "fiche"]]] });
+
+// PB Dev % (joueurs, coachs ou équipes ; classés par le global, l'offense ou le temps de glace)
+CLA.dev = (mode) => {
+  const [v, t] = mode.split(":"), tri = "p" + (t || "g");
+  const parts = [colPB("pg", "Dev", "Dev", (x) => x.pg), colPB("po", "Offense", "Offense", (x) => x.po), colPB("pd", "Temps de glace", "Ice time", (x) => x.pd)];
+  const prod = [{ k: "pts", fr: "PTS", en: "PTS", v: (x) => x.pts, h: (x) => nF(x.pts) }, { k: "att", fr: "PTS attendus", en: "Exp. PTS", v: (x) => x.att, h: (x) => nF(x.att) },
+    { k: "toi", fr: "Min./PJ", en: "TOI/GP", v: (x) => x.toi, h: (x) => nF(x.toi, 1) }, { k: "toia", fr: "Min. attendues", en: "Exp. TOI", v: (x) => x.toi_att, h: (x) => nF(x.toi_att, 1) }];
+  if (v === "c" || v === "e") return { cat: "PB In House Stats", titre: "PB Dev %", quoi: v === "c" ? ["les coachs", "the coaches"] : ["les équipes", "the teams"], nom: v === "c" ? ["coach", "coachs", "coach", "coaches"] : E_, fem: v === "e",
+    tri, ouvrir: v === "c" ? (x) => ouvrirCoach(x.id) : ouvrirE,
+    cols: [v === "c" ? C_COACH : C_EQ, ...parts, { k: "nr", fr: "Recrues", en: "Rookies", v: (x) => x.nr }, C_PJ, ...prod],
+    lentilles: [["Développement", "Development", ["n", "pg", "po", "pd", "nr"]], ["Tout", "All", ["n", "pg", "po", "pd", "nr", "pj", "pts", "att", "toi", "toia"]]] };
+  return { cat: "PB In House Stats", titre: "PB Dev %", quoi: ["les jeunes", "the youngsters"], nom: ["jeune", "jeunes", "youngster", "youngsters"], tri, ouvrir: (x) => ouvrirJoueur(x.k),
+    cols: [C_NOM, C_PJ, ...parts, { k: "ra", fr: "Rang repêché", en: "Draft slot", asc: true, v: (x) => x.ra }, ...prod],
+    lentilles: [["Développement", "Development", ["n", "pg", "po", "pd", "ra"]], ["Production", "Scoring", ["n", "pj", "pts", "att", "toi", "toia"]], ["Tout", "All", ["n", "pj", "pg", "po", "pd", "ra", "pts", "att", "toi", "toia"]]] };
 };
 
-// PB Dev %
-CLA.dev = async () => {
-  const Dv = await lire("dev.json"); if (!Dv) return null;
-  const J = Object.entries(Dv.j || {}).map(([id, x]) => ({ ...x, id }));
-  return { cat: "PB In House Stats", titre: "PB Dev %", quoi: ["les jeunes", "the youngsters"], nom: ["jeune", "jeunes", "youngster", "youngsters"],
-    lignes: J, tri: "pg", positions: ["F", "D"], ouvrir: ouvrirJ,
-    menus: [{ k: "tr", fr: "Repêchage", en: "Draft", tous: ["Tous", "All"], opts: [["r1", "1re ronde", "1st round"], ["r2", "2e ronde et plus", "2nd round +"], ["nr", "Non repêchés", "Undrafted"]], test: (x, v) => v === "r2" ? x.tr && x.tr !== "r1" && x.tr !== "nr" : x.tr === v }],
-    cols: [C_NOM, C_PJ, colPB("pg", "Dev", "Dev", (x) => x.pg), colPB("po", "Attaque", "Offense", (x) => x.po), colPB("pd", "Défense", "Defense", (x) => x.pd),
-      { k: "ra", fr: "Rang repêché", en: "Draft slot", asc: true, v: (x) => x.ra }, { k: "pts", fr: "PTS", en: "PTS", v: (x) => x.pts, h: (x) => nF(x.pts) },
-      { k: "att", fr: "PTS attendus", en: "Exp. PTS", v: (x) => x.att, h: (x) => nF(x.att) }, { k: "toi", fr: "Min./PJ", en: "TOI/GP", v: (x) => x.toi, h: (x) => nF(x.toi, 1) }],
-    lentilles: [["Développement", "Development", ["n", "pg", "po", "pd", "ra"]], ["Production", "Scoring", ["n", "pj", "pts", "att", "toi"]], ["Tout", "All", ["n", "pj", "pg", "po", "pd", "ra", "pts", "att", "toi"]]] };
-};
-
-// PB Chemistry % : les duos
-CLA.duo = async () => {
-  const Du = await lire("duos.json"); if (!Du) return null;
-  const J = listeDe(Du.duos).map(x => ({ ...x, n: (x.j || []).map(j => String(j[1] || "").split(" ").slice(-1)[0]).join(" + "), noms: (x.j || []).map(j => j[1]).join(" "), pid: x.j?.[0]?.[0] }));
-  return { cat: "PB In House Stats", titre: "PB Chemistry %", quoi: ["tous les duos", "every duo"], nom: ["duo", "duos", "duo", "duos"], cherche: ["Chercher un joueur", "Search a player"],
-    lignes: J.map(x => ({ ...x, n: x.n, nCherche: x.noms })), tri: "pc", ouvrir: (x) => x.pid && ouvrirJoueur(x.pid, "duo"),
-    cols: [{ k: "n", fr: "Duo", en: "Duo", fixe: true, asc: true, v: (x) => x.n, h: (x) => `${ech(x.n)}<small>${x.eq || ""}</small>` },
-      colPB("pc", "Chimie", "Chemistry", (x) => x.pc), { k: "min", fr: "Minutes", en: "Minutes", v: (x) => x.min, h: (x) => nF(x.min) },
-      { k: "bp", fr: "Buts", en: "Goals", v: (x) => x.gf - x.ga, h: (x) => `${x.gf}-${x.ga}` }, { k: "xg", fr: "PBxG", en: "PBxG", v: (x) => x.xf - x.xa, h: (x) => `${nF(x.xf, 1)}-${nF(x.xa, 1)}` },
-      { k: "pe", fr: "% PBxG", en: "PBxG%", v: (x) => x.pe, h: (x) => pct(x.pe) }, colPB("dom", "Dominent", "Dominate", (x) => x.pcs?.dom)],
+// PB Chemistry % (duos, paires, trios, ou une unité : 5 c. 5, avantage numérique, 4 c. 4, prolongation)
+const nomsDuo = (x) => (x.j || []).map(j => String(j[1] || "").split(" ").slice(-1)[0]).join(" + ");
+CLA.duo = (mode) => {
+  const C_DUO = { k: "n", fr: mode.startsWith("u:") ? "Unité" : mode === "trios" ? "Trio" : "Duo", en: mode.startsWith("u:") ? "Unit" : mode === "trios" ? "Line" : "Duo", fixe: true, asc: true, v: nomsDuo, h: (x) => `${ech(nomsDuo(x))}<small>${x.eq || ""}</small>` };
+  const ouvrirD = (x) => x.j?.[0]?.[0] && ouvrirJoueur(x.j[0][0], "duo");
+  const com = [{ k: "min", fr: "Minutes", en: "Minutes", v: (x) => x.min, h: (x) => nF(x.min) }, { k: "bp", fr: "Buts", en: "Goals", v: (x) => x.gf - x.ga, h: (x) => `${x.gf}-${x.ga}` },
+    { k: "xg", fr: "PBxG", en: "PBxG", v: (x) => x.xf - x.xa, h: (x) => `${nF(x.xf, 1)}-${nF(x.xa, 1)}` }];
+  const nomU = mode.startsWith("u:") ? ["unité", "unités", "unit", "units"] : mode === "trios" ? ["trio", "trios", "line", "lines"] : mode === "paires" ? ["paire", "paires", "pair", "pairs"] : ["duo", "duos", "duo", "duos"];
+  if (mode.startsWith("u:")){ const taux = mode.endsWith(":taux");
+    return { cat: "PB In House Stats", titre: "PB Chemistry %", quoi: ["les unités", "the units"], nom: nomU, fem: true, tri: "note", ouvrir: ouvrirD, cherche: ["Chercher un joueur", "Search a player"],
+      cols: [C_DUO, { k: "note", fr: "Note", en: "Score", v: (x) => x.note, h: (x) => taux ? nF(x.note, 1) : pct(x.note) }, { k: "brut", fr: taux ? "Brut / 60" : "Part brute", en: taux ? "Raw / 60" : "Raw share", v: (x) => x.brut, h: (x) => taux ? nF(x.brut, 1) : pct(x.brut) }, ...com],
+      lentilles: [["Tout", "All", ["n", "note", "brut", "min", "bp", "xg"]]] }; }
+  return { cat: "PB In House Stats", titre: "PB Chemistry %", quoi: [mode === "trios" ? "les trios" : mode === "paires" ? "les paires de défenseurs" : "les duos", mode === "trios" ? "the lines" : mode === "paires" ? "the D pairs" : "the duos"], nom: nomU, fem: mode === "paires",
+    tri: "pc", ouvrir: ouvrirD, cherche: ["Chercher un joueur", "Search a player"],
+    cols: [C_DUO, colPB("pc", "Chimie", "Chemistry", (x) => x.pc), ...com, { k: "pe", fr: "% PBxG", en: "PBxG%", v: (x) => x.pe, h: (x) => pct(x.pe) }, colPB("dom", "Dominent", "Dominate", (x) => x.pcs?.dom)],
     lentilles: [["Chimie", "Chemistry", ["n", "pc", "min", "pe"]], ["Tout", "All", ["n", "pc", "dom", "min", "bp", "xg", "pe"]]] };
 };
 
-// PB Ref Bias %
-CLA.arb = async () => {
-  const A = await lire("arbitres.json"); if (!A) return null;
-  const J = listeDe(A.joueurs).map(x => ({ ...x, id: String(x.id) }));
-  return { cat: "PB In House Stats", titre: "PB Ref Bias %", quoi: ["tous les joueurs", "every player"], nom: ["joueur", "joueurs", "player", "players"],
-    lignes: J, tri: "pc", positions: ["F", "D"], ouvrir: ouvrirJ,
-    cols: [C_NOM, C_PJ, colPB("pc", "Ref Bias", "Ref Bias", (x) => x.pc), { k: "ob", fr: "Pén. obtenues", en: "Pen. drawn", v: (x) => x.ob, h: (x) => nF(x.ob, 1) },
-      { k: "oba", fr: "Obtenues attendues", en: "Exp. drawn", v: (x) => x.ob_att, h: (x) => nF(x.ob_att, 1) }, { k: "pr", fr: "Pén. prises", en: "Pen. taken", v: (x) => x.pr, h: (x) => nF(x.pr, 1) },
-      { k: "pra", fr: "Prises attendues", en: "Exp. taken", v: (x) => x.pr_att, h: (x) => nF(x.pr_att, 1) }, { k: "min", fr: "Minutes", en: "Minutes", v: (x) => x.min }],
-    lentilles: [["Ref Bias", "Ref Bias", ["n", "pc", "ob", "pr"]], ["Tout", "All", ["n", "pj", "pc", "ob", "oba", "pr", "pra", "min"]]] };
+// PB Ref Bias % (le tri choisi dans la page)
+CLA.arb = (mode) => ({ cat: "PB In House Stats", titre: "PB Ref Bias %", quoi: ["les joueurs", "the players"], nom: J_, ouvrir: ouvrirJ,
+  tri: { ob: "ob", pr: "pr" }[mode] || "pc", asc: mode === "bas",
+  cols: [C_NOM, C_PJ, colPB("pc", "Ref Bias", "Ref Bias", (x) => x.pc), { k: "ob", fr: "Pén. obtenues", en: "Pen. drawn", v: (x) => x.ob, h: (x) => nF(x.ob, 1) },
+    { k: "oba", fr: "Obtenues attendues", en: "Exp. drawn", v: (x) => x.ob_att, h: (x) => nF(x.ob_att, 1) }, { k: "pr", fr: "Pén. prises", en: "Pen. taken", v: (x) => x.pr, h: (x) => nF(x.pr, 1) },
+    { k: "pra", fr: "Prises attendues", en: "Exp. taken", v: (x) => x.pr_att, h: (x) => nF(x.pr_att, 1) }, { k: "min", fr: "Minutes", en: "Minutes", v: (x) => x.min }],
+  lentilles: [["Ref Bias", "Ref Bias", ["n", "pc", "ob", "pr"]], ["Tout", "All", ["n", "pj", "pc", "ob", "oba", "pr", "pra", "min"]]] });
+
+// PB Coach Boost % (ou PB Coach Dev %, la vue choisie dans la page)
+CLA.coach = (mode) => {
+  const colB = (k, fr, en) => ({ k, fr, en, v: (x) => x[k], h: (x) => x[k] == null ? "–" : `<span class="${x[k] >= 0 ? "bon" : "mauv"}">${cbB(x[k])}</span>` });
+  if (mode === "dev") return { cat: "PB In House Stats", titre: "PB Coach Dev %", quoi: ["les coachs", "the coaches"], nom: ["coach", "coachs", "coach", "coaches"], tri: "dpc", ouvrir: (x) => ouvrirCoach(x.id),
+    cols: [C_COACH, colPB("dpc", "Coach Dev", "Coach Dev", (x) => x.dev?.pc), { k: "dn", fr: "Recrues", en: "Rookies", v: (x) => x.dev?.n }, { k: "dpj", fr: "Matchs avec lui", en: "Games with him", v: (x) => x.dev?.pj },
+      { k: "dpts", fr: "PTS", en: "PTS", v: (x) => x.dev?.pts, h: (x) => nF(x.dev?.pts) }, { k: "datt", fr: "PTS attendus", en: "Exp. PTS", v: (x) => x.dev?.att, h: (x) => nF(x.dev?.att) }],
+    lentilles: [["Tout", "All", ["n", "dpc", "dn", "dpj", "dpts", "datt"]]] };
+  return { cat: "PB In House Stats", titre: "PB Coach Boost %", quoi: ["les coachs", "the coaches"], nom: ["coach", "coachs", "coach", "coaches"], tri: "pc", ouvrir: (x) => ouvrirCoach(x.id),
+    cols: [C_COACH, colPB("pc", "Boost", "Boost", (x) => x.pc), C_DR(), colB("b", "Buts / saison", "Goals / season"), colB("jeu", "Contrôle du jeu", "Game control"), colB("res", "Résultats", "Results"),
+      { k: "nsai", fr: "Saisons", en: "Seasons", v: (x) => x.nsai }, { k: "pj", fr: "Matchs", en: "Games", v: (x) => x.pj }],
+    lentilles: [["Boost", "Boost", ["n", "pc", "b", "jeu", "res"]], ["Tout", "All", ["n", "pc", "dr", "b", "jeu", "res", "nsai", "pj"]]] };
 };
 
-// PB Coach Boost %
-CLA.coach = async () => {
-  const C = await lire("coach.json"); if (!C) return null;
-  const s = C.saison, x0 = C.par_saison?.[s]; const J = listeDe(x0?.coachs).filter(x => x.b != null).map(x => ({ ...x, pos: "" }));
-  const colB = (k, fr, en) => ({ k, fr, en, v: (x) => x[k], h: (x) => `<span class="${cbCl(x[k])}">${cbB(x[k])}</span>` });
-  return { cat: "PB In House Stats", titre: "PB Coach Boost %", quoi: ["tous les coachs", "every coach"], nom: ["coach", "coachs", "coach", "coaches"], cherche: ["Chercher un coach", "Search a coach"],
-    lignes: J, tri: "pc", ouvrir: (x) => ouvrirCoach(x.id),
-    cols: [{ k: "n", fr: "Coach", en: "Coach", fixe: true, asc: true, v: (x) => x.n, h: (x) => `${ech(x.n)}<small>${x.eq || ""}</small>` },
-      colPB("pc", "Boost", "Boost", (x) => x.pc), colB("b", "Buts / saison", "Goals / season"), colB("jeu", "Contrôle du jeu", "Game control"), colB("res", "Résultats", "Results"),
-      { k: "nsai", fr: "Saisons", en: "Seasons", v: (x) => x.nsai }, { k: "pj", fr: "Matchs", en: "Games", v: (x) => x.pj }],
-    lentilles: [["Boost", "Boost", ["n", "pc", "b", "jeu", "res"]], ["Tout", "All", ["n", "pc", "b", "jeu", "res", "nsai", "pj"]]] };
+// P.B Stats DB : les joueurs que la loupe trouve avec ses filtres (époque, équipes, position, âge, PJ, réel ou PB Era...),
+// toutes les stats de la loupe en colonnes ; les vues de colonnes = ta sélection de la loupe, puis ses préréglages
+CLA.pbs = (mode, X) => {
+  if (!X?.catL) return null;
+  const t = X.t, basBon = ["bpg", "ba", "age", "rev", "bcf"];
+  const colS = (c) => ({ k: "s_" + c.k, fr: c.fr || c.k, en: c.en || c.k, asc: basBon.includes(c.k), v: (x) => X.val(x, c), h: (x) => { const v = X.val(x, c); return v == null ? "–" : pbxF(c, v); } });
+  const per = (x) => x.s ? pbxNomS(x.s) : x.de && x.a ? (x.de === x.a ? pbxNomS(x.de) : `${x.de.slice(0, 4)}-${String(+x.a.slice(0, 4) + 1).slice(2)}`) : "";
+  const nomC = { k: "n", fr: t === "g" ? "Gardien" : "Joueur", en: t === "g" ? "Goalie" : "Player", fixe: true, asc: true, v: (x) => x.n,
+    h: (x) => `${ech(x.n)}<small class="cl-s">${x.eq || ""}${x.pos && t !== "g" ? " · " + x.pos : ""}${per(x) ? " · " + per(x) : ""}</small>` };
+  const stats = X.catL.filter(c => c.k !== "pj"), ks = new Set(stats.map(c => "s_" + c.k));
+  const age = { k: "s_age", fr: "Âge", en: "Age", asc: true, v: (x) => x.v?.age, h: (x) => x.v?.age ?? "–" };
+  const vue = (L0) => ["n", "pj", ...L0.filter(k => k && k !== "pj").map(k => "s_" + k).filter(k => ks.has(k))];
+  const sel = typeof pbxXs === "function" ? pbxXs(t) : [];
+  return { cat: "P.B Stats DB", titre: t === "g" ? L("Les gardiens", "Goalies") : L("Les patineurs", "Skaters"), quoi: t === "g" ? ["les gardiens", "the goalies"] : ["les patineurs", "the skaters"],
+    nom: X.lig === "rec" ? ["saison", "saisons", "season", "seasons"] : t === "g" ? G_ : J_, fem: X.lig === "rec", ouvrir: (x) => ouvrirJoueur(x.id),
+    tri: X.tri?.k === "pj" ? "pj" : "s_" + (X.tri?.k || "p"), asc: !!X.asc,
+    cols: [nomC, { k: "pj", fr: "PJ", en: "GP", v: (x) => x.pj, h: (x) => nW(Math.round(x.pj)) }, ...stats.map(colS), ...(X.ageOk ? [age] : [])],
+    lentilles: [...(sel.filter(Boolean).length ? [["Ta sélection", "Your picks", vue(sel)]] : []), ...(PBX_PRE[t] || []).map(p => [p[1], p[2], vue(p[3].split(","))]),
+      ["Tout", "All", ["n", "pj", ...stats.map(c => "s_" + c.k), ...(X.ageOk ? ["s_age"] : [])]]] };
 };
+
 
 // ---- Le ruban de matchs (src/sequences.py -> /sequences/<ÉQ>.json) ---------------------------------------------
 // Mitch, 3-4 déc. 2026 : « choisir le stretch de games d'une équipe dans nos stats pour comprendre ce qui s'est passé,
@@ -12324,35 +12524,6 @@ function sqOuvrirLien(){ const o = sqLireLien(location.hash); if (o) ouvrir("seq
 window.addEventListener("hashchange", sqOuvrirLien);
 setTimeout(sqOuvrirLien, 1200);
 
-// ---- P.B Stats DB : une saison complète en tableau (réels ou PB Era, toutes les colonnes) -------------------------
-const PBC = { sz: null, cache: {} };
-CLA.pbs = async (o = {}) => {
-  const meta = await pbsMeta(); if (!meta?.saisons?.length) return null;
-  const L_ = meta.saisons; PBC.sz = o.sz && L_.includes(o.sz) ? o.sz : L_[L_.length - 1];
-  const charger = async (sz) => PBC.cache[sz] || (PBC.cache[sz] = await pbsGet(`s/${sz}.json`).catch(() => ({ j: [], g: [] })));
-  const lignes = (X) => [
-    ...(X.j || []).map(r => ({ id: String(r[0]), n: r[1], pos: r[2], eq: String(r[3]).split(",").pop(), eqs: String(r[3]).split(","), pj: r[4], b: r[5], a: r[6], pts: r[7], pm: r[8],
-      pb: r[10], pa: r[11], ppts: r[12], ppm: r[13] })),
-    ...(X.g || []).map(r => ({ id: String(r[0]), n: r[1], pos: "G", eq: String(r[2]).split(",").pop(), eqs: String(r[2]).split(","), pj: r[3], v: r[4], sv: r[5], pv: r[7], psv: r[8], mba: r[9], pmba: r[10] }))];
-  const X = await charger(PBC.sz);
-  const nomS = (x) => `${x.slice(0, 4)}-${x.slice(6)}`;
-  return { cat: "P.B Stats DB", titre: L("Stats des joueurs", "Player stats"), quoi: ["les joueurs", "players"], ou: () => `${L("en", "in")} ${nomS(PBC.sz)}${CL.eq ? ` ${L("avec", "with")} ${nomEq(CL.eq)}` : ""}`,
-    nom: ["joueur", "joueurs", "player", "players"], lignes: lignes(X), tri: "pts", positions: ["F", "D", "G"], ouvrir: (x) => ouvrirJoueur(x.id),
-    note: ["« PB Era » : ses chiffres ramenés à l'ère d'aujourd'hui et à 82 matchs.", "\"PB Era\": his numbers brought to today's era and 82 games."],
-    periode: () => `<label class="on">${L("Saison", "Season")}<select data-cl="pbsz">${[...L_].reverse().map(x => `<option value="${x}"${x === PBC.sz ? " selected" : ""}>${nomS(x)}</option>`).join("")}</select></label>`,
-    surMenu: async (k, v) => { if (k !== "pbsz") return; PBC.sz = v; CL.lignes = CL.cfg.lignes = lignes(await charger(v)); rendre(); },
-    cols: [C_NOM, C_PJ, { k: "b", fr: "B", en: "G", v: (x) => x.b }, { k: "a", fr: "A", en: "A", v: (x) => x.a }, { k: "pts", fr: "PTS", en: "PTS", v: (x) => x.pts },
-      { k: "pm", fr: "+/-", en: "+/-", v: (x) => x.pm, h: (x) => x.pm == null ? "–" : sg(x.pm) }, { k: "ppg", fr: "PTS/PJ", en: "PTS/GP", v: (x) => x.pj && x.pts != null ? x.pts / x.pj : null, h: (x) => x.pj && x.pts != null ? nF(x.pts / x.pj, 2) : "–" },
-      { k: "pb", fr: "B PB Era", en: "PB Era G", v: (x) => x.pb }, { k: "pa", fr: "A PB Era", en: "PB Era A", v: (x) => x.pa }, { k: "ppts", fr: "PTS PB Era", en: "PB Era PTS", v: (x) => x.ppts },
-      { k: "ppm", fr: "+/- PB Era", en: "PB Era +/-", v: (x) => x.ppm, h: (x) => x.ppm == null ? "–" : sg(x.ppm) },
-      { k: "v", fr: "Vict.", en: "Wins", v: (x) => x.v }, { k: "sv", fr: "% arr.", en: "SV%", v: (x) => x.sv, h: (x) => x.sv == null ? "–" : sv3(x.sv) },
-      { k: "mba", fr: "Moy.", en: "GAA", asc: true, v: (x) => x.mba, h: (x) => x.mba == null ? "–" : nF(x.mba, 2) },
-      { k: "pv", fr: "Vict. PB Era", en: "PB Era wins", v: (x) => x.pv }, { k: "psv", fr: "% arr. PB Era", en: "PB Era SV%", v: (x) => x.psv, h: (x) => x.psv == null ? "–" : sv3(x.psv) },
-      { k: "pmba", fr: "Moy. PB Era", en: "PB Era GAA", asc: true, v: (x) => x.pmba, h: (x) => x.pmba == null ? "–" : nF(x.pmba, 2) }],
-    lentilles: [["Réels", "Real", ["n", "pj", "b", "a", "pts", "pm"]], ["PB Era", "PB Era", ["n", "pj", "pb", "pa", "ppts", "ppm"]],
-      ["Gardiens", "Goalies", ["n", "pj", "v", "sv", "mba", "pv", "psv"]], ["Tout", "All", ["n", "pj", "b", "a", "pts", "pm", "ppg", "pb", "pa", "ppts", "ppm"]]] };
-};
-
 // ---- Le bouton « Voir le tableau complet » : le même, au même endroit, dans chaque section In House ---------------
 const SEC_CL = { "p-pwr": "pwr", "p-forme": "forme", "p-dna": "dna", "p-salaires": "sal", "p-enf": "enf", "p-prj": "prj", "p-gcr": "gcr", "p-dev": "dev", "p-duo": "duo", "p-arb": "arb", "p-coach": "coach" };
 function boutons(){
@@ -12378,16 +12549,15 @@ function boutons(){
 document.addEventListener("click", (e) => { const q = e.target.closest?.("[data-clseq]"); if (q) ouvrir("seq", { eq: q.dataset.clseq }); });
 document.addEventListener("click", (e) => {
   const b = e.target.closest?.("[data-clo]"); if (!b) return;
-  // Le tableau s'ouvre sur l'équipe déjà choisie dans la section (le même filtre, pas à refaire)
-  const sec = b.closest("section[role=tabpanel]")?.id || "", fe = { "p-pwr": "fe_pwr", "p-salaires": "fe_sal", "p-enf": "fe_enf", "p-prj": "fe_prj", "p-duo": "fe_duo", "p-gcr": "fe_gcr", "p-arb": "fe_arb", "p-coach": "fe_coach", "p-forme": "fe_forme", "p-dna": "fe_dna", "p-dev": "fe_dev" }[sec];
-  ouvrir(b.dataset.clo, { eq: fe ? S[fe] || "" : "" });
+  // Le tableau prend la barre de filtres de la section (la même : rien à refaire)
+  ouvrir(b.dataset.clo);
 });
 new MutationObserver(() => { clearTimeout(boutons.t); boutons.t = setTimeout(boutons, 60); }).observe(document.querySelector("main") || document.body, { childList: true, subtree: true });
 })();
 </script>
 
-<script src="pub.js?v=0da4ddef" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=0da4ddef" defer></script>
+<script src="pub.js?v=c6af8ca5" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=c6af8ca5" defer></script>
 <script src="nav.js?v=3b8c1c00c3" defer></script>
 </body>
 </html>
