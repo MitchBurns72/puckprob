@@ -1,12 +1,4 @@
 {
- "2026-11-12-story-2026020302": {
-  "fb": "1080501958299835",
-  "ig": "sauté : Instagram en pause jusqu'à 13/11 14:00 (blocage)",
-  "type": "story",
-  "titre": "Story · DET @ FLA",
-  "publie": true,
-  "quand": "2026-11-12T19:20-05:00"
- },
  "2026-11-12-story-2026020305": {
   "fb": "2394964454608468",
   "ig": "sauté : Instagram en pause jusqu'à 13/11 14:00 (blocage)",
@@ -3819,6 +3811,20 @@
   "titre": "Reel · hier soir",
   "publie": true,
   "quand": "2026-12-04T09:45-05:00"
+ },
+ "2026-12-04-tous": {
+  "fb": "1508565075663838_122118315423537152",
+  "fb_com": "122118315423537152_1455040823087432",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "tous",
+  "opt": {
+   "n": 4
+  },
+  "lien": "https://puckprob.ca/fr/ce-soir/",
+  "lien_en": "https://puckprob.ca/tonight/",
+  "titre": "Les 4 matchs du soir · Tonight's 4 games",
+  "publie": true,
+  "quand": "2026-12-04T14:15-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
