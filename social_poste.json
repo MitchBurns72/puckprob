@@ -1,20 +1,4 @@
 {
- "2026-11-12-story-2026020303": {
-  "fb": "2011052332924038",
-  "ig": "sauté : Instagram en pause jusqu'à 13/11 14:00 (blocage)",
-  "type": "story",
-  "titre": "Story · WSH @ NJD",
-  "publie": true,
-  "quand": "2026-11-12T18:51-05:00"
- },
- "2026-11-12-story-2026020304": {
-  "fb": "1134321532904992",
-  "ig": "sauté : Instagram en pause jusqu'à 13/11 14:00 (blocage)",
-  "type": "story",
-  "titre": "Story · TBL @ CBJ",
-  "publie": true,
-  "quand": "2026-11-12T18:51-05:00"
- },
  "2026-11-12-story-2026020302": {
   "fb": "1080501958299835",
   "ig": "sauté : Instagram en pause jusqu'à 13/11 14:00 (blocage)",
@@ -3814,6 +3798,27 @@
   "titre": "Habs On The Wire · Six de suite : la défense tient, l'attaque dort",
   "publie": true,
   "quand": "2026-12-04T09:40-05:00"
+ },
+ "2026-12-04-habs-matin-fil-story": {
+  "fb": "1549323370357816",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Habs On The Wire · Six de suite : la défense tient, l'attaque dort",
+  "publie": true,
+  "quand": "2026-12-04T09:45-05:00"
+ },
+ "2026-12-04-recap-reel": {
+  "fb": "2561861704621553",
+  "video": true,
+  "fb_com": "2561861704621553_1727693289072266",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "recap",
+  "opt": {},
+  "lien": "https://puckprob.ca/fr/coupe-stanley/",
+  "lien_en": "https://puckprob.ca/stanley-cup/",
+  "titre": "Reel · hier soir",
+  "publie": true,
+  "quand": "2026-12-04T09:45-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
