@@ -1342,7 +1342,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=c6af8ca5">
+<link rel="stylesheet" href="carte.css?v=73feb5d4">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -1517,17 +1517,17 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
   </section>
   <!-- PB Heat Index (Mitch, 20 nov. 2026) : la forme des 10 derniers matchs, le top 100 (src/forme.py -> docs/forme.json) -->
   <section id="p-forme" role="tabpanel" aria-labelledby="t-forme" hidden>
-    <div class="ctrls"><div class="row" id="f-forme"></div><div class="row" id="f-forme-pos"></div><div class="row" id="f-forme-role"></div><div class="row"><input id="forme-q" type="search" autocomplete="off"></div><div id="fe-forme"></div><div id="xg-forme" class="xg"></div></div>
+    <div class="ctrls"><div class="row" id="f-forme"></div><div class="row" id="f-forme-pos"></div><div class="row" id="f-forme-role"></div><div class="row"><input id="forme-q" type="search" autocomplete="off"></div><div id="fe-forme"></div><div id="xg-forme" class="xg"></div><div class="row sai-r" id="sai-forme"></div></div>
     <div id="forme"></div>
   </section>
   <!-- PB Player DNA (Mitch, 27 nov. 2026 : « dans nos In House, avec les graphs et les changements de jour en jour ») -->
   <section id="p-dna" role="tabpanel" aria-labelledby="t-dna" hidden>
-    <div class="ctrls"><div class="row" id="f-dna"></div><div class="row" id="f-dna-pos"></div><div class="row" id="f-dna-st"></div><div class="row"><input id="dna-q" type="search" autocomplete="off"></div><div id="fe-dna"></div><div id="xg-dna" class="xg"></div></div>
+    <div class="ctrls"><div class="row" id="f-dna"></div><div class="row" id="f-dna-pos"></div><div class="row" id="f-dna-st"></div><div class="row"><input id="dna-q" type="search" autocomplete="off"></div><div id="fe-dna"></div><div id="xg-dna" class="xg"></div><div class="row sai-r" id="sai-dna"></div></div>
     <div id="dna"></div>
   </section>
   <!-- PB Dev % (Mitch, 21 nov. 2026) : les jeunes vs leur rang de repêchage, les coachs et les équipes qui développent (src/dev.py -> docs/dev.json) -->
   <section id="p-dev" role="tabpanel" aria-labelledby="t-dev" hidden>
-    <div class="ctrls"><div class="row" id="f-dev-v"></div><div class="row" id="f-dev-t"></div><div class="row" id="f-dev-pos"></div><div class="row" id="f-dev-rep"></div><div class="row" id="f-dev-deb"></div><div class="row"><input id="dev-q" type="search" autocomplete="off"></div><div id="fe-dev"></div><div id="xg-dev" class="xg"></div></div>
+    <div class="ctrls"><div class="row" id="f-dev-v"></div><div class="row" id="f-dev-t"></div><div class="row" id="f-dev-pos"></div><div class="row" id="f-dev-rep"></div><div class="row" id="f-dev-deb"></div><div class="row"><input id="dev-q" type="search" autocomplete="off"></div><div id="fe-dev"></div><div id="xg-dev" class="xg"></div><div class="row sai-r" id="sai-dev"></div></div>
     <div id="dev"></div>
   </section>
   <!-- PB On The Wire (Mitch, 20 nov. 2026) : l'article du jour, les dernières 24 h de la LNH (src/sur_le_fil.py -> docs/fil/) -->
@@ -4447,7 +4447,10 @@ const SAI_SEC = { enf: ["physique.json", () => { ENF = null; ENF_ch = false; }, 
   duo: ["duos.json", () => { DUO = null; DUO_ch = false; }, () => duos()], arb: ["arbitres.json", () => { ARB = null; ARB_p = null; }, () => arbOnglet()],
   prj: ["projections.json", () => { PRJ = null; PRJ_ch = false; }, () => projections()], sal: ["salaires.json", () => { SAL = null; SAL_ch = false; }, () => salaires()],
   pwr: ["power.json", () => { PWR = null; PWR_p = null; }, () => pwrOnglet()], gcr: ["gcr.json", null, () => gcrOnglet()],
-  cup: ["coupe.json", () => cupReset(), () => trophees()] };
+  cup: ["coupe.json", () => cupReset(), () => trophees()],
+  // (Mitch, 4 déc. 2026 : la même rangée Saison partout) : ces trois-là n'existent que pour la saison en cours ; une saison
+  // passée choisie ailleurs le dit clairement au lieu de montrer la saison en cours sans prévenir
+  forme: ["forme.json", null, () => formeOnglet()], dna: ["dna.json", null, () => dnaOnglet()], dev: ["dev.json", null, () => devOnglet()] };
 // La Coupe et les trophées d'une saison passée (src/machine.py, coupe_passee / trophees_passes) : on remplace D.coupe et
 // D.trophees le temps qu'on la regarde ; « En cours » remet les vrais.
 let CUP0 = null;
@@ -4475,7 +4478,7 @@ async function saiNon(k, el){
   if (!S.sai) return false;
   await saiAttendre();
   const x = saiX();
-  if (x && !(x.ok || []).includes(SAI_SEC[k][0])){ el.innerHTML = saiBandeau(k); return true; }
+  if (x && !(x.ok || []).includes(SAI_SEC[k][0])){ el.innerHTML = saiBandeau(k); clReg(k, [], CLF[k]?.mode || ""); return true; }   // (le tableau complet : vide aussi)
   return false;
 }
 const saiAttendre = () => SAI ? Promise.resolve(SAI) : (SAI_p || (SAI_p = fetch(new URL(EN ? "./" : "../", document.baseURI).href + "saisons/index.json?v=" + (D?.date || Date.now()))
@@ -4513,6 +4516,12 @@ function saiBandeau(k){
   return (x.ok || []).includes(f) ? `<div class="sai-band">${saiTexte(x)}${saiBoutons(k)}</div>`
     : k === "gcr" ? `<div class="card"><div class="vide">${L(`Pas possible pour ${nomSai(S.sai)} : le PBGC a besoin du jeu-par-jeu détaillé des gardiens, récolté seulement depuis cette saison. Reviens à « En cours ».`,
         `Not possible for ${nomSai(S.sai)}: PBGC needs detailed goalie play-by-play, collected only since this season. Go back to "Current".`)}</div></div>`
+    : k === "forme" ? `<div class="card"><div class="vide">${L(`Pas possible pour ${nomSai(S.sai)} : PB Heat % a besoin des feuilles de match complètes, récoltées seulement depuis cette saison. Reviens à « En cours ».`,
+        `Not possible for ${nomSai(S.sai)}: PB Heat % needs full game sheets, collected only since this season. Go back to "Current".`)}</div></div>`
+    : k === "dna" ? `<div class="card"><div class="vide">${L(`Le classement PB Player DNA de ${nomSai(S.sai)} n'existe pas à pareille date. Sa saison au complet est dans la fiche de chaque joueur (onglet PB Player DNA). Reviens à « En cours ».`,
+        `The ${nomSai(S.sai)} PB Player DNA ranking doesn't exist on this date. Each player's full season is on his page (PB Player DNA tab). Go back to "Current".`)}</div></div>`
+    : k === "dev" ? `<div class="card"><div class="vide">${L(`Pas possible pour ${nomSai(S.sai)} : PB Dev % suit les 5 premières saisons de chaque carrière, il se lit seulement aujourd'hui. Reviens à « En cours ».`,
+        `Not possible for ${nomSai(S.sai)}: PB Dev % follows each career's first 5 seasons, it only reads as of today. Go back to "Current".`)}</div></div>`
     : `<div class="card"><div class="vide">${L(`Cette section n'est pas encore refaite pour ${nomSai(S.sai)}. Reviens à « En cours ».`, `This section isn't rebuilt for ${nomSai(S.sai)} yet. Go back to "Current".`)}</div>${saiBoutons(k)}</div>`;
 }
 // Le bouton « À pareille date / Saison complète » : même chose qu'un changement de saison
@@ -4633,6 +4642,7 @@ const DNA_RES = { F: [["ATT 5", "ATT 5"], ["DÉF 5", "DEF 5"], ["BUTS", "GOALS"]
 const dnaEcart = (x) => x.h?.length > 1 && x.h[x.h.length - 2] != null ? x.dna - x.h[x.h.length - 2] : null;
 async function dnaOnglet(){
   const el = $("#dna");
+  if (await saiNon("dna", el)) return;
   if (!DNAJ){ el.innerHTML = `<div class="card"><div class="vide">${L("Chargement…", "Loading…")}</div></div>`; await chargerDnaJ(); }
   const v = S.dna_v || "top", pos = S.dna_pos || "F", feq = S.fe_dna || "";
   const tete = `<div class="cp-tete">${titrePB("PB Player DNA", v === "up" ? "PB's Biggest Gainers" : v === "down" ? "PB's Biggest Fallers" : L("Top 100", "Top 100"))}<p>${L(
@@ -4680,7 +4690,9 @@ async function dnaOnglet(){
   const posTxt = (x) => x.pos === "G" ? L("Gardien", "Goalie") : x.pos === "D" ? L("Défenseur", "Defenseman") : L("Attaquant", "Forward");
   const av = (x) => { const e_ = dnaEcart(x); return e_ ? ` · ${L("avant", "was")} ${dnaF(x.dna - e_)}` : ""; };
   const spk = (x) => x.h?.length > 1 ? spark(x.h, false, L("Jour après jour depuis le début de la saison", "Day by day since the start of the season"), dnaF, x.hm) : "";
-  el.innerHTML = tete + (J.length ? J.map((x, k) => `<div class="wi-l wi-r dna-l" data-pid="${x.id}" style="${eqV(x.eq)}"><span class="rg">${k + 1}${mvtHTML(mv[x.id])}</span><span class="wi-rond" style="${eqV(x.eq)}">${plaqueIn(no(x), x.n, x.pos)}</span>
+  const eqN = Object.entries(parEq(tous, x => eqs_(x)[eqs_(x).length - 1], x => x.dna)).map(([t, a]) => ({ t, v: topMoy(a, 3), txt: n1(topMoy(a, 3)) }));
+  el.innerHTML = tete + lireHTML(L("son PB Player DNA : son rang parmi les joueurs de sa position (100 = le meilleur, 50 = la médiane).", "his PB Player DNA: his rank among players at his position (100 = the best, 50 = the median)."))
+    + eqClassementHTML(eqN, L("la moyenne de ses 3 meilleurs", "average of its top 3")) + (J.length ? J.map((x, k) => `<div class="wi-l wi-r dna-l" data-pid="${x.id}" style="${eqV(x.eq)}"><span class="rg">${k + 1}${mvtHTML(mv[x.id])}</span><span class="wi-rond" style="${eqV(x.eq)}">${plaqueIn(no(x), x.n, x.pos)}</span>
       <span class="nm">${nomP(x.n, x.pos === "G" ? "g" : "j")}<small>${x.eq} · ${posTxt(x)} · ${x.pj} ${L("matchs", "games")}</small>${mini(x)}</span>
       ${st === "_dna" ? `<span class="v">${pbD(x.dna)}${AB("PBDNA")}<small>${L("PB Player DNA · rang centile", "PB Player DNA · percentile")}${av(x)}</small>${spk(x)}</span>`
         : `<span class="v">${cent(pcS(x))}${AB(L(...(AN_AB[st] || [st.toUpperCase()])))}<small>${L(C[I[st]].fr, C[I[st]].en)}${brut(x) ? ` · ${brut(x)}` : ""} · DNA ${dnaF(x.dna)}</small></span>`}</div>`).join("")
@@ -6651,7 +6663,7 @@ async function salaires(){
       else if (SAL_CONTRATS[mode]) T = T.filter(x => x.vrai && (mode !== "rend" || x.vrai >= REND_MIN)).sort({ affaire: (a, b) => b.diff - a.diff, trop: (a, b) => a.diff - b.diff, rend: (a, b) => b.rend - a.rend }[mode]);
       if (q.length >= 2) T = T.filter(x => nrm(x.n).includes(q));
       clReg("sal", T, mode); }
-    if (q.length >= 2) L2 = L2.filter(x => nrm(x.n).includes(q)).slice(0, 60);
+    if (q.length >= 2) L2 = L2.filter(x => nrm(x.n).includes(q)).slice(0, 100);
     else if (mode === "att") L2 = L2.filter(x => x.t === "j" && x.pos !== "D").slice(0, 100);
     else if (mode === "def") L2 = L2.filter(x => x.pos === "D").slice(0, 100);
     else if (mode === "gar") L2 = L2.filter(x => x.t === "g").slice(0, 64);
@@ -6669,15 +6681,7 @@ async function salaires(){
     corps = L2.map((x, i) => salLigne(x, mode, i + 1)).join("") || `<div class="card"><div class="vide">${L("Aucun joueur trouvé.", "No player found.")}</div></div>`;
   }
   const F = SAL.fourchettes, dist = SAL.dist || [];
-  const regles = `<details class="card wi-regles"><summary>${L("Comment c'est calculé", "How it's computed")}</summary>${L(
-    `<p><b>L'apport</b> (en buts au-dessus d'un joueur de remplacement). Production : un but vaut 1 et se partage, ${R.v_but} au marqueur et le reste aux passeurs (≈ ${R.v_passe} par passe), pour ne pas compter chaque but deux fois. Jeu sur la glace : buts attendus pour moins contre quand il est sur la glace (notre PBxG), comparés au reste de son équipe dans le même temps de jeu, divisés par 5 (sa part). Le travail qui ne paraît pas (jeu-par-jeu de la ligue) : une mise au jeu gagnée de plus que perdue vaut ${R.v_dur ? n1(R.v_dur[0] * 100) : "1,0"} but par 100, et ${R.v_dur ? n1((R.v_dur[0] + R.v_dur[1]) * 100) : "2,2"} en zone défensive (une perdue là donne un tir à l'adversaire tout de suite) ; les tirs bloqués et les mises en échec en échec-avant comptent au-dessus de la moyenne de son poste. On enlève ce qu'un joueur de remplacement aurait produit dans le même temps de glace (${n1(R.rep60[0])} chez les attaquants et ${n1(R.rep60[1])} chez les défenseurs, par 60 minutes). Gardiens : buts sauvés de plus qu'un gardien de remplacement, comptés à moitié (le marché les paie moins : leur rendement varie beaucoup d'une année à l'autre).</p>
-     <p><b>Le rythme.</b> Tôt en saison, son rythme est mélangé avec celui de l'an passé (comme ${R.k[0]} matchs de plus, ${R.k[1]} pour un gardien), puis ramené à 82 matchs.</p>
-     <p><b>Les dollars.</b> On classe tout le monde par apport. Le 1er reçoit le salaire du 1er contrat du marché, le 100e celui du 100e, et ainsi de suite (forme du marché actuel), puis on ajuste pour que la ligue dépense son vrai total. Ça garde des fourchettes réalistes : une poignée de supervedettes, beaucoup de joueurs près du minimum.</p>`,
-    `<p><b>Impact</b> (goals above a replacement player). Production: a goal is worth 1 and is shared, ${R.v_but} to the scorer and the rest to the passers (≈ ${R.v_passe} per assist), so no goal is counted twice. On-ice play: expected goals for minus against while he's on the ice (our PBxG), compared with the rest of his team in the same ice time, divided by 5 (his share). The stuff that doesn't show up (league play-by-play): a net faceoff win is worth ${R.v_dur ? n1(R.v_dur[0] * 100) : "1.0"} goals per 100, and ${R.v_dur ? n1((R.v_dur[0] + R.v_dur[1]) * 100) : "2.2"} in the defensive zone (a loss there hands the other team a shot right away); blocked shots and forechecking hits count above his position's average. We subtract what a replacement player would have produced in the same ice time (${n1(R.rep60[0])} for forwards and ${n1(R.rep60[1])} for defensemen, per 60 minutes). Goalies: goals saved above a replacement goalie, counted at half value (the market pays them less: their results swing a lot from year to year).</p>
-     <p><b>Pace.</b> Early in the season, his pace is blended with last season's (like ${R.k[0]} extra games, ${R.k[1]} for a goalie), then brought to 82 games.</p>
-     <p><b>Dollars.</b> Everyone is ranked by impact. The 1st gets the salary of the market's 1st contract, the 100th that of the 100th, and so on (today's market shape), then it's adjusted so the league spends its real total. That keeps realistic brackets: a handful of superstars, lots of players near the minimum.</p>`)}
-    <table class="serre"><tbody>${F.map((f, i) => `<tr><td>${L(f[1], f[2])}</td><td>${f[0] ? mD(f[0]) + " +" : "–"}</td><td><b>${dist[i] ?? "–"}</b> ${L("joueurs", "players")}</td></tr>`).join("")}</tbody></table></details>`;
-  el.innerHTML = saiBandeau("sal") + tete + corps + regles + `<p class="aide">${L("Stats avancées : notre PBxG maison. Mis à jour le", "Advanced stats: our in-house PBxG. Updated")} ${SAL.maj}.</p>`;
+  el.innerHTML = saiBandeau("sal") + tete + corps + `<p class="aide">${L("Stats avancées : notre PBxG maison. Mis à jour le", "Advanced stats: our in-house PBxG. Updated")} ${SAL.maj}.</p>`;
   ptListeTab("p-salaires");
 }
 function salLigne(x, mode = "top", i = null){
@@ -6846,28 +6850,15 @@ async function enforcers(){
   const val = (x) => mode === "score" ? x.score : (x.r?.[mode] ?? 0);
   const tousE = Object.values(ENF.joueurs).filter(x => (q.length < 2 || nrm(x.n).includes(q)) && (!feq || x.eq === feq) && xgOk("enf", x)).sort((a, b) => val(b) - val(a));
   clReg("enf", tousE, mode);
-  const ids = (q.length >= 2 || feq || xgActif("enf")) ? tousE.slice(0, 60).map(x => x.id) : (ENF.ordres[mode] || []);
+  const ids = tousE.slice(0, 100).map(x => x.id);
   Object.assign(COTE, { n: Object.keys(ENF.joueurs).length, inv: false });
   const lignes = ids.map(id => enfLigne(ENF.joueurs[id], mode)).join("") || `<div class="card"><div class="vide">${L("Aucun joueur trouvé.", "No player found.")}</div></div>`;
   const W = ENF.poids || {};
   const pc0 = (v) => Math.round((v || 0) * 100) + (EN ? "%" : " %");
-  const regles = `<details class="card wi-regles"><summary>${L("Comment c'est calculé", "How it's computed")}</summary>${L(
-    `<p>Tiré du jeu-par-jeu de la ligue et des présences sur la glace de chaque joueur, match par match. Cinq morceaux, chacun comparé à toute la ligue (écart à la moyenne, borné pour qu'un cas extrême ne décide pas tout seul). Chaque taux est d'abord tiré vers celui de la ligue selon l'échantillon (2 combats en 20 matchs, ça prouve moins que 8 en 80), puis passé au logarithme : les écarts entre bagarreurs restent, mais une poignée de gars à 15 combats ne tire plus la moyenne de toute la ligue. Pas de plancher : sous la moyenne, c'est négatif. <b>combats</b> par 82 matchs${pdsTxt(W.combats)}, <b>mises en échec données</b> par 60 minutes${pdsTxt(W.frappes)}, <b>pénalités qui font mal</b> par 82 matchs${pdsTxt(W.penalites)}, <b>chaos</b>${pdsTxt(W.chaos)} et <b>badassness</b>${pdsTxt(W.badass)} : rudesse, mise en échec par derrière ou à la tête, double-échec, coup de coude, de genou, darder, charge, cinglage, instigateur. Pas l'accrochage, pas le bâton élevé.</p>
-     <p><b>Les 6 classements</b> : le PB Intimidation % (le mélange) ou un seul morceau. Tous en % PuckProb, la même règle partout : 0 % = le patineur moyen de la ligue (20 matchs et plus), 100 % = le niveau des 3 meilleurs de CE classement (le n° 1 peut dépasser). Chacun a sa petite courbe (un point par match) et ses places gagnées ou perdues.</p>
-     <p><b>Badassness</b> : se battre contre plus gros que soi (40 % : l'écart de poids moyen avec ses adversaires de combat, selon les fiches de la ligue, tiré vers 0 avec peu de combats ; en bonus seulement : un poids lourd n'est pas puni d'être gros), encaisser (30 % : mises en échec reçues par 60 minutes) et bloquer des tirs (30 % : par 60 minutes).</p>
-     <p><b>Chaos</b> : quand il est sur la glace, est-ce que ça brasse plus, toutes équipes confondues ? Combats, mises en échec, pénalités et mêlées (des pénalités aux deux équipes au même moment) avec lui sur la glace, contre ce qu'on attendrait au rythme de quand il est au banc, dans les mêmes matchs. Chaque écart est tiré vers 0 quand l'échantillon est petit.</p>
-     <p><b>Effet peur</b> (affiché dans la fiche, plus dans le score : trop bruité, il récompensait des joueurs offensifs) : des différences directes, deux mesures, moitié-moitié. <b>Mêmes gars</b> : chaque adversaire est comparé à lui-même, ses mises en échec quand il l'affronte contre son rythme quand il affronte les autres joueurs de la même équipe, dans les mêmes matchs, à 5 contre 5 seulement. <b>Avec ou sans lui</b> : son équipe se fait-elle moins frapper les soirs où il joue que les soirs où il est rayé ou blessé ? Ajusté à l'adversaire de chaque soir, 5 matchs sans lui minimum. Ensuite, deux garde-fous : chaque mesure est tirée vers 0 quand l'échantillon est petit, et l'effet peur ne compte qu'en proportion de sa réputation physique. Un défenseur offensif que l'adversaire frappe peu parce que son équipe a la rondelle ne fait pas peur pour autant : sans réputation physique, son effet peur compte pour 0.</p>
-     <p><b>Combats.</b> La ligue ne note pas qui gagne un combat ; on compte les combats.</p>`,
-    `<p>Built from the league play-by-play and every player's shifts, game by game. Five parts, each compared with the whole league (distance from average, capped so one extreme case can't decide alone). Each rate is first pulled toward the league's based on the sample (2 fights in 20 games proves less than 8 in 80), then put on a log scale: the gaps between fighters stay, but a handful of 15-fight guys no longer drag the whole league's average. No floor: below average is negative. <b>fights</b> per 82 games${pdsTxt(W.combats)}, <b>hits thrown</b> per 60 minutes${pdsTxt(W.frappes)}, <b>penalties that hurt</b> per 82 games${pdsTxt(W.penalites)}, <b>chaos</b>${pdsTxt(W.chaos)} and <b>badassness</b>${pdsTxt(W.badass)}: roughing, checking from behind or to the head, cross-checking, elbowing, kneeing, spearing, charging, slashing, instigator. Not hooking, not high-sticking.</p>
-     <p><b>The 6 rankings</b>: PB Intimidation % (the blend) or a single part. All in PuckProb %, the same rule everywhere: 0% = the league's average skater (20+ games), 100% = the level of the top 3 in THAT ranking (No. 1 can go over). Each has its little curve (one point per game) and its places gained or lost.</p>
-     <p><b>Badassness</b>: fighting bigger guys (40%: the average weight difference with his fight opponents, from league bios, pulled toward 0 with few fights; a bonus only: a heavyweight isn't punished for being big), taking punishment (30%: hits taken per 60 minutes) and blocking shots (30%: per 60 minutes).</p>
-     <p><b>Chaos</b>: when he's on the ice, does it get rowdier, both teams combined? Fights, hits, penalties and scrums (penalties to both teams at the same moment) with him on the ice, against what we'd expect at the pace of when he's on the bench, in the same games. Each difference is pulled toward 0 when the sample is small.</p>
-     <p><b>Fear effect</b> (shown on the card, no longer in the score: too noisy, it rewarded offensive players): direct differences, two measures, half and half. <b>Same guys</b>: every opponent is compared with himself, his hits when he faces him against his rate when he faces the other players on the same team, in the same games, at 5-on-5 only. <b>With or without him</b>: does his team get hit less on nights he plays than on nights he's scratched or hurt? Adjusted for each night's opponent, at least 5 games without him. Then two safeguards: each measure is pulled toward 0 when the sample is small, and the fear effect only counts in proportion to his physical reputation. An offensive defenseman who rarely gets hit because his team has the puck isn't scary for it: with no physical reputation, his fear effect counts for 0.</p>
-     <p><b>Fights.</b> The league doesn't record who wins a fight, so we count fights.</p>`)}</details>`;
   // Le classement des équipes suit le classement choisi, en % PuckProb (la moyenne de ses 3 meilleurs)
   const vEq = (x) => mode === "score" ? (x.pc ?? (x.pct != null ? x.pct * 100 : null)) : (x.pcs?.[mode] ?? (x.r?.[mode] != null ? x.r[mode] * 100 : null));
   const eqE = Object.entries(parEq(Object.values(ENF.joueurs), x => x.eq, vEq)).map(([t, a]) => ({ t, v: topMoy(a, 3), txt: pbTxt(topMoy(a, 3)) }));
-  el.innerHTML = saiBandeau("enf") + tete + eqClassementHTML(eqE, (mode === "score" ? "" : L(...ENF_MODES[mode]) + " · ") + L("la moyenne de ses 3 meilleurs", "average of its top 3")) + lignes + regles + `<p class="aide">${L("Source : jeu-par-jeu de la ligue. Mis à jour le", "Source: league play-by-play. Updated")} ${ENF.maj}.</p>`;
+  el.innerHTML = saiBandeau("enf") + tete + eqClassementHTML(eqE, (mode === "score" ? "" : L(...ENF_MODES[mode]) + " · ") + L("la moyenne de ses 3 meilleurs", "average of its top 3")) + lignes + `<p class="aide">${L("Source : jeu-par-jeu de la ligue. Mis à jour le", "Source: league play-by-play. Updated")} ${ENF.maj}.</p>`;
   ptListeTab("p-enf");
 }
 // L'indice peur en % (part des patineurs qu'il dépasse) : la marque de commerce, en gros à droite
@@ -7145,25 +7136,14 @@ async function projections(){
   if (PRJ_G.has(mode) && PRJ.gardiens?.length) return projectionsG(el, mode, q, feq);
   const tousP = Object.values(PRJ.joueurs).filter(x => (q.length < 2 || nrm(x.n).includes(q)) && (!feq || x.eq === feq) && xgOk("prj", x)).sort((a, b) => a.rg[mode] - b.rg[mode]);
   clReg("prj", tousP, mode);
-  const ids = (q.length >= 2 || feq || xgActif("prj")) ? tousP.slice(0, 60).map(x => x.id) : PRJ.ordres[mode];
+  const ids = tousP.slice(0, 100).map(x => x.id);
   const tete = `<div class="cp-tete">${titrePB("PB Season Projections", L("Projections de fin de saison", "End-of-season projections"))}<p>${L(
     "Où chaque joueur va finir la saison, en buts, passes, points et minutes de pénalité. Un départ en feu ne fait presque jamais une saison de 130 points : la chance finit par se calmer. Alors on mélange son rythme de cette saison avec ce qu'il a fait les deux saisons d'avant. En octobre, son passé pèse plus ; plus la saison avance, plus c'est sa saison à lui qui parle. On tient aussi compte des matchs qu'il lui reste et de ceux qu'il manque d'habitude. Touche un joueur pour son graphique de la saison.",
     "Where each player will finish the season, in goals, assists, points and penalty minutes. A hot start almost never turns into a 130-point season: luck eventually cools off. So we blend his pace this season with what he did the previous two seasons. In October his past weighs more; the further the season goes, the more his own season speaks. We also account for the games he has left and the ones he usually misses. Tap a player for his season chart.")}</p></div>${lireHTML(L("ce qu'il devrait avoir à la fin de la saison.", "what he should have at the end of the season."))}`;
-  const regles = `<details class="card wi-regles"><summary>${L("Comment c'est calculé", "How it's computed")}</summary>${L(
-    `<p><b>Le rythme mélangé.</b> Sa saison actuelle mélangée à ce qu'il a fait les deux saisons d'avant, la plus récente comptant plus. En début de saison, son passé pèse lourd ; plus il joue, plus c'est sa saison à lui qui décide.</p>
-     <p><b>Une recrue</b> (peu de matchs dans les deux saisons d'avant) : tirée vers la moyenne des joueurs de son poste qui jouent autant que lui.</p>
-     <p><b>Les matchs qui restent.</b> Ceux de son équipe, ajustés à sa présence (cette saison et les deux d'avant), moins une petite part pour les blessures à venir. Un 13e attaquant qui a joué 3 matchs sur 14 n'est pas projeté comme un joueur de tous les soirs, et un gars de fer absent quelques matchs ne perd pas le tiers de sa saison.</p>
-     <p><b>Pourquoi pas juste son rythme?</b> Les départs en feu redescendent presque toujours (chance au tir, petit échantillon). Et la ligue ne ralentit pas vraiment en mars : sur nos trois dernières saisons, les buts par match restent entre 5,8 et 6,3 du début à la fin.</p>
-     <p><b>▲▼ et +/−</b> : les places et la projection depuis hier.</p>`,
-    `<p><b>Blended pace.</b> His current season blended with what he did the previous two seasons, the most recent counting more. Early in the season his past weighs a lot; the more he plays, the more his own season decides.</p>
-     <p><b>A rookie</b> (few games in the previous two seasons): pulled toward the average of players at his position with similar ice time.</p>
-     <p><b>Games left.</b> His team's, adjusted for his attendance (this season and the previous two), minus a small share for injuries to come. A 13th forward who played 3 of 14 games isn't projected like an every-night player, and an iron man who misses a few games doesn't lose a third of his season.</p>
-     <p><b>Why not just his pace?</b> Hot starts almost always cool off (shooting luck, small sample). And the league doesn't really slow down in March: over our last three seasons, goals per game stay between 5.8 and 6.3 from start to finish.</p>
-     <p><b>▲▼ and +/−</b>: places and projection since yesterday.</p>`)}</details>`;
   Object.assign(COTE, { n: Object.keys(PRJ.joueurs).length, inv: false });
   const lignes = ids.map(id => prjLigne(PRJ.joueurs[id], mode)).join("") || `<div class="card"><div class="vide">${L("Aucun joueur trouvé.", "No player found.")}</div></div>`;
   const eqP = Object.entries(parEq(Object.values(PRJ.joueurs), x => x.eq, x => x.proj?.[mode])).map(([t, a]) => ({ t, v: topSom(a, 12), txt: Math.round(topSom(a, 12)) }));
-  el.innerHTML = saiBandeau("prj") + tete + eqClassementHTML(eqP, L(`${L(...PRJ_MODES[mode]).toLowerCase()} projetés, ses 12 meilleurs`, `projected ${L(...PRJ_MODES[mode]).toLowerCase()}, its top 12`)) + lignes + regles + `<p class="aide">${L("Source : feuilles de match de la ligue. Mis à jour le", "Source: league game sheets. Updated")} ${PRJ.maj}.</p>`;
+  el.innerHTML = saiBandeau("prj") + tete + eqClassementHTML(eqP, L(`${L(...PRJ_MODES[mode]).toLowerCase()} projetés, ses 12 meilleurs`, `projected ${L(...PRJ_MODES[mode]).toLowerCase()}, its top 12`)) + lignes + `<p class="aide">${L("Source : feuilles de match de la ligue. Mis à jour le", "Source: league game sheets. Updated")} ${PRJ.maj}.</p>`;
   ptListeTab("p-prj");
 }
 // Les gardiens : victoires, arrêts et moyenne de fin de saison (src/projections.py, gardiens())
@@ -7343,24 +7323,15 @@ async function duos(){
   const cleTri = { ch: (x) => -x.ch, pe: (x) => -x.pe, min: (x) => -x.min, gf: (x) => -x.gf }[tri];
   const tousD = L0.filter(x => (!feq || x.eq === feq) && (q.length < 2 || x.j.some(j => nrm(j[1]).includes(q)))).sort((a, b) => cleTri(a) - cleTri(b));
   clReg("duo", tousD, mode);
-  const liste = tousD.slice(0, 60);
+  const liste = tousD.slice(0, 100);
   const tete = `<div class="cp-tete">${titrePB("PB Chemistry %", mode === "trios" ? L("Les trios", "The lines") : mode === "paires" ? L("Les paires de défenseurs", "The defense pairs") : L("Les duos", "The duos"))}<p>${L(
     `Les coéquipiers qui sont meilleurs ENSEMBLE que chacun de leur bord, à 5 contre 5. Quand ils sont sur la glace en même temps, qui a la rondelle et les bonnes chances, eux ou l'adversaire ? On compare avec ce qui se passe quand chacun joue sans l'autre. Si ensemble ils contrôlent le jeu beaucoup plus que séparés, c'est de la chimie. +8 = ensemble, ils ont 8 points de % de plus du jeu de leur bord. Un duo qui a peu joué ensemble est gardé près de 0 tant qu'on n'en sait pas assez. Touche un ${mode === "trios" ? "trio" : "duo"} pour le détail.`,
     `Teammates who are better TOGETHER than each on their own, at 5-on-5. When they're on the ice at the same time, who has the puck and the good chances, them or the opponent? We compare with what happens when each one plays without the other. If together they control the play much more than apart, that's chemistry. +8 = together, they have 8 more percentage points of the play on their side. A duo that hasn't played much together is kept near 0 until we know enough. Tap a ${mode === "trios" ? "line" : "duo"} for the details.`)}</p></div>${lireHTML(L("la chimie : combien ils sont meilleurs ensemble que séparés.", "chemistry: how much better they are together than apart."))}`;
-  const regles = `<details class="card wi-regles"><summary>${L("Comment c'est calculé", "How it's computed")}</summary>${L(
-    `<p><b>À 5 contre 5 seulement.</b> C'est là que les trios et les paires jouent vraiment ensemble ; l'avantage numérique gonflerait ceux qui y jouent.</p>
-     <p><b>La part.</b> ${duoBase()} pour ÷ (pour + contre) pendant qu'ils sont sur la glace. 50 % = autant pour que contre.</p>
-     <p><b>La chimie.</b> La part ensemble − la part de chacun SANS l'autre (moyenne). Chaque part est d'abord ramenée vers 50 % selon ses minutes : peu de temps ensemble ou peu de temps séparés, c'est encore de la chance. Il faut ${DUO.min_duo} minutes ensemble pour un duo, ${DUO.min_trio} pour un trio, et ${DUO.min_sans ?? 15} minutes de chacun sans l'autre.</p>
-     <p><b>Dominent</b> : la part ensemble, peu importe s'ils font mieux séparés. <b>▲▼</b> : les places depuis hier.</p>`,
-    `<p><b>5-on-5 only.</b> That's where lines and pairs really play together; the power play would inflate those who get it.</p>
-     <p><b>The share.</b> ${duoBase()} for ÷ (for + against) while they're on the ice. 50% = as much for as against.</p>
-     <p><b>Chemistry.</b> The share together − each one's share WITHOUT the other (average). Each share is first pulled toward 50% by its minutes: a little time together or a little time apart is still mostly luck. A duo needs ${DUO.min_duo} minutes together, a line ${DUO.min_trio}, and ${DUO.min_sans ?? 15} minutes of each without the other.</p>
-     <p><b>Dominate</b>: the share together, whether or not they do better apart. <b>▲▼</b>: places since yesterday.</p>`)}</details>`;
   Object.assign(COTE, { n: L0.length, inv: false });
   const lignes = liste.map((x, i) => duoLigne(x, tri === "ch" ? x.rg : i + 1)).join("")
     || `<div class="card"><div class="vide">${L0.length ? L("Aucun duo trouvé.", "No duo found.") : L("Les duos se remplissent avec la récolte des matchs (version 8) : quelques calculs.", "Duos fill up as games are harvested (version 8): a few updates.")}</div></div>`;
   const eqD = Object.entries(parEq(L0, x => x.eq, x => tri === "pe" ? (x.pcs?.dom ?? null) : (x.pc ?? x.ch))).map(([t, a]) => ({ t, v: topMoy(a, 3), txt: pbTxt(topMoy(a, 3)) }));
-  el.innerHTML = saiBandeau("duo") + tete + eqClassementHTML(eqD, L("la chimie de ses 3 meilleurs", "chemistry of its top 3")) + lignes + regles + `<p class="aide">${L("Source : jeu-par-jeu et présences de la ligue,", "Source: league play-by-play and shifts,")} ${DUO.matchs} ${L("matchs. Mis à jour le", "games. Updated")} ${DUO.maj}.</p>`;
+  el.innerHTML = saiBandeau("duo") + tete + eqClassementHTML(eqD, L("la chimie de ses 3 meilleurs", "chemistry of its top 3")) + lignes + `<p class="aide">${L("Source : jeu-par-jeu et présences de la ligue,", "Source: league play-by-play and shifts,")} ${DUO.matchs} ${L("matchs. Mis à jour le", "games. Updated")} ${DUO.maj}.</p>`;
   ptListeTab("p-duo");
 }
 // ---- GCR : Goalie Confidence Rating (src/gcr.py) : les gardiens en qui on a le plus confiance -------------------
@@ -7553,6 +7524,7 @@ function formeBloc(f){
 }
 async function formeOnglet(){
   const el = $("#forme");
+  if (await saiNon("forme", el)) return;
   if (!FORME){ el.innerHTML = `<div class="card"><div class="vide">${L("Chargement…", "Loading…")}</div></div>`; await chargerForme(); }
   const tete = `<div class="cp-tete">${titrePB("PB Heat %", (S.forme_s || "chaud") === "froid" ? L("Top 100 : les plus cold", "Top 100: the coldest") : L("Top 100 : les plus hot", "Top 100: the hottest"))}<p>${L(
     "Qui est le plus en forme par rapport à lui-même : ses 10 derniers matchs contre sa saison, en attaque, en défense (ce qui se passe à 5 contre 5 quand il est sur la glace, ajusté pour ses départs en zone défensive et ses adversaires) et dans son utilisation. Bref : qui est hot, qui est cold présentement. PB Heat % : 0 % = égal à lui-même, 100 % = aussi hot que les 3 plus hot de la ligue (le n° 1 peut dépasser), négatif = cold.",
@@ -7575,7 +7547,9 @@ async function formeOnglet(){
   const no = (x) => (typeof fenPrj === "function" && fenPrj(x.id)?.no) || "";
   // Les places gagnées depuis le dernier soir : seulement sur le classement de toute la ligue (pas filtré)
   const glob = !pos && !feq && !role;
-  el.innerHTML = tete + J.map((x, k) => { const N = FEN_SERIE[x.niv];
+  const eqF = Object.entries(parEq(Object.values(FORME.joueurs), x => x.eq, x => x.pc)).map(([t, a]) => ({ t, v: topMoy(a, 3), txt: pbTxt(topMoy(a, 3)) }));
+  el.innerHTML = tete + lireHTML(L("son PB Heat % : 0 % = un joueur dans sa forme habituelle, 100 % = le niveau des 3 plus chauds de la ligue.", "his PB Heat %: 0% = a player in his usual form, 100% = the level of the league's 3 hottest."))
+    + eqClassementHTML(eqF, L("la moyenne de ses 3 plus chauds", "average of its 3 hottest")) + J.map((x, k) => { const N = FEN_SERIE[x.niv];
     return `<div class="wi-l wi-r fo-l" data-pid="${x.id}" style="${eqV(x.eq)}"><span class="rg">${k + 1}${glob ? mvtHTML(sens === "chaud" ? x.dr : -x.dr) : ""}</span><span class="wi-rond" style="${eqV(x.eq)}">${plaqueIn(no(x), x.n, x.pos)}</span>
       <span class="nm">${nomP(x.n, "j")}<small>${x.eq} · ${L(...FORME_ROLE[x.role])} · ${n1(x.pts[0])} pt/${L("match", "game")} (${n1(x.pts[1])})</small>
       <span class="fo-mini">${formeBarre(L("Att.", "Off."), x.v.att)}${formeBarre(L("Déf.", "Def."), x.v.def)}${formeBarre(L("Util.", "Use"), x.v.use)}</span></span>
@@ -7602,6 +7576,7 @@ const devSt = (x) => `${Math.round(x.pts)} pts (${Math.round(x.att)} ${L("attend
 const devSpark = (x, t) => x["h" + t]?.length > 1 ? spark(x["h" + t], false, L("Soir par soir depuis le début de la saison", "Night by night since the start of the season"), spkPc) : "";
 async function devOnglet(){
   const el = $("#dev");
+  if (await saiNon("dev", el)) return;
   if (!DEV){ el.innerHTML = `<div class="card"><div class="vide">${L("Chargement…", "Loading…")}</div></div>`; await chargerDev(); }
   if (!CO_EQ){ await chargerCoach(); CO_EQ = Object.fromEntries((CO?.par_saison?.[CO.saison]?.coachs || []).map(c => [c.id, c.eq])); }
   $("#dev-q").placeholder = L("Chercher un joueur, un coach, une équipe", "Search a player, a coach, a team");
@@ -7631,7 +7606,7 @@ async function devOnglet(){
   clReg("dev", L_, v + ":" + t);
   const tot = Object.keys(src).length;
   const val = (x, r) => `<span class="v">${coteHTML(x["r" + t], tot, false)}${pbN(x["p" + t])}${AB("PBDV")}<small>PB Dev % · ${L(...DEV_T[t])}</small>${devSpark(x, t)}</span>`;
-  const lignes = L_.map((x, i) => {
+  const lignes = L_.slice(0, 100).map((x, i) => {
     const r = i + 1;
     if (v === "j"){ const no = (typeof fenPrj === "function" && fenPrj(x.k)?.no) || "";
       return `<div class="wi-l wi-r dv-l" data-pid="${x.k}" style="${eqV(x.eq)}"><span class="rg">${r}</span><span class="wi-rond" style="${eqV(x.eq)}">${plaqueIn(no, x.n, x.pos)}</span>
@@ -7642,7 +7617,8 @@ async function devOnglet(){
     return `<button class="wi-l wi-r dv-e" data-eq="${x.k}" style="${eqV(x.k)}"><span class="rg">${r}</span><img class="lg" src="${LOGO(x.k)}" alt="" loading="lazy">
       <span class="nm">${nomP(NOMS_EQ[x.k] || x.k, "e")}<small>${x.nr} ${L("recrues depuis 2014-15", "rookies since 2014-15")} · ${x.pj} ${L("matchs", "games")}</small><span class="wi-st">${devSt(x)}</span></span>${val(x, r)}</button>`;
   }).join("") || `<div class="card"><div class="vide">${L("Personne pour ce filtre.", "No one for this filter.")}</div></div>`;
-  el.innerHTML = tete + lignes + `<p class="aide">${L("Ce qu'il accorde sur la glace (PBxG contre) n'est pas dans la note : on ne l'a que pour 2 saisons, trop peu pour un attendu par rang de repêchage. C'est ce qui s'est passé, pas une prédiction. Mis à jour le", "What he allows on the ice (PBxG against) isn't in the score: we only have it for 2 seasons, too few for an expectation by draft slot. This is what happened, not a prediction. Updated")} ${dateCourte(DEV.maj)}.</p>`;
+  el.innerHTML = tete + lireHTML(L("son PB Dev % : 0 % = exactement ce qu'on attend d'un joueur repêché à son rang, 100 % = le niveau des 3 meilleurs.", "his PB Dev %: 0% = exactly what we expect from a player drafted at his slot, 100% = the level of the top 3."), false, { fleches: false,
+    qui: v === "c" ? ["un coach", "a coach"] : v === "e" ? ["une équipe", "a team"] : ["un joueur", "a player"] }) + lignes + `<p class="aide">${L("Ce qu'il accorde sur la glace (PBxG contre) n'est pas dans la note : on ne l'a que pour 2 saisons, trop peu pour un attendu par rang de repêchage. C'est ce qui s'est passé, pas une prédiction. Mis à jour le", "What he allows on the ice (PBxG against) isn't in the score: we only have it for 2 seasons, too few for an expectation by draft slot. This is what happened, not a prediction. Updated")} ${dateCourte(DEV.maj)}.</p>`;
   ptListeTab("p-dev");
 }
 // Le coach -> son équipe (pour le logo et le filtre d'équipe de la vue Coachs)
@@ -9770,14 +9746,18 @@ const chiffresHTML = () => `<details class="chf"><summary>${L("Comment lire nos 
   <li><b>${L("Les valeurs", "Values")}</b> : ${L("des dollars, des points, des buts attendus (PBxG) : écrits avec leur unité.", "dollars, points, expected goals (PBxG): written with their unit.")}</li></ul></details>`;
 const titrePB = (pb, ancien) => `<h2>${pb}</h2><p class="st-pb">${ancien}</p>${chiffresHTML()}<button type="button" class="pt-sec" data-ptsec="1">${ICO_PT}<span>${L("Partager", "Share")}</span></button>`;
 // « Comment lire cette page » : le même petit mode d'emploi en haut de chaque section Stats et Courses
-function lireHTML(gros, tableauEq = true){
+// « Comment lire cette page » : le même sur toutes les pages In House (Mitch, 4 déc. 2026 : tout standard). o.qui : ce
+// qu'on touche (joueur, coach...), o.courbe : ce que montre la petite courbe, o.fleches : false = pas de ▲ ▼ dans la page
+function lireHTML(gros, tableauEq = true, o = {}){
+  const qui = o.qui || ["un joueur", "a player"];
   return `<details class="card lire"><summary>${L("Comment lire cette page", "How to read this page")}</summary><ul>
     <li><b>${L("Le gros chiffre", "The big number")}</b> : ${gros}</li>
     <li><b>${L("Le rang centile", "The percentile rank")}</b> ${centChip(92)} : ${L("sa place dans le classement de la section, de 0 à 100 (100e = le n° 1). Le même que sur sa fiche.", "his place in the section's ranking, from 0 to 100 (100th = No. 1). The same as on his page.")}</li>
-    <li><b>▲ ▼</b> : ${L("les places gagnées ou perdues depuis hier.", "spots gained or lost since yesterday.")}</li>
-    <li><b>${L("La petite courbe", "The small curve")}</b> : ${L("son chiffre jour après jour, pour voir s'il monte ou s'il descend.", "his number day by day, to see whether he's rising or falling.")}</li>
-    <li><b>${L("Une équipe", "A team")}</b> : ${L("les pastilles d'équipe filtrent la liste.", "the team chips filter the list.")}${tableauEq ? L(" Le tableau « classement des équipes » compare les 32 clubs.", " The \"team ranking\" table compares all 32 clubs.") : ""}</li>
-    <li><b>${L("Toucher un joueur", "Tap a player")}</b> : ${L("sa fiche complète, avec le pourquoi en mots.", "his full card, with the why in words.")}</li></ul></details>`;
+    ${o.fleches === false ? "" : `<li><b>▲ ▼</b> : ${L("les places gagnées ou perdues depuis hier.", "spots gained or lost since yesterday.")}</li>`}
+    <li><b>${L("La petite courbe", "The small curve")}</b> : ${o.courbe ? L(...o.courbe) : L("son chiffre depuis le début de la saison, pour voir s'il monte ou s'il descend.", "his number since the start of the season, to see whether he's rising or falling.")}</li>
+    <li><b>${L("Les filtres", "The filters")}</b> : ${L("la barre « Filtres » (équipe, position, bassin de joueurs, recherche…). Les mêmes dans le tableau complet.", "the \"Filters\" bar (team, position, player pool, search…). The same ones in the full table.")}${tableauEq ? L(" Le classement des équipes compare les 32 clubs.", " The team ranking compares all 32 clubs.") : ""}</li>
+    <li><b>${L("Voir le tableau complet", "See the full table")}</b> : ${L("tout le monde, toutes les colonnes, triable de partout.", "everyone, every column, sortable every way.")}</li>
+    <li><b>${L("Toucher " + qui[0], "Tap " + qui[1])}</b> : ${L("sa fiche complète, avec le pourquoi en mots.", "the full page, with the why in words.")}</li></ul></details>`;
 }
 // ---- Power rankings de la semaine (src/power.py) : les 32 équipes et les 25 meilleurs patineurs --------------------
 let PWR = null, PWR_p = null;
@@ -9789,8 +9769,9 @@ async function pwrOnglet(){
   const el = $("#pwr");
   if (await saiNon("pwr", el)) return;
   if (!PWR){ el.innerHTML = `<div class="card"><div class="vide">${L("Chargement…", "Loading…")}</div></div>`; await chargerPwr(); }
-  if (!PWR?.equipes?.length){ el.innerHTML = `<div class="card"><div class="vide">${L("Les power rankings arrivent au prochain calcul.", "Power rankings arrive with the next update.")}</div></div>`; return; }
-  const mode = S.pwr || "eq";
+  if (!PWR?.equipes?.length && !PWR?.joueurs?.length){ el.innerHTML = `<div class="card"><div class="vide">${L("Les power rankings arrivent au prochain calcul.", "Power rankings arrive with the next update.")}</div></div>`; return; }
+  // (une saison passée calculée sans ses équipes : on ouvre sur les joueurs)
+  const mode = !PWR.equipes?.length && (S.pwr || "eq") === "eq" ? "j" : S.pwr || "eq";
   // Le filtre par équipe et la recherche, comme dans toutes les sections (Mitch, 13 nov. 2026 : « le search by team
   // fonctionne pas partout ; assure-toi qu'il fonctionne partout »). Équipes : la recherche cherche le nom de la ville.
   const feq = S.fe_pwr || "", q = nrm($("#pwr-q")?.value || "");
@@ -9800,7 +9781,7 @@ async function pwrOnglet(){
   const garde = (t, n) => (!feq || t === feq) && (q.length < 2 || nrm(n || "").includes(q));
   if (!S.sai) await chargerPbxg();
   $("#f-pwr").innerHTML = [["eq", L("Équipes", "Teams")], ["j", L("Joueurs", "Players")], ["g", L("Gardiens", "Goalies")], ["r", L("Recrues", "Rookies")], ["x", "PBxG"]]
-    .filter(([k]) => k === "eq" || k === "j" || (k === "x" ? !S.sai && PBXG.idx?.e : k === "g" ? PWR.gardiens?.length : PWR.recrues?.length)).map(([k, n]) => `<button class="chip big" data-pw="${k}" aria-pressed="${k === mode}">${n}</button>`).join("");
+    .filter(([k]) => (k === "eq" && PWR.equipes?.length) || k === "j" || (k === "x" ? !S.sai && PBXG.idx?.e : k === "g" ? PWR.gardiens?.length : PWR.recrues?.length)).map(([k, n]) => `<button class="chip big" data-pw="${k}" aria-pressed="${k === mode}">${n}</button>`).join("");
   const ref = PWR.ref ? L(`Les flèches : depuis le classement du ${dateCourte(PWR.ref)}.`, `Arrows: since the ${dateCourte(PWR.ref)} ranking.`) : L("Les flèches arrivent la semaine prochaine.", "Arrows show up next week.");
   const sousT = { eq: L("Power rankings · Équipes", "Power rankings · Teams"), j: L("Power rankings · Joueurs", "Power rankings · Players"),
                   g: L("Power rankings · Gardiens", "Power rankings · Goalies"), r: L("Power rankings · Recrues", "Power rankings · Rookies") }[mode];
@@ -9840,7 +9821,7 @@ async function pwrOnglet(){
         <span class="v">${coteHTML(x.rg)}${x.pc != null ? pbN(x.pc) : x.idx ?? "–"}${AB("PBDR")}<small>${L("indice de puissance", "power index")}${pbAv(x)}</small>${pbSpark(x)}</span></div>`; }).join("");
   } else if (mode === "g"){
     Object.assign(COTE, { n: PWR.n_gardiens || PWR.gardiens.length, inv: false });
-    const LG = PWR.gardiens.filter(x => garde(x.eq, x.n) && xgOk("pwr", x, true)), nG = vpN("pwr-g", 20, LG.length);
+    const LG = PWR.gardiens.filter(x => garde(x.eq, x.n) && xgOk("pwr", x, true)), nG = LG.length;
     clReg("pwr", LG, "g");
     lignes = LG.slice(0, nG).map(x => `<div class="wi-l wi-r pwr-j" data-c="${x.eq}" data-pid="${x.id ?? ""}" style="${eqV(x.eq)}"><span class="rg">${x.rg}${pwrMv(x)}</span><span class="wi-rond" style="${eqV(x.eq)}">${plaqueIn(x.no, x.n, "G")}</span>
         <span class="nm">${nomP(x.n, "g")}<small>${x.eq} · ${x.v} ${L("V", "W")} ${L("en", "in")} ${x.pj} ${L("départs", "starts")} · ${sv3(x.sv)}${x.mba != null ? ` · ${bpg2(x.mba)} ${L("moy.", "GAA")}` : ""}</small><span class="wi-st">${L("forme : ", "form: ")}${sv3(x.sv5)} ${L("en", "in")} ${x.n5} ${L("départs", "starts")} (${x.v5} ${L("V", "W")})${x.gcr != null ? ` · PBGC ${x.gcr}` : ""}</span></span>
@@ -9848,14 +9829,15 @@ async function pwrOnglet(){
   } else {
     const LJ = mode === "r" ? PWR.recrues : PWR.joueurs;
     Object.assign(COTE, { n: (mode === "r" ? PWR.n_recrues : PWR.n_classes) || 500, inv: false });
-    const LJf = LJ.filter(x => garde(x.eq, x.n) && (mode === "eq" || xgOk("pwr", x))), kJ = "pwr-" + mode, nJ = vpN(kJ, mode === "r" ? 15 : 25, LJf.length);
+    const LJf = LJ.filter(x => garde(x.eq, x.n) && (mode === "eq" || xgOk("pwr", x))), kJ = "pwr-" + mode, nJ = Math.min(100, LJf.length);
     clReg("pwr", LJf, mode);
     lignes = LJf.slice(0, nJ).map(x => { const [b, a, n] = x.forme || [0, 0, 0], c = x.c || {};
       return `<div class="wi-l wi-r pwr-j" data-c="${x.eq}" data-pid="${x.id ?? ""}" style="${eqV(x.eq)}"><span class="rg">${x.rg}${pwrMv(x)}</span><span class="wi-rond" style="${eqV(x.eq)}">${plaqueIn(x.no, x.n, x.pos)}</span>
         <span class="nm">${nomP(x.n, "j")}<small>${x.eq} · ${c.b ?? 0} B · ${c.a ?? 0} A · ${c.pts ?? 0} PTS ${L("en", "in")} ${x.pj} ${L("matchs", "games")}</small><span class="wi-st">${L("forme : ", "form: ")}${b} B, ${a} A ${L("en", "in")} ${n} ${L("matchs", "games")} · ${L("projeté", "projected")} ${x.proj} pts · ${L("mérite", "deserves")} ${mD(x.s)}</span></span>
         <span class="v">${coteHTML(x.rg)}${x.pc != null ? pbN(x.pc) : x.idx ?? "–"}${AB("PBDR")}<small>${L("indice de puissance", "power index")}${pbAv(x)}</small>${pbSpark(x)}</span></div>`; }).join("") + vpBtn(kJ, nJ, LJf.length);
   }
-  el.innerHTML = saiBandeau("pwr") + tete + (lignes || `<div class="card"><div class="vide">${L("Personne de cette équipe dans ce classement.", "Nobody from this team in this ranking.")}</div></div>`) + `<p class="aide">${L("Mis à jour le", "Updated")} ${dateCourte(PWR.maj)}.</p>`;
+  el.innerHTML = saiBandeau("pwr") + tete + lireHTML(L("son PB Dominance Rating : 0 % = dans la moyenne, 100 % = le niveau des 3 meilleurs.", "its PB Dominance Rating: 0% = average, 100% = the level of the top 3."), false,
+    { qui: mode === "eq" || mode === "x" ? ["une équipe", "a team"] : ["un joueur", "a player"], courbe: ["son chiffre semaine après semaine.", "the number week after week."] }) + (lignes || `<div class="card"><div class="vide">${L("Personne de cette équipe dans ce classement.", "Nobody from this team in this ranking.")}</div></div>`) + `<p class="aide">${L("Mis à jour le", "Updated")} ${dateCourte(PWR.maj)}.</p>`;
   ptListeTab("p-pwr");
 }
 document.addEventListener("click", (e) => { const b = e.target.closest?.("#f-pwr .chip"); if (b){ S.pwr = b.dataset.pw; pwrOnglet(); } });
@@ -9890,15 +9872,8 @@ async function arbOnglet(){
   const tete = `<div class="cp-tete">${titrePB("PB Ref Bias %", L("Les arbitres", "The refs"))}<p>${L(
     "Les gars que les arbitres ont dans le collimateur, et leurs chouchous. Pour chaque joueur, on compte les pénalités qu'il se fait siffler et celles qu'il fait siffler contre l'autre équipe. Puis on compare avec un joueur pareil, à la même position, avec le même temps de glace et dans les mêmes situations : les arbitres sifflent plus facilement contre l'équipe qui mène, alors un gars qui joue souvent en avance n'est pas puni pour ça. Négatif = il se fait siffler plus et obtient moins que prévu : les arbitres l'aiment pas. Positif = un chouchou. Touche un joueur pour le détail.",
     "The players the refs have their eye on, and their favorites. For each player, we count the penalties called on him and the ones he draws from the other team. Then we compare with a similar player, at the same position, with the same ice time and in the same situations: refs call penalties more easily against the team that's leading, so a guy who often plays with the lead isn't punished for it. Negative = he gets called more and draws less than expected: the refs don't like him. Positive = a favorite. Tap a player for the details.")}</p></div>${lireHTML(L("pénalités en sa faveur moins contre lui, par rapport à ce qui était attendu, par heure de jeu.", "penalties for him minus against him, compared with what was expected, per hour of play."))}`;
-  const regles = `<details class="card wi-regles"><summary>${L("Comment c'est calculé", "How it's computed")}</summary>${L(
-    `<p><b>Ce qu'on compte.</b> Les mineures et les majeures du jeu-par-jeu de la ligue : qui est puni, et qui a obtenu la pénalité. Pas les combats, ni les inconduites, ni les pénalités de banc.</p>
-     <p><b>Ce qu'on attend.</b> Son temps de glace de chaque match, réparti selon le temps que son équipe a passé en avance, à égalité et en retard ce soir-là, fois le taux de la ligue pour sa position dans chaque état. Dans la ligue, l'équipe qui tire de l'arrière obtient ${n1a(lg.retard)} pénalité par 60 min de glace d'un joueur, contre ${n1a(lg.avance)} quand elle mène : on ne pénalise personne pour ça.</p>
-     <p><b>Le chiffre.</b> (obtenues − attendues) − (prises − attendues), par heure de glace, ramené vers 0 avec des heures fictives : un gars qui a peu joué reste près de 0. La saison passée compte à moitié. Au moins ${ARB.min_min} minutes cette saison.</p>`,
-    `<p><b>What we count.</b> Minors and majors from the league play-by-play: who is penalized, and who drew the penalty. No fights, misconducts or bench minors.</p>
-     <p><b>What we expect.</b> His ice time in every game, split by the time his team spent leading, tied and trailing that night, times the league rate for his position in each state. In the league, the trailing team draws ${n1a(lg.retard)} penalties per 60 minutes of a player's ice time, vs ${n1a(lg.avance)} when it leads: nobody is punished for that.</p>
-     <p><b>The number.</b> (drawn − expected) − (taken − expected), per hour of ice time, pulled toward 0 with fictional hours: a player who hasn't played much stays near 0. Last season counts half. At least ${ARB.min_min} minutes this season.</p>`)}</details>`;
   Object.assign(COTE, { n: ARB.joueurs.length, inv: true });
-  const lignes = liste.slice(0, 150).map((x, i) => { const [v, lib] = val(x);
+  const lignes = liste.slice(0, 100).map((x, i) => { const [v, lib] = val(x);
     return `<button class="wi-l wi-r arb-j" data-id="${x.id}" data-c="${x.eq}" style="${eqV(x.eq)}"><span class="rg">${i + 1}${mvtHTML(pbDr(x, tri === "bas" ? null : tri))}</span><span class="wi-rond" style="${eqV(x.eq)}">${plaqueIn(x.no, x.n, x.pos)}</span>
       <span class="nm">${nomP(x.n, "j")}<small>${x.eq} · ${x.pj} ${L("matchs", "games")} · ${n1a(x.h)} h</small><span class="wi-st">${L("obtient", "draws")} ${n1a(x.ob)} (${L("att.", "exp.")} ${n1a(x.ob_att)}) · ${L("prend", "takes")} ${n1a(x.pr)} (${L("att.", "exp.")} ${n1a(x.pr_att)})</span></span>
       <span class="v">${coteHTML(x.rg, ARB.joueurs.length, true)}${pbBloc(x, tri === "bas" ? null : tri, "PBRB", L(...ARB_TRIS[tri]), `${v} ${lib}`)
@@ -9906,7 +9881,7 @@ async function arbOnglet(){
     || `<div class="card"><div class="vide">${L("Aucun joueur trouvé.", "No player found.")}</div></div>`;
   // Les mieux traités : le % « Chouchous » de ses joueurs, selon leurs heures de glace
   const eqA = Object.entries(parEq(ARB.joueurs, x => x.eq, x => x.pcs?.haut ?? null, x => x.h)).map(([t, a]) => ({ t, v: moyP(a), txt: pbTxt(moyP(a)) }));
-  el.innerHTML = saiBandeau("arb") + tete + eqClassementHTML(eqA, L("les mieux traités par les arbitres", "best treated by the refs")) + lignes + regles + `<p class="aide">${L("Source : jeu-par-jeu et feuilles de match de la ligue.", "Source: league play-by-play and game sheets.")} ${ARB.matchs} ${L("matchs cette saison. Mis à jour le", "games this season. Updated")} ${ARB.maj || ""}.</p>`;
+  el.innerHTML = saiBandeau("arb") + tete + eqClassementHTML(eqA, L("les mieux traités par les arbitres", "best treated by the refs")) + lignes + `<p class="aide">${L("Source : jeu-par-jeu et feuilles de match de la ligue.", "Source: league play-by-play and game sheets.")} ${ARB.matchs} ${L("matchs cette saison. Mis à jour le", "games this season. Updated")} ${ARB.maj || ""}.</p>`;
   ptListeTab("p-arb");
 }
 // ---- L'onglet Arbitres de la fenêtre joueur, façon PB Player DNA (Mitch, 28 nov. 2026 : « j'aime beaucoup comment
@@ -10037,7 +10012,8 @@ async function coachOnglet(){
     || `<div class="card"><div class="vide">${L("Aucun coach trouvé.", "No coach found.")}</div></div>`;
   clReg("coach", liste, "boost");
   const maj = CO.maj ? new Date(CO.maj + "T12:00").toLocaleDateString(LANG, { day: "numeric", month: "long", year: "numeric" }) : "";
-  el.innerHTML = tete + lignes + `<p class="aide">${sc === CO.saison ? L("La saison en cours bouge encore. ", "The current season still moves. ") : ""}${L("Source : feuilles de match et statistiques par club de la ligue. Mis à jour le", "Source: league game sheets and club stats. Updated")} ${maj}.</p>`;
+  el.innerHTML = tete + lireHTML(L("son PB Coach Boost % : 0 % = un coach moyen, 100 % = le niveau des 3 meilleurs. En dessous : les buts par saison qu'il fait gagner à son club, par rapport à ce que son alignement devait donner.", "his PB Coach Boost %: 0% = an average coach, 100% = the level of the top 3. Below: the goals per season he wins for his club, compared with what his roster should have produced."), false,
+    { qui: ["un coach", "a coach"], courbe: ["son PB % saison après saison.", "his PB % season after season."] }) + lignes + `<p class="aide">${sc === CO.saison ? L("La saison en cours bouge encore. ", "The current season still moves. ") : ""}${L("Source : feuilles de match et statistiques par club de la ligue. Mis à jour le", "Source: league game sheets and club stats. Updated")} ${maj}.</p>`;
   ptListeTab("p-coach");
 }
 function coachDevOnglet(el){
@@ -10055,7 +10031,7 @@ function coachDevOnglet(el){
       <span class="nm">${nomP(x.n, "c")}<small>${x.eq} · ${d.n} ${L(d.n > 1 ? "recrues" : "recrue", d.n > 1 ? "rookies" : "rookie")} · ${d.pj} ${L("matchs avec lui", "games with him")}</small><span class="wi-st">${Math.round(d.pts)} pts · ${Math.round(d.att)} ${L("attendus", "expected")}${top ? ` · ${L("le plus beau", "best")} : ${top.n}` : ""}</span></span>
       <span class="v">${coteHTML(r, classes.length, false)}${pbN(d.pc)}${AB("PBCD")}<small>PB Coach Dev %</small></span></button>`; }).join("")
     || `<div class="card"><div class="vide">${L("Aucun coach trouvé.", "No coach found.")}</div></div>`;
-  el.innerHTML = tete + lignes + `<p class="aide">${L("Le coach ne décide pas tout seul (DG, temps de glace, blessures) : c'est ce qui s'est passé, pas une prédiction. Touche un coach pour ses recrues une par une.", "The coach doesn't decide everything alone (GM, ice time, injuries): this is what happened, not a prediction. Tap a coach for his rookies one by one.")}</p>`;
+  el.innerHTML = tete + lireHTML(L("son PB Coach Dev % : 0 % = ses recrues font ce qu'on attend de leur rang de repêchage, 100 % = le niveau des 3 meilleurs.", "his PB Coach Dev %: 0% = his rookies do what their draft slot predicts, 100% = the level of the top 3."), false, { qui: ["un coach", "a coach"], fleches: false }) + lignes + `<p class="aide">${L("Le coach ne décide pas tout seul (DG, temps de glace, blessures) : c'est ce qui s'est passé, pas une prédiction. Touche un coach pour ses recrues une par une.", "The coach doesn't decide everything alone (GM, ice time, injuries): this is what happened, not a prediction. Tap a coach for his rookies one by one.")}</p>`;
   ptListeTab("p-coach");
 }
 function coachCarte(id){
@@ -10101,15 +10077,6 @@ async function gcrOnglet(){
   const tete = `<div class="cp-tete">${titrePB("PB Goalie Confidence %", L("Gardiens", "Goalies"))}<p>${L(
     "Les gardiens en qui on a le plus confiance. Trois choses comptent. Un : il arrête plus de buts que prévu, compte tenu de la qualité des tirs qu'il reçoit (un tir de la ligne bleue et un tir seul devant le filet, ce n'est pas pareil). Deux : son équipe joue en confiance devant lui ; les mêmes joueurs laissent moins de belles chances quand c'est lui dans le filet plutôt que l'autre gardien. Trois : son coach lui fait confiance et lui donne les matchs. PB Goalie Confidence % : 0 % = un gardien moyen, 100 % = le niveau des 3 meilleurs (le n° 1 peut dépasser). Chaque morceau a aussi son propre classement en %. Touche un gardien pour le détail.",
     "The goalies everyone trusts the most. Three things count. One: he stops more goals than expected, given the quality of the shots he faces (a shot from the blue line and a shot alone in front of the net aren't the same). Two: his team plays with confidence in front of him; the same players allow fewer good chances when he's in net rather than the other goalie. Three: his coach trusts him and gives him the games. PB Goalie Confidence %: 0% = an average goalie, 100% = the level of the top 3 (No. 1 can go over). Each part also has its own ranking in %. Tap a goalie for the details.")}</p></div>${lireHTML(L("son PB Goalie Confidence % : 0 % = gardien moyen, 100 % = le top 3.", "his PB Goalie Confidence %: 0% = average goalie, 100% = top 3."))}`;
-  const regles = `<details class="card wi-regles"><summary>${L("Comment c'est calculé", "How it's computed")}</summary>${L(
-    `<p><b>Il arrête plus que prévu${pdsTxt(P.gsax)}.</b> Les buts attendus (notre PBxG) de tous les tirs qu'il a faits face, moins les buts qu'il a accordés : les buts « sauvés ». Par 60 minutes, ramené vers 0 quand il a peu joué.</p>
-     <p><b>Confiance devant lui${pdsTxt(P.conf)}.</b> À 5 contre 5, pour chaque joueur de son équipe : les PBxG accordés par 60 minutes quand il est dans le filet, comparés à quand c'est l'autre gardien. Mêmes joueurs, même système : ce qui change, c'est le gars dans le filet. Moyenne pondérée par le temps des deux bords, ramenée vers 0 avec peu de temps. Seul gardien de son équipe : rien à comparer, 0.</p>
-     <p><b>Confiance du coach${pdsTxt(P.coach)}.</b> Sa part du temps de son équipe devant le filet.</p>
-     <p>Chaque morceau est comparé aux autres gardiens (écart à la moyenne), puis PBGC = 50 + 15 × la somme pondérée, de 1 à 99. Au moins ${GCR.min_min} minutes jouées.</p>`,
-    `<p><b>Saves above expected${pdsTxt(P.gsax)}.</b> The expected goals (our PBxG) of every shot he faced, minus the goals he allowed: the goals "saved". Per 60 minutes, pulled toward 0 when he hasn't played much.</p>
-     <p><b>Confidence in front of him${pdsTxt(P.conf)}.</b> At 5-on-5, for every player on his team: the PBxG allowed per 60 minutes when he's in net, compared with when the other goalie is. Same players, same system: what changes is the guy in net. Weighted by the time on both sides, pulled toward 0 with little time. Only goalie on his team: nothing to compare, 0.</p>
-     <p><b>Coach's trust${pdsTxt(P.coach)}.</b> His share of his team's time in net.</p>
-     <p>Each part is compared with the other goalies (distance from average), then PBGC = 50 + 15 × the weighted sum, from 1 to 99. At least ${GCR.min_min} minutes played.</p>`)}</details>`;
   Object.assign(COTE, { n: GCR.gardiens.length, inv: false });
   const lignes = liste.map((x, i) => {
     const [val, lib] = gcrVal(x, tri);
@@ -10119,7 +10086,7 @@ async function gcrOnglet(){
       <span class="v">${coteHTML(x.rg, GCR.gardiens.length, false)}${tri === "gcr" ? `${x.pc != null ? pbN(x.pc) : val}${AB("PBGC")}<small>${lib}${pbAv(x)}</small>${pbSpark(x, x.h)}`
         : pbBloc(x, tri, "PBGC", L(...GCR_TRIS[tri]), `${val} ${lib}`) ?? `${val}<small>${lib}</small>`}</span></button>`; }).join("") || `<div class="card"><div class="vide">${L("Aucun gardien trouvé.", "No goalie found.")}</div></div>`;
   const eqG = Object.entries(parEq(GCR.gardiens, x => x.eq, x => tri === "gcr" ? (x.pc ?? null) : (x.pcs?.[tri] ?? null), x => x.min)).map(([t, a]) => ({ t, v: moyP(a), txt: pbTxt(moyP(a)) }));
-  el.innerHTML = saiBandeau("gcr") + tete + eqClassementHTML(eqG, (tri === "gcr" ? "PBGC" : L(...GCR_TRIS[tri])) + " · " + L("ses gardiens, selon leurs minutes", "its goalies, by minutes")) + lignes + regles + `<p class="aide">${L("Source : jeu-par-jeu et présences de la ligue, notre PBxG.", "Source: league play-by-play and shifts, our PBxG.")} ${GCR.matchs} ${L("matchs. Mis à jour le", "games. Updated")} ${GCR.maj}.</p>`;
+  el.innerHTML = saiBandeau("gcr") + tete + eqClassementHTML(eqG, (tri === "gcr" ? "PBGC" : L(...GCR_TRIS[tri])) + " · " + L("ses gardiens, selon leurs minutes", "its goalies, by minutes")) + lignes + `<p class="aide">${L("Source : jeu-par-jeu et présences de la ligue, notre PBxG.", "Source: league play-by-play and shifts, our PBxG.")} ${GCR.matchs} ${L("matchs. Mis à jour le", "games. Updated")} ${GCR.maj}.</p>`;
   ptListeTab("p-gcr");
 }
 // L'onglet Gardien de la fenêtre joueur, façon PB Player DNA (Mitch, 28 nov. 2026 : « oui, refais-le »). Le popup
@@ -10209,7 +10176,7 @@ function duosUnites(el, mode, tri, q, feq){
   const cle = { ch: (x) => -x.note, pe: (x) => -x.brut, min: (x) => -x.min, gf: (x) => -x.gf }[tri] || ((x) => -x.note);
   const tousU = L0.filter(x => (!feq || x.eq === feq) && (q.length < 2 || x.j.some(j => nrm(j[1]).includes(q)))).sort((a, b) => cle(a) - cle(b));
   clReg("duo", tousU, "u:" + sit + ":" + (U?.genre || ""));
-  const liste = tousU.slice(0, 60);
+  const liste = tousU.slice(0, 100);
   const taux = U?.genre === "taux";
   const titre = { u5: L("Les trios complets", "Full units"), pp: L("L'avantage numérique", "The power play"), u44: L("Le 4 contre 4", "4-on-4"), ot: L("La prolongation", "Overtime") }[mode];
   const tete = `<div class="cp-tete"><h2>${titre}${mode === "pp" ? " · " + L(...SIT_NOM[sit]) : ""}</h2><p>${mode === "u5"
@@ -12556,8 +12523,8 @@ new MutationObserver(() => { clearTimeout(boutons.t); boutons.t = setTimeout(bou
 })();
 </script>
 
-<script src="pub.js?v=c6af8ca5" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=c6af8ca5" defer></script>
+<script src="pub.js?v=73feb5d4" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=73feb5d4" defer></script>
 <script src="nav.js?v=3b8c1c00c3" defer></script>
 </body>
 </html>
