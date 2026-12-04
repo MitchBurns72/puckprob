@@ -1,20 +1,4 @@
 {
- "2026-11-12-story-2026020300": {
-  "fb": "1119294990891566",
-  "ig": "sauté : Instagram en pause jusqu'à 13/11 14:00 (blocage)",
-  "type": "story",
-  "titre": "Story · MIN @ TOR",
-  "publie": true,
-  "quand": "2026-11-12T18:50-05:00"
- },
- "2026-11-12-story-2026020301": {
-  "fb": "1800880591168436",
-  "ig": "sauté : Instagram en pause jusqu'à 13/11 14:00 (blocage)",
-  "type": "story",
-  "titre": "Story · COL @ OTT",
-  "publie": true,
-  "quand": "2026-11-12T18:51-05:00"
- },
  "2026-11-12-story-2026020303": {
   "fb": "2011052332924038",
   "ig": "sauté : Instagram en pause jusqu'à 13/11 14:00 (blocage)",
@@ -3808,6 +3792,28 @@
   "titre": "Story · les gardiens d'hier",
   "publie": true,
   "quand": "2026-12-04T08:06-05:00"
+ },
+ "2026-12-04-matin-fil-story": {
+  "fb": "1705587984498466",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · PB On The Wire · Detroit égale pour Edvinsson, Pittsburgh sort la pancarte",
+  "publie": true,
+  "quand": "2026-12-04T09:40-05:00"
+ },
+ "2026-12-04-habs-matin-fil": {
+  "fb": "1508565075663838_122118251733537152",
+  "fb_com": "122118251733537152_1706923840974845",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "fil",
+  "opt": {
+   "jour": "2026-12-04"
+  },
+  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-04-habs/",
+  "lien_en": "https://puckprob.ca/on-the-wire/2026-12-04-habs/",
+  "titre": "Habs On The Wire · Six de suite : la défense tient, l'attaque dort",
+  "publie": true,
+  "quand": "2026-12-04T09:40-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
