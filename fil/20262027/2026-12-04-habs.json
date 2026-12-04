@@ -1,0 +1,108 @@
+{
+ "jour": "2026-12-04",
+ "cle": "2026-12-04-habs",
+ "section": "habs",
+ "par": "claude",
+ "auteur": "Gerry Mitchell",
+ "titre": {
+  "fr": "Six de suite : la défense tient, l'attaque dort",
+  "en": "Six straight: the defence holds, the offence sleeps"
+ },
+ "titre_court": {
+  "fr": "La défense tient le fort",
+  "en": "The defence holds the fort"
+ },
+ "chapeau": {
+  "fr": "Le CH glisse à 58,7 % de chances de séries avant de recevoir la Floride. Caufield est 628e sur 629 au PB Heat %, Xhekaj s'en tire avec une amende.",
+  "en": "The Habs slip to a 58.7% playoff chance before hosting Florida. Caufield is 628th of 629 in PB Heat %, Xhekaj gets off with a fine."
+ },
+ "corps": {
+  "fr": [
+   {
+    "p": "Le pouls du CH : 14e de nos **Power rankings** (quatre rangs de perdus cette semaine) et 58,7 % de chances de séries. Il y a une semaine, c'était 70,9 %. Le 20 novembre, 84,1 %. Six défaites de suite, sept buts pour, 21 contre. Pas de match hier, mais le compteur continue de descendre pareil."
+   },
+   {
+    "p": "Le problème n'a pas changé d'adresse : c'est en avant. Sur 629 joueurs classés au **PB Heat %**, [[8481540|Cole Caufield]] est 628e, [[8480018|Nick Suzuki]] 595e, [[8483515|Juraj Slafkovský]] 580e. Ceux qui tiennent la baraque, c'est la défense : [[8482964|Arber Xhekaj]] 82e, [[8483457|Lane Hutson]] 108e (25 points), et [[8481618|Alex Newhook]] 134e en avant."
+   },
+   {
+    "p": "Justement, Xhekaj s'en tire avec une amende, sans suspension, pour son coup sur Sam O'Reilly ([RDS](https://www.rds.ca/hockey/canadiens/article/arber-xhekaj-echappe-a-une-suspension/)). Tant mieux pour l'alignement, mais [Daily Faceoff](https://www.dailyfaceoff.com/news/arber-xhekaj-montreal-canadiens-fined-deserved-suspension-dirty-hit-sam-oreilly-tampa-bay-lightning) trouve que la ligue a été clémente, et je comprends : on n'a pas les moyens de perdre notre défenseur le plus en forme pour un geste de trop. Au Rocket, Lucas Condotta redescend à Laval."
+   },
+   {
+    "p": "Samedi, la Floride au Centre Bell. Je maintiens ma prédiction d'hier : on gagne et la séquence casse à six. Mais si les vedettes ne se réveillent pas, c'est la défense qui va finir par s'épuiser."
+   },
+   {
+    "p": "Les chances de séries du CH, jour par jour, sont dans la section **Séries** de PuckProb."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, pour PuckProb.ca"
+   }
+  ],
+  "en": [
+   {
+    "p": "The Habs pulse: 14th in our **Power rankings** (down four spots this week) and a 58.7% playoff chance. A week ago it was 70.9%. On Nov. 20, 84.1%. Six straight losses, seven goals for, 21 against. No game last night, and the number still slid."
+   },
+   {
+    "p": "The problem hasn't moved: it's up front. Among 629 ranked players in **PB Heat %**, [[8481540|Cole Caufield]] is 628th, [[8480018|Nick Suzuki]] 595th, [[8483515|Juraj Slafkovský]] 580th. The ones holding the fort are on the back end: [[8482964|Arber Xhekaj]] 82nd, [[8483457|Lane Hutson]] 108th (25 points), plus [[8481618|Alex Newhook]] 134th up front."
+   },
+   {
+    "p": "Speaking of Xhekaj, he gets away with a fine, no suspension, for his hit on Sam O'Reilly ([RDS](https://www.rds.ca/hockey/canadiens/article/arber-xhekaj-echappe-a-une-suspension/)). Good news for the lineup, though [Daily Faceoff](https://www.dailyfaceoff.com/news/arber-xhekaj-montreal-canadiens-fined-deserved-suspension-dirty-hit-sam-oreilly-tampa-bay-lightning) thinks the league went easy, and I get it: we can't afford to lose our hottest defenceman over one shift too many. In Laval, Lucas Condotta heads back down to the Rocket."
+   },
+   {
+    "p": "Saturday, Florida at the Bell Centre. I'm sticking with yesterday's prediction: we win and the streak stops at six. But if the stars don't wake up, the defence is going to run out of gas."
+   },
+   {
+    "p": "The Habs' playoff chances, day by day, are in PuckProb's **Playoffs** section."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, for PuckProb.ca"
+   }
+  ]
+ },
+ "vedette": {
+  "id": "8482964",
+  "n": "Arber Xhekaj",
+  "eq": "MTL",
+  "no": 72,
+  "etiquette": {
+   "fr": "Amende, pas de suspension",
+   "en": "Fined, not suspended"
+  },
+  "sous": {
+   "fr": "Canadien · 82e sur 629 au PB Heat %",
+   "en": "Canadiens · 82nd of 629 in PB Heat %"
+  },
+  "cases": [
+   {
+    "v": "58,7 %",
+    "v_en": "58.7%",
+    "fr": "chances de séries du CH",
+    "en": "Habs playoff prob"
+   },
+   {
+    "v": "628e",
+    "v_en": "628th",
+    "fr": "Caufield au PB Heat %",
+    "en": "Caufield in PB Heat %"
+   }
+  ]
+ },
+ "points": {
+  "fr": [
+   "7 buts pour, 21 contre en 6 matchs",
+   "Caufield 628e sur 629 au PB Heat %",
+   "Samedi : la Floride au Centre Bell"
+  ],
+  "en": [
+   "7 goals for, 21 against in 6 games",
+   "Caufield 628th of 629 in PB Heat %",
+   "Saturday: Florida at the Bell Centre"
+  ]
+ },
+ "ids": [
+  "n:613ee5545201",
+  "b92bb3225bd6"
+ ],
+ "depuis": "2026-12-03T12:19",
+ "jusqu": "2026-12-04T12:18",
+ "saison": "20262027"
+}

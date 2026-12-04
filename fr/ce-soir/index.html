@@ -467,6 +467,37 @@ table.cl2-g .cut{border-left:3px solid #C8102E}
 .fen-co .co-ico.co-ph i{position:absolute;right:-8px;bottom:-8px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4);display:grid;place-items:center;overflow:hidden}
 .fen-co .co-ico.co-ph i img{width:24px!important;height:24px!important;object-fit:contain!important;border-radius:0!important}
 .co-parc{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.cb-v2{display:inline-block;vertical-align:middle;margin-left:6px;background:var(--or,#FFB81C);color:#0A1626;font:800 italic 14px/1 "Barlow Condensed",var(--f-body);padding:3px 7px;border-radius:5px}
+.cb-p{color:var(--good)} .cb-n{color:var(--bad)}
+.cb-pod{display:block;position:relative;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card,var(--surface));border:1px solid var(--line);border-left:4px solid var(--eq);border-radius:12px;padding:12px 14px 12px 48px;margin:0 0 8px;cursor:pointer}
+.cb-pod .cb-rg{position:absolute;left:14px;top:10px;font:800 italic 30px/1 "Barlow Condensed",var(--f-body);color:var(--or,#FFB81C)}
+.cb-pod .cb-nm{display:flex;align-items:center;gap:8px;font:700 21px/1.1 "Barlow Condensed",var(--f-body);text-transform:uppercase}
+.cb-pod .cb-nm img{width:26px;height:26px;object-fit:contain}
+.cb-gros{display:flex;align-items:baseline;gap:8px;margin:6px 0 8px}
+.cb-gros b{font:800 italic 42px/1 "Barlow Condensed",var(--f-body)} .cb-gros small{color:var(--muted);font:600 13px var(--f-body)}
+.cb-gros i{margin-left:auto;font:700 16px/1 "Barlow Condensed",var(--f-body);font-style:normal;background:#8896A633;color:inherit;padding:4px 10px;border-radius:14px}
+.cb-parts{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;margin-top:6px;font:600 12px var(--f-body);color:var(--muted);text-transform:none}
+.cb-parts b{font:700 15px/1 "Barlow Condensed",var(--f-body);color:var(--ink);text-align:right;min-width:38px}
+.cb-bar{position:relative;display:block;height:8px;border-radius:4px;background:#8896A633}
+.cb-bar::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#8896A6}
+.cb-bar i{position:absolute;top:0;bottom:0;border-radius:4px} .cb-bar i.cb-p{background:var(--good)} .cb-bar i.cb-n{background:var(--bad)}
+.wi-l .v .cb-p,.wi-l .v .cb-n{font:inherit}
+.cb-res b{font:800 italic 26px/1 "Barlow Condensed",var(--f-body)}
+.cb-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 12px var(--f-body);color:var(--muted);margin:0 0 6px}
+.cb-leg i,.cb-axe i.cb-o,.cb-axe i.cb-f{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-2px;margin-right:5px}
+.cb-o{border:3px solid #8896A6;background:transparent;box-sizing:border-box} .cb-f{background:var(--ice)}
+.cb-sai{background:var(--card,var(--surface));border:1px solid var(--line);border-radius:10px;padding:2px 12px}
+.cb-mini{display:flex;flex-direction:column;gap:4px;margin-top:6px;max-width:170px}
+.cb-legl{margin:4px 2px 8px;font:500 12px var(--f-body);color:var(--muted)}
+.cb-sl{display:grid;grid-template-columns:84px 1fr 54px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.cb-sl:last-child{border-bottom:0}
+.cb-an{font:700 16px/1.05 "Barlow Condensed",var(--f-body)} .cb-an small{display:block;font:500 11px var(--f-body);color:var(--muted)} .cb-an em{color:var(--or,#FFB81C);font-style:normal}
+.cb-axe{position:relative;height:22px}
+.cb-axe .cb-z{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#8896A666}
+.cb-axe .cb-t{position:absolute;top:9px;height:4px;border-radius:2px} .cb-axe .cb-t.cb-p{background:var(--good)} .cb-axe .cb-t.cb-n{background:var(--bad)}
+.cb-axe i.cb-o,.cb-axe i.cb-f{position:absolute;top:5px;margin:0 0 0 -7px;width:14px;height:14px}
+.cb-axe i.cb-o{background:var(--bg)}
+.cb-sl > b{font:800 italic 18px/1 "Barlow Condensed",var(--f-body);text-align:right}
 .co-parc div{flex:none;width:86px;background:#F2F5FA;color:#0A2342;border-radius:8px;padding:6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
 .co-parc img{width:26px;height:26px;object-fit:contain} .co-parc b{font:700 21px/.9 "Teko",var(--f-display);white-space:nowrap} .co-parc small{font:800 10px/1 "Barlow Condensed",var(--f-body);color:#4A5D78}
 a.co-lien{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,184,28,.7);text-underline-offset:3px}
@@ -1325,7 +1356,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=352ede91">
+<link rel="stylesheet" href="carte.css?v=0da4ddef">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -9144,7 +9175,7 @@ document.addEventListener("click", (e) => { const b = e.target.closest?.(".tro-l
 // mots, ses news, son parcours), Saisons (sa fiche saison par saison), Joueurs (ce qu'ils donnent avec lui contre
 // l'attendu à leur âge) et Recrues (PB Coach Dev % : ceux qui ont commencé leur carrière avec lui vs leur rang de
 // repêchage). Pas de photo officielle des coachs dans les données de la ligue : le logo de son équipe.
-const COF_O = [["apercu", "Aperçu", "Overview"], ["saisons", "Saisons", "Seasons"], ["joueurs", "Joueurs", "Players"], ["recrues", "Recrues", "Rookies"]];
+const COF_O = [["apercu", "Aperçu", "Overview"], ["saisons", "Saisons", "Seasons"], ["impact", "Impact", "Impact"], ["recrues", "Recrues", "Rookies"]];
 // Le coach : sa saison en cours, sinon sa dernière saison derrière un banc (Mitch, 28 nov. 2026 : « ajoute les coachs
 // dans le finder » ; les anciens coachs aussi, leur fiche s'ouvre sur leur dernière saison)
 function coachX(id){
@@ -9193,15 +9224,7 @@ function coachMontrer(id, o){
   p.dataset.ok = "1";
   const cx = coachX(id), x = cx?.x; if (!x) return;
   p.innerHTML = o === "apercu" ? coachApercu(id, x) : o === "saisons" ? (coachSaisons(id) || `<div class="vide">${L("Sa fiche saison par saison arrive avec le prochain calcul.", "His season-by-season record comes with the next update.")}</div>`)
-    : o === "joueurs" ? coachJoueurs(x) : coachRecrues(x);
-}
-// Une ligne de joueur sous ce coach : ses points par match avec lui contre l'attendu (son niveau, SON ÂGE ces
-// saisons-là et la ligue ; Mitch, 21 nov. : « c'est pas à cause de Muse que Crosby régresse, c'est son âge »)
-function coachLigneJ(x, j){
-  const att = j.att ?? j.sans, d = att > 0 ? Math.round((j.avec / att - 1) * 100) : null, q = fenQui(j.id) || {};
-  return eqLigneJ(j.id, j.n, q.no, q.eq || x.eq, j.pos === "D" ? "D" : (q.pos || "F"),
-    `${j.pja} ${L("matchs avec lui", "games with him")} · ${n2(j.avec)} ${L("pts/match", "pts/game")}, ${L("attendu à son âge", "expected at his age")} ${n2(att)}`,
-    d == null ? "–" : `${d > 0 ? "+" : d < 0 ? "−" : ""}${Math.abs(d)}${EN ? "%" : " %"}`, L("vs attendu", "vs expected"));
+    : o === "impact" ? coachImpact(x) : coachRecrues(x);
 }
 function coachBref(id, x){
   const ph = [], F = COF?.coachs?.[id], tot = coachTot(F), n_ = x.n.split(" ").slice(-1)[0];
@@ -9212,10 +9235,11 @@ function coachBref(id, x){
   if (cups.length || adams) ph.push(L(`${cups.length ? `${cups.length > 1 ? `${cups.length} Coupes Stanley` : "La Coupe Stanley"} (${cups.join(", ")})` : ""}${cups.length && adams ? " et " : ""}${adams ? `${adams > 1 ? `${adams} trophées Jack-Adams` : cups.length ? "le trophée Jack-Adams" : "Le trophée Jack-Adams"}` : ""} à son palmarès.`,
                                      `${cups.length ? `${cups.length > 1 ? `${cups.length} Stanley Cups` : "The Stanley Cup"} (${cups.join(", ")})` : ""}${cups.length && adams ? " and " : ""}${adams ? `${adams > 1 ? `${adams} Jack Adams Awards` : cups.length ? "the Jack Adams Award" : "The Jack Adams Award"}` : ""} on his résumé.`));
   if (der && der[0] === CO.saison) ph.push(L(`Cette saison avec ${NOMS_EQ[der[1]] || der[1]} : ${der[3]}-${der[4]}-${(der[5] || 0) + (der[6] || 0)} en ${der[2]} matchs.`, `This season with ${NOMS_EQ[der[1]] || der[1]}: ${der[3]}-${der[4]}-${(der[5] || 0) + (der[6] || 0)} in ${der[2]} games.`));
-  if (x.pc != null){
-    const p82 = Math.round(Math.abs(x.boost) * 82 * 10) / 10, sens = p82 >= 0.5 ? (x.boost > 0 ? L("de plus", "more") : L("de moins", "fewer")) : null;
-    ph.push(L(`<b>PB Coach Boost % : ${pbTxt(x.pc)}</b> (${rangFr(x.rg)} sur ${(coachX(id)?.sc && CO.par_saison[coachX(id).sc].coachs.length) || "–"}${coachX(id)?.ancien ? `, en ${sai2(coachX(id).sc)}` : ""}). ${sens ? `Ses joueurs produisent <b>${n1(p82)} point${p82 >= 2 ? "s" : ""} ${sens} sur 82 matchs</b> que ce qu'on attend d'eux à leur âge` : "Ses joueurs produisent à peu près ce qu'on attend d'eux à leur âge"}, sur ${(x.pjm || 0) + (x.pjb || 0)} matchs de joueurs qui ont aussi joué pour un autre coach : ${x.pjm ?? "–"} matchs au-dessus de l'attendu, ${x.pjb ?? "–"} en dessous.`,
-              `<b>PB Coach Boost %: ${pbTxt(x.pc)}</b> (${rangFr(x.rg)} of ${(coachX(id)?.sc && CO.par_saison[coachX(id).sc].coachs.length) || "–"}${coachX(id)?.ancien ? `, in ${sai2(coachX(id).sc)}` : ""}). ${sens ? `His players produce <b>${n1(p82)} point${p82 >= 2 ? "s" : ""} ${sens} per 82 games</b> than expected at their age` : "His players produce about what's expected at their age"}, over ${(x.pjm || 0) + (x.pjb || 0)} games by players who also played for another coach: ${x.pjm ?? "–"} games above expectation, ${x.pjb ?? "–"} below.`));
+  if (x.b != null){
+    const cx = coachX(id), N = (cx?.sc && CO.par_saison[cx.sc].coachs.filter(y => y.b != null).length) || "–", sens = Math.abs(x.b) >= 0.5;
+    const ici = (x.imp || []).filter(h => h[0] === CO.saison && h[1] === x.eq).pop();
+    ph.push(L(`<b>PB Coach Boost % : ${pbTxt(x.pc)}</b> (${rangFr(x.rg)} sur ${N}${cx?.ancien ? `, en ${sai2(cx.sc)}` : ""}). ${sens ? `Son club ${x.b > 0 ? "gagne" : "perd"} <b>${n1(Math.abs(x.b))} buts par saison</b> par rapport à ce que son alignement devait donner` : "Son club fait à peu près ce que son alignement devait donner"} : ${cbB(x.jeu)} au contrôle du jeu, ${cbB(x.res)} aux résultats.${ici ? ` Cette saison, après ${ici[2]} matchs, son alignement annonçait <b>${cbB(ici[3] * ici[2] / 82)}</b> au différentiel par rapport à la moyenne ; ${NOMS_EQ[x.eq] || x.eq} est à <b>${cbB(ici[4] * ici[2] / 82)}</b>.` : ""}`,
+              `<b>PB Coach Boost %: ${pbTxt(x.pc)}</b> (${rangFr(x.rg)} of ${N}${cx?.ancien ? `, in ${sai2(cx.sc)}` : ""}). ${sens ? `His club ${x.b > 0 ? "gains" : "loses"} <b>${n1(Math.abs(x.b))} goals per season</b> compared with what his roster should have produced` : "His club does about what his roster should have produced"}: ${cbB(x.jeu)} in game control, ${cbB(x.res)} in results.${ici ? ` This season, after ${ici[2]} games, his roster projected <b>${cbB(ici[3] * ici[2] / 82)}</b> in goal differential relative to average; ${NOMS_EQ[x.eq] || x.eq} is at <b>${cbB(ici[4] * ici[2] / 82)}</b>.` : ""}`));
   }
   const dv = x.dev;
   if (dv && dv.pc != null){
@@ -9238,17 +9262,9 @@ function coachApercu(id, x){
   if (ph) sec.push(`<p class="aide" style="margin:6px 16px 16px">${L("Photo", "Photo")} : ${ph.auteur} · ${ph.licence} · <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(ph.fichier.replace(/ /g, "_"))}" target="_blank" rel="noopener">Wikimedia Commons</a></p>`);
   return sec.join("");
 }
-function coachJoueurs(x){
-  const tuile = (v, l_) => `<div><b>${v}</b><span>${l_}</span></div>`;
-  // Triés par l'écart qu'on montre (avec lui / attendu), pour que l'ordre suive les %
-  const pc_ = (j) => { const a = j.att ?? j.sans; return a > 0 ? j.avec / a - 1 : 0; };
-  const J = [...(x.j || [])].sort((a, b) => pc_(b) - pc_(a));
-  const monte = J.filter(j => (j.res ?? 0) > 0), baisse = J.filter(j => (j.res ?? 0) < 0).reverse();
-  const p82 = (x.boost || 0) * 82;
-  return `<div class="wi-res">${tuile(x.pjm ?? "–", L("matchs au-dessus de l'attendu", "games above expected"))}${tuile(x.pjb ?? "–", L("matchs en dessous", "games below"))}${tuile(x.nj, L("joueurs comparés", "players compared"))}${tuile((p82 > 0.05 ? "+" : p82 < -0.05 ? "−" : "") + n1(Math.abs(p82)), L("pts sur 82 matchs vs attendu", "pts per 82 games vs expected"))}</div>
-    ${monte.length ? `<section class="fen-s"><h3>${L("Ceux qu'il fait monter", "The ones he lifts")} <em>${monte.length}</em></h3><div class="fen-ljs">${monte.map(j => coachLigneJ(x, j)).join("")}</div></section>` : ""}
-    ${baisse.length ? `<section class="fen-s"><h3>${L("Ceux qui baissent avec lui", "The ones who drop with him")} <em>${baisse.length}</em></h3><div class="fen-ljs">${baisse.map(j => coachLigneJ(x, j)).join("")}</div></section>` : ""}
-    <p class="aide" style="margin:6px 16px 16px">${L("Les joueurs qui ont joué pour lui ET pour un autre coach (les 10 qui ont le plus joué avec lui). L'attendu tient compte de leur âge : un vétéran qui décline n'est pas mis sur le dos du coach. La note compte les matchs, pas les têtes.", "Players who played for him AND another coach (the 10 with the most games under him). The expectation accounts for their age: a declining veteran isn't pinned on the coach. The score counts games, not heads.")}</p>`;
+function coachImpact(x){
+  if (x.b == null) return `<div class="vide">${L("Pas encore assez de matchs derrière un banc.", "Not enough games behind a bench yet.")}</div>`;
+  return `${coachTuilesV2(x)}<section class="fen-s"><h3>${L("Saison par saison", "Season by season")}</h3>${coachImpactSaisons(x)}</section>`;
 }
 function coachRecrues(x){
   const dv = x.dev;
@@ -9934,52 +9950,54 @@ document.addEventListener("input", (e) => { if (e.target.id === "arb-q") arbOngl
 // chaque saison a sa note, faite avec les seules saisons jusqu'à elle ; le sélecteur de saison les montre toutes.
 let CO = null, CO_p = null;
 const chargerCoach = () => CO_p || (CO_p = fetch("coach.json?v=" + (D?.date || Date.now())).then(r => r.ok ? r.json() : null).then(c => (CO = c)).catch(() => null));
-const CO_POS = { tous: ["Tous", "All"], F: ["Attaquants", "Forwards"], D: ["Défenseurs", "Defensemen"] };
 const coSaiTxt = (sc) => `${String(sc).slice(0, 4)}-${String(sc).slice(6, 8)}`;
 const pts2 = (v) => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2).replace(".", EN ? "." : ",");
 const coSai = () => (S.cosai && CO?.par_saison?.[S.cosai]) ? S.cosai : CO?.saison;
-const coCles = () => { const p = S.copos || "tous"; return p === "F" ? ["pcF", "bF"] : p === "D" ? ["pcD", "bD"] : ["pc", "boost"]; };
+// La V2 (Mitch, 4 déc. 2026 : « le but c'est de voir si un coach a un impact ou pas sur un club » ; « tu peux
+// l'enlever la v1 ») : src/coach2.py écrit dans coach.json, pour chaque coach, b (buts par saison gagnés ou perdus
+// par rapport à ce que ses alignements devaient donner), jeu (le contrôle du jeu) + res (les résultats), pc (PB %),
+// imp (le détail par saison). Maquette approuvée : le top 3 en grandes cartes, puis la liste avec ses deux barres.
+const cbB = (v) => v == null ? "–" : (v > 0.05 ? "+" : v < -0.05 ? "−" : "") + n1(Math.abs(v));
+const cbCl = (v) => (v ?? 0) >= 0 ? "cb-p" : "cb-n";
+const cbBarre = (v, mx = 30) => `<span class="cb-bar"><i class="${cbCl(v)}" style="${(v ?? 0) >= 0 ? "left" : "right"}:50%;width:${Math.min(50, Math.abs(v || 0) / mx * 50)}%"></i></span>`;
+const cbMini = (x) => `<span class="cb-mini">${cbBarre(x.jeu)}${cbBarre(x.res)}</span>`;
+const cbParts = (x) => `<span class="cb-parts"><span>${L("Contrôle du jeu", "Game control")}</span>${cbBarre(x.jeu)}<b>${cbB(x.jeu)}</b><span>${L("Résultats", "Results")}</span>${cbBarre(x.res)}<b>${cbB(x.res)}</b></span>`;
 async function coachOnglet(){
   const el = $("#coach");
   if (!CO){ el.innerHTML = `<div class="card"><div class="vide">${L("Chargement…", "Loading…")}</div></div>`; await chargerCoach(); }
   $("#coach-q").placeholder = L("Chercher un coach", "Search a coach");
   if (!CO?.par_saison || !Object.keys(CO.par_saison).length){
     $("#f-coach").innerHTML = ""; $("#sai-coach").innerHTML = "";
-    el.innerHTML = `<div class="cp-tete">${titrePB("PB Coach Boost %", L("Les coachs", "The coaches"))}</div><div class="card"><div class="vide">${L("La section se remplit : on récolte 12 saisons de coachs et de joueurs, sur quelques calculs.", "The section is filling up: we're harvesting 12 seasons of coaches and players, over a few updates.")}</div></div>`;
+    el.innerHTML = `<div class="cp-tete">${titrePB("PB Coach Boost %", L("Les coachs", "The coaches"))}</div><div class="card"><div class="vide">${L("La section se remplit : quelques calculs.", "The section is filling up: a few updates.")}</div></div>`;
     return;
   }
-  // Boost ou Dev (Mitch, 21 nov. : « PB Coach Dev %, une stat de plus à voir, filtrée ») : Dev classe les coachs par
-  // leurs recrues vs leur rang de repêchage ; une mesure de carrière (la saison en cours seulement, pas de position)
+  // Boost ou Dev (Mitch, 21 nov. : « PB Coach Dev %, une stat de plus à voir, filtrée »)
   const dev = S.coval === "dev";
   $("#f-coach-v").innerHTML = `<span class="lbl">${L("Classer par", "Rank by")}</span>` + [["boost", "PB Coach Boost %"], ["dev", "PB Coach Dev %"]].map(([k, n]) => `<button class="chip" data-cv="${k}" aria-pressed="${(S.coval || "boost") === k}">${n}</button>`).join("");
   if (dev) return coachDevOnglet(el);
-  const sc = coSai(), pos = S.copos || "tous", [kp, kb] = coCles(), feq = S.fe_coach || "", q = nrm($("#coach-q").value);
-  $("#f-coach").innerHTML = `<span class="lbl">${L("Joueurs", "Players")}</span>` + Object.entries(CO_POS).map(([k, n]) => `<button class="chip" data-cp="${k}" aria-pressed="${k === pos}">${L(...n)}</button>`).join("");
+  const sc = coSai(), feq = S.fe_coach || "", q = nrm($("#coach-q").value);
+  $("#f-coach").innerHTML = "";
   $("#sai-coach").innerHTML = `<span class="lbl">${L("Saison", "Season")}</span>` + CO.saisons.slice().reverse().map(s_ => `<button class="chip" data-cs="${s_}" aria-pressed="${s_ === sc}">${coSaiTxt(s_)}${s_ === CO.saison ? L(" (en cours)", " (now)") : ""}</button>`).join("");
   const tous = CO.par_saison[sc].coachs || [];
   $("#fe-coach").innerHTML = filtreEqHTML("fe_coach", [...new Set(tous.map(x => x.eq))].filter(Boolean).sort());
-  const classes = tous.filter(x => x[kp] != null).sort((a, b) => b[kp] - a[kp]);
+  const classes = tous.filter(x => x.b != null).sort((a, b) => b.b - a.b);
   const rang = Object.fromEntries(classes.map((x, i) => [x.id, i + 1]));
   const liste = classes.filter(x => (!feq || x.eq === feq) && (q.length < 2 || nrm(x.n).includes(q)));
-  const tete = `<div class="cp-tete">${titrePB("PB Coach Boost %", L("Les coachs", "The coaches"))}<p>${L(
-    "Les mêmes joueurs, avec des coachs différents. Chaque joueur est comparé à lui-même : son niveau, son âge et le niveau de la ligue cette saison-là sont enlevés, puis on regarde s'il produit plus ou moins sous chaque coach. Un échange, un coach congédié, un agent libre : chaque changement nous apprend quelque chose. 0 % = un coach moyen, 100 % = le niveau des 3 meilleurs.",
-    "The same players, with different coaches. Every player is compared with himself: his own level, his age and the league's scoring that season are taken out, then we look at whether he produces more or less under each coach. A trade, a fired coach, a free agent: every change teaches us something. 0% = an average coach, 100% = the level of the top 3.")}</p></div>`;
-  const regles = `<details class="card wi-regles"><summary>${L("Comment c'est calculé", "How it's computed")}</summary>${L(
-    `<p><b>Le modèle.</b> Points par match de chaque passage d'un joueur avec un club (un échangé en a deux) = son niveau + l'effet de son âge + la saison + l'effet du coach. Ajusté sur toute la ligue d'un coup, pondéré par les matchs joués (au moins ${CO.min_pj} matchs par passage).</p>
-     <p><b>Ce qui compte.</b> Les joueurs qui ont joué pour ce coach ET pour un autre. Un joueur qui n'a connu qu'un seul coach n'apprend presque rien sur lui.</p>
-     <p><b>Le frein.</b> L'effet de chaque coach est ramené vers 0 avec ${CO.lambda_c} matchs fictifs « coach moyen » : peu de joueurs comparés = près de 0 %. Pas de chiffre gonflé par deux gars chanceux.</p>
-     <p><b>La fenêtre.</b> Les ${CO.fenetre} dernières saisons jusqu'à la saison choisie ; les 3 plus récentes comptent plein, les plus vieilles moins. Un coach congédié en cours de saison : chaque passage est partagé selon la part des matchs qu'il a dirigés.</p>`,
-    `<p><b>The model.</b> Points per game of each stint of a player with a club (a traded player has two) = his level + his age effect + the season + the coach effect. Fit on the whole league at once, weighted by games played (at least ${CO.min_pj} games per stint).</p>
-     <p><b>What counts.</b> Players who played for this coach AND for another one. A player who only had one coach tells us almost nothing about him.</p>
-     <p><b>The brake.</b> Each coach's effect is pulled toward 0 with ${CO.lambda_c} fictional "average coach" games: few players compared = close to 0%. No number inflated by two lucky guys.</p>
-     <p><b>The window.</b> The last ${CO.fenetre} seasons up to the chosen season; the 3 most recent count fully, older ones less. A coach fired mid-season: each stint is split by the share of games he coached.</p>`)}</details>`;
-  const lignes = liste.map(x => { const r = rang[x.id];
-    return `<button class="wi-l wi-r co-c" data-id="${x.id}" data-c="${x.eq}" style="${eqV(x.eq)}"><span class="rg">${r}${pos === "tous" ? mvtHTML(x.dr) : ""}</span><img class="lg" src="${LOGO(x.eq)}" alt="" loading="lazy">
-      <span class="nm">${nomP(x.n, "c")}<small>${x.eq} · ${x.nsai} ${L(x.nsai > 1 ? "saisons" : "saison", x.nsai > 1 ? "seasons" : "season")} · ${x.nj} ${L("joueurs comparés", "players compared")}</small><span class="wi-st">${x.pjm != null ? `${x.pjm} ${L("matchs au-dessus", "games above")} · ${x.pjb} ${L("en dessous", "below")}` : `${x.monte} ${L("en hausse", "up")} · ${x.baisse} ${L("en baisse", "down")}`} · ${pts2(x[kb])} ${L("pts/match", "pts/game")}</span></span>
-      <span class="v">${coteHTML(r, classes.length, false)}${pbN(x[kp])}${AB("PBCB")}<small>PB Coach Boost %${pos === "tous" && x.pcav != null && x.pcav !== x.pc ? ` · ${L("saison d'avant", "season before")} ${pbTxt(x.pcav)}` : ""}</small>${pos === "tous" && x.ph?.length > 1 ? spark(x.ph, false, L("Saison par saison", "Season by season"), spkPc) : ""}</span></button>`; }).join("")
-    || `<div class="card"><div class="vide">${L("Aucun coach trouvé.", "No coach found.")}</div></div>`;
+  const tete = `<div class="cp-tete">${titrePB(`PB Coach Boost % <span class="cb-v2">V2</span>`, L("Les coachs", "The coaches"))}<p>${L(
+    "Combien de buts par saison un coach fait gagner (ou perdre) à son club, par rapport à ce que son alignement devait donner. Deux morceaux : le contrôle du jeu et les résultats. 0 % = un coach moyen, 100 % = le niveau des 3 meilleurs.",
+    "How many goals per season a coach wins (or costs) his club, compared with what his roster should have produced. Two parts: game control and results. 0% = an average coach, 100% = the level of the top 3.")}</p></div>`;
+  const podium = !feq && q.length < 2 ? liste.slice(0, 3) : [];
+  const cartes = podium.map(x => `<button class="cb-pod co-c" data-id="${x.id}" data-c="${x.eq}" style="${eqV(x.eq)}"><span class="cb-rg">${rang[x.id]}</span>
+      <span class="cb-nm"><img class="lg" src="${LOGO(x.eq)}" alt="" loading="lazy">${nomP(x.n, "c")}${sc === CO.saison ? mvtHTML(x.dr) : ""}</span>
+      <span class="cb-gros"><b class="${cbCl(x.b)}">${cbB(x.b)}</b><small>${L("buts / saison", "goals / season")}</small><i>${pbTxt(x.pc)}</i></span>${cbParts(x)}</button>`).join("");
+  const lignes = liste.slice(podium.length).map(x => { const r = rang[x.id];
+    return `<button class="wi-l wi-r co-c" data-id="${x.id}" data-c="${x.eq}" style="${eqV(x.eq)}"><span class="rg">${r}${sc === CO.saison ? mvtHTML(x.dr) : ""}</span><img class="lg" src="${LOGO(x.eq)}" alt="" loading="lazy">
+      <span class="nm">${nomP(x.n, "c")}<small>${x.eq} · ${x.nsai} ${L(x.nsai > 1 ? "saisons" : "saison", x.nsai > 1 ? "seasons" : "season")} · ${x.pj} ${L("matchs", "games")}</small>${cbMini(x)}</span>
+      <span class="v">${coteHTML(r, classes.length, false)}<span class="${cbCl(x.b)}">${cbB(x.b)}</span>${AB("PBCB")}<small>${L("buts / saison", "goals / season")} · ${pbTxt(x.pc)}</small>${x.ph?.length > 1 ? spark(x.ph, false, L("Saison par saison", "Season by season"), spkPc) : ""}</span></button>`; }).join("");
   const maj = CO.maj ? new Date(CO.maj + "T12:00").toLocaleDateString(LANG, { day: "numeric", month: "long", year: "numeric" }) : "";
-  el.innerHTML = tete + lignes + regles + `<p class="aide">${sc === CO.saison ? L("La saison en cours bouge encore. ", "The current season still moves. ") : ""}${L("Source : statistiques par club et feuilles de match de la ligue. Mis à jour le", "Source: league club stats and game sheets. Updated")} ${maj}.</p>`;
+  const leg = lignes ? `<p class="cb-legl">${L("Les deux barres : en haut le contrôle du jeu, en bas les résultats.", "The two bars: game control on top, results below.")}</p>` : "";
+  el.innerHTML = tete + (cartes || lignes ? cartes + leg + lignes : `<div class="card"><div class="vide">${L("Aucun coach trouvé.", "No coach found.")}</div></div>`)
+    + `<p class="aide">${sc === CO.saison ? L("La saison en cours bouge encore. ", "The current season still moves. ") : ""}${L("Source : feuilles de match et statistiques par club de la ligue. Mis à jour le", "Source: league game sheets and club stats. Updated")} ${maj}.</p>`;
   ptListeTab("p-coach");
 }
 function coachDevOnglet(el){
@@ -10000,26 +10018,31 @@ function coachDevOnglet(el){
   ptListeTab("p-coach");
 }
 function coachCarte(id){
-  const sc = coSai(), x = CO?.par_saison?.[sc]?.coachs?.find(y => y.id === id); if (!x) return;
-  const [kp, kb] = coCles();
+  const sc = coSai(), x = CO?.par_saison?.[sc]?.coachs?.find(y => y.id === id); if (!x || x.b == null) return;
   const m = eqCible("coach", x.eq); if (!m) return;     // la fenêtre de son équipe, onglet Coach
-  // Avec lui contre l'attendu à son âge (v2, Mitch 21 nov.), plus contre ses autres coachs bruts
-  const J = (x.j || []).map(j => { const a = j.att ?? j.sans, d = a > 0 ? (j.avec / a - 1) * 100 : null;
-    return `<tr><td><b>${j.n}</b> <small>${j.pos === "D" ? L("Déf.", "D") : L("Av.", "F")}</small></td><td>${j.pja}</td><td>${n2(j.avec)}</td><td>${n2(a)}</td><td class="${j.res > 0 ? "bon" : j.res < 0 ? "mauvais" : ""}">${d == null ? "–" : (d > 0 ? "+" : d < 0 ? "−" : "") + Math.abs(Math.round(d)) + (EN ? "%" : " %")}</td></tr>`; }).join("");
-  m.innerHTML = `<div class="wi-carte" role="dialog" aria-modal="true" aria-label="${x.n}" style="${eqV(x.eq)}"><header><div class="wi-hd"><img class="lg" src="${LOGO(x.eq)}" alt="" style="width:46px;height:46px"><div><b>${nomP(x.n, "c")}</b><span>${NOMS_EQ[x.eq] || x.eq} · ${coSaiTxt(sc)} · ${x.pj} ${L("matchs derrière le banc", "games behind the bench")}</span></div></div><button type="button" class="wi-x" aria-label="${L("Fermer", "Close")}">×</button></header>
-    <div class="wi-res"><div><b>${x.pjm ?? x.monte}</b><span>${x.pjm != null ? L("matchs au-dessus de l'attendu", "games above expected") : L("joueurs en hausse", "players up")}</span></div><div><b>${x.pjb ?? x.baisse}</b><span>${x.pjb != null ? L("matchs en dessous", "games below") : L("en baisse", "down")}</span></div>
-      <div><b>${pts2(x[kb])}</b><span>${L("pts/match vs attendu", "pts/game vs expected")}</span></div><div><b>${x.nsai}</b><span>${L("saisons comme coach", "seasons as coach")}</span></div></div>
-    <p class="aide" style="margin:10px 16px 4px">${L("Ceux qui ont joué pour lui et pour un autre coach : points par match avec lui, puis ce qu'on attend d'eux à leur âge.", "Players who played for him and for another coach: points per game with him, then what's expected of them at their age.")}</p>
-    ${J ? `<div class="tbl"><table class="serre"><thead><tr><th></th><th>${L("PJ", "GP")}</th><th>${L("Avec lui", "With him")}</th><th>${L("Attendu", "Expected")}</th><th></th></tr></thead><tbody>${J}</tbody></table></div>` : ""}
-    <p class="aide" style="margin:10px 16px 14px">${x.nj >= 25 ? L(`Avec ${x.nj} joueurs comparés, l'effet est solide (pas juste un ou deux gars chanceux).`, `With ${x.nj} players compared, the effect is solid (not just one or two lucky guys).`)
-      : L(`Seulement ${x.nj} joueurs comparés : le chiffre est freiné vers un coach moyen.`, `Only ${x.nj} players compared: the number is pulled toward an average coach.`)}</p></div>`;
-  ptCarte(m, Object.assign({}, x, { rg: null, dr: null, h: (S.copos || "tous") === "tous" ? x.ph : null }), pbTxt(x[kp]), "PBCB · PB Coach Boost %", `${x.eq} · ${coSaiTxt(sc)}`);
+  m.innerHTML = `<div class="wi-carte" role="dialog" aria-modal="true" aria-label="${x.n}" style="${eqV(x.eq)}"><header><div class="wi-hd"><img class="lg" src="${LOGO(x.eq)}" alt="" style="width:46px;height:46px"><div><b>${nomP(x.n, "c")}</b><span>${NOMS_EQ[x.eq] || x.eq} · ${coSaiTxt(sc)} · ${x.nsai} ${L(x.nsai > 1 ? "saisons comme coach" : "saison comme coach", x.nsai > 1 ? "seasons as coach" : "season as coach")}</span></div></div><button type="button" class="wi-x" aria-label="${L("Fermer", "Close")}">×</button></header>
+    ${coachTuilesV2(x)}<div style="padding:4px 14px 14px">${coachImpactSaisons(x)}</div></div>`;
+  ptCarte(m, Object.assign({}, x, { rg: null, dr: null, h: x.ph }), pbTxt(x.pc), "PBCB · PB Coach Boost %", `${x.eq} · ${coSaiTxt(sc)}`);
   m.hidden = false;
+}
+// Les 4 tuiles de la V2 : la note en buts, ses deux morceaux, son PB %
+const coachTuilesV2 = (x) => `<div class="wi-res cb-res"><div><b class="${cbCl(x.b)}">${cbB(x.b)}</b><span>${L("buts par saison", "goals per season")}</span></div><div><b>${pbTxt(x.pc)}</b><span>PB Coach Boost %</span></div>
+  <div><b class="${cbCl(x.jeu)}">${cbB(x.jeu)}</b><span>${L("contrôle du jeu", "game control")}</span></div><div><b class="${cbCl(x.res)}">${cbB(x.res)}</b><span>${L("résultats", "results")}</span></div></div>`;
+// Saison par saison (la maquette) : le rond vide = le différentiel que son alignement devait donner (sur 82 matchs,
+// par rapport à la moyenne de la ligue), le rond plein = ce que le club a fait ; à droite, l'écart
+function coachImpactSaisons(x){
+  const H = (x.imp || []).map(([s, t, n, att, reel, jeu, tot]) => [s, t, n, att * n / 82, reel * n / 82, jeu, tot * n / 82]); if (!H.length) return "";
+  const M = Math.max(40, ...H.map(h => Math.max(Math.abs(h[3]), Math.abs(h[4])))) * 1.1, px = (v) => 50 + Math.max(-50, Math.min(50, v / M * 50));
+  return `<div class="cb-leg"><span><i class="cb-o"></i>${L("Ce que son alignement devait donner", "What his roster should have done")}</span><span><i class="cb-f"></i>${L("Ce que le club a fait", "What the club did")}</span></div>
+    <div class="cb-sai">${H.slice().reverse().map(([s, t, n, att, reel, jeu, tot]) => { const a = px(att), r = px(reel);
+      return `<div class="cb-sl"><span class="cb-an">${sai2(s)}<small>${t} · ${n} ${L("matchs", "games")}${s === CO.saison ? ` · <em>${L("en cours", "ongoing")}</em>` : ""}</small></span>
+        <span class="cb-axe"><i class="cb-z"></i><i class="cb-t ${cbCl(tot)}" style="left:${Math.min(a, r)}%;width:${Math.abs(r - a)}%"></i><i class="cb-o" style="left:${a}%"></i><i class="cb-f" style="left:${r}%"></i></span>
+        <b class="${cbCl(tot)}">${cbB(tot)}</b></div>`; }).join("")}</div>
+    <p class="aide" style="margin:6px 0 0">${L("Le différentiel de buts de la saison, par rapport à la moyenne de la ligue. À droite : l'écart, en buts.", "The season's goal differential, relative to the league average. Right: the gap, in goals.")}</p>`;
 }
 const n2 = (v) => v == null ? "–" : (+v).toFixed(2).replace(".", EN ? "." : ",");
 document.addEventListener("click", (e) => {
   const v = e.target.closest?.("#f-coach-v .chip"); if (v){ S.coval = v.dataset.cv; coachOnglet(); return; }
-  const p = e.target.closest?.("#f-coach .chip"); if (p){ S.copos = p.dataset.cp; coachOnglet(); return; }
   const s_ = e.target.closest?.("#sai-coach .chip"); if (s_){ S.cosai = s_.dataset.cs === CO?.saison ? "" : s_.dataset.cs; coachOnglet(); return; }
   const c = e.target.closest?.(".co-c"); if (c){ ouvrirCoach(c.dataset.id); return; }
 });
@@ -11874,16 +11897,15 @@ CLA.arb = async () => {
 // PB Coach Boost %
 CLA.coach = async () => {
   const C = await lire("coach.json"); if (!C) return null;
-  const s = C.saison, x0 = C.par_saison?.[s]; const J = listeDe(x0?.coachs).map(x => ({ ...x, pos: "" }));
+  const s = C.saison, x0 = C.par_saison?.[s]; const J = listeDe(x0?.coachs).filter(x => x.b != null).map(x => ({ ...x, pos: "" }));
+  const colB = (k, fr, en) => ({ k, fr, en, v: (x) => x[k], h: (x) => `<span class="${cbCl(x[k])}">${cbB(x[k])}</span>` });
   return { cat: "PB In House Stats", titre: "PB Coach Boost %", quoi: ["tous les coachs", "every coach"], nom: ["coach", "coachs", "coach", "coaches"], cherche: ["Chercher un coach", "Search a coach"],
     lignes: J, tri: "pc", ouvrir: (x) => ouvrirCoach(x.id),
     cols: [{ k: "n", fr: "Coach", en: "Coach", fixe: true, asc: true, v: (x) => x.n, h: (x) => `${ech(x.n)}<small>${x.eq || ""}</small>` },
-      colPB("pc", "Boost", "Boost", (x) => x.pc), { k: "nj", fr: "Joueurs comparés", en: "Players compared", v: (x) => x.nj },
-      { k: "monte", fr: "Qui montent", en: "Who improve", v: (x) => x.monte }, { k: "baisse", fr: "Qui baissent", en: "Who decline", v: (x) => x.baisse },
+      colPB("pc", "Boost", "Boost", (x) => x.pc), colB("b", "Buts / saison", "Goals / season"), colB("jeu", "Contrôle du jeu", "Game control"), colB("res", "Résultats", "Results"),
       { k: "nsai", fr: "Saisons", en: "Seasons", v: (x) => x.nsai }, { k: "pj", fr: "Matchs", en: "Games", v: (x) => x.pj }],
-    lentilles: [["Boost", "Boost", ["n", "pc", "nj", "monte", "baisse"]], ["Tout", "All", ["n", "pc", "nj", "monte", "baisse", "nsai", "pj"]]] };
+    lentilles: [["Boost", "Boost", ["n", "pc", "b", "jeu", "res"]], ["Tout", "All", ["n", "pc", "b", "jeu", "res", "nsai", "pj"]]] };
 };
-
 
 // ---- Le ruban de matchs (src/sequences.py -> /sequences/<ÉQ>.json) ---------------------------------------------
 // Mitch, 3-4 déc. 2026 : « choisir le stretch de games d'une équipe dans nos stats pour comprendre ce qui s'est passé,
@@ -12364,8 +12386,8 @@ new MutationObserver(() => { clearTimeout(boutons.t); boutons.t = setTimeout(bou
 })();
 </script>
 
-<script src="pub.js?v=352ede91" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=352ede91" defer></script>
+<script src="pub.js?v=0da4ddef" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=0da4ddef" defer></script>
 <script src="nav.js?v=3b8c1c00c3" defer></script>
 </body>
 </html>

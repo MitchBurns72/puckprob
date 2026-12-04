@@ -1,6 +1,50 @@
 {
- "maj": "2026-12-04T06:12-05:00",
+ "maj": "2026-12-04T09:19-05:00",
  "articles": [
+  {
+   "jour": "2026-12-04",
+   "cle": "2026-12-04-habs",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Six de suite : la défense tient, l'attaque dort",
+    "en": "Six straight: the defence holds, the offence sleeps"
+   },
+   "jusqu": "2026-12-04T12:18",
+   "chapeau": {
+    "fr": "Le CH glisse à 58,7 % de chances de séries avant de recevoir la Floride. Caufield est 628e sur 629 au PB Heat %, Xhekaj s'en tire avec une amende.",
+    "en": "The Habs slip to a 58.7% playoff chance before hosting Florida. Caufield is 628th of 629 in PB Heat %, Xhekaj gets off with a fine."
+   },
+   "vedette": "Arber Xhekaj",
+   "vid": "8482964",
+   "veq": "MTL",
+   "par": "claude",
+   "img": true,
+   "auteur": "Gerry Mitchell",
+   "section": "habs"
+  },
+  {
+   "jour": "2026-12-04",
+   "cle": "2026-12-04",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Detroit égale pour Edvinsson, Pittsburgh sort la pancarte",
+    "en": "Detroit matches on Edvinsson, Pittsburgh puts up the sign"
+   },
+   "jusqu": "2026-12-04T12:18",
+   "chapeau": {
+    "fr": "Les Red Wings égalent l'offre hostile de Seattle et gardent Simon Edvinsson à 9,5 M$ par année. À Pittsburgh, Bryan Rust entend les rumeurs, et à Calgary, on jase d'échanger un gardien qui vaut cinq fois son salaire.",
+    "en": "The Red Wings match Seattle's offer sheet and keep Simon Edvinsson at $9.5M a year. In Pittsburgh, Bryan Rust hears the rumours, and in Calgary, there's talk of trading a goalie worth five times his salary."
+   },
+   "vedette": "Bryan Rust",
+   "vid": "8475810",
+   "veq": "PIT",
+   "par": "claude",
+   "img": true,
+   "auteur": "Cloud Talbot",
+   "section": ""
+  },
   {
    "jour": "2026-12-03",
    "cle": "2026-12-03-habs",

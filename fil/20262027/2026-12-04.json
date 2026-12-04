@@ -1,0 +1,177 @@
+{
+ "jour": "2026-12-04",
+ "par": "claude",
+ "auteur": "Cloud Talbot",
+ "titre": {
+  "fr": "Detroit égale pour Edvinsson, Pittsburgh sort la pancarte",
+  "en": "Detroit matches on Edvinsson, Pittsburgh puts up the sign"
+ },
+ "titre_court": {
+  "fr": "Detroit garde Edvinsson",
+  "en": "Detroit keeps Edvinsson"
+ },
+ "chapeau": {
+  "fr": "Les Red Wings égalent l'offre hostile de Seattle et gardent Simon Edvinsson à 9,5 M$ par année. À Pittsburgh, Bryan Rust entend les rumeurs, et à Calgary, on jase d'échanger un gardien qui vaut cinq fois son salaire.",
+  "en": "The Red Wings match Seattle's offer sheet and keep Simon Edvinsson at $9.5M a year. In Pittsburgh, Bryan Rust hears the rumours, and in Calgary, there's talk of trading a goalie worth five times his salary."
+ },
+ "corps": {
+  "fr": [
+   {
+    "p": "Café en main, on y va. Il y a deux jours, on ouvrait ce fil avec les 19 M$ que Seattle venait de mettre sur la table pour Simon Edvinsson. Ma prédiction : Detroit allait égaler. C'est fait : les Red Wings gardent leur défenseur pour deux ans à 9,5 M$ par année ([Daily Faceoff](https://www.dailyfaceoff.com/news/detroit-red-wings-match-seattle-kraken-offer-sheet-simon-edvinsson-nhl), [RDS](https://www.rds.ca/hockey/lnh/article/les-red-wings-egalent-loffre-du-kraken-et-conservent-edvinsson/)). Je l'avais dit. Le laisser partir pour des choix au repêchage, ça aurait été aussi naturel qu'une poutine sans fromage."
+   },
+   {
+    "p": "Mon avis : bonne décision, mais prise en retard. Le joueur lui-même a raconté que l'offre reçue au camp lui avait fait l'effet d'une claque ([Daily Faceoff](https://www.dailyfaceoff.com/news/simon-edvinsson-said-detroit-red-wings-contract-offer-felt-like-a-slap-in-the-face)), et [The Hockey Writers](https://thehockeywriters.com/maple-leafs-life-preserver-offer-in-for-edvinsson/) rapporte que Toronto avait aussi une offre dans le décor. Detroit paie donc le gros prix pour régler une chicane qu'il a lui-même créée, et RDS rappelle qu'une offre égalée vient avec une restriction d'échange. Pour une équipe 27e de nos **Power rankings**, à 3-7-0 dans ses 10 derniers et à 5,1 % de chances de séries. Le dossier contrat est réglé. Le dossier relation, pas encore."
+   },
+   {
+    "h": "Pittsburgh regarde le panneau « à vendre »"
+   },
+   {
+    "p": "[Daily Faceoff](https://www.dailyfaceoff.com/news/nhl-trade-board-rankings-candidates-list-rakell-rust-karlsson-malkin-kucherov-nikishin-zacha-michkov-frost) se demande si les Penguins sont prêts à tout défaire, et [[8475810|Bryan Rust]] admet à [RDS](https://www.rds.ca/hockey/lnh/article/rust-veut-rester-a-pittsburgh-mais-cest-difficile-dignore-les-rumeurs/) que les rumeurs sont difficiles à ignorer après 17 matchs passés sur la galerie de presse. Les chiffres donnent raison aux vendeurs : 24e de nos Power rankings, 6,8 % de chances de séries. Rust a 5 points en 9 matchs, et notre **PB Market Value** l'estime à 6,2 M$ pour un contrat de 5,1 M$. Un acheteur y trouverait son compte."
+   },
+   {
+    "p": "**Ma prédiction : Rust ne finit pas la saison avec les Penguins.** Un vétéran sous-payé dans une équipe à 6,8 %, ça part avant la date limite."
+   },
+   {
+    "h": "Calgary et son gardien pas cher"
+   },
+   {
+    "p": "[The Hockey Writers](https://thehockeywriters.com/what-a-flames-devin-cooley-trade-could-look-like/) imagine un échange de [[8482445|Devin Cooley]]. Notre PB Market Value le place à 7,5 M$, contre un salaire de 1,35 M$. Mais les Flames sont 29es, avec 11,5 % de chances de séries. Si Calgary vend, c'est maintenant que le prix est le meilleur."
+   },
+   {
+    "h": "En rafale"
+   },
+   {
+    "liste": [
+     "Les Rangers évaluent [[8481604|Pavel Dorofeyev]] pour une blessure au bas du corps ([Daily Faceoff](https://www.dailyfaceoff.com/news/new-york-rangers-pavel-dorofyev-evaluated-lower-body-injury-nhl-news)). 12 points en 22 matchs, pour un contrat de 11 M$. Les Rangers sont 17es et à 44,2 % de chances de séries : sous ma barre de 45 % du 27 novembre, encore.",
+     "Le Minnesota réactive [[8480800|Quinn Hughes]] (3e de notre course au Norris, 10,7 %) et place [[8483525|Danila Yurov]] sur la liste des blessés.",
+     "Calgary a quand même gagné l'échange de [[8477346|MacKenzie Weegar]] : [[8484154|Jonathan Castagna]] brille ([Daily Faceoff](https://www.dailyfaceoff.com/news/jonathan-castagna-calgary-flames-nhl-rookie-utah-mammoth-mackenzie-weegar)), et Weegar est à 1,4 M$ de PB Market Value pour 6,2 M$.",
+     "Le Colorado (6 victoires de suite, 16,5 % pour la Coupe) prolonge Alex Gagne pour deux ans ([Daily Faceoff](https://www.dailyfaceoff.com/news/colorado-avalanche-sign-alex-gagne-two-year-contract-extension-nhl-news)).",
+     "Le New Jersey aussi a gagné 6 de suite, et rappelle [[8484177|Lenni Hameenaho]] (6 points en 5 matchs) ([The Hockey Writers](https://thehockeywriters.com/devils-news-rumors-injury-updates-hameenaho-recalled-more/)).",
+     "[[8482964|Arber Xhekaj]] reçoit une amende, sans suspension, pour son coup sur Sam O'Reilly ([RDS](https://www.rds.ca/hockey/canadiens/article/arber-xhekaj-echappe-a-une-suspension/)).",
+     "Va-et-vient avec la Ligue américaine : [[8483787|Cole Knuble]] (Philadelphie), Alexander Holtz (Vegas), Tomas Lavoie (Utah), Lucas Condotta (Montréal), Laurent Brossoit (Anaheim)."
+    ]
+   },
+   {
+    "p": "Chaque contrat de la ligue est comparé à sa PB Market Value dans la section **Salaires** de PuckProb."
+   },
+   {
+    "p": "— Cloud Talbot, pour PuckProb.ca"
+   }
+  ],
+  "en": [
+   {
+    "p": "Coffee in hand, let's go. Two days ago, we opened this column with the $19M Seattle had just put on the table for Simon Edvinsson. My prediction was that Detroit would match. Done: the Red Wings keep their defenceman for two years at $9.5M a season ([Daily Faceoff](https://www.dailyfaceoff.com/news/detroit-red-wings-match-seattle-kraken-offer-sheet-simon-edvinsson-nhl), [RDS](https://www.rds.ca/hockey/lnh/article/les-red-wings-egalent-loffre-du-kraken-et-conservent-edvinsson/)). I called it. Letting him walk for draft picks would have made as much sense as poutine without cheese curds."
+   },
+   {
+    "p": "My take: right call, made late. The player himself said the offer he got at camp felt like a slap in the face ([Daily Faceoff](https://www.dailyfaceoff.com/news/simon-edvinsson-said-detroit-red-wings-contract-offer-felt-like-a-slap-in-the-face)), and [The Hockey Writers](https://thehockeywriters.com/maple-leafs-life-preserver-offer-in-for-edvinsson/) reports Toronto had an offer in the mix too. So Detroit is paying top dollar to settle a feud it created, and RDS points out a matched offer sheet comes with a trade restriction. All this for a team ranked 27th in our **Power rankings**, 3-7-0 over its last 10, with a 5.1% shot at the playoffs. The contract file is closed. The relationship file isn't."
+   },
+   {
+    "h": "Pittsburgh eyes the 'for sale' sign"
+   },
+   {
+    "p": "[Daily Faceoff](https://www.dailyfaceoff.com/news/nhl-trade-board-rankings-candidates-list-rakell-rust-karlsson-malkin-kucherov-nikishin-zacha-michkov-frost) wonders whether the Penguins are ready to blow it up, and [[8475810|Bryan Rust]] told [RDS](https://www.rds.ca/hockey/lnh/article/rust-veut-rester-a-pittsburgh-mais-cest-difficile-dignore-les-rumeurs/) the rumours are hard to ignore after 17 games in the press box. The numbers back the sellers: 24th in our Power rankings, a 6.8% playoff chance. Rust has 5 points in 9 games, and our **PB Market Value** puts him at $6.2M on a $5.1M deal. A buyer would get a bargain."
+   },
+   {
+    "p": "**My prediction: Rust doesn't finish the season as a Penguin.** An underpaid veteran on a 6.8% team gets moved before the deadline."
+   },
+   {
+    "h": "Calgary and its bargain goalie"
+   },
+   {
+    "p": "[The Hockey Writers](https://thehockeywriters.com/what-a-flames-devin-cooley-trade-could-look-like/) sketches a [[8482445|Devin Cooley]] trade. Our PB Market Value has him at $7.5M against a $1.35M salary. But the Flames are 29th with an 11.5% playoff chance. If Calgary sells, the price will never be better."
+   },
+   {
+    "h": "Quick hits"
+   },
+   {
+    "liste": [
+     "The Rangers are evaluating [[8481604|Pavel Dorofeyev]] for a lower-body injury ([Daily Faceoff](https://www.dailyfaceoff.com/news/new-york-rangers-pavel-dorofyev-evaluated-lower-body-injury-nhl-news)). 12 points in 22 games on an $11M deal. The Rangers are 17th at 44.2% to make the playoffs: under my 45% line from Nov. 27, again.",
+     "Minnesota activates [[8480800|Quinn Hughes]] (3rd in our Norris race, 10.7%) and puts [[8483525|Danila Yurov]] on injured reserve.",
+     "Calgary still won the [[8477346|MacKenzie Weegar]] trade: [[8484154|Jonathan Castagna]] is shining ([Daily Faceoff](https://www.dailyfaceoff.com/news/jonathan-castagna-calgary-flames-nhl-rookie-utah-mammoth-mackenzie-weegar)), and Weegar sits at a $1.4M PB Market Value on $6.2M.",
+     "Colorado (6 straight wins, 16.5% Cup chance) extends Alex Gagne for two years ([Daily Faceoff](https://www.dailyfaceoff.com/news/colorado-avalanche-sign-alex-gagne-two-year-contract-extension-nhl-news)).",
+     "New Jersey has also won 6 straight, and recalls [[8484177|Lenni Hameenaho]] (6 points in 5 games) ([The Hockey Writers](https://thehockeywriters.com/devils-news-rumors-injury-updates-hameenaho-recalled-more/)).",
+     "[[8482964|Arber Xhekaj]] gets a fine, no suspension, for his hit on Sam O'Reilly ([RDS](https://www.rds.ca/hockey/canadiens/article/arber-xhekaj-echappe-a-une-suspension/)).",
+     "AHL shuffle: [[8483787|Cole Knuble]] (Philadelphia), Alexander Holtz (Vegas), Tomas Lavoie (Utah), Lucas Condotta (Montreal), Laurent Brossoit (Anaheim)."
+    ]
+   },
+   {
+    "p": "Every contract in the league is measured against its PB Market Value in PuckProb's **Salaries** section."
+   },
+   {
+    "p": "— Cloud Talbot, for PuckProb.ca"
+   }
+  ]
+ },
+ "vedette": {
+  "id": "8475810",
+  "n": "Bryan Rust",
+  "eq": "PIT",
+  "no": 17,
+  "etiquette": {
+   "fr": "Dans les rumeurs",
+   "en": "In the rumour mill"
+  },
+  "sous": {
+   "fr": "Pittsburgh · 6,8 % de chances de séries",
+   "en": "Pittsburgh · 6.8% playoff chance"
+  },
+  "cases": [
+   {
+    "v": "5",
+    "fr": "pts en 9 PJ",
+    "en": "pts in 9 GP"
+   },
+   {
+    "v": "6,2 M$",
+    "v_en": "$6.2M",
+    "fr": "PB Market Value",
+    "en": "PB Market Value"
+   }
+  ]
+ },
+ "points": {
+  "fr": [
+   "Detroit égale l'offre pour Edvinsson",
+   "Calgary jase d'échanger Devin Cooley",
+   "Dorofeyev blessé, Rangers à 44,2 %"
+  ],
+  "en": [
+   "Detroit matches the Edvinsson offer",
+   "Calgary mulls a Devin Cooley trade",
+   "Dorofeyev hurt, Rangers at 44.2%"
+  ]
+ },
+ "ids": [
+  "n:513c9a408952",
+  "n:5fe1aa20bc9d",
+  "n:41d9c390518c",
+  "n:0a5b5863778f",
+  "n:316766a2bcea",
+  "ccdb4c2fef1c",
+  "n:9163e89e8baa",
+  "n:a5da9eb04c8d",
+  "n:0a4c4eac14c3",
+  "f5611d57db22",
+  "0a5e8067c2b0",
+  "4742c06e5123",
+  "n:e7468c08be96",
+  "n:3e8add20e96d",
+  "n:8fa47c23e731",
+  "n:b0cbcd02e17d",
+  "n:29314e8cd07f",
+  "n:613ee5545201",
+  "n:98645e61a492",
+  "n:a474ef3b6b4f",
+  "n:f376fd94392b",
+  "fde8d241300a",
+  "dda2f0b4bcad",
+  "b92bb3225bd6",
+  "b8265928488a",
+  "a8e97b6e4cbd",
+  "87c497e9fdc6",
+  "10bae8666838"
+ ],
+ "depuis": "2026-12-03T12:19",
+ "jusqu": "2026-12-04T12:18",
+ "saison": "20262027"
+}

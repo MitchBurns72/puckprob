@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-04",
- "maj": "2026-12-04T06:13-05:00",
+ "maj": "2026-12-04T09:19-05:00",
  "publier": true,
  "items": [
   {
@@ -82,6 +82,48 @@
    "avant": null,
    "type": "story",
    "titre": "Story · les gardiens d'hier"
+  },
+  {
+   "id": "2026-12-04-matin-fil-story",
+   "quand": "2026-12-04T09:36-05:00",
+   "story": true,
+   "courte": "fil",
+   "sans_fin": true,
+   "cadre": "social/fil/2026-12-04/2026-12-04-matin-fil-story.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · PB On The Wire · Detroit égale pour Edvinsson, Pittsburgh sort la pancarte"
+  },
+  {
+   "id": "2026-12-04-habs-matin-fil",
+   "quand": "2026-12-04T09:36-05:00",
+   "image": "social/fil/2026-12-04/2026-12-04-habs-matin-fil.jpg",
+   "images": null,
+   "avant": null,
+   "retard": null,
+   "texte": "HABS ON THE WIRE · Six de suite : la défense tient, l'attaque dort\n\nLe CH glisse à 58,7 % de chances de séries avant de recevoir la Floride. Caufield est 628e sur 629 au PB Heat %, Xhekaj s'en tire avec une amende.\n\nL'article complet : 1er commentaire.\n\nHABS ON THE WIRE · Six straight: the defence holds, the offence sleeps\n\nThe Habs slip to a 58.7% playoff chance before hosting Florida. Caufield is 628th of 629 in PB Heat %, Xhekaj gets off with a fine.\n\nFull article: first comment.",
+   "texte_ig": "HABS ON THE WIRE · Six de suite : la défense tient, l'attaque dort\n\nLe CH glisse à 58,7 % de chances de séries avant de recevoir la Floride. Caufield est 628e sur 629 au PB Heat %, Xhekaj s'en tire avec une amende.\n\nL'article complet : lien dans la bio.\n\nHABS ON THE WIRE · Six straight: the defence holds, the offence sleeps\n\nThe Habs slip to a 58.7% playoff chance before hosting Florida. Caufield is 628th of 629 in PB Heat %, Xhekaj gets off with a fine.\n\nFull article: link in bio.",
+   "com": "Six de suite : la défense tient, l'attaque dort\nhttps://puckprob.ca/fr/sur-le-fil/2026-12-04-habs/\n\nSix straight: the defence holds, the offence sleeps\nhttps://puckprob.ca/on-the-wire/2026-12-04-habs/",
+   "com_ig": "Six de suite : la défense tient, l'attaque dort\nLien dans la bio · Link in bio : puckprob.ca/liens\n\nSix straight: the defence holds, the offence sleeps",
+   "type": "fil",
+   "opt": {
+    "jour": "2026-12-04"
+   },
+   "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-04-habs/",
+   "lien_en": "https://puckprob.ca/on-the-wire/2026-12-04-habs/",
+   "titre": "Habs On The Wire · Six de suite : la défense tient, l'attaque dort"
+  },
+  {
+   "id": "2026-12-04-habs-matin-fil-story",
+   "quand": "2026-12-04T09:38-05:00",
+   "story": true,
+   "courte": "fil",
+   "sans_fin": true,
+   "suit": "2026-12-04-habs-matin-fil",
+   "cadre": "social/fil/2026-12-04/2026-12-04-habs-matin-fil-story.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · Habs On The Wire · Six de suite : la défense tient, l'attaque dort"
   },
   {
    "id": "2026-12-04-recap-reel",
