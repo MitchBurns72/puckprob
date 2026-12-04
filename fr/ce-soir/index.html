@@ -1325,7 +1325,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=a7b66c36">
+<link rel="stylesheet" href="carte.css?v=33b0baf1">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -7202,6 +7202,33 @@ function prjGraph(x, k){
   </svg>
   <p class="prj-leg"><span style="--c:${c}"></span>${L("Projection de fin de saison, après chaque match", "End-of-season projection, after each game")}<br><span class="pt"></span>${L("Réalité : ce qu'il avait après chaque match", "Reality: what he had after each game")}${nm ? `<br><span class="mq"></span>${L(`Matchs manqués : ${nm}${finM ? ` (absent depuis ${finM} match${finM > 1 ? "s" : ""})` : ""}`, `Missed games: ${nm}${finM ? ` (out the last ${finM})` : ""}`)}` : ""}</p>`;
 }
+// L'onglet Projection de la fiche, refait comme les autres onglets PB (Mitch, 3 déc. 2026 : « PB Projections peut être
+// refait en même temps dans les profils, ça serait tight ») : le gros rang centile en haut, la courbe depuis son 1er
+// match (réalité et projection), les 4 cases, le tableau stat par stat, puis le pourquoi en mots.
+function prjDna(id, p){
+  const x = PRJ?.joueurs?.[id];
+  if (!x){ p.innerHTML = `<section class="fen-s"><p class="aide">${L("Pas de projection pour lui cette saison.", "No projection for him this season.")}</p></section>`; return; }
+  const n = Object.keys(PRJ.joueurs).length, k = ["pts", "b", "a", "pim"].includes(S.prj) ? S.prj : "pts";
+  const lib = { pts: "Points", b: L("Buts", "Goals"), a: L("Passes", "Assists"), pim: PIM() };
+  const sgn = (v) => v ? ` <small>(${v > 0 ? "+" : "−"}${Math.abs(v)} ${L("depuis hier", "since yesterday")})</small>` : "";
+  const rangs = ["pts", "b", "a", "pim"].map(c => `<tr><td>${lib[c]}</td><td>${x.c[c]}</td><td>${n1(x.rythme[c])}</td><td>${x.passe ? n1(x.passe[c]) : "–"}</td><td class="wi-w">${x.proj[c]}${ecartHTML(x.dp?.[c], (v) => v)} <small>(${rangFr(x.rg[c])})</small></td></tr>`).join("");
+  const passe = x.src === "passe" ? L(`Ses deux saisons d'avant : ${x.passe.pj} matchs (la plus récente compte plus).`, `His previous two seasons: ${x.passe.pj} games (the most recent counts more).`)
+    : x.src === "poste" ? L("Pas assez de matchs avant cette saison : il est comparé aux joueurs de son poste qui jouent autant que lui.", "Not enough games before this season: he's compared with players at his position with similar ice time.")
+    : L("Aucun point de comparaison : c'est son rythme seul.", "No comparison point: it's his pace alone.");
+  p.innerHTML = `<section class="fen-s">${dnaHaut("PB Season Projections", `${L("n°", "#")} ${x.rg?.pts ?? "–"} ${L("sur", "of")} ${n} ${L("joueurs", "players")}`, rgC(x.rg?.pts, n), "PB Season Projections",
+      `${L("Projeté", "Projected")} : <b>${x.proj.pts} pts</b> · ${x.proj.b} ${L("B", "G")} · ${x.proj.a} A${sgn(x.dp?.pts)}`,
+      L("Rang centile de ses points projetés : 100 = le plus haut de la ligue.", "Percentile of his projected points: 100 = the league's highest."))}
+    <div class="dna-g">${L("Sa projection après chaque match, depuis son 1er match", "His projection after each game, since his first game")}</div>
+    <div class="row prj-gk">${["pts", "b", "a", "pim"].map(c => `<button class="chip" data-gk="${c}" data-id="${x.id ?? id}" aria-pressed="${c === k}">${lib[c]}</button>`).join("")}</div>
+    <div class="prj-g">${prjGraph(x, k)}</div>
+    ${dnaCases([[L("Aujourd'hui", "Today"), `${x.c.pts} pts`, `${x.c.b} ${L("B", "G")} · ${x.c.a} A · ${x.pj} ${L("PJ", "GP")}`], [L("Rythme /82", "Pace /82"), `${n1(x.rythme.pts)} pts`, L("sa saison seule", "his season alone")],
+      [L("Passé /82", "Past /82"), x.passe ? `${n1(x.passe.pts)} pts` : "–", L("ses 2 saisons d'avant", "his 2 prior seasons")], [L("Projeté", "Projected"), `${x.proj.pts} pts`, rangFr(x.rg.pts)]])}
+    <div class="dna-g">${L("Stat par stat", "Stat by stat")}</div>
+    <div class="wi-tbl"><table class="wi-car"><thead><tr><th></th><th>${L("Ajd", "Now")}</th><th>${L("Rythme /82", "Pace /82")}</th><th>${L("Passé /82", "Past /82")}</th><th>${L("Projeté", "Proj.")}</th></tr></thead><tbody>${rangs}</tbody></table></div>
+    <p class="aide"><b>${L("Le mélange.", "The blend.")}</b> ${L(`Sa saison compte pour ${Math.round(x.w * 100)} %, son passé pour ${100 - Math.round(x.w * 100)} %.`, `His season counts for ${Math.round(x.w * 100)}%, his past for ${100 - Math.round(x.w * 100)}%.`)} ${passe}
+      <b>${L("Les matchs qui restent.", "Games left.")}</b> ${L(`${x.restants} à son équipe ; il devrait en jouer environ ${x.mj}.`, `${x.restants} for his team; he should play about ${x.mj} of them.`)}</p>
+    <p class="aide">${L("Toute la ligue dans PB Season Projections.", "The whole league in PB Season Projections.")}</p></section>`;
+}
 function prjCarte(id){
   const x = PRJ?.joueurs?.[id]; if (!x) return;
   const pos = x.pos === "D" ? L("Défenseur", "Defenseman") : L("Attaquant", "Forward");
@@ -8012,7 +8039,7 @@ async function fenMontrer(o, rendre = true){
       else p.innerHTML = `<div class="vide">${L("Aucun match de séries en carrière.", "No playoff games in his career.")}</div>`;
       p.insertAdjacentHTML("afterbegin", `<div class="row fen-typ">${wiTypSel()}</div>`); } }
   else if (o === "sal"){ await FEN_CH.sal(); const k = fenSalK(id); if (k) salDna(k, p); return; }
-  else if (o === "prj"){ await FEN_CH.prj(); cote(Object.keys(PRJ.joueurs).length); prjCarte(id); }
+  else if (o === "prj"){ await FEN_CH.prj(); prjDna(id, p); return; }
   else if (o === "enf"){ await FEN_CH.enf(); await enfDna(id, p); return; }
   else if (o === "gcr"){ await FEN_CH.gcr(); gcrDna(id, p); return; }
   else if (o === "arb"){ await FEN_CH.arb(); await arbDna(id, p); return; }
@@ -8580,6 +8607,7 @@ function eqBatir(t, o){
         <span class="fen-chips">${N ? `<i style="background:${N[3]}">${se.niv >= 3 ? "▲" : se.niv <= 1 ? "▼" : "–"} ${L(N[1], N[2])} · ${eqFiche(se.v, se.d, se.p)}</i>` : ""}${pw ? `<i>PB Dominance Rating ${pw.pc != null ? pbTxt(pw.pc) : ""} ${cent(rgC(pw.rg, PWR.equipes.length))}</i>` : ""}</span></div></div>
         <img class="fen-logo" src="${LOGO_URL(t, false)}" alt="" onerror="this.remove()"></header>
       ${e ? `<div class="wi-bio eq4">${tuile(L("Séries", "Playoffs"), probH(e.p_series))}${tuile(L("Coupe", "Cup"), probH(e.p_coupe))}${tuile("Projection", Math.round(e.proj) + " pts")}${tuile(L("Buts", "Goals"), `${bp}-${bc}`)}</div>` : ""}
+      <button type="button" class="cl-btn sec" data-clseq="${t}" style="margin:8px 0 4px">${L("Séquences de matchs + rapport", "Game stretches + report")}</button>
       <nav class="fen-ongl" role="tablist">${EQF_O.map(([k, fr, en]) => `<button type="button" role="tab" data-fo="${k}" aria-selected="${k === o}">${L(fr, en)}</button>`).join("")}</nav>
       <div class="fen-panes"></div>
     </div></div>`;
@@ -11483,8 +11511,592 @@ init().catch(finCharge);
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", function(){ setTimeout(poser, 0); }) : setTimeout(poser, 0);
 })();
 </script>
-<script src="pub.js?v=a7b66c36" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=a7b66c36" defer></script>
-<script src="nav.js?v=fdd4d580c3" defer></script>
+<!-- ===================================================================================================================
+     Le Classeur (Mitch, 3 déc. 2026, maquette « le mélange » approuvée : « go je te fais confiance, faut que ça soit
+     absolument partout »). Une seule façon de voir TOUTES nos stats en tableau, pareille dans In House et P.B Stats DB :
+       - les mêmes menus déroulants (Équipe, Position, + ceux de la stat), la recherche ;
+       - la ligne « Tu regardes : … » qui dit en mots ce qui est affiché (le monde sait toujours ce qu'il regarde) ;
+       - les boutons de colonnes (lentilles) : 3-4 vues prêtes plutôt que 25 colonnes sur un cell ;
+       - le tableau trié de partout (on touche le titre d'une colonne), le nom collé à gauche quand on glisse ;
+       - le ruban de matchs (une équipe, des matchs choisis) et le rapport de la séquence.
+     Chaque stat donne un « adaptateur » (CLA) : ses lignes et ses colonnes. Le reste est commun.
+=================================================================================================================== -->
+<style>
+.cl{position:fixed;inset:0;z-index:88;background:var(--bg);color:var(--ink);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(10px,env(safe-area-inset-top,0px)) 12px calc(110px + env(safe-area-inset-bottom,0px))}
+html.cl-ouvert{overflow:hidden}
+.cl-in{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.cl-bar{display:flex;align-items:flex-start;gap:8px;position:sticky;top:calc(-1 * max(10px,env(safe-area-inset-top,0px)));background:var(--bg);z-index:3;padding:8px 0 6px}
+.cl-bar .t{flex:1;min-width:0}.cl-bar small{display:block;font:800 11.5px var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--or-txt,#B07800)}
+.cl-bar h2{margin:2px 0 0;font:800 italic 25px/1 var(--f-display);text-transform:uppercase}
+.cl-bar button{flex:none;height:38px;min-width:38px;border-radius:19px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 13px var(--f-body);cursor:pointer;padding:0 12px}
+.cl-menus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cl-menus label{display:flex;flex-direction:column;gap:2px;background:var(--surface2);border:1px solid var(--line);border-radius:9px;padding:5px 9px;font:700 10px var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);min-width:0}
+.cl-menus label.on{border-color:var(--or,#FFB81C)}
+.cl-menus select{border:0;background:none;padding:0;font:600 14px var(--f-body);color:var(--ink);text-transform:none;letter-spacing:0;width:100%;max-width:100%}
+.cl-q{width:100%;box-sizing:border-box;font:500 16px var(--f-body);padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.cl-tu{margin:0;background:var(--surface2);border-left:3px solid var(--ice);border-radius:6px;padding:7px 10px;font:600 13.5px/1.35 var(--f-body);color:var(--muted)}
+.cl-tu b{color:var(--ink)}
+.cl-lent{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.cl-lent::-webkit-scrollbar{display:none}
+.cl-lent button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font:700 13px var(--f-body);cursor:pointer}
+.cl-lent button[aria-pressed="true"]{background:var(--or,#FFB81C);border-color:var(--or,#FFB81C);color:#0A2342}
+.cl-tab{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--surface);border-radius:10px;border:1px solid var(--line)}
+.cl-tab table{border-collapse:separate;border-spacing:0;width:100%;font:600 13px var(--f-body);font-variant-numeric:tabular-nums}
+.cl-tab th{position:sticky;top:0;background:var(--surface2);font:700 10.5px var(--f-body);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:right;padding:8px 7px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+.cl-tab th[aria-sort]{color:var(--or-txt,#B07800)}
+.cl-tab td{padding:7px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.cl-tab th:first-child,.cl-tab td:first-child{text-align:left;position:sticky;left:0;z-index:1;background:var(--surface);max-width:190px;overflow:hidden;text-overflow:ellipsis}
+.cl-tab th:first-child{z-index:2;background:var(--surface2)}
+.cl-tab tbody tr{cursor:pointer}.cl-tab tbody tr:hover td{background:var(--surface2)}
+.cl-tab td small{color:var(--muted);font-weight:600;margin-left:4px}.cl-tab td small.cl-s{display:block;margin:1px 0 0 26px;font-size:11px}
+.cl-tab td .rg{display:inline-block;min-width:22px;color:var(--muted);font-weight:700}
+.cl-tab .pbpc,.cl-tab .pbp{font-size:15px}.cl-tab .cnt{font-size:12px}
+.cl-tab .bon{color:var(--good)}.cl-tab .mauv{color:var(--bad)}
+.cl-plus{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px;font:700 14px var(--f-body);cursor:pointer}
+.cl-aide{margin:0;color:var(--muted);font-size:12.5px}
+.cl-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:4px 0 12px;padding:11px;border:0;border-radius:10px;background:var(--or,#FFB81C);color:#0A2342;font:800 italic 16.5px var(--f-display);text-transform:uppercase;letter-spacing:.02em;cursor:pointer}
+.cl-btn.sec{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.cl-entree{display:grid;grid-template-columns:1fr;gap:6px;margin:2px 0 12px}.cl-entree .cl-btn{margin:0}.cl-entree .cl-btn.sec{font-size:14.5px;padding:9px}
+/* Le ruban de matchs */
+.rb{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 8px 7px}
+.rb-g{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;padding:3px 2px 4px}.rb-g::-webkit-scrollbar{display:none}
+.rb-g button{flex:0 0 31px;border:0;border-radius:5px;padding:4px 0 3px;font:700 9.5px/1.1 var(--f-body);cursor:pointer;color:inherit;opacity:.45}
+.rb-g button b{display:block;font:800 14px/1.1 var(--f-display)}
+.rb-g button.V{background:var(--good-bg);color:var(--good)}.rb-g button.D{background:var(--bad-bg);color:var(--bad)}.rb-g button.P{background:var(--warn-bg);color:var(--warn)}
+.rb-g button.in{opacity:1;box-shadow:inset 0 0 0 2px var(--or,#FFB81C)}
+.rb-g button.b1{border-top-left-radius:9px;border-bottom-left-radius:9px}.rb-g button.b2{border-top-right-radius:9px;border-bottom-right-radius:9px}
+.rb-d{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted);margin-top:4px}
+.rb-d b{color:var(--or-txt,#B07800)}
+.rb-t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.rb-t div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center}
+.rb-t b{display:block;font:800 italic 20px/1.1 var(--f-display)}.rb-t span{font-size:10.5px;color:var(--muted);font-weight:600}
+.rb-rap{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.rb-rap p{margin:0;font-size:14.5px;line-height:1.45}
+.rb-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rb-2 > div{background:var(--surface2);border-radius:9px;padding:8px 10px;font-size:13px;line-height:1.6}
+.rb-2 h4{margin:0 0 2px;font:800 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase}
+@media (min-width:700px){.cl-menus{grid-template-columns:repeat(4,minmax(0,1fr))}.rb-t{grid-template-columns:repeat(6,minmax(0,1fr))}}
+</style>
+<script>
+(function(){
+// ---- Les formats ------------------------------------------------------------------------------------------------
+const nF = (v, d = 0) => v == null || !isFinite(v) ? "–" : (d ? Number(v).toFixed(d) : String(Math.round(v))).replace(".", EN ? "." : ",");
+const sg = (v, d = 0) => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + nF(Math.abs(v), d);
+const pct = (v, d = 1) => v == null ? "–" : nF(v * 100, d) + (EN ? "%" : " %");
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const ech = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const POS = (p) => p === "G" ? "G" : p === "D" ? "D" : "F";
+const nomPos = (p) => p === "G" ? L("Gardien", "Goalie") : p === "D" ? L("Déf.", "D") : L("Avant", "F");
+async function lire(f){ try { return await (await fetch(urlSai(f) + "?v=" + (D?.date || Date.now()))).json(); } catch (e){ return null; } }
+const listeDe = (x) => !x ? [] : Array.isArray(x) ? x : Object.values(x);
+
+// ---- L'état du Classeur ----------------------------------------------------------------------------------------
+const CL = { cfg: null, lignes: [], tri: null, asc: false, lent: 0, eq: "", pos: "", m: {}, q: "", n: 60 };
+window.CL_ = CL;
+
+// Les colonnes d'une lentille ; la 1re lentille par défaut
+function colsVues(){ const c = CL.cfg, l = c.lentilles?.[CL.lent]; return l ? c.cols.filter(k => l[2].includes(k.k)) : c.cols; }
+function triCol(){ return CL.cfg.cols.find(k => k.k === CL.tri) || colsVues()[0]; }
+
+function filtrer(){
+  const c = CL.cfg, q = nrm(CL.q);
+  let L2 = CL.lignes.filter(x => (!CL.eq || x.eq === CL.eq || (x.eqs || []).includes(CL.eq))
+    && (!CL.pos || (CL.pos === "S" ? POS(x.pos) !== "G" : POS(x.pos) === CL.pos))
+    && (q.length < 2 || nrm(x.n).includes(q))
+    && (c.menus || []).every(m => !CL.m[m.k] || m.test(x, CL.m[m.k])));
+  const k = triCol(), dir = CL.asc ? 1 : -1;
+  L2 = L2.slice().sort((a, b) => { const va = k.v(a), vb = k.v(b);
+    if (va == null && vb == null) return 0; if (va == null) return 1; if (vb == null) return -1;
+    return (typeof va === "string" ? va.localeCompare(vb) : va - vb) * dir; });
+  return L2;
+}
+
+// La phrase « Tu regardes : … » (le résumé des filtres, en mots)
+function phrase(n){
+  const c = CL.cfg, k = triCol();
+  const qui = CL.pos ? ({ S: L("les patineurs", "skaters"), F: L("les attaquants", "forwards"), D: L("les défenseurs", "defensemen"), G: L("les gardiens", "goalies") }[CL.pos]) : L(c.quoi[0], c.quoi[1]);
+  const ou = typeof c.ou === "function" ? c.ou() : CL.eq ? `${L("de", "from")} ${nomEq(CL.eq)}` : L(c.ou?.[0] ?? "de la ligue", c.ou?.[1] ?? "around the league");
+  const extra = (c.menus || []).filter(m => CL.m[m.k]).map(m => { const o = m.opts.find(o => o[0] === CL.m[m.k]); return o ? L(o[1], o[2]).toLowerCase() : ""; }).filter(Boolean);
+  const q = CL.q.trim().length >= 2 ? ` · « ${ech(CL.q.trim())} »` : "";
+  return `${L("Tu regardes :", "You're looking at:")} <b>${qui} ${ou}</b>${extra.length ? ", " + extra.join(", ") : ""}${q}, ${L("triés par", "sorted by")} <b>${L(k.fr, k.en)}</b> `
+    + `(${CL.asc ? L("du plus bas", "lowest first") : L("du plus haut", "highest first")}) · ${n} ${n > 1 ? L(c.nom[1], c.nom[3]) : L(c.nom[0], c.nom[2])}.`;
+}
+
+function rendre(){
+  const c = CL.cfg, el = document.getElementById("cl"); if (!el || !c) return;
+  const L2 = filtrer(), cols = colsVues(), k = triCol();
+  const eqs = [...new Set(CL.lignes.flatMap(x => [x.eq, ...(x.eqs || [])]).filter(Boolean))].sort((a, b) => nomEq(a).localeCompare(nomEq(b)));
+  const pos = c.positions || [];
+  const menu = (id, lbl, opts, v) => `<label class="${v ? "on" : ""}">${lbl}<select data-cl="${id}">${opts.map(o => `<option value="${o[0]}"${o[0] === v ? " selected" : ""}>${ech(L(o[1], o[2]))}</option>`).join("")}</select></label>`;
+  const menus = [
+    c.periode ? c.periode() : "",
+    c.sansEq ? "" : menu("eq", L("Équipe", "Team"), [["", "Toutes", "All"], ...eqs.map(t => [t, nomEq(t), nomEq(t)])], CL.eq),
+    pos.length ? menu("pos", "Position", [["", "Toutes", "All"], ...(pos.includes("G") ? [["S", "Patineurs", "Skaters"]] : []), ...pos.map(p => [p, ...({ F: ["Attaquants", "Forwards"], D: ["Défenseurs", "Defensemen"], G: ["Gardiens", "Goalies"] }[p])])], CL.pos) : "",
+    ...(c.menus || []).map(m => menu("m:" + m.k, L(m.fr, m.en), [["", ...m.tous], ...m.opts], CL.m[m.k] || "")),
+    menu("tri", L("Trier par", "Sort by"), c.cols.filter(x => !x.fixe).map(x => [x.k, x.fr, x.en]), k.k)
+  ].join("");
+  const tete = cols.map(x => `<th data-tri="${x.k}"${x.k === k.k ? ` aria-sort="${CL.asc ? "ascending" : "descending"}"` : ""}>${L(x.fr, x.en)}${x.k === k.k ? (CL.asc ? " ▲" : " ▼") : ""}</th>`).join("");
+  const corps = L2.slice(0, CL.n).map((x, i) => `<tr data-i="${CL.lignes.indexOf(x)}">${cols.map((col, j) => `<td>${j === 0 ? `<span class="rg">${i + 1}</span>` : ""}${col.h ? col.h(x) : (col.v(x) == null ? "–" : col.v(x))}</td>`).join("")}</tr>`).join("");
+  el.querySelector(".cl-zone").innerHTML = `<div class="cl-menus">${menus}</div>
+    <input class="cl-q" type="search" placeholder="${L(c.cherche?.[0] || "Chercher un joueur", c.cherche?.[1] || "Search a player")}" value="${ech(CL.q)}" aria-label="${L("Chercher", "Search")}">
+    <p class="cl-tu">${phrase(L2.length)}</p>
+    ${c.lentilles ? `<div class="cl-lent" role="group" aria-label="${L("Colonnes", "Columns")}">${c.lentilles.map((l, i) => `<button type="button" data-lent="${i}" aria-pressed="${i === CL.lent}">${L(l[0], l[1])}</button>`).join("")}</div>` : ""}
+    ${c.avant ? c.avant() : ""}
+    <div class="cl-tab"><table><thead><tr>${tete}</tr></thead><tbody>${corps || `<tr><td colspan="${cols.length}">${L("Personne avec ces filtres.", "Nobody with these filters.")}</td></tr>`}</tbody></table></div>
+    ${L2.length > CL.n ? `<button type="button" class="cl-plus" data-plus="1">${L("Voir", "Show")} ${Math.min(60, L2.length - CL.n)} ${L("de plus", "more")} (${CL.n} ${L("sur", "of")} ${L2.length})</button>` : ""}
+    <p class="cl-aide">${L("Touche le titre d'une colonne pour trier · glisse le tableau de côté pour les autres colonnes · touche une ligne pour la fiche.", "Tap a column title to sort · swipe the table sideways for more columns · tap a row for the profile.")}${c.note ? " " + L(c.note[0], c.note[1]) : ""}</p>`;
+}
+
+async function ouvrir(cle, opts = {}){
+  const A = CLA[cle]; if (!A) return;
+  let el = document.getElementById("cl");
+  if (!el){
+    el = document.createElement("div"); el.id = "cl"; el.className = "cl"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
+    document.body.appendChild(el);
+  }
+  el.innerHTML = `<div class="cl-in"><div class="cl-bar"><div class="t"><small>…</small><h2>${L("Chargement…", "Loading…")}</h2></div>
+    <button type="button" data-clpt="1" aria-label="${L("Partager", "Share")}">${L("Partager", "Share")}</button><button type="button" data-clx="1" aria-label="${L("Fermer", "Close")}">✕</button></div><div class="cl-zone"></div></div>`;
+  el.hidden = false; document.documentElement.classList.add("cl-ouvert");
+  const cfg = await A(opts);
+  if (!cfg || !cfg.lignes?.length){ el.querySelector(".cl-zone").innerHTML = `<div class="card"><div class="vide">${L("Ce tableau arrive au prochain calcul.", "This table arrives with the next update.")}</div></div>`; el.querySelector("h2").textContent = ""; return; }
+  Object.assign(CL, { cfg, lignes: cfg.lignes, tri: opts.tri || cfg.tri, asc: !!cfg.asc, lent: 0, eq: opts.eq || "", pos: opts.pos ?? (cfg.positions?.includes("G") && cfg.lignes.some(x => x.pos !== "G") ? "S" : ""), m: {}, q: "", n: 60 });
+  el.querySelector(".cl-bar small").textContent = cfg.cat; el.querySelector(".cl-bar h2").textContent = cfg.titre;
+  rendre(); el.scrollTop = 0;
+}
+function fermer(){ const el = document.getElementById("cl"); if (el){ el.hidden = true; el.innerHTML = ""; } document.documentElement.classList.remove("cl-ouvert"); }
+window.clOuvrir = ouvrir; window.clFermer = fermer; window.clRendre = rendre;
+
+document.addEventListener("click", async (e) => {
+  const el = document.getElementById("cl"); if (!el || el.hidden || !el.contains(e.target)) return;
+  const t = e.target;
+  if (t.closest("[data-clx]")) return fermer();
+  if (t.closest("[data-clpt]")){
+    try { const f = await ptCapture({ el: el.querySelector(".cl-in"), titre: CL.cfg?.titre || "PuckProb" }); await ptEnvoyerFichier(f, CL.cfg?.titre || "PuckProb"); } catch (ex) {}
+    return;
+  }
+  const th = t.closest("th[data-tri]");
+  if (th){ const k = th.dataset.tri; if (CL.tri === k || (!CL.tri && triCol().k === k)) CL.asc = !CL.asc; else { CL.tri = k; CL.asc = !!CL.cfg.cols.find(x => x.k === k)?.asc; } CL.n = 60; return rendre(); }
+  const b = t.closest("[data-lent]"); if (b){ CL.lent = +b.dataset.lent; const cs = colsVues(); if (!cs.some(x => x.k === triCol().k)) { CL.tri = cs[1]?.k || cs[0].k; CL.asc = !!(cs[1] || cs[0]).asc; } return rendre(); }
+  if (t.closest("[data-plus]")){ CL.n += 60; return rendre(); }
+  const r = t.closest("tbody tr[data-i]");
+  if (r && CL.cfg?.ouvrir){ const x = CL.lignes[+r.dataset.i]; if (x){ fermer(); CL.cfg.ouvrir(x); } }
+});
+document.addEventListener("change", (e) => {
+  const s = e.target.closest?.("#cl select[data-cl]"); if (!s) return;
+  const k = s.dataset.cl;
+  if (k === "eq") CL.eq = s.value; else if (k === "pos") CL.pos = s.value;
+  else if (k === "tri"){ CL.tri = s.value; CL.asc = !!CL.cfg.cols.find(x => x.k === s.value)?.asc; const L_ = CL.cfg.lentilles; if (L_ && !L_[CL.lent][2].includes(s.value)) CL.lent = L_.length - 1; }
+  else if (k.startsWith("m:")) CL.m[k.slice(2)] = s.value;
+  else if (CL.cfg?.surMenu) CL.cfg.surMenu(k, s.value);
+  CL.n = 60; rendre();
+});
+document.addEventListener("input", (e) => { if (e.target.matches?.("#cl .cl-q")){ CL.q = e.target.value; const p = e.target.selectionStart; rendre(); const i = document.querySelector("#cl .cl-q"); if (i){ i.focus(); try { i.setSelectionRange(p, p); } catch (_){} } } });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.getElementById("cl") && !document.getElementById("cl").hidden) fermer(); });
+
+// ---- Les colonnes qu'on réutilise -----------------------------------------------------------------------------
+const C_NOM = { k: "n", fr: "Joueur", en: "Player", fixe: true, asc: true, v: (x) => x.n, h: (x) => `${ech(x.n)}<small class="cl-s">${x.eq || ""}${x.pos ? " · " + (x.pos === "G" ? "G" : x.pos) : ""}</small>` };
+const C_PJ = { k: "pj", fr: "PJ", en: "GP", v: (x) => x.pj };
+const ouvrirJ = (x) => ouvrirJoueur(x.id);
+const colPB = (k, fr, en, f) => ({ k, fr, en, v: f, h: (x) => f(x) == null ? "–" : pbN(f(x)) });
+const colM = (k, fr, en, f) => ({ k, fr, en, v: f, h: (x) => f(x) == null ? "–" : mD(f(x)) });
+
+// ---- Les adaptateurs : une stat -> ses lignes et ses colonnes ----------------------------------------------------
+const CLA = {};
+window.CLA_ = CLA;
+
+// Tous nos chiffres maison, un joueur par ligne (le tableau maître des In House Stats)
+CLA.tout = async () => {
+  const [P, F, Dn, Sa, Ph, Pr, Dv] = await Promise.all(["power.json", "forme.json", "dna.json", "salaires.json", "physique.json", "projections.json", "dev.json"].map(lire));
+  const J = {};
+  const prendre = (id, n, eq, pos) => (J[id] ||= { id: String(id), n, eq, pos });
+  listeDe(P?.joueurs).forEach(x => Object.assign(prendre(x.id, x.n, x.eq, x.pos), { dom: x.pc, domrg: x.rg, pj: x.pj, pts: x.c?.pts }));
+  listeDe(P?.gardiens).forEach(x => Object.assign(prendre(x.id, x.n, x.eq, "G"), { dom: x.pc, domrg: x.rg, pj: x.pj }));
+  Object.entries(F?.joueurs || {}).forEach(([id, x]) => Object.assign(prendre(id, x.n, x.eq, x.pos), { heat: x.pc }));
+  listeDe(Dn?.joueurs).forEach(x => Object.assign(prendre(x.id, x.n, x.eq, x.pos), { dna: x.dna }));
+  listeDe(Sa?.joueurs).forEach(x => Object.assign(prendre(x.id, x.n, x.eq, x.t === "g" ? "G" : x.pos), { val: x.s, vrai: x.vrai, diff: x.vrai ? x.diff : null, rend: x.vrai ? x.rend : null }));
+  listeDe(Ph?.joueurs).forEach(x => Object.assign(prendre(x.id, x.n, x.eq, x.pos), { intim: x.pc }));
+  listeDe(Pr?.joueurs).forEach(x => Object.assign(prendre(x.id, x.n, x.eq, x.pos), { ppts: x.proj?.pts, pts: J[x.id]?.pts ?? x.c?.pts, pj: J[x.id]?.pj ?? x.pj }));
+  Object.entries(Dv?.j || {}).forEach(([id, x]) => Object.assign(prendre(id, x.n, x.eq, x.pos), { dev: x.pg }));
+  return { cat: "PB In House Stats", titre: L("Tous nos chiffres maison", "All our in-house numbers"), quoi: ["tous les joueurs", "every player"], nom: ["joueur", "joueurs", "player", "players"],
+    lignes: Object.values(J).filter(x => x.n && (x.dom != null || x.heat != null || x.val != null)), tri: "dom", positions: ["F", "D", "G"], ouvrir: ouvrirJ,
+    cols: [C_NOM, C_PJ, { k: "pts", fr: "PTS", en: "PTS", v: (x) => x.pts },
+      colPB("dom", "Dominance", "Dominance", (x) => x.dom), colPB("heat", "Heat", "Heat", (x) => x.heat), { k: "dna", fr: "ADN", en: "DNA", v: (x) => x.dna, h: (x) => x.dna == null ? "–" : nF(x.dna, 1) },
+      colM("val", "Valeur", "Value", (x) => x.val), colM("vrai", "Contrat", "Contract", (x) => x.vrai),
+      { k: "diff", fr: "Écart", en: "Gap", v: (x) => x.diff, h: (x) => x.diff == null ? "–" : `<span class="${x.diff >= 0 ? "bon" : "mauv"}">${x.diff >= 0 ? "+" : "−"}${mD(Math.abs(x.diff))}</span>` },
+      colPB("intim", "Intimidation", "Intimidation", (x) => x.intim), colPB("dev", "Dev", "Dev", (x) => x.dev), { k: "ppts", fr: "PTS projetés", en: "Proj. PTS", v: (x) => x.ppts }],
+    lentilles: [["Vue d'ensemble", "Overview", ["n", "dom", "heat", "dna", "val"]], ["Forme", "Form", ["n", "pj", "pts", "heat", "dom", "ppts"]],
+      ["Valeur", "Value", ["n", "val", "vrai", "diff", "dom"]], ["Tout", "All", ["n", "pj", "pts", "dom", "heat", "dna", "val", "vrai", "diff", "intim", "dev", "ppts"]]] };
+};
+
+// PB Dominance Rating : tous les joueurs (ou les gardiens, les recrues)
+CLA.pwr = async () => {
+  const P = await lire("power.json"); if (!P) return null;
+  const J = [...listeDe(P.joueurs).map(x => ({ ...x, grp: "j" })), ...listeDe(P.gardiens).map(x => ({ ...x, pos: "G", grp: "g" }))];
+  const rec = new Set(listeDe(P.recrues).map(x => String(x.id)));
+  J.forEach(x => { x.id = String(x.id); x.rec = rec.has(x.id); });
+  return { cat: "PB In House Stats", titre: "PB Dominance Rating", quoi: ["tous les joueurs", "every player"], nom: ["joueur", "joueurs", "player", "players"],
+    lignes: J, tri: "pc", positions: ["F", "D", "G"], ouvrir: ouvrirJ,
+    menus: [{ k: "rec", fr: "Recrues", en: "Rookies", tous: ["Tous", "All"], opts: [["r", "Recrues seulement", "Rookies only"]], test: (x) => x.rec }],
+    cols: [C_NOM, C_PJ, colPB("pc", "Dominance", "Dominance", (x) => x.pc),
+      { k: "dr", fr: "Semaine", en: "Week", v: (x) => x.dr, h: (x) => x.dr == null ? "–" : `<span class="${x.dr > 0 ? "bon" : x.dr < 0 ? "mauv" : ""}">${x.dr > 0 ? "▲" : x.dr < 0 ? "▼" : "="}${x.dr ? Math.abs(x.dr) : ""}</span>` },
+      { k: "pts", fr: "PTS", en: "PTS", v: (x) => x.c?.pts }, { k: "b", fr: "B", en: "G", v: (x) => x.c?.b }, { k: "a", fr: "A", en: "A", v: (x) => x.c?.a },
+      { k: "f5", fr: "PTS 5 dern.", en: "PTS last 5", v: (x) => x.forme ? x.forme[0] + x.forme[1] : null },
+      { k: "proj", fr: "Projeté", en: "Projected", v: (x) => x.proj == null ? null : Math.round(x.proj) },
+      { k: "sv", fr: "% arr.", en: "SV%", v: (x) => x.sv, h: (x) => x.sv == null ? "–" : sv3(x.sv) }, { k: "v", fr: "Vict.", en: "Wins", v: (x) => x.v }],
+    lentilles: [["Classement", "Ranking", ["n", "pc", "dr", "pts", "proj"]], ["Production", "Scoring", ["n", "pj", "b", "a", "pts", "f5", "pc"]],
+      ["Gardiens", "Goalies", ["n", "pj", "v", "sv", "pc", "dr"]], ["Tout", "All", ["n", "pj", "pc", "dr", "b", "a", "pts", "f5", "proj", "sv", "v"]]] };
+};
+
+// PB Heat %
+CLA.forme = async () => {
+  const F = await lire("forme.json"); if (!F) return null;
+  const J = Object.entries(F.joueurs || {}).map(([id, x]) => ({ ...x, id }));
+  return { cat: "PB In House Stats", titre: "PB Heat %", quoi: ["tous les joueurs", "every player"], nom: ["joueur", "joueurs", "player", "players"],
+    lignes: J, tri: "pc", positions: ["F", "D"], ouvrir: ouvrirJ, note: ["Les colonnes « 10 dern. » : ses 10 derniers matchs ; « saison » : toute sa saison.", "\"Last 10\" columns: his last 10 games; \"season\": his whole season."],
+    cols: [C_NOM, C_PJ, colPB("pc", "Heat", "Heat", (x) => x.pc), { k: "dr", fr: "Hier", en: "Yesterday", v: (x) => x.dr, h: (x) => x.dr == null ? "–" : `<span class="${x.dr > 0 ? "bon" : x.dr < 0 ? "mauv" : ""}">${x.dr > 0 ? "▲" : x.dr < 0 ? "▼" : "="}${x.dr ? Math.abs(x.dr) : ""}</span>` },
+      { k: "p10", fr: "PTS/PJ 10 dern.", en: "PTS/GP last 10", v: (x) => x.pts?.[0], h: (x) => nF(x.pts?.[0], 2) }, { k: "ps", fr: "PTS/PJ saison", en: "PTS/GP season", v: (x) => x.pts?.[1], h: (x) => nF(x.pts?.[1], 2) },
+      { k: "x10", fr: "PBxG 10 dern.", en: "PBxG last 10", v: (x) => x.ixg?.[0], h: (x) => nF(x.ixg?.[0], 2) }, { k: "t10", fr: "Tirs 10 dern.", en: "Shots last 10", v: (x) => x.sog?.[0], h: (x) => nF(x.sog?.[0], 1) },
+      { k: "toi", fr: "Min. 10 dern.", en: "TOI last 10", v: (x) => x.toi?.[0], h: (x) => nF(x.toi?.[0], 1) }],
+    lentilles: [["Forme", "Form", ["n", "pc", "dr", "p10", "ps"]], ["Attaque", "Offense", ["n", "pc", "p10", "x10", "t10"]], ["Tout", "All", ["n", "pj", "pc", "dr", "p10", "ps", "x10", "t10", "toi"]]] };
+};
+
+// PB Player DNA
+CLA.dna = async () => {
+  const Dn = await lire("dna.json"); if (!Dn) return null;
+  const J = listeDe(Dn.joueurs).map(x => ({ ...x, id: String(x.id) }));
+  const M = [["m0", "Attaque", "Offense"], ["m1", "Défense", "Defense"], ["m2", "Impact", "Impact"]];
+  return { cat: "PB In House Stats", titre: "PB Player DNA", quoi: ["tous les joueurs", "every player"], nom: ["joueur", "joueurs", "player", "players"],
+    lignes: J, tri: "dna", positions: ["F", "D", "G"], ouvrir: ouvrirJ,
+    cols: [C_NOM, C_PJ, { k: "dna", fr: "ADN", en: "DNA", v: (x) => x.dna, h: (x) => x.dna == null ? "–" : cent(x.dna, 1) },
+      ...M.map(([k, fr, en], i) => ({ k, fr, en, v: (x) => x.m?.[i], h: (x) => x.m?.[i] == null ? "–" : cent(x.m[i]) }))],
+    lentilles: [["Vue d'ensemble", "Overview", ["n", "dna", "m0", "m1", "m2"]], ["Tout", "All", ["n", "pj", "dna", "m0", "m1", "m2"]]] };
+};
+
+// PB Market Value
+CLA.sal = async () => {
+  const Sa = await lire("salaires.json"); if (!Sa) return null;
+  const J = listeDe(Sa.joueurs).map(x => ({ ...x, id: String(x.id), pos: x.t === "g" ? "G" : x.pos, eqs: (x.eqs || []).map(e => e[0]) }));
+  return { cat: "PB In House Stats", titre: "PB Market Value", quoi: ["tous les joueurs", "every player"], nom: ["joueur", "joueurs", "player", "players"],
+    lignes: J, tri: "s", positions: ["F", "D", "G"], ouvrir: ouvrirJ,
+    cols: [C_NOM, C_PJ, colM("s", "Valeur", "Value", (x) => x.s), colM("vrai", "Contrat", "Contract", (x) => x.vrai),
+      { k: "diff", fr: "Écart", en: "Gap", v: (x) => x.vrai ? x.diff : null, h: (x) => !x.vrai ? "–" : `<span class="${x.diff >= 0 ? "bon" : "mauv"}">${x.diff >= 0 ? "+" : "−"}${mD(Math.abs(x.diff))}</span>` },
+      { k: "rend", fr: "Rendement", en: "Return", v: (x) => x.vrai >= 2e6 ? x.rend : null, h: (x) => x.vrai >= 2e6 && x.rend != null ? Math.round(x.rend * 100) + (EN ? "%" : " %") : "–" },
+      { k: "pts", fr: "PTS", en: "PTS", v: (x) => x.t === "g" ? null : (x.b || 0) + (x.a || 0) }, { k: "toi", fr: "Min./PJ", en: "TOI/GP", v: (x) => x.toi, h: (x) => nF(x.toi, 1) },
+      { k: "ds", fr: "Depuis hier", en: "Since yesterday", v: (x) => x.ds, h: (x) => x.ds == null ? "–" : `<span class="${x.ds > 0 ? "bon" : x.ds < 0 ? "mauv" : ""}">${x.ds >= 0 ? "+" : "−"}${mD(Math.abs(x.ds))}</span>` }],
+    lentilles: [["Valeur", "Value", ["n", "s", "ds", "pts"]], ["Contrat", "Contract", ["n", "s", "vrai", "diff", "rend"]], ["Tout", "All", ["n", "pj", "pts", "toi", "s", "ds", "vrai", "diff", "rend"]]] };
+};
+
+// PB Intimidation %
+CLA.enf = async () => {
+  const Ph = await lire("physique.json"); if (!Ph) return null;
+  const J = listeDe(Ph.joueurs).map(x => ({ ...x, id: String(x.id), eqs: (x.eqs || []).map(e => e[0]) }));
+  return { cat: "PB In House Stats", titre: "PB Intimidation %", quoi: ["tous les joueurs", "every player"], nom: ["joueur", "joueurs", "player", "players"],
+    lignes: J, tri: "pc", positions: ["F", "D"], ouvrir: ouvrirJ,
+    cols: [C_NOM, C_PJ, colPB("pc", "Intimidation", "Intimidation", (x) => x.pc), { k: "comb", fr: "Combats", en: "Fights", v: (x) => x.comb },
+      { k: "pen", fr: "Pénalités", en: "Penalties", v: (x) => x.pen }, { k: "fr60", fr: "Mises en échec/60", en: "Hits/60", v: (x) => x.fr60, h: (x) => nF(x.fr60, 1) },
+      { k: "b60", fr: "Bloqués/60", en: "Blocks/60", v: (x) => x.blocs60, h: (x) => nF(x.blocs60, 1) }, { k: "poids", fr: "Poids (lb)", en: "Weight (lb)", v: (x) => x.poids },
+      { k: "toi", fr: "Min./PJ", en: "TOI/GP", v: (x) => x.toi, h: (x) => nF(x.toi, 1) }],
+    lentilles: [["Intimidation", "Intimidation", ["n", "pc", "comb", "fr60", "pen"]], ["Physique", "Physical", ["n", "fr60", "b60", "poids", "pc"]], ["Tout", "All", ["n", "pj", "pc", "comb", "pen", "fr60", "b60", "poids", "toi"]]] };
+};
+
+// PB Season Projections
+CLA.prj = async () => {
+  const Pr = await lire("projections.json"); if (!Pr) return null;
+  const J = listeDe(Pr.joueurs).map(x => ({ ...x, id: String(x.id), eqs: (x.eqs || []).map(e => e[0]) }));
+  const st = [["b", "B", "G"], ["a", "A", "A"], ["pts", "PTS", "PTS"], ["pim", "PIM", "PIM"], ["pm", "+/-", "+/-"]];
+  return { cat: "PB In House Stats", titre: "PB Season Projections", quoi: ["tous les joueurs", "every player"], nom: ["joueur", "joueurs", "player", "players"],
+    lignes: J, tri: "ppts", positions: ["F", "D"], ouvrir: ouvrirJ, note: ["« Proj. » : où il finira la saison selon nous.", "\"Proj.\": where we think he'll finish the season."],
+    cols: [C_NOM, C_PJ, ...st.map(([k, fr, en]) => ({ k, fr, en, v: (x) => x.c?.[k] })), ...st.map(([k, fr, en]) => ({ k: "p" + k, fr: fr + " proj.", en: "Proj. " + en, v: (x) => x.proj?.[k] }))],
+    lentilles: [["Points", "Points", ["n", "pj", "pts", "ppts", "pb", "pa"]], ["Aujourd'hui", "Today", ["n", "pj", "b", "a", "pts", "pim", "pm"]], ["Fin de saison", "Season end", ["n", "pb", "pa", "ppts", "ppim", "ppm"]],
+      ["Tout", "All", ["n", "pj", "b", "a", "pts", "pim", "pm", "pb", "pa", "ppts", "ppim", "ppm"]]] };
+};
+
+// PB Goalie Confidence %
+CLA.gcr = async () => {
+  const G = await lire("gcr.json"); if (!G) return null;
+  const J = listeDe(G.gardiens).map(x => ({ ...x, id: String(x.id), pos: "G" }));
+  return { cat: "PB In House Stats", titre: "PB Goalie Confidence %", quoi: ["tous les gardiens", "every goalie"], nom: ["gardien", "gardiens", "goalie", "goalies"], cherche: ["Chercher un gardien", "Search a goalie"],
+    lignes: J, tri: "pc", ouvrir: ouvrirJ,
+    cols: [{ ...C_NOM, fr: "Gardien", en: "Goalie" }, C_PJ, colPB("pc", "Confiance", "Confidence", (x) => x.pc), { k: "sv", fr: "% arr.", en: "SV%", v: (x) => x.sv, h: (x) => sv3(x.sv) },
+      { k: "xsv", fr: "% arr. attendu", en: "Exp. SV%", v: (x) => x.xsv, h: (x) => sv3(x.xsv) }, { k: "gsax", fr: "Buts sauvés", en: "GSAx", v: (x) => x.gsax, h: (x) => sg(x.gsax, 1) },
+      colPB("cconf", "Équipe devant", "Team in front", (x) => x.pcs?.conf), colPB("ccoach", "Coach", "Coach", (x) => x.pcs?.coach),
+      { k: "fiche", fr: "Fiche", en: "Record", v: (x) => x.fiche?.[0], h: (x) => x.fiche ? x.fiche.join("-") : "–" }],
+    lentilles: [["Confiance", "Confidence", ["n", "pc", "cconf", "ccoach", "gsax"]], ["Arrêts", "Saves", ["n", "pj", "sv", "xsv", "gsax", "fiche"]], ["Tout", "All", ["n", "pj", "pc", "sv", "xsv", "gsax", "cconf", "ccoach", "fiche"]]] };
+};
+
+// PB Dev %
+CLA.dev = async () => {
+  const Dv = await lire("dev.json"); if (!Dv) return null;
+  const J = Object.entries(Dv.j || {}).map(([id, x]) => ({ ...x, id }));
+  return { cat: "PB In House Stats", titre: "PB Dev %", quoi: ["les jeunes", "the youngsters"], nom: ["jeune", "jeunes", "youngster", "youngsters"],
+    lignes: J, tri: "pg", positions: ["F", "D"], ouvrir: ouvrirJ,
+    menus: [{ k: "tr", fr: "Repêchage", en: "Draft", tous: ["Tous", "All"], opts: [["r1", "1re ronde", "1st round"], ["r2", "2e ronde et plus", "2nd round +"], ["nr", "Non repêchés", "Undrafted"]], test: (x, v) => v === "r2" ? x.tr && x.tr !== "r1" && x.tr !== "nr" : x.tr === v }],
+    cols: [C_NOM, C_PJ, colPB("pg", "Dev", "Dev", (x) => x.pg), colPB("po", "Attaque", "Offense", (x) => x.po), colPB("pd", "Défense", "Defense", (x) => x.pd),
+      { k: "ra", fr: "Rang repêché", en: "Draft slot", asc: true, v: (x) => x.ra }, { k: "pts", fr: "PTS", en: "PTS", v: (x) => x.pts, h: (x) => nF(x.pts) },
+      { k: "att", fr: "PTS attendus", en: "Exp. PTS", v: (x) => x.att, h: (x) => nF(x.att) }, { k: "toi", fr: "Min./PJ", en: "TOI/GP", v: (x) => x.toi, h: (x) => nF(x.toi, 1) }],
+    lentilles: [["Développement", "Development", ["n", "pg", "po", "pd", "ra"]], ["Production", "Scoring", ["n", "pj", "pts", "att", "toi"]], ["Tout", "All", ["n", "pj", "pg", "po", "pd", "ra", "pts", "att", "toi"]]] };
+};
+
+// PB Chemistry % : les duos
+CLA.duo = async () => {
+  const Du = await lire("duos.json"); if (!Du) return null;
+  const J = listeDe(Du.duos).map(x => ({ ...x, n: (x.j || []).map(j => String(j[1] || "").split(" ").slice(-1)[0]).join(" + "), noms: (x.j || []).map(j => j[1]).join(" "), pid: x.j?.[0]?.[0] }));
+  return { cat: "PB In House Stats", titre: "PB Chemistry %", quoi: ["tous les duos", "every duo"], nom: ["duo", "duos", "duo", "duos"], cherche: ["Chercher un joueur", "Search a player"],
+    lignes: J.map(x => ({ ...x, n: x.n, nCherche: x.noms })), tri: "pc", ouvrir: (x) => x.pid && ouvrirJoueur(x.pid, "duo"),
+    cols: [{ k: "n", fr: "Duo", en: "Duo", fixe: true, asc: true, v: (x) => x.n, h: (x) => `${ech(x.n)}<small>${x.eq || ""}</small>` },
+      colPB("pc", "Chimie", "Chemistry", (x) => x.pc), { k: "min", fr: "Minutes", en: "Minutes", v: (x) => x.min, h: (x) => nF(x.min) },
+      { k: "bp", fr: "Buts", en: "Goals", v: (x) => x.gf - x.ga, h: (x) => `${x.gf}-${x.ga}` }, { k: "xg", fr: "PBxG", en: "PBxG", v: (x) => x.xf - x.xa, h: (x) => `${nF(x.xf, 1)}-${nF(x.xa, 1)}` },
+      { k: "pe", fr: "% PBxG", en: "PBxG%", v: (x) => x.pe, h: (x) => pct(x.pe) }, colPB("dom", "Dominent", "Dominate", (x) => x.pcs?.dom)],
+    lentilles: [["Chimie", "Chemistry", ["n", "pc", "min", "pe"]], ["Tout", "All", ["n", "pc", "dom", "min", "bp", "xg", "pe"]]] };
+};
+
+// PB Ref Bias %
+CLA.arb = async () => {
+  const A = await lire("arbitres.json"); if (!A) return null;
+  const J = listeDe(A.joueurs).map(x => ({ ...x, id: String(x.id) }));
+  return { cat: "PB In House Stats", titre: "PB Ref Bias %", quoi: ["tous les joueurs", "every player"], nom: ["joueur", "joueurs", "player", "players"],
+    lignes: J, tri: "pc", positions: ["F", "D"], ouvrir: ouvrirJ,
+    cols: [C_NOM, C_PJ, colPB("pc", "Ref Bias", "Ref Bias", (x) => x.pc), { k: "ob", fr: "Pén. obtenues", en: "Pen. drawn", v: (x) => x.ob, h: (x) => nF(x.ob, 1) },
+      { k: "oba", fr: "Obtenues attendues", en: "Exp. drawn", v: (x) => x.ob_att, h: (x) => nF(x.ob_att, 1) }, { k: "pr", fr: "Pén. prises", en: "Pen. taken", v: (x) => x.pr, h: (x) => nF(x.pr, 1) },
+      { k: "pra", fr: "Prises attendues", en: "Exp. taken", v: (x) => x.pr_att, h: (x) => nF(x.pr_att, 1) }, { k: "min", fr: "Minutes", en: "Minutes", v: (x) => x.min }],
+    lentilles: [["Ref Bias", "Ref Bias", ["n", "pc", "ob", "pr"]], ["Tout", "All", ["n", "pj", "pc", "ob", "oba", "pr", "pra", "min"]]] };
+};
+
+// PB Coach Boost %
+CLA.coach = async () => {
+  const C = await lire("coach.json"); if (!C) return null;
+  const s = C.saison, x0 = C.par_saison?.[s]; const J = listeDe(x0?.coachs).map(x => ({ ...x, pos: "" }));
+  return { cat: "PB In House Stats", titre: "PB Coach Boost %", quoi: ["tous les coachs", "every coach"], nom: ["coach", "coachs", "coach", "coaches"], cherche: ["Chercher un coach", "Search a coach"],
+    lignes: J, tri: "pc", ouvrir: (x) => ouvrirCoach(x.id),
+    cols: [{ k: "n", fr: "Coach", en: "Coach", fixe: true, asc: true, v: (x) => x.n, h: (x) => `${ech(x.n)}<small>${x.eq || ""}</small>` },
+      colPB("pc", "Boost", "Boost", (x) => x.pc), { k: "nj", fr: "Joueurs comparés", en: "Players compared", v: (x) => x.nj },
+      { k: "monte", fr: "Qui montent", en: "Who improve", v: (x) => x.monte }, { k: "baisse", fr: "Qui baissent", en: "Who decline", v: (x) => x.baisse },
+      { k: "nsai", fr: "Saisons", en: "Seasons", v: (x) => x.nsai }, { k: "pj", fr: "Matchs", en: "Games", v: (x) => x.pj }],
+    lentilles: [["Boost", "Boost", ["n", "pc", "nj", "monte", "baisse"]], ["Tout", "All", ["n", "pc", "nj", "monte", "baisse", "nsai", "pj"]]] };
+};
+
+
+// ---- Le ruban de matchs (src/sequences.py -> /sequences/<ÉQ>.json) ---------------------------------------------
+// Une équipe, ses matchs de la saison en carrés ; on choisit la séquence (toute la saison, les 5, 10, 20 derniers, ou
+// deux matchs touchés sur le ruban) et le tableau additionne seulement ces matchs-là. Le rapport dit en mots ce qui
+// s'est passé (Mitch, 3 déc. 2026 : « au pire ça génère un rapport »).
+const SQ = { eq: "", d: null, i0: 0, i1: 0, per: "saison", clic: null, rap: false };
+const SEQ_URL = () => new URL(EN ? "./" : "../", document.baseURI).href + "sequences/";
+async function sqCharger(eq){
+  try { SQ.d = await (await fetch(SEQ_URL() + eq + ".json?v=" + (D?.date || Date.now()))).json(); SQ.eq = eq; }
+  catch (e){ SQ.d = null; }
+  sqPer(SQ.per === "ruban" ? "saison" : SQ.per);
+}
+function sqPer(p){
+  const n = SQ.d?.m?.length || 0; SQ.per = p; SQ.clic = null;
+  if (!n) return;
+  const k = { "5": 5, "10": 10, "20": 20 }[p];
+  SQ.i1 = n - 1; SQ.i0 = k ? Math.max(0, n - k) : p === "saison" ? 0 : SQ.i0;
+}
+const jourM = (i) => SQ.d?.m?.[i]?.[1];
+function sqLignes(){
+  const d = SQ.d; if (!d) return [];
+  const out = [];
+  for (const [id, [n, pos, no, G]] of Object.entries(d.j || {})){
+    const r = { id, n, pos, no, eq: SQ.eq, pj: 0, b: 0, a: 0, tirs: 0, toi: 0, mee: 0, pim: 0, bloq: 0, bpp: 0, ixg: 0, spj: 0, spts: 0 };
+    for (const g of G){
+      r.spj++; r.spts += g[1] + g[2];
+      if (g[0] < SQ.i0 || g[0] > SQ.i1) continue;
+      r.pj++; r.b += g[1]; r.a += g[2]; r.tirs += g[3]; r.toi += g[4]; r.mee += g[5]; r.pim += g[6]; r.bloq += g[7]; r.bpp += g[8]; r.ixg += g[9] || 0;
+    }
+    if (!r.pj) continue;
+    r.pts = r.b + r.a; r.ppj = r.pts / r.pj; r.sppj = r.spj ? r.spts / r.spj : null; r.toipj = r.toi / r.pj;
+    out.push(r);
+  }
+  // Les gardiens : leurs départs dans la séquence (buts accordés = ceux de l'équipe : simple et presque toujours vrai)
+  for (const [id, [n, no]] of Object.entries(d.g || {})){
+    const r = { id, n, pos: "G", no, eq: SQ.eq, pj: 0, v: 0, bc: 0, tc: 0 };
+    d.m.forEach((m, i) => { if (i < SQ.i0 || i > SQ.i1 || m[11] !== id) return; r.pj++; r.v += m[6] === "V" ? 1 : 0; r.bc += m[5]; r.tc += m[8]; });
+    if (!r.pj) continue;
+    r.sv = r.tc ? 1 - r.bc / r.tc : null; r.mba = r.bc / r.pj;
+    out.push(r);
+  }
+  return out;
+}
+function sqTotaux(){
+  const M = (SQ.d?.m || []).slice(SQ.i0, SQ.i1 + 1);
+  const t = { n: M.length, v: 0, d: 0, p: 0, bp: 0, bc: 0, tp: 0, tc: 0, xp: 0, xc: 0, nx: 0 };
+  for (const m of M){ t[m[6] === "V" ? "v" : m[6] === "P" ? "p" : "d"]++; t.bp += m[4]; t.bc += m[5]; t.tp += m[7]; t.tc += m[8];
+    if (m[9] != null && m[10] != null){ t.xp += m[9]; t.xc += m[10]; t.nx++; } }
+  return t;
+}
+// Les chances de séries d'un matin donné : la courbe de la saison (une valeur par jour, la dernière = aujourd'hui)
+function sqSeries(jour){
+  const e = (D?.coupe?.equipes || []).find(x => x.t === SQ.eq), c = e?.courbes?.p_series || (e?.courbe ? null : null);
+  if (!c?.length || !D?.date || !jour) return null;
+  const j = Math.round((new Date(D.date + "T12:00") - new Date(jour + "T12:00")) / 864e5);
+  const i = c.length - 1 - Math.max(0, j);
+  return i >= 0 && i < c.length ? c[i] : null;
+}
+const dCourt = (j) => j ? new Date(j + "T12:00").toLocaleDateString(EN ? "en-US" : "fr-CA", { day: "numeric", month: "short" }) : "";
+
+function sqRuban(){
+  const M = SQ.d?.m || [];
+  if (!M.length) return `<div class="card"><div class="vide">${L("Le ruban de cette équipe arrive au prochain calcul.", "This team's ribbon arrives with the next update.")}</div></div>`;
+  const t = sqTotaux(), apres = M[SQ.i1 + 1]?.[1] || D?.date;
+  const s0 = sqSeries(jourM(SQ.i0)), s1 = sqSeries(apres);
+  const g = M.map((m, i) => `<button type="button" class="${m[6]}${i >= SQ.i0 && i <= SQ.i1 ? " in" : ""}${i === SQ.i0 ? " b1" : ""}${i === SQ.i1 ? " b2" : ""}" data-rb="${i}" aria-label="${dCourt(m[1])} ${m[3] ? L("contre", "vs") : "@"} ${m[2]} ${m[4]}-${m[5]}">${m[2]}<b>${m[4]}-${m[5]}</b></button>`).join("");
+  const tirsPct = t.tp ? t.bp / t.tp : null, arr = t.tc ? 1 - t.bc / t.tc : null;
+  return `<div class="rb"><div class="rb-g" id="rb-g">${g}</div>
+      <div class="rb-d"><span>${SQ.clic != null ? `<b>${L("Touche maintenant le dernier match de ta séquence", "Now tap the last game of your stretch")}</b>` : L("Touche un match pour commencer ta séquence, puis le dernier", "Tap a game to start your stretch, then the last one")}</span>
+      <b>${dCourt(jourM(SQ.i0))} → ${dCourt(jourM(SQ.i1))}</b></div></div>
+    <div class="rb-t">
+      <div><b>${t.v}-${t.d}-${t.p}</b><span>${L("fiche", "record")}</span></div>
+      <div><b>${t.bp}-${t.bc}</b><span>${L("buts", "goals")}</span></div>
+      <div><b>${t.tp}-${t.tc}</b><span>${L("tirs", "shots")}</span></div>
+      <div><b>${t.nx ? nF(t.xp, 1) + "-" + nF(t.xc, 1) : "–"}</b><span>PBxG</span></div>
+      <div><b>${pct(tirsPct)}</b><span>${L("% de tirs", "shooting %")}</span></div>
+      <div><b>${arr == null ? "–" : sv3(arr)}</b><span>${L("% d'arrêts", "save %")}</span></div></div>
+    ${s0 != null && s1 != null ? `<p class="cl-tu">${L("Chances de séries", "Playoff chances")} : ${probH(s0, 1)} ${L("avant", "before")} → ${probH(s1, 1)} ${L("après", "after")}</p>` : ""}
+    <button type="button" class="cl-btn" data-rbrap="1">${SQ.rap ? L("Cacher le rapport", "Hide the report") : `${L("Sortir le rapport de ces", "Get the report for these")} ${t.n} ${L("matchs", "games")}`}</button>
+    ${SQ.rap ? sqRapport(t, s0, s1) : ""}`;
+}
+function sqRapport(t, s0, s1){
+  const J = sqLignes(), P = J.filter(x => x.pos !== "G"), Gd = J.filter(x => x.pos === "G");
+  const tirsPct = t.tp ? t.bp / t.tp : null, nomEq_ = nomEq(SQ.eq);
+  const res = t.v > t.d + t.p ? L(`${t.v} victoires en ${t.n} matchs`, `${t.v} wins in ${t.n} games`) : t.v === 0 ? L(`${t.n} matchs sans victoire`, `${t.n} games without a win`) : L(`une fiche de ${t.v}-${t.d}-${t.p}`, `a ${t.v}-${t.d}-${t.p} record`);
+  const ph = [];
+  ph.push(L(`${nomEq_} : ${res}, ${t.bp} buts pour et ${t.bc} contre.`, `${nomEq_}: ${res}, ${t.bp} goals for and ${t.bc} against.`));
+  if (t.tp && t.tc) ph.push(t.tp >= t.tc
+    ? L(`Il a tiré plus que ses adversaires (${t.tp} contre ${t.tc}) et a marqué sur ${pct(tirsPct)} de ses tirs.`, `It outshot its opponents (${t.tp} to ${t.tc}) and scored on ${pct(tirsPct)} of its shots.`)
+    : L(`Il a été dominé aux tirs (${t.tp} contre ${t.tc}) et a marqué sur ${pct(tirsPct)} de ses tirs.`, `It was outshot (${t.tp} to ${t.tc}) and scored on ${pct(tirsPct)} of its shots.`));
+  if (t.nx) ph.push(L(`En buts attendus (PBxG) : ${nF(t.xp, 1)} pour et ${nF(t.xc, 1)} contre. ${t.bp < t.xp - 2 ? "L'attaque méritait mieux que ses buts." : t.bp > t.xp + 2 ? "Il a marqué plus que ses chances le disaient." : ""} ${t.bc > t.xc + 2 ? "Ses gardiens ont accordé plus que prévu." : t.bc < t.xc - 2 ? "Ses gardiens ont volé des buts." : ""}`,
+    `Expected goals (PBxG): ${nF(t.xp, 1)} for and ${nF(t.xc, 1)} against. ${t.bp < t.xp - 2 ? "The offense deserved more than its goals." : t.bp > t.xp + 2 ? "It scored more than its chances said." : ""} ${t.bc > t.xc + 2 ? "Its goalies allowed more than expected." : t.bc < t.xc - 2 ? "Its goalies stole goals." : ""}`));
+  if (s0 != null && s1 != null) ph.push(L(`Ses chances de séries : ${pcTxt(s0)} avant, ${pcTxt(s1)} après.`, `Its playoff chances: ${pcTxt(s0)} before, ${pcTxt(s1)} after.`));
+  const top = P.slice().sort((a, b) => b.pts - a.pts || b.b - a.b).filter(x => x.pts > 0).slice(0, 4);
+  const min = Math.max(2, Math.ceil(t.n / 2));
+  const froid = P.filter(x => x.pj >= min && x.sppj >= 0.5 && x.ppj < x.sppj * 0.6).sort((a, b) => (b.sppj - b.ppj) - (a.sppj - a.ppj)).slice(0, 3);
+  const ln = (x, s) => `<button type="button" class="lien" data-rbj="${x.id}" style="all:unset;cursor:pointer;display:block">${ech(x.n.split(" ").slice(-1)[0])} · ${s}</button>`;
+  return `<div class="rb-rap" id="rb-rap"><b style="font:800 italic 20px var(--f-display);text-transform:uppercase">${L("Rapport", "Report")} · ${nomEq_} · ${dCourt(jourM(SQ.i0))} → ${dCourt(jourM(SQ.i1))}</b>
+    <p>${ph.join(" ")}</p>
+    <div class="rb-2"><div><h4 style="color:var(--good)">${L("Qui produit", "Who produces")}</h4>${top.map(x => ln(x, `${x.b} ${L("B", "G")}, ${x.a} A`)).join("") || "–"}</div>
+      <div><h4 style="color:var(--bad)">${L("Qui est froid", "Who's cold")}</h4>${froid.map(x => ln(x, `${x.pts} pt${x.pts > 1 ? "s" : ""} ${L("en", "in")} ${x.pj} (${L("saison", "season")} ${nF(x.sppj, 2)}/${L("match", "game")})`)).join("") || L("Personne de vraiment froid.", "Nobody really cold.")}</div></div>
+    ${Gd.length ? `<p class="cl-aide">${L("Devant le filet", "In net")} : ${Gd.map(g => `${ech(g.n.split(" ").slice(-1)[0])} ${g.pj} ${L("départ", "start")}${g.pj > 1 ? "s" : ""} (${sv3(g.sv)})`).join(" · ")}</p>` : ""}
+    <button type="button" class="cl-btn sec" data-rbpt="1">${L("Partager le rapport (image + lien)", "Share the report (image + link)")}</button></div>`;
+}
+CLA.seq = async (o = {}) => {
+  const idx = await (async () => { try { return await (await fetch(SEQ_URL() + "index.json?v=" + (D?.date || Date.now()))).json(); } catch (e){ return null; } })();
+  if (!idx?.equipes) return null;
+  const club = (() => { try { return localStorage.getItem("puckprob-club") || ""; } catch (e){ return ""; } })();
+  const eq = o.eq && idx.equipes[o.eq] ? o.eq : idx.equipes[club] ? club : idx.equipes.MTL ? "MTL" : Object.keys(idx.equipes)[0];
+  SQ.rap = false; SQ.per = o.per || "10"; await sqCharger(eq);
+  const cfg = { cat: "P.B Stats DB", titre: L("Séquences de matchs", "Game stretches"), quoi: ["les joueurs", "the players"], ou: () => `${L("de", "from")} ${nomEq(SQ.eq)}, ${dCourt(jourM(SQ.i0))} → ${dCourt(jourM(SQ.i1))} (${SQ.i1 - SQ.i0 + 1} ${L("matchs", "games")})`, nom: ["joueur", "joueurs", "player", "players"],
+    lignes: sqLignes(), tri: "pts", positions: ["F", "D", "G"], ouvrir: ouvrirJ, sansEq: true,
+    note: ["Saison en cours, saison régulière. Un joueur échangé : seulement ses matchs avec cette équipe.", "Current regular season. A traded player: only his games with this team."],
+    periode: () => {
+      const eqs = Object.keys(idx.equipes).sort((a, b) => nomEq(a).localeCompare(nomEq(b)));
+      return `<label class="on">${L("Équipe", "Team")}<select data-cl="sqeq">${eqs.map(t => `<option value="${t}"${t === SQ.eq ? " selected" : ""}>${nomEq(t)}</option>`).join("")}</select></label>`
+        + `<label class="${SQ.per !== "saison" ? "on" : ""}">${L("Période", "Period")}<select data-cl="sqper">${[["saison", "Toute la saison", "Whole season"], ["5", "5 derniers matchs", "Last 5 games"], ["10", "10 derniers matchs", "Last 10 games"], ["20", "20 derniers matchs", "Last 20 games"], ["ruban", "Choisie sur le ruban", "Picked on the ribbon"]]
+          .map(o => `<option value="${o[0]}"${o[0] === SQ.per ? " selected" : ""}>${L(o[1], o[2])}</option>`).join("")}</select></label>`;
+    },
+    avant: sqRuban,
+    surMenu: async (k, v) => {
+      if (k === "sqeq"){ SQ.rap = false; await sqCharger(v); CL.lignes = CL.cfg.lignes = sqLignes(); CL.eq = ""; rendre(); }
+      else if (k === "sqper"){ sqPer(v); CL.lignes = CL.cfg.lignes = sqLignes(); }
+    },
+    cols: [C_NOM, C_PJ, { k: "b", fr: "B", en: "G", v: (x) => x.b }, { k: "a", fr: "A", en: "A", v: (x) => x.a }, { k: "pts", fr: "PTS", en: "PTS", v: (x) => x.pts },
+      { k: "ppj", fr: "PTS/PJ", en: "PTS/GP", v: (x) => x.ppj, h: (x) => x.ppj == null ? "–" : nF(x.ppj, 2) }, { k: "sppj", fr: "PTS/PJ saison", en: "PTS/GP season", v: (x) => x.sppj, h: (x) => x.sppj == null ? "–" : nF(x.sppj, 2) },
+      { k: "tirs", fr: "Tirs", en: "Shots", v: (x) => x.tirs }, { k: "ixg", fr: "PBxG", en: "PBxG", v: (x) => x.pos === "G" ? null : x.ixg, h: (x) => x.pos === "G" ? "–" : nF(x.ixg, 2) },
+      { k: "bpp", fr: "Buts AN", en: "PPG", v: (x) => x.bpp }, { k: "toipj", fr: "Min./PJ", en: "TOI/GP", v: (x) => x.toipj, h: (x) => x.toipj == null ? "–" : nF(x.toipj, 1) },
+      { k: "mee", fr: "Mises en échec", en: "Hits", v: (x) => x.mee }, { k: "bloq", fr: "Bloqués", en: "Blocks", v: (x) => x.bloq }, { k: "pim", fr: "PIM", en: "PIM", v: (x) => x.pim },
+      { k: "v", fr: "Vict.", en: "Wins", v: (x) => x.v }, { k: "sv", fr: "% arr.", en: "SV%", v: (x) => x.sv, h: (x) => x.sv == null ? "–" : sv3(x.sv) },
+      { k: "mba", fr: "Moy.", en: "GAA", asc: true, v: (x) => x.mba, h: (x) => x.mba == null ? "–" : nF(x.mba, 2) }],
+    lentilles: [["Base", "Basic", ["n", "pj", "b", "a", "pts", "tirs"]], ["Offensive", "Offense", ["n", "pts", "ppj", "sppj", "tirs", "ixg", "bpp"]],
+      ["Physique", "Physical", ["n", "pj", "mee", "bloq", "pim", "toipj"]], ["Gardiens", "Goalies", ["n", "pj", "v", "sv", "mba"]],
+      ["Tout", "All", ["n", "pj", "b", "a", "pts", "ppj", "sppj", "tirs", "ixg", "bpp", "toipj", "mee", "bloq", "pim"]]] };
+  return cfg;
+};
+document.addEventListener("click", async (e) => {
+  const g = e.target.closest?.("#cl [data-rb]");
+  if (g){
+    const i = +g.dataset.rb;
+    if (SQ.per !== "ruban" || SQ.clic == null){ SQ.per = "ruban"; SQ.i0 = SQ.i1 = i; SQ.clic = i; }
+    else { SQ.i0 = Math.min(SQ.clic, i); SQ.i1 = Math.max(SQ.clic, i); SQ.clic = null; }
+    SQ.sc = document.getElementById("rb-g")?.scrollLeft;
+    CL.lignes = CL.cfg.lignes = sqLignes(); rendre();
+    return;
+  }
+  if (e.target.closest?.("#cl [data-rbrap]")){ SQ.rap = !SQ.rap; rendre(); if (SQ.rap) document.getElementById("rb-rap")?.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
+  if (e.target.closest?.("#cl [data-rbpt]")){
+    const el = document.getElementById("rb-rap"); if (!el) return;
+    try { const t_ = `${L("Rapport", "Report")} · ${nomEq(SQ.eq)}`; await ptEnvoyerFichier(await ptCapture({ el, titre: t_ }), t_); } catch (ex) {}
+    return;
+  }
+  const j = e.target.closest?.("#cl [data-rbj]"); if (j){ fermer(); ouvrirJoueur(j.dataset.rbj); }
+});
+// Le ruban s'ouvre au bout (les matchs les plus récents)
+new MutationObserver(() => { const r = document.getElementById("rb-g"); if (r && !r.dataset.vu){ r.dataset.vu = 1; if (SQ.sc != null){ r.scrollLeft = SQ.sc; SQ.sc = null; return; } const b = r.querySelector(".b2"); if (b) r.scrollLeft = b.offsetLeft - r.clientWidth + 60; } })
+  .observe(document.body, { childList: true, subtree: true });
+
+
+// ---- P.B Stats DB : une saison complète en tableau (réels ou PB Era, toutes les colonnes) -------------------------
+const PBC = { sz: null, cache: {} };
+CLA.pbs = async (o = {}) => {
+  const meta = await pbsMeta(); if (!meta?.saisons?.length) return null;
+  const L_ = meta.saisons; PBC.sz = o.sz && L_.includes(o.sz) ? o.sz : L_[L_.length - 1];
+  const charger = async (sz) => PBC.cache[sz] || (PBC.cache[sz] = await pbsGet(`s/${sz}.json`).catch(() => ({ j: [], g: [] })));
+  const lignes = (X) => [
+    ...(X.j || []).map(r => ({ id: String(r[0]), n: r[1], pos: r[2], eq: String(r[3]).split(",").pop(), eqs: String(r[3]).split(","), pj: r[4], b: r[5], a: r[6], pts: r[7], pm: r[8],
+      pb: r[10], pa: r[11], ppts: r[12], ppm: r[13] })),
+    ...(X.g || []).map(r => ({ id: String(r[0]), n: r[1], pos: "G", eq: String(r[2]).split(",").pop(), eqs: String(r[2]).split(","), pj: r[3], v: r[4], sv: r[5], pv: r[7], psv: r[8], mba: r[9], pmba: r[10] }))];
+  const X = await charger(PBC.sz);
+  const nomS = (x) => `${x.slice(0, 4)}-${x.slice(6)}`;
+  return { cat: "P.B Stats DB", titre: L("Stats des joueurs", "Player stats"), quoi: ["les joueurs", "players"], ou: () => `${L("en", "in")} ${nomS(PBC.sz)}${CL.eq ? ` ${L("avec", "with")} ${nomEq(CL.eq)}` : ""}`,
+    nom: ["joueur", "joueurs", "player", "players"], lignes: lignes(X), tri: "pts", positions: ["F", "D", "G"], ouvrir: (x) => ouvrirJoueur(x.id),
+    note: ["« PB Era » : ses chiffres ramenés à l'ère d'aujourd'hui et à 82 matchs.", "\"PB Era\": his numbers brought to today's era and 82 games."],
+    periode: () => `<label class="on">${L("Saison", "Season")}<select data-cl="pbsz">${[...L_].reverse().map(x => `<option value="${x}"${x === PBC.sz ? " selected" : ""}>${nomS(x)}</option>`).join("")}</select></label>`,
+    surMenu: async (k, v) => { if (k !== "pbsz") return; PBC.sz = v; CL.lignes = CL.cfg.lignes = lignes(await charger(v)); rendre(); },
+    cols: [C_NOM, C_PJ, { k: "b", fr: "B", en: "G", v: (x) => x.b }, { k: "a", fr: "A", en: "A", v: (x) => x.a }, { k: "pts", fr: "PTS", en: "PTS", v: (x) => x.pts },
+      { k: "pm", fr: "+/-", en: "+/-", v: (x) => x.pm, h: (x) => x.pm == null ? "–" : sg(x.pm) }, { k: "ppg", fr: "PTS/PJ", en: "PTS/GP", v: (x) => x.pj && x.pts != null ? x.pts / x.pj : null, h: (x) => x.pj && x.pts != null ? nF(x.pts / x.pj, 2) : "–" },
+      { k: "pb", fr: "B PB Era", en: "PB Era G", v: (x) => x.pb }, { k: "pa", fr: "A PB Era", en: "PB Era A", v: (x) => x.pa }, { k: "ppts", fr: "PTS PB Era", en: "PB Era PTS", v: (x) => x.ppts },
+      { k: "ppm", fr: "+/- PB Era", en: "PB Era +/-", v: (x) => x.ppm, h: (x) => x.ppm == null ? "–" : sg(x.ppm) },
+      { k: "v", fr: "Vict.", en: "Wins", v: (x) => x.v }, { k: "sv", fr: "% arr.", en: "SV%", v: (x) => x.sv, h: (x) => x.sv == null ? "–" : sv3(x.sv) },
+      { k: "mba", fr: "Moy.", en: "GAA", asc: true, v: (x) => x.mba, h: (x) => x.mba == null ? "–" : nF(x.mba, 2) },
+      { k: "pv", fr: "Vict. PB Era", en: "PB Era wins", v: (x) => x.pv }, { k: "psv", fr: "% arr. PB Era", en: "PB Era SV%", v: (x) => x.psv, h: (x) => x.psv == null ? "–" : sv3(x.psv) },
+      { k: "pmba", fr: "Moy. PB Era", en: "PB Era GAA", asc: true, v: (x) => x.pmba, h: (x) => x.pmba == null ? "–" : nF(x.pmba, 2) }],
+    lentilles: [["Réels", "Real", ["n", "pj", "b", "a", "pts", "pm"]], ["PB Era", "PB Era", ["n", "pj", "pb", "pa", "ppts", "ppm"]],
+      ["Gardiens", "Goalies", ["n", "pj", "v", "sv", "mba", "pv", "psv"]], ["Tout", "All", ["n", "pj", "b", "a", "pts", "pm", "ppg", "pb", "pa", "ppts", "ppm"]]] };
+};
+
+// ---- Le bouton « Voir le tableau complet » : le même, au même endroit, dans chaque section In House ---------------
+const SEC_CL = { "p-pwr": "pwr", "p-forme": "forme", "p-dna": "dna", "p-salaires": "sal", "p-enf": "enf", "p-prj": "prj", "p-gcr": "gcr", "p-dev": "dev", "p-duo": "duo", "p-arb": "arb", "p-coach": "coach" };
+function boutons(){
+  // P.B Stats DB : sous son titre, comme les In House (le tableau de la saison, puis les séquences de matchs)
+  const w = document.getElementById("p-whatif"), tw = w && !w.hidden ? w.querySelector("#whatif .cp-tete") : null;
+  if (tw && !tw.nextElementSibling?.classList?.contains("cl-entree")){
+    w.querySelectorAll(".cl-entree").forEach(e => e.remove());
+    const d = document.createElement("div"); d.className = "cl-entree";
+    d.innerHTML = `<button type="button" class="cl-btn" data-clo="pbs">${L("Voir le tableau complet", "See the full table")} →</button>`
+      + `<button type="button" class="cl-btn sec" data-clo="seq">${L("Séquences de matchs + rapport", "Game stretches + report")}</button>`;
+    tw.after(d);
+  }
+  for (const [sec, cle] of Object.entries(SEC_CL)){
+    const p = document.getElementById(sec); if (!p || p.hidden) continue;
+    const t = p.querySelector(".cp-tete"); if (!t || t.nextElementSibling?.classList?.contains("cl-entree")) continue;
+    p.querySelectorAll(".cl-entree").forEach(e => e.remove());
+    const d = document.createElement("div"); d.className = "cl-entree";
+    d.innerHTML = `<button type="button" class="cl-btn" data-clo="${cle}">${L("Voir le tableau complet", "See the full table")} →</button>`
+      + `<button type="button" class="cl-btn sec" data-clo="tout">${L("Tous nos chiffres maison, ensemble", "All our in-house numbers, together")}</button>`;
+    t.after(d);
+  }
+}
+document.addEventListener("click", (e) => { const q = e.target.closest?.("[data-clseq]"); if (q) ouvrir("seq", { eq: q.dataset.clseq }); });
+document.addEventListener("click", (e) => {
+  const b = e.target.closest?.("[data-clo]"); if (!b) return;
+  // Le tableau s'ouvre sur l'équipe déjà choisie dans la section (le même filtre, pas à refaire)
+  const sec = b.closest("section[role=tabpanel]")?.id || "", fe = { "p-pwr": "fe_pwr", "p-salaires": "fe_sal", "p-enf": "fe_enf", "p-prj": "fe_prj", "p-duo": "fe_duo", "p-gcr": "fe_gcr", "p-arb": "fe_arb", "p-coach": "fe_coach", "p-forme": "fe_forme", "p-dna": "fe_dna", "p-dev": "fe_dev" }[sec];
+  ouvrir(b.dataset.clo, { eq: fe ? S[fe] || "" : "" });
+});
+new MutationObserver(() => { clearTimeout(boutons.t); boutons.t = setTimeout(boutons, 60); }).observe(document.querySelector("main") || document.body, { childList: true, subtree: true });
+})();
+</script>
+
+<script src="pub.js?v=33b0baf1" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=33b0baf1" defer></script>
+<script src="nav.js?v=3b8c1c00c3" defer></script>
 </body>
 </html>
