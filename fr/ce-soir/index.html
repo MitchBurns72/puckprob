@@ -1342,7 +1342,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=73feb5d4">
+<link rel="stylesheet" href="carte.css?v=7e22db48">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -4083,9 +4083,10 @@ function trophEqHTML(t){
     top: L.slice(0, 5).map(x => ({ nom: trophEqNom(t, x), no: x.t, pos: "", coul: coul(x.t), gros: pc1(x.p) + (EN ? "%" : " %"),
       sous: (t === "jennings" ? `${x.bc} ${EN ? "goals against" : "buts accordés"}` : `${Math.round(x.proj ?? 0)} pts ${EN ? "projected" : "projetés"}`)
         + (x.dp && Math.abs(x.dp) >= 0.001 ? ` · ${x.dp > 0 ? "+" : "−"}${pc1(Math.abs(x.dp))} ${EN ? "pt since yesterday" : "pt depuis hier"}` : "") })) });
-  const comment = t === "presidents" ? `Tiré des ${D.coupe.n_sim.toLocaleString(LANG)} fins de saison de la Coupe : le % de fois que l'équipe finit première au classement général.`
-    : t === "jennings" ? `${D.coupe.n_sim.toLocaleString(LANG)} fins de saison simulées : le rythme de buts accordés de chaque équipe (ramené vers la moyenne en début de saison) sur ses matchs restants.`
-    : `C'est un vote. Ce que les votants récompensent, appris sur les gagnants depuis 2009-10${P ? ` (${P.n} saisons)` : ""} : ${P ? `${Math.round(P.w * 100)} % la surprise (bilan vs ce qu'on attendait de l'équipe avant la saison), ${Math.round((1 - P.w) * 100)} % le succès` : "en calcul"}.`;
+  const nC = D.coupe.n_sim.toLocaleString(LANG);
+  const comment = t === "presidents" ? L(`Le % de ${nC} fins de saison simulées où l'équipe finit première au classement général.`, `The % of ${nC} simulated season endings where the team finishes first overall.`)
+    : t === "jennings" ? L(`Le % de ${nC} fins de saison simulées où ses gardiens accordent le moins de buts.`, `The % of ${nC} simulated season endings where its goalies allow the fewest goals.`)
+    : L(`C'est un vote : le % de ${nC} fins de saison simulées où les votants le choisissent.`, `It's a vote: the % of ${nC} simulated season endings where the voters pick him.`);
   el.innerHTML = `<div class="cp-tete"><h2>${I.nom}</h2><p>${I.desc[0].toUpperCase() + I.desc.slice(1)}. ${comment}</p></div>${noteVeille(E.veille)}${ptHaut("trophEq", "Partager le top 5", "Share the top 5")}<div class="cp-liste">${lignes}</div>${PUBLIC ? `<a class="lien-plus" href="${CH.t}${t}/">${EN ? "Full page" : `Page du ${I.nom}`}</a>` : ""}${test}`;
 }
 // « ▲ 2,3 » + la raison : l'écart vient seulement des matchs d'hier (l'algo est le même des deux côtés)
@@ -4218,9 +4219,10 @@ function trophHTML(t){
       sous: `${x.eq} · ${t === "vezina" ? `${x.v} ${L("victoires", "wins")}` : t === "rocket" ? `${x.b} ${L("buts", "goals")}` : `${x.pts} pts`}${mvT(x, B.top.indexOf(x))}` })) });
   ptReg("troph20", { ...PT.troph, fichier: "trophee-" + t + "-top20", top: null,
     liste: TOUT.slice(0, 20).map((x, i) => ({ rg: i + 1, nom: x.nom, no: x.no, pos: x.pos ? posLab(x.nom, x.pos) : "", coul: coul(x.eq), gros: pcTxt(x.p), sous: x.eq + mvT(x, i) })) });
-  const comment = t === "art" ? `${D.trophees.n_sim.toLocaleString(LANG)} fins de saison simulées : le rythme de chaque joueur (mélangé avec sa saison passée), ses matchs restants et la part de hasard. Le plus de points gagne.`
-    : t === "rocket" ? `${D.trophees.n_sim.toLocaleString(LANG)} fins de saison simulées : le rythme de buts de chaque joueur (mélangé avec sa saison passée), ses matchs restants et la part de hasard. Le plus de buts gagne.`
-    : `C'est un vote : on ne le simule pas, on apprend ce que les votants récompensent. Score appris sur les gagnants depuis 2009-10 (${P.n || "?"} saisons) : ${poidsTroph(t, P)}. Puis ${D.trophees.n_sim.toLocaleString(LANG)} fins de saison simulées.${t === "hart" ? " Les gardiens ne sont pas dans la liste : 2 des 17 derniers Hart (Price 2015, Hellebuyck 2025) ne pouvaient pas être prévus par ce score." : ""}`;
+  // Ce que veut dire le %, jamais la recette (Mitch, 4 déc. 2026 : rien sur nos calculs sur le site public)
+  const nS = D.trophees.n_sim.toLocaleString(LANG);
+  const comment = t === "art" || t === "rocket" ? L(`Le % de ${nS} fins de saison simulées où il finit avec le plus de ${t === "art" ? "points" : "buts"}.`, `The % of ${nS} simulated season endings where he finishes with the most ${t === "art" ? "points" : "goals"}.`)
+    : L(`C'est un vote : le % de ${nS} fins de saison simulées où les votants le choisissent.`, `It's a vote: the % of ${nS} simulated season endings where the voters pick him.`);
   el.innerHTML = `<div class="cp-tete"><h2>${I.nom}</h2><p>${I.desc[0].toUpperCase() + I.desc.slice(1)}. ${comment}</p></div>
     ${noteVeille(B.veille)}${ptHaut("troph", "Partager le top 5", "Share the top 5").replace("</div>", TOUT.length > 5 ? ptHaut("troph20", "Top 20", "Top 20").replace('<div class="pt-top">', "") : "</div>")}<div class="cp-liste">${lignes}</div>${t === "lindsay" ? duoHTML(B.duo) : ""}${PUBLIC ? `<a class="lien-plus" href="${CH.t}${t}/">${EN ? "Full page" : `Page du trophée ${I.nom}`}</a>` : ""}${test}`;
 }
@@ -4435,9 +4437,8 @@ async function whatif(){
         "The best point seasons in league history, with the year. Today's players are slotted in at their current season's pace, stretched over 82 games (after 10 games): you see where they're headed if they keep it up.")
     : L("Les mêmes saisons, ramenées au niveau offensif d'aujourd'hui et à 82 matchs : une saison de 1985, quand les buts pleuvaient, perd des points ; une saison de 2000, quand c'était serré, en gagne.",
         "The same seasons, brought to today's scoring level and to 82 games: a 1985 season, when goals were raining, loses points; a 2000 season, when it was tight, gains some.")}</p></div>` : "";
-  const comment = `<details class="card wi-regles"><summary>${L("Comment c'est calculé (et les ratios année par année)", "How it's computed (and the ratios year by year)")}</summary>${wiRegles()}</details>`;
   const pied = `<p class="aide">${L(`${nW(WT().n_joueurs)} patineurs et ${nW(WT().n_gardiens)} gardiens, ${WT().n_saisons} saisons de la ligue (données publiques de la ligue).`, `${nW(WT().n_joueurs)} skaters and ${nW(WT().n_gardiens)} goalies, ${WT().n_saisons} league seasons (public league data).`)}${WT().complet === false ? L(" Les vieilles saisons se chargent encore : le classement sera complet dans quelques calculs.", " Older seasons are still loading: the ranking will be complete within a few updates.") : ""}</p>`;
-  el.innerHTML = wiTypBand() + (teteS || tete) + avant + (lignes.join("") || `<div class="card"><div class="vide">${L("Aucun joueur trouvé.", "No player found.")}</div></div>`) + (q.length < 2 ? pbxPlusAvant(lignes.length) : "") + comment + pied;
+  el.innerHTML = wiTypBand() + (teteS || tete) + avant + (lignes.join("") || `<div class="card"><div class="vide">${L("Aucun joueur trouvé.", "No player found.")}</div></div>`) + (q.length < 2 ? pbxPlusAvant(lignes.length) : "") + pied;
   ptListeTab("p-whatif");
 }
 // ---- Par saison (src/machine.py ; Mitch, 12 nov. 2026) : nos stats refaites sur les saisons passées, À PAREILLE DATE --
@@ -5818,21 +5819,6 @@ function wiLigne(mode, t, i, x, feq = ""){
   return `<button class="wi-l wi-r" data-t="${t}" data-id="${i}" data-c="${eqPrincipale(x)}" style="${eqV(eqPrincipale(x))}"><span class="rg">${rg ?? "–"}${dr}</span>${wiRond(x, i)}
     <span class="nm">${nomP(x.n, t)}<small>${sous}</small>${wiEqs(x)}<span class="wi-st">${wiStats(t, x)}</span></span>
     <span class="v">${coteHTML(rg, t === "g" ? WT().n_gardiens : WT().n_joueurs, false)}${v}${AB(L(...M.u))}${dv}<small>${sousV}</small></span></button>`;
-}
-function wiRegles(){
-  const R = WT().regles || {}, B = WT().base || {}, G = R.g || [62, 24, 25, 5];
-  const txt = L(
-    `<p><b>L'ère.</b> Pour chaque saison : les buts de toute la ligue divisés par tous les matchs joués par les patineurs (buts par match-joueur). Même chose pour les passes. Ratio = moyenne des ${R.n_base} dernières saisons ÷ la saison. Par match-joueur, ça corrige aussi la taille des alignements : dans les années 1940, moins de patineurs habillés, donc les vedettes jouaient plus. Les passes ont leur propre ratio parce qu'on en accordait plus ou moins selon l'époque (${B.ppb} passe par but aujourd'hui). Le +/- prend le ratio des buts. Dans le tableau, +12 % veut dire qu'un but de cette saison-là vaut 12 % de plus qu'un but d'aujourd'hui (on en marquait moins).</p>
-     <p><b>Les matchs.</b> Chaque saison ramenée à ${R.matchs} matchs (son rythme par match). Sous ${R.min_pj} matchs : pas d'étirement, seulement l'ère. Points par match : les points ajustés à l'ère divisés par ses vrais matchs (au moins ${R.ppg_min} matchs en carrière pour le top).</p>
-     <p><b>Les gardiens.</b> ${G[2]} matchs et plus : ramené à ${G[0]} matchs ; moins de ${G[2]} : ${G[1]} matchs (sous ${G[3]} : pas d'étirement). Victoires : avant 2005-06, les matchs nuls enlevaient des victoires possibles ; ratio = part des décisions gagnées (point 0) ÷ celle de la saison. % d'arrêts et moyenne : ramenés à la ligue (aujourd'hui : ${sv3(B.sv)} et ${bpg2(B.bpg)}). Top % d'arrêts et moyenne : au moins ${R.g_min_sv} matchs avec les tirs comptés.</p>`,
-    `<p><b>The era.</b> For each season: all league goals divided by all games played by skaters (goals per skater-game). Same for assists. Ratio = average of the last ${R.n_base} seasons ÷ that season. Per skater-game also corrects roster size: in the 1940s, fewer skaters dressed, so stars played more. Assists get their own ratio because more or fewer were awarded depending on the era (${B.ppb} assists per goal today). +/- uses the goals ratio. In the table, +12% means a goal that season is worth 12% more than a goal today (fewer were scored).</p>
-     <p><b>Games.</b> Every season brought to ${R.matchs} games (his per-game pace). Under ${R.min_pj} games: no stretching, era only. Points per game: era-adjusted points divided by his real games (at least ${R.ppg_min} career games for the top).</p>
-     <p><b>Goalies.</b> ${G[2]}+ games: brought to ${G[0]} games; fewer than ${G[2]}: ${G[1]} games (under ${G[3]}: no stretching). Wins: before 2005-06, ties took away possible wins; ratio = share of decisions won (zero point) ÷ that season's. Save % and GAA: brought to league level (today: ${sv3(B.sv)} and ${bpg2(B.bpg)}). Save % and GAA tops: at least ${R.g_min_sv} games with shots counted.</p>`);
-  // Ratio en % : +12 % = la saison vaut 12 % de plus qu'aujourd'hui (moins de buts à l'époque)
-  const x2 = (v) => v == null ? "–" : (v >= 1 ? "+" : "−") + Math.abs(Math.round((v - 1) * 100)) + (EN ? "%" : " %");
-  const rows = Object.keys(WT().fact).sort().reverse().map(s => { const f = WT().fact[s];
-    return `<tr><td>${s.slice(0, 4)}-${s.slice(6)}</td><td>${x2(f[0])}</td><td>${x2(f[1])}</td><td>${bpg2(f[2])}</td><td>${x2(f[3])}</td><td>${sv3(f[4])}</td><td>${bpg2(f[5])}</td></tr>`; }).join("");
-  return txt + `<div class="tbl"><table class="serre"><thead><tr><th>${L("Saison", "Season")}</th><th>${L("Buts", "Goals")}</th><th>${L("Passes", "Assists")}</th><th>${L("Passes/but", "Assists/goal")}</th><th>${L("Vict.", "Wins")}</th><th>${L("% arrêts ligue", "League sv%")}</th><th>${L("Moy. ligue", "League GAA")}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 // Le total de carrière par équipe, sous le Total (Mitch, 14 nov. 2026) : une saison séparée (x.sp) compte ses vrais
 // chiffres avec chaque équipe ; une saison partagée pas encore séparée compte à parts égales (marquée ≈). Rien si une
@@ -10504,15 +10490,9 @@ function simOnglet(){
   el.innerHTML = `<div class="cp-tete"><h2>PB Manager PA: Season Sim</h2><p>${L(
     `Joue le reste de la saison devant tes yeux, match par match, puis les séries jusqu'à la Coupe. Chaque fois, une autre saison possible : c'est une des milliers que PuckProb simule chaque jour, pas une prédiction. Coche les équipes à suivre dans le graphique, puis partage ta saison (le lien rejoue exactement la même aujourd'hui).`,
     `Play the rest of the season in front of you, game by game, then the playoffs all the way to the Cup. Every time, another possible season: one of the thousands PuckProb simulates every day, not a prediction. Check the teams to follow on the chart, then share your season (the link replays the exact same one today).`)}</p></div>
-    <details class="card wi-regles"><summary>${L("Comment ça marche", "How it works")}</summary>${L(
-    `<p><b>La force des équipes.</b> Chaque équipe part de sa cote Elo d'aujourd'hui (calculée match par match depuis 2008), plus un petit coup de hasard pour toute la saison (±${V.sigma} Elo en moyenne) : personne ne sait exactement à quel point une équipe est bonne.</p>
-     <p><b>Chaque match.</b> La chance de gagner vient de l'écart d'Elo, plus l'avantage de la glace (${V.hfa} Elo). ${Math.round(V.p_ot * 100)} % des matchs vont en prolongation (le perdant prend 1 point). Le pointage : le perdant marque autour de 2 buts, l'écart suit celui de la ligue (1 but : 45 % des fois, 2 : 27 %, 3 : 15 %...).</p>
-     <p><b>Les séries.</b> Le vrai format : les 3 premiers de chaque division et 2 équipes repêchées par association. Avantage de la glace au meilleur classement, matchs 1, 2, 5 et 7 chez lui. On joue chaque série match par match.</p>
-     <p><b>Les colonnes.</b> SV et SD : la plus longue série de victoires et sans victoire pendant la simulation. BP/m et BC/m : buts pour et contre par match.</p>`,
-    `<p><b>Team strength.</b> Every team starts from today's Elo rating (computed game by game since 2008), plus a small dose of luck for the whole season (±${V.sigma} Elo on average): nobody knows exactly how good a team is.</p>
-     <p><b>Every game.</b> The win chance comes from the Elo gap, plus home ice (${V.hfa} Elo). ${Math.round(V.p_ot * 100)}% of games go to overtime (the loser gets 1 point). The score: the loser scores about 2 goals, the margin follows the league's (1 goal: 45% of the time, 2: 27%, 3: 15%...).</p>
-     <p><b>The playoffs.</b> The real format: top 3 of each division plus 2 wild cards per conference. Home ice to the better record, games 1, 2, 5 and 7 at home. Every series is played game by game.</p>
-     <p><b>The columns.</b> LWS and LLS: longest winning and losing streak during the simulation. GF/G and GAA: goals for and against per game.</p>`)}</details>
+    <details class="card wi-regles"><summary>${L("Les colonnes", "The columns")}</summary>${L(
+    `<p>SV et SD : la plus longue série de victoires et sans victoire pendant la simulation. BP/m et BC/m : buts pour et contre par match.</p>`,
+    `<p>LWS and LLS: longest winning and losing streak during the simulation. GF/G and GAA: goals for and against per game.</p>`)}</details>
     <button type="button" class="sv-btn" id="sv-go">${L("Lancer la simulation", "Start the simulation")}</button><div class="sv" id="sv"></div>`;
 }
 let SV_T = null;
@@ -12523,8 +12503,8 @@ new MutationObserver(() => { clearTimeout(boutons.t); boutons.t = setTimeout(bou
 })();
 </script>
 
-<script src="pub.js?v=73feb5d4" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=73feb5d4" defer></script>
+<script src="pub.js?v=7e22db48" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=7e22db48" defer></script>
 <script src="nav.js?v=3b8c1c00c3" defer></script>
 </body>
 </html>
