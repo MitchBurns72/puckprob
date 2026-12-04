@@ -1342,7 +1342,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=6d99c267">
+<link rel="stylesheet" href="carte.css?v=ecd3453e">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -8154,9 +8154,11 @@ async function ptCapture(c){
   const h2i = await chargerH2I(), el = c.el;
   // Les longues listes : on garde le haut (les téléphones refusent les images trop hautes)
   const W = Math.ceil(el.getBoundingClientRect().width), H = Math.min(Math.ceil(el.scrollHeight), 3600);
-  const fond = getComputedStyle(document.body).backgroundColor || "#061a33";
+  // Le fond : celui de l'élément lui-même s'il en a un (le rapport est pâle : sur le bleu de la page, son texte foncé
+  // disparaissait), sinon celui de la page
+  const fe = getComputedStyle(el).backgroundColor, fond = fe && !/rgba\(.*,\s*0\)|transparent/.test(fe) ? fe : getComputedStyle(document.body).backgroundColor || "#061a33";
   const cv = await h2i.toCanvas(el, { pixelRatio: 2, width: W, height: H, backgroundColor: fond, imagePlaceholder: PT_VIDE, cacheBust: false,
-    style: { maxHeight: "none", overflow: "hidden", margin: "0" },
+    style: Object.assign({ maxHeight: "none", overflow: "hidden", margin: "0" }, c.style || {}),
     filter: (n) => !(n.classList && (n.classList.contains("fen-bar") || n.classList.contains("pt-sec") || n.classList.contains("pt-btn") || n.id === "pt-menu" || n.classList.contains("chf"))) });
   // La bande PuckProb, avec le lien
   const B = 150, c2 = document.createElement("canvas"); c2.width = cv.width; c2.height = cv.height + B;
@@ -8170,13 +8172,13 @@ async function ptCapture(c){
 }
 let PT_PRET = null;
 async function ptEnvoyerFichier(f, titre){
-  const texte = `${titre} · ${lienExact()}`;
-  if (navigator.canShare?.({ files: [f] })){
-    try { await navigator.share({ files: [f], text: texte, title: "PuckProb" }); return "ok"; }
+  const texte = `${titre} · ${lienExact()}`, fs = Array.isArray(f) ? f : [f];
+  if (navigator.canShare?.({ files: fs })){
+    try { await navigator.share({ files: fs, text: texte, title: "PuckProb" }); return "ok"; }
     catch (e){ if (e.name === "AbortError") return "ok"; if (e.name === "NotAllowedError"){ PT_PRET = { f, titre }; return "encore"; } }
   }
-  // Ordinateur : l'image se télécharge, le lien est copié
-  const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  // Ordinateur : les images se téléchargent, le lien est copié
+  fs.forEach((x, i) => setTimeout(() => { const a = document.createElement("a"); a.href = URL.createObjectURL(x); a.download = x.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, i * 400));
   navigator.clipboard?.writeText(lienExact()).catch(() => {});
   return "telecharge";
 }
@@ -11211,6 +11213,112 @@ async function chargerChiffre(){
     } catch (e) { mdp = ""; erreur = true; store.set("prive-mdp", ""); }
   }
 }
+// ---- On reste à la même place (Mitch, 4 déc. 2026 : « même si ça reload ou actualise ou peu importe, on reste à la
+// même place sur le site »). Retenu dans ce navigateur, une mémoire par page (le chemin) : l'onglet ouvert, les choix
+// des filtres (S et les champs : recherches, menus, dates), le défilement de la page et le tableau complet ouvert (avec
+// son tri et son défilement). Au retour, tout est remis AVANT le premier dessin, puis on redescend au même endroit.
+// Un lien avec un # différent (partagé, ou un autre onglet) gagne : on ne remet rien par-dessus.
+// Une erreur au premier dessin avec ces choix-là (une version du site qui a changé) : on oublie et on repart à zéro.
+const PLACE = { cle: "pp_place1:" + location.pathname, pret: false, t: 0, defauts: null };
+try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+// Les choix de S qu'on garde : les valeurs simples (texte, nombre, oui/non, petites listes), pas les données chargées
+const PLACE_SAUF = new Set(["ver"]);
+function placeS(){
+  const o = {};
+  for (const [k, v] of Object.entries(S)){
+    if (PLACE_SAUF.has(k) || v === undefined || typeof v === "function") continue;
+    if (v !== null && typeof v === "object" && !Array.isArray(v) && Object.getPrototypeOf(v) !== Object.prototype) continue;   // Set, Map...
+    try { const j = JSON.stringify(v); if (j != null && j.length <= 2000) o[k] = v; } catch (e) {}
+  }
+  return o;
+}
+// Les champs de la page (avec un id) : recherches, menus déroulants, dates, cases
+function placeChamps(){
+  const o = {};
+  document.querySelectorAll('section[role="tabpanel"] input[id], section[role="tabpanel"] select[id], #cl input[id], #cl select[id]').forEach(el => {
+    if (el.closest("#p-bets") || ["file", "password", "button", "submit", "hidden"].includes(el.type)) return;
+    o[el.id] = el.type === "checkbox" || el.type === "radio" ? (el.checked ? "1" : "") : el.value;
+  });
+  return o;
+}
+function placeGarder(){
+  if (!PLACE.pret) return;
+  const onglet = document.querySelector('nav.tabs [role="tab"][aria-selected="true"]')?.id || "";
+  const CL = window.CL_ || {}, cl = document.getElementById("cl"), fen = document.getElementById("fenetre");
+  const clo = cl && !cl.hidden && (CL.cle || CL.dern?.cle) ? { cle: CL.cle || CL.dern.cle, opts: CL.cle ? null : CL.dern.opts, tri: CL.tri, asc: CL.asc, lent: CL.lent, n: CL.n, y: Math.round(cl.scrollTop) } : null;
+  const v = { h: location.hash, onglet, y: Math.round(scrollY), S: placeS(), ch: placeChamps(), cl: clo, fy: fen && !fen.hidden ? Math.round(fen.scrollTop) : 0 };
+  try { localStorage.setItem(PLACE.cle, JSON.stringify(v)); } catch (e) {}
+}
+const placePlusTard = () => { clearTimeout(PLACE.t); PLACE.t = setTimeout(placeGarder, 300); };
+function placeLire(){
+  try { const v = JSON.parse(localStorage.getItem(PLACE.cle) || "null"); return v && typeof v === "object" ? v : null; } catch (e) { return null; }
+}
+const placeOublier = () => { try { localStorage.removeItem(PLACE.cle); } catch (e) {} };
+// Avant le premier dessin : les choix (S), puis les champs une fois les filtres construits
+function placeRemettreS(v){
+  PLACE.defauts = JSON.parse(JSON.stringify(placeS()));
+  if (v?.S) for (const [k, x] of Object.entries(v.S)) if (!PLACE_SAUF.has(k)) S[k] = x;
+}
+function placeRemettreChamps(v){
+  for (const [id, x] of Object.entries(v?.ch || {})){
+    const el = document.getElementById(id); if (!el || el.closest("#p-bets")) continue;
+    if (el.type === "checkbox" || el.type === "radio") el.checked = !!x;
+    else if (el.tagName === "SELECT"){ if ([...el.options].some(o => o.value === x)) el.value = x; }
+    else el.value = x;
+  }
+}
+// Après le premier dessin : l'onglet, le tableau complet, puis le défilement (redonné tant que la page grandit,
+// jusqu'à ce que la personne touche à la page elle-même)
+async function placeRemettreVue(v){
+  // la page finie de lire (la barre de filtres en pastilles se pose après) : sinon on déplacerait la vieille barre
+  await new Promise(r => document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", () => setTimeout(r, 30)) : setTimeout(r, 30));
+  const fenH = FEN_RE.test(location.hash) || EQF_RE.test(location.hash);
+  if ((!location.hash || fenH) && v.onglet && v.onglet !== document.querySelector('nav.tabs [role="tab"][aria-selected="true"]')?.id) document.getElementById(v.onglet)?.click();
+  placeRemettreChamps(v);           // les menus remplis au premier dessin (équipes, saisons...)
+  let arret = false;
+  const stop = () => { arret = true; };
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(t => addEventListener(t, stop, { once: true, passive: true }));
+  if (v.cl?.cle && typeof window.clOuvrir === "function" && document.getElementById("cl")?.hidden !== false){
+    try {
+      const sec = document.getElementById({ pwr: "p-pwr", forme: "p-forme", dna: "p-dna", sal: "p-salaires", enf: "p-enf", prj: "p-prj", gcr: "p-gcr", dev: "p-dev",
+        duo: "p-duo", arb: "p-arb", coach: "p-coach", pbs: "p-whatif" }[v.cl.cle] || "");
+      for (let i = 0; i < 25 && sec?.querySelector(":scope > .ctrls:not(.c3)"); i++) await new Promise(r => setTimeout(r, 60));
+      const CL = window.CL_;
+      CL.voulu = { tri: v.cl.tri, asc: v.cl.asc, lent: v.cl.lent, n: v.cl.n };   // tableau d'une section : à son premier dessin (rendreSec)
+      await window.clOuvrir(v.cl.cle, v.cl.opts || {});
+      // les autres tableaux : tout de suite
+      if (!CL.cle && CL.cfg && v.cl.tri && CL.cfg.cols?.some(c => c.k === v.cl.tri)){
+        CL.voulu = null; Object.assign(CL, { tri: v.cl.tri, asc: !!v.cl.asc, lent: v.cl.lent || 0, n: Math.max(60, v.cl.n || 60) }); window.clRendre();
+      }
+    } catch (e) {}
+  }
+  const t0 = Date.now();
+  await new Promise(fini => {
+    const pas = () => {
+      if (arret || Date.now() - t0 > 6000) return fini();
+      const H = document.documentElement.scrollHeight - innerHeight;
+      if (v.y && H >= v.y - 2 && Math.abs(scrollY - v.y) > 2) scrollTo(0, v.y);
+      const cl = document.getElementById("cl");
+      if (v.cl?.y && cl && !cl.hidden && cl.scrollTop !== v.cl.y) cl.scrollTop = v.cl.y;
+      const fen = document.getElementById("fenetre");
+      if (v.fy && fen && !fen.hidden && fen.scrollTop !== v.fy) fen.scrollTop = v.fy;
+      // Rendu et stable depuis 1,5 s : c'est fini
+      if ((!v.y || Math.abs(scrollY - v.y) <= 2) && Date.now() - t0 > 1500) return fini();
+      setTimeout(pas, 120);
+    };
+    pas();
+  });
+}
+function placeBrancher(){
+  PLACE.pret = true;
+  addEventListener("scroll", placePlusTard, { passive: true });
+  document.addEventListener("scroll", (e) => { if (e.target?.id === "cl" || e.target?.id === "fenetre") placePlusTard(); }, { capture: true, passive: true });
+  ["click", "change", "input"].forEach(t => document.addEventListener(t, placePlusTard, true));
+  addEventListener("hashchange", placePlusTard);
+  addEventListener("pagehide", placeGarder);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") placeGarder(); });
+}
+
 async function init(){
   traduire(document.body);       // version anglaise : le texte déjà dans la page (onglets, filtres)
   nettoyerPublic();
@@ -11230,11 +11338,20 @@ async function init(){
   S.ver = D.principale;
   const g = new Date(D.genere);
   $("#maj").innerHTML = `${new Date(D.date + "T12:00").toLocaleDateString(LANG, { weekday: "long", day: "numeric", month: "long" })}<br>Calculé à ${g.toLocaleTimeString(LANG, { hour: "2-digit", minute: "2-digit" })}`;
+  // La même place qu'avant le rechargement (PLACE) : seulement si l'adresse n'amène pas ailleurs
+  const place = placeLire(), placeOk = !!place && (!location.hash || place.h === location.hash);
+  if (placeOk) placeRemettreS(place);
   construireFiltres();
+  if (placeOk) placeRemettreChamps(place);
   ticker();
   brancher();
   brancherBets();
-  tout();
+  try { tout(); }
+  catch (e) {
+    if (!placeOk) throw e;
+    // ces choix-là ne passent plus (le site a changé) : on oublie et on repart des choix de base
+    placeOublier(); Object.assign(S, PLACE.defauts || {}); tout();
+  }
   // Le GCR des gardiens du soir (page des matchs) : chargé à part, la page se redessine quand il arrive
   // (et le rôle des gardiens dans les plaques : SGS, SGA, BG...) : on redessine tout quand il arrive
   chargerGcr().then(g => { if (Object.keys(ROLES_G).length) tout(); else if (g?.gardiens?.length) matchs(); });
@@ -11310,6 +11427,7 @@ async function init(){
   } catch (e) { FEN.entree = false; }
   ouvrirHash();
   finCharge();
+  if (placeOk) placeRemettreVue(place).catch(() => {}).finally(placeBrancher); else placeBrancher();
 }
 // Fin du chargement : la page paraît d'un coup (voir body.charge dans le CSS). Au pire après 8 s, pour ne jamais
 // rester sur le puck qui tourne si quelque chose plante en route.
@@ -11663,6 +11781,7 @@ html.cl-ouvert{overflow:hidden}
 .rb-rap{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
 .rb-rap p{margin:0;font-size:14.5px;line-height:1.45}
 .rb-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rb-ln{display:block;width:100%;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;line-height:1.45;text-align:left;cursor:pointer}
 .rb-2 > div{background:var(--surface2);border-radius:9px;padding:8px 10px;font-size:13px;line-height:1.6}
 .rb-2 h4{margin:0 0 2px;font:800 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase}
 .rb-2 span{white-space:nowrap}.rb-2 .pbpc{font-size:12.5px;padding:0 4px}
@@ -11741,6 +11860,7 @@ function rendre(){
 
 async function ouvrir(cle, opts = {}){
   if (CL.cle) remettre();
+  CL.dern = { cle, opts };           // retenu pour revenir au même tableau après un rechargement (PLACE)
   if (CL_SEC[cle]) return ouvrirSec(cle);
   const A = CLA[cle]; if (!A) return;
   let el = document.getElementById("cl");
@@ -11758,21 +11878,48 @@ async function ouvrir(cle, opts = {}){
   rendre(); el.scrollTop = 0;
 }
 function fermer(){
-  remettre();
+  remettre(); CL.dern = null;
   const el = document.getElementById("cl"); if (el){ el.hidden = true; el.innerHTML = ""; } document.documentElement.classList.remove("cl-ouvert");
   // Le lien d'une séquence (#sequence/...) s'en va avec elle : l'adresse d'avant revient
   if (typeof SQ !== "undefined" && SQ.prev != null){ const h = /^#sequence\//.test(SQ.prev) ? "" : SQ.prev; SQ.prev = null; try { history.replaceState(null, "", location.pathname + location.search + h); } catch (e) {} }
 }
+// ---- Partager un tableau (Mitch, 4 déc. 2026 : « le share du report card, on voit fuck all dessus ») : avant, c'était
+// une capture de TOUT le tableau ouvert (menus, 60 lignes, rapport...) : une image 15 fois plus haute que large, que les
+// téléphones réduisent jusqu'à ne plus rien lire. Maintenant, des images qu'on lit :
+//   - un tableau : le titre, la phrase « Tu regardes », les 15 premières lignes (sans les menus ni l'aide) ;
+//   - les séquences de matchs : 1) la séquence (titre, ruban, tuiles, courbe) ; 2) le rapport, s'il est sorti.
+// On capture une COPIE posée hors de l'écran dans le tableau (les mêmes styles), pour ne rien faire bouger à l'écran.
+async function clCopieCapture(src, enlever, titre){
+  const k = src.cloneNode(true), W = src.getBoundingClientRect().width;
+  k.querySelectorAll(enlever).forEach(n => n.remove());
+  k.removeAttribute("id"); k.querySelectorAll("[id]").forEach(n => n.removeAttribute("id"));
+  k.style.cssText += `;position:absolute;left:-12000px;top:0;width:${W}px;max-width:none;margin:0`;
+  src.parentNode.appendChild(k);
+  try { return await ptCapture({ el: k, titre, style: { position: "static", left: "auto", top: "auto" } }); }
+  finally { k.remove(); }
+}
+async function clPartager(){
+  const el = document.getElementById("cl"), cin = el?.querySelector(".cl-in"); if (!cin) return;
+  const titre = CL.cfg?.titre || "PuckProb", seq = !CL.cle && CL.dern?.cle === "seq";
+  const b = el.querySelector("[data-clpt]"), t0 = b?.textContent; if (b){ b.disabled = true; b.textContent = L("Image…", "Image…"); }
+  try {
+    const base = ".cl-bar button, .cl-filtres, .cl-menus, .cl-q, .cl-lent, .cl-plus, .cl-aide, .cl-btn, [data-rbrap], [data-rbpt], .rb-rap";
+    const fs = [await clCopieCapture(cin, seq ? base + ", .cl-tab" : base + ", tbody tr:nth-child(n+16)", titre)];
+    const rap = seq && document.getElementById("rb-rap");
+    if (rap) fs.push(await clCopieCapture(rap, "[data-rbpt]", titre));
+    await ptEnvoyerFichier(fs, seq ? `${L("Séquence", "Stretch")} · ${nomEq(SQ.eq)}` : titre);
+  } catch (ex) {}
+  finally { if (b){ b.disabled = false; b.textContent = t0; } }
+}
+window.clPartager = clPartager;
 window.clOuvrir = ouvrir; window.clFermer = fermer; window.clRendre = rendre;
+window.clRendreSec = () => rendreSec();
 
 document.addEventListener("click", async (e) => {
   const el = document.getElementById("cl"); if (!el || el.hidden || !el.contains(e.target)) return;
   const t = e.target;
   if (t.closest("[data-clx]")) return fermer();
-  if (t.closest("[data-clpt]")){
-    try { const f = await ptCapture({ el: el.querySelector(".cl-in"), titre: CL.cfg?.titre || "PuckProb" }); await ptEnvoyerFichier(f, CL.cfg?.titre || "PuckProb"); } catch (ex) {}
-    return;
-  }
+  if (t.closest("[data-clpt]")){ await clPartager(); return; }
   const th = t.closest("th[data-tri]");
   if (th){ const k = th.dataset.tri; if (CL.tri === k || (!CL.tri && triCol().k === k)) CL.asc = !CL.asc; else { CL.tri = k; CL.asc = !!CL.cfg.cols.find(x => x.k === k)?.asc; } CL.n = 60; return rendre(); }
   const b = t.closest("[data-lent]"); if (b){ CL.lent = +b.dataset.lent; const cs = colsVues(); if (!cs.some(x => x.k === triCol().k)) { CL.tri = cs[1]?.k || cs[0].k; CL.asc = !!(cs[1] || cs[0]).asc; } return rendre(); }
@@ -11855,7 +12002,10 @@ function rendreSec(){
   const sig = R.mode + "|" + (R.extra?.k || "") + "|" + (R.extra?.tri?.k || "");
   CL.cfg = c;
   // (la 1re vue de colonnes qui montre la colonne du tri : le tri de la page se voit dans le tableau)
-  if (CL.mode !== sig){ CL.mode = sig; CL.tri = c.tri; CL.asc = !!c.asc; CL.n = 60; CL.lent = Math.max(0, (c.lentilles || []).findIndex(l => l[2].includes(c.tri))); }
+  if (CL.mode !== sig){ CL.mode = sig; CL.tri = c.tri; CL.asc = !!c.asc; CL.n = 60; CL.lent = Math.max(0, (c.lentilles || []).findIndex(l => l[2].includes(c.tri)));
+    // le tri d'avant un rechargement (PLACE), s'il existe dans cette vue
+    const v = CL.voulu; CL.voulu = null;
+    if (v && c.cols.some(x => x.k === v.tri)) Object.assign(CL, { tri: v.tri, asc: !!v.asc, lent: c.lentilles?.[v.lent] ? v.lent : CL.lent, n: Math.max(60, v.n || 60) }); }
   if (!c.cols.some(x => x.k === CL.tri)){ CL.tri = c.tri; CL.asc = !!c.asc; }
   if (c.lentilles && CL.lent >= c.lentilles.length) CL.lent = 0;
   CL.lignes = R.rows;
@@ -12359,7 +12509,7 @@ function sqRapport(t, s0, s1){
   const min = Math.max(2, Math.ceil(t.n / 2));
   const froid = P.filter(x => x.pj >= min && x.sppj >= 0.5 && x.ppj < x.sppj * 0.6).sort((a, b) => (b.sppj - b.ppj) - (a.sppj - a.ppj)).slice(0, 3);
   const nm = (x) => ech(x.n.split(" ").slice(-1)[0]);
-  const ln = (x, s_) => `<button type="button" data-rbj="${x.id}" style="all:unset;cursor:pointer;display:block">${nm(x)} · ${s_}</button>`;
+  const ln = (x, s_) => `<button type="button" class="rb-ln" data-rbj="${x.id}">${nm(x)} · ${s_}</button>`;
   const flp = (x, k) => `<span style="display:block">${nm(x)} · ${pbN(x[k + "av"])} → ${pbN(x[k + "ap"])}</span>`;
   const mvt = (k, dk) => { const H = P.filter(x => x[dk] != null); return [H.slice().sort((a, b) => b[dk] - a[dk]).filter(x => x[dk] > 0).slice(0, 3), H.slice().sort((a, b) => a[dk] - b[dk]).filter(x => x[dk] < 0).slice(0, 3)].map(L2 => L2.map(x => flp(x, k)).join("") || "–"); };
   const [hU, hD] = mvt("h", "dh"), [dU, dD] = mvt("d", "dd"), [iU, iD] = mvt("i", "di");
@@ -12520,8 +12670,7 @@ document.addEventListener("click", async (e) => {
   }
   if (e.target.closest?.("#cl [data-rbrap]")){ SQ.rap = !SQ.rap; rendre(); if (SQ.rap) document.getElementById("rb-rap")?.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
   if (e.target.closest?.("#cl [data-rbpt]")){
-    const el = document.getElementById("rb-rap"); if (!el) return;
-    try { const t_ = `${L("Rapport", "Report")} · ${nomEq(SQ.eq)}`; await ptEnvoyerFichier(await ptCapture({ el, titre: t_ }), t_); } catch (ex) {}
+    await window.clPartager();       // la séquence + le rapport, en deux images qu'on lit
     return;
   }
   const x = e.target.closest?.("#cl [data-rbjx]"); if (x){ SQ.ids = SQ.ids.filter(id => id !== x.dataset.rbjx); return sqRafraichir(CL.cfg); }
@@ -12567,8 +12716,8 @@ new MutationObserver(() => { clearTimeout(boutons.t); boutons.t = setTimeout(bou
 })();
 </script>
 
-<script src="pub.js?v=6d99c267" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=6d99c267" defer></script>
+<script src="pub.js?v=ecd3453e" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=ecd3453e" defer></script>
 <script src="nav.js?v=3b8c1c00c3" defer></script>
 </body>
 </html>
