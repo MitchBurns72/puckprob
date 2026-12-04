@@ -1342,7 +1342,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=ae14b909">
+<link rel="stylesheet" href="carte.css?v=6d99c267">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -1455,7 +1455,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
     <div class="ctrls"><div class="row" id="f-wir"></div><div class="row" id="f-wityp"></div><div class="row">
       <input id="wi-q" type="search" placeholder="Chercher un joueur de l'histoire" aria-label="Chercher un joueur de l'histoire" autocomplete="off">
     </div><div id="fe-wi" hidden></div><div class="row px-segr" id="px-t"></div>
-    <div class="px-h" id="px-h1"></div><div class="row" id="px-ep"></div><div class="row" id="px-ep2"></div>
+    <div class="px-h" id="px-h1"></div><div class="row" id="px-ep"></div><div class="row" id="px-ep2"></div><div class="row px-dates" id="px-dates"></div>
     <div class="px-h" id="px-h2"></div><div class="row" id="f-wiage"></div><div class="row" id="px-pos"></div><div class="row" id="px-nat"></div><div class="row" id="px-pj"></div><div class="row" id="px-stat"></div><div id="px-eqs"></div>
     <div class="px-h" id="px-h3"></div><div class="row px-sts" id="px-st"></div>
     <div class="px-h" id="px-h3b"></div><div class="row" id="px-tri"></div><div class="row" id="px-tri2"></div><div class="row" id="px-ord"></div>
@@ -5110,11 +5110,50 @@ function pbxEpoque(saisons){
   return saisons;
 }
 const pbxUneSaison = (cat) => pbxEpoque(cat.saisons).length === 1;
+// ---- La saison en cours entre deux dates (Mitch, 4 déc. 2026 : « choisir des dates dans les filtres, seulement quand on
+// sélectionne la présente saison ») : src/pbstats_jours.py fait chaque stat match par match (docs/pbstats/x/jours_<s>.json) ;
+// ici on additionne les matchs entre les deux dates, puis on refait une « saison » au même format que x/<s>.json : le
+// reste du moteur (PB Era, filtres, tri, tableau complet) ne voit pas la différence. Le PB Era : le rapport PB Era / réel
+// de la saison du joueur, stat par stat (les recettes PB Era sont faites pour une saison entière).
+const PBXJ = {};
+const pbxJours = (s) => PBXJ[s] ||= pbsGet(`x/jours_${s}.json`).catch(() => null);
+const pbxDatesOk = (cat) => { const e = cat ? pbxEpoque(cat.saisons) : []; return e.length === 1 && e[0] === cat.saisons[cat.saisons.length - 1]; };
+const pbxDatesOn = (cat) => !!(S.px_d0 || S.px_d1) && pbxDatesOk(cat);
+const pbxJourTxt = (d) => d ? new Date(d + "T12:00").toLocaleDateString(LANG, { day: "numeric", month: "short" }) : "";
+async function pbxDatesX(s, t, X0){
+  const J = await pbxJours(s); if (!J?.[t] || !X0) return X0;
+  const jr = J.jours, d0 = S.px_d0 || jr[0], d1 = S.px_d1 || jr[jr.length - 1];
+  const C = J[t].c, ci = Object.fromEntries(C.map((c, i) => [c, i])), cX = X0.c, base = {};
+  for (const r of X0.r) base[String(r[0])] = r;
+  const div = (a, b) => b ? a / b : null;
+  const rows = [];
+  for (const [id, L0] of Object.entries(J[t].r)){
+    const tot = new Array(C.length).fill(0), parEq = new Map();
+    for (const l of L0){
+      const d = jr[l[0]]; if (d < d0 || d > d1) continue;
+      for (let k = 2; k < l.length; k += 2) tot[l[k]] += l[k + 1];
+      const e = J.eq[l[1]] || ""; parEq.set(e, (parEq.get(e) || 0) + 1);
+    }
+    const g = (c) => tot[ci[c]] || 0, pj = g("pj"), b0 = base[id];
+    if (!pj || !b0) continue;
+    const V = t === "j" ? {
+      p: g("b") + g("a"), pav: g("bav") + g("aav"), pdn: g("bdn") + g("adn"), pfe: g("bfe") + g("afe"), tt: g("t") + g("tr") + g("tbl"),
+      tg: div(g("tgs"), pj), tgfe: div(g("tgfes"), g("pjs")), tgav: div(g("tgavs"), g("pjs")), tgdn: div(g("tgdns"), g("pjs")), pres: div(g("pres"), pj),
+      cor: div(g("cf"), g("cf") + g("ca")), fen: div(g("ff"), g("ff") + g("fa")), zo: div(g("oz"), g("oz") + g("nz") + g("dz")) } : {
+      ar: g("ta") - g("ba"), sv: div(g("ta") - g("ba"), g("ta")), bpg: div(g("ba") * 3600, g("min")), gsaa: g("ta") * (J.lg_sv || 0.9) - g("ba"),
+      svfe: div(g("taf") - g("baf"), g("taf")), svav: div(g("taav") - g("baav"), g("taav")), svdn: div(g("tadn") - g("badn"), g("tadn")), dqp: div(g("dq"), g("pt")) };
+    const R = cX.map(c => c in V ? V[c] : (c in ci ? g(c) : null));
+    const E = cX.map((c, i) => { const rs = b0[5]?.[i], es = b0[6]?.[i]; if (R[i] == null || es == null) return null; return rs ? R[i] * es / rs : R[i]; });
+    const ts = [...parEq.keys()].filter(Boolean);
+    rows.push([b0[0], b0[1], b0[2], ts.join(","), b0[4], R, E, ts.length > 1 ? [...parEq.entries()] : undefined]);
+  }
+  return { c: cX, r: rows };
+}
 const pbxNomS = (s) => `${String(s).slice(0, 4)}-${String(s).slice(6)}`;
 // Le moteur prend la main dès que la loupe demande une chose que les vues d'avant ne font pas
 function pbxActif(){
   const t = pbxT(), st = pbxStat();
-  return !!(pbxXs(t).some(Boolean) || S.wir === "e" || S.px_ep || S.px_pos || S.px_nat || S.px_pj || S.px_eq || S.px_stat || S.px_tri || S.px_ord || S.px_n
+  return !!(pbxXs(t).some(Boolean) || S.wir === "e" || S.px_ep || S.px_d0 || S.px_d1 || S.px_pos || S.px_nat || S.px_pj || S.px_eq || S.px_stat || S.px_tri || S.px_ord || S.px_n
     || (S.px_st && !PBX_LEG[t][S.px_st]) || (pbxLig() === "rec" && !["p", "v"].includes(st)) || (S.px_t && S.px_t !== (WI_MODES[S.wi || "p"]?.j === "g" ? "g" : "j")));
 }
 // Les stats additionnelles (Mitch, 26 nov. 2026 : « jusqu'à 20 stats dans l'ordre qu'on veut, 10 en haut, 10 en bas,
@@ -5305,8 +5344,10 @@ async function pbxVue(el, q, jeton = WI_JETON, seul = false){
       out.set(id, { id, n: r[1], pos: r[2], eq: r[3], no: r[4], de: r[5], a: r[6], v, vr, eqPJ: { [r[3]]: 1 } });
     }
   }
+  const XD = pbxDatesOn(cat) ? await pbxDatesX(saisons[0], t, PBXC().s[saisons[0]]?.[t]) : null;
+  if (vieux()) return;
   for (const s of (avecCar ? [] : saisons)){
-    const X = PBXC().s[s]?.[t]; if (!X) continue;
+    const X = XD || PBXC().s[s]?.[t]; if (!X) continue;
     const ref = wiRefSaison(s);
     for (const row of X.r){
       const id = String(row[0]);
@@ -5382,7 +5423,8 @@ async function pbxVue(el, q, jeton = WI_JETON, seul = false){
     return pbsLigne(t, k + 1, x.id, x.n, t === "g" ? "G" : x.pos, x.eq, x.no, pbxF(st, val(x, st)), st.f === "n" ? unite : "", sous, "", pbxCases(t, catK, x, val, stK));
   }).join("");
   // L'en-tête : ce qui est cherché, en mots
-  const ep = S.px_ep ? (() => { const [op, v] = S.px_ep.split(":"); return op === "rg" ? `${v.split("-")[0]}-${String(+v.split("-")[1] + 1).slice(2)}` : `${WI_OPS.find(o => o[0] === op)?.[1] || ""} ${pbxNomS(v + String(+v + 1))}`; })()
+  const ep = pbxDatesOn(cat) ? `${pbxNomS(saisons[0])}, ${L("du", "from")} ${pbxJourTxt(S.px_d0) || L("début", "start")} ${L("au", "to")} ${pbxJourTxt(S.px_d1) || L("aujourd'hui", "today")}`
+    : S.px_ep ? (() => { const [op, v] = S.px_ep.split(":"); return op === "rg" ? `${v.split("-")[0]}-${String(+v.split("-")[1] + 1).slice(2)}` : `${WI_OPS.find(o => o[0] === op)?.[1] || ""} ${pbxNomS(v + String(+v + 1))}`; })()
     : une ? pbxNomS(saisons[0]) : S.wiv === "d" ? L(`les années ${Math.floor(+saisons[0].slice(0, 4) / 10) * 10}`, `the ${Math.floor(+saisons[0].slice(0, 4) / 10) * 10}s`) : L("tous les temps", "all-time");
   const modeTxt = mode === "r" ? L("réel", "real") : mode === "e" || WIT() ? "PB Era · " + L("PJ réels", "real GP") : "PB Era · 82 PJ";
   const depuis = st.depuis && saisons[0] < st.depuis ? L(` La ligue compte cette stat depuis ${pbxNomS(st.depuis)}.`, ` The league has counted this stat since ${pbxNomS(st.depuis)}.`) : "";
@@ -5464,6 +5506,16 @@ function pbxTiroir(cat){
   }
   // La 2e rangée de l'époque (signes, années, décennies, saison) : son résumé est déjà dans la 1re
   set("px-ep2", ep2, ""); voir("px-ep2", !!ep2);
+  const dOk = cat && pbxDatesOk(cat) && !S.wteq;
+  if (!dOk){ S.px_d0 = ""; S.px_d1 = ""; }
+  voir("px-dates", dOk);
+  if (dOk){
+    set("px-dates", lbl(L("Dates", "Dates")) + `<label class="px-d">${L("Du", "From")} <input type="date" id="px-d0" value="${S.px_d0 || ""}"></label><label class="px-d">${L("au", "to")} <input type="date" id="px-d1" value="${S.px_d1 || ""}"></label>`
+      + (S.px_d0 || S.px_d1 ? `<button class="chip" data-pxd="raz">${L("Toute la saison", "Whole season")}</button>` : ""),
+      S.px_d0 || S.px_d1 ? `${L("Du", "From")} ${pbxJourTxt(S.px_d0) || L("début", "start")} ${L("au", "to")} ${pbxJourTxt(S.px_d1) || L("aujourd'hui", "today")}` : "");
+    // Les bornes : le 1er et le dernier soir de match de la saison
+    pbxJours(sais[sais.length - 1]).then(X => { if (!X?.jours?.length) return; for (const id of ["px-d0", "px-d1"]){ const i = $("#" + id); if (i){ i.min = X.jours[0]; i.max = X.jours[X.jours.length - 1]; } } });
+  }
   const elEp = $("#px-ep");
   if (elEp && quoi === "s") elEp.dataset.resume = L("Saison ", "Season ") + pbxNomS(S.wis && sais.includes(S.wis) ? S.wis : sais[sais.length - 1]);
   if (elEp && quoi === "d") elEp.dataset.resume = L("Les années ", "The ") + (S.wid != null ? S.wid : Math.floor(an1 / 10) * 10) + L("", "s");
@@ -5921,6 +5973,12 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#wi-m
 // « Effacer les filtres » d'une liste vide : le même Effacer que la loupe
 document.addEventListener("click", (e) => { if (!e.target.closest?.(".pbx-raz")) return; const P = $("#p-whatif"); P?.querySelector(".c3-b")?.click(); setTimeout(() => { P?.querySelector(".c3-sh .c3-x")?.click(); P?.querySelector(".c3-sh .c3-ok")?.click(); }, 50); });
 // Les stats d'avant dans la loupe (sans catalogue PB Stats+) : le même effet que les anciens boutons du haut
+// Les dates (la saison en cours) : un changement = la liste refaite ; « Toute la saison » les efface
+document.addEventListener("change", (e) => { const i = e.target; if (i.id !== "px-d0" && i.id !== "px-d1") return;
+  S[i.id === "px-d0" ? "px_d0" : "px_d1"] = i.value || "";
+  if (S.px_d0 && S.px_d1 && S.px_d0 > S.px_d1) [S.px_d0, S.px_d1] = [S.px_d1, S.px_d0];
+  S.px_n = ""; whatif(); });
+document.addEventListener("click", (e) => { if (!e.target.closest?.("[data-pxd]")) return; S.px_d0 = ""; S.px_d1 = ""; S.px_n = ""; whatif(); });
 document.addEventListener("click", (e) => { const b = e.target.closest?.(".px-leg"); if (b) $(`#f-wi .chip[data-v="${b.dataset.v}"]`)?.click(); });
 // ---- Partager : une image prête pour Facebook, Messenger, Reddit, les forums (1080 x 1350, le format des fils
 // d'actualité). La plaque du joueur, son chiffre en gros, puckprob.ca en bas : chaque image qui circule, c'est de la pub.
@@ -11575,6 +11633,8 @@ html.cl-ouvert{overflow:hidden}
 .cl-tab td .rg{display:inline-block;min-width:22px;color:var(--muted);font-weight:700}
 .cl-tab .pbpc,.cl-tab .pbp{font-size:15px}.cl-tab .cnt{font-size:12px}
 .cl-tab .bon{color:var(--good)}.cl-tab .mauv{color:var(--bad)}
+.px-dates{flex-wrap:wrap;gap:8px;align-items:center}.px-d{display:inline-flex;align-items:center;gap:6px;font:700 13px var(--f-body);color:var(--ink)}
+.px-d input{font:600 14px var(--f-body);padding:6px 8px;border-radius:8px;border:1.5px solid var(--goal,#FFB81C);background:var(--surface);color:var(--ink)}
 .cl .ctrls.c3{position:static;padding:0;background:none;color:#EAF1F8}   /* la même couleur que dans la page (le fond du site reste foncé) */
 .cl-filtres:empty{display:none}
 .cl-plus{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px;font:700 14px var(--f-body);cursor:pointer}
@@ -12507,8 +12567,8 @@ new MutationObserver(() => { clearTimeout(boutons.t); boutons.t = setTimeout(bou
 })();
 </script>
 
-<script src="pub.js?v=ae14b909" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=ae14b909" defer></script>
+<script src="pub.js?v=6d99c267" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=6d99c267" defer></script>
 <script src="nav.js?v=3b8c1c00c3" defer></script>
 </body>
 </html>
