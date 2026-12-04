@@ -1,12 +1,4 @@
 {
- "2026-11-12-story-2026020305": {
-  "fb": "2394964454608468",
-  "ig": "sauté : Instagram en pause jusqu'à 13/11 14:00 (blocage)",
-  "type": "story",
-  "titre": "Story · BUF @ CHI",
-  "publie": true,
-  "quand": "2026-11-12T19:50-05:00"
- },
  "2026-11-12-story-2026020306": {
   "fb": "1154102867087628",
   "ig": "sauté : Instagram en pause jusqu'à 13/11 14:00 (blocage)",
@@ -3825,6 +3817,14 @@
   "titre": "Les 4 matchs du soir · Tonight's 4 games",
   "publie": true,
   "quand": "2026-12-04T14:15-05:00"
+ },
+ "2026-12-04-cesoir-story": {
+  "fb": "1698742805223399",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Ce soir, 4 matchs",
+  "publie": true,
+  "quand": "2026-12-04T17:00-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
