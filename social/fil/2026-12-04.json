@@ -1,32 +1,8 @@
 {
  "jour": "2026-12-04",
- "maj": "2026-12-04T13:17-05:00",
+ "maj": "2026-12-04T16:57-05:00",
  "publier": true,
  "items": [
-  {
-   "id": "2026-12-04-tous",
-   "quand": "2026-12-04T14:14-05:00",
-   "image": "social/fil/2026-12-04/tous-1.jpg",
-   "images": [
-    "social/fil/2026-12-04/tous-1.jpg",
-    "social/fil/2026-12-04/tous-2.jpg",
-    "social/fil/2026-12-04/tous-3.jpg",
-    "social/fil/2026-12-04/tous-4.jpg"
-   ],
-   "avant": null,
-   "retard": null,
-   "texte": "Les 4 matchs de ce soir : qui gagne, combien de buts, qui marque. Glisse pour tout voir.\nTous les % de chaque joueur : https://puckprob.ca/fr/ce-soir/\n\nTonight's 4 games: who wins, how many goals, who scores. Swipe through them all.\nEvery player's %: https://puckprob.ca/tonight/\n#LNH #NHL #hockey #PuckProb\nPour le divertissement seulement. Pas un conseil de pari. 18+",
-   "texte_ig": "Les 4 matchs de ce soir : qui gagne, combien de buts, qui marque. Glisse pour tout voir.\nLien dans la bio · Link in bio : puckprob.ca/liens\n\nTonight's 4 games: who wins, how many goals, who scores. Swipe through them all.\n#LNH #NHL #hockey #PuckProb\nPour le divertissement seulement. Pas un conseil de pari. 18+",
-   "com": "Tous les % du soir · Tonight's %\nhttps://puckprob.ca/fr/ce-soir/",
-   "com_ig": "Tous les % du soir · Tonight's %\nLien dans la bio · Link in bio : puckprob.ca/liens",
-   "type": "tous",
-   "opt": {
-    "n": 4
-   },
-   "lien": "https://puckprob.ca/fr/ce-soir/",
-   "lien_en": "https://puckprob.ca/tonight/",
-   "titre": "Les 4 matchs du soir · Tonight's 4 games"
-  },
   {
    "id": "2026-12-04-story-2026020460",
    "quand": "2026-12-04T18:50-05:00",
