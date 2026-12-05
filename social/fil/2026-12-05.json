@@ -1,27 +1,8 @@
 {
  "jour": "2026-12-05",
- "maj": "2026-12-05T13:56-05:00",
+ "maj": "2026-12-05T14:13-05:00",
  "publier": true,
  "items": [
-  {
-   "id": "trx-4a9522cc7c46-4d279eb90bc",
-   "quand": "2026-12-05T14:00-05:00",
-   "image": "social/fil/2026-12-05/trx-4a9522cc7c46-4d279eb90bc.jpg",
-   "images": null,
-   "avant": null,
-   "retard": null,
-   "texte": "ÉCHANGE : Nashville ⇄ Winnipeg\nNashville reçoit : Nino Niederreiter → 63 %\nWinnipeg reçoit : Ilya Lyubushkin → 37 %\nLa note : ce que chaque équipe reçoit en valeur PBMV (ce que les joueurs valent, pas ce qu'ils coûtent). 50 % = échange égal.\nTout le détail : https://puckprob.ca/fr/ce-soir/#transactions\n\nTRADE: Nashville ⇄ Winnipeg\nNashville gets: Nino Niederreiter → 63%\nWinnipeg gets: Ilya Lyubushkin → 37%\nThe grade: what each team gets in PBMV value (what players are worth, not what they cost). 50% = even trade.\nAll the details: https://puckprob.ca/tonight/#transactions",
-   "texte_ig": "ÉCHANGE : Nashville ⇄ Winnipeg\nNashville reçoit : Nino Niederreiter → 63 %\nWinnipeg reçoit : Ilya Lyubushkin → 37 %\nLa note : ce que chaque équipe reçoit en valeur PBMV (ce que les joueurs valent, pas ce qu'ils coûtent). 50 % = échange égal.\nLien dans la bio · Link in bio : puckprob.ca/liens\n\nTRADE: Nashville ⇄ Winnipeg\nNashville gets: Nino Niederreiter → 63%\nWinnipeg gets: Ilya Lyubushkin → 37%\nThe grade: what each team gets in PBMV value (what players are worth, not what they cost). 50% = even trade.",
-   "com": "Qui gagne l'échange selon vous ? Toutes les transactions : https://puckprob.ca/fr/ce-soir/#transactions\n\nWho wins this trade? Every transaction: https://puckprob.ca/tonight/#transactions",
-   "com_ig": "Lien dans la bio · Link in bio : puckprob.ca/liens\n",
-   "type": "trx",
-   "opt": {
-    "id": "4a9522cc7c46-4d279eb90bc"
-   },
-   "lien": "https://puckprob.ca/fr/ce-soir/#transactions",
-   "lien_en": "https://puckprob.ca/tonight/#transactions",
-   "titre": "Échange · Nashville 63 % ⇄ Winnipeg 37 %"
-  },
   {
    "id": "2026-12-05-story-2026020467",
    "quand": "2026-12-05T14:50-05:00",

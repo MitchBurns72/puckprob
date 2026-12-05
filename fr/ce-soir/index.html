@@ -1358,7 +1358,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=26eb01a7">
+<link rel="stylesheet" href="carte.css?v=2049728a">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -12170,13 +12170,19 @@ async function clPartager(btn){
     // grille (patineurs, gardiens, coach, équipe), chacune avec le titre du rapport en haut.
     if (rap){
       const tr = (SQ.titre || "").trim() || titre;
-      fs.push(await clCopieCapture(rap, "[data-rbpt], .rb-ctl, .sg-bloc, .rb-aide-g", tr));
+      // (le texte un peu plus large que l'écran du téléphone : les lignes « Carrier (MTL) · −38 % → 16 % » entrent)
+      fs.push(await clCopieCapture(rap, "[data-rbpt], .rb-ctl, .sg-bloc, .rb-aide-g", tr, 560));
       for (const bl of rap.querySelectorAll(".sg-bloc")){
         const t = bl.querySelector(".sg-tab table"), w = Math.min(1400, (t?.scrollWidth || 0) + 40);   // toute la grille, sans couper de colonnes
-        const box = rap.cloneNode(false); box.removeAttribute("id");
-        const ti = rap.querySelector(".rb-titre"); if (ti) box.appendChild(ti.cloneNode(true));
-        box.appendChild(bl.cloneNode(true)); rap.parentNode.appendChild(box);
-        try { fs.push(await clCopieCapture(box, "[data-rbpt]", tr, w)); } finally { box.remove(); }
+        // une longue grille (les deux équipes en duel) : en morceaux de 25 lignes au plus, l'en-tête sur chacun
+        const n = bl.querySelectorAll("tbody tr").length, parts = Math.max(1, Math.ceil(n / 25)), taille = Math.ceil(n / parts);
+        for (let q = 0; q < parts; q++){
+          const box = rap.cloneNode(false); box.removeAttribute("id");
+          const ti = rap.querySelector(".rb-titre"); if (ti) box.appendChild(ti.cloneNode(true));
+          const c = bl.cloneNode(true); [...c.querySelectorAll("tbody tr")].forEach((r, i) => { if (i < q * taille || i >= (q + 1) * taille) r.remove(); });
+          box.appendChild(c); rap.parentNode.appendChild(box);
+          try { fs.push(await clCopieCapture(box, "[data-rbpt]", tr, w)); } finally { box.remove(); }
+        }
       }
     }
     // deux images : des noms différents (certains téléphones refusent deux fichiers du même nom)
@@ -12613,6 +12619,7 @@ async function sqPB(){
   const [P, F, Ph, G, Dn, Sa, Pr, Dv, Hf, Co] = await Promise.all([lire("power.json"), lire("forme.json"), lire("physique.json"), lire("gcr.json"),
     lire("dna.json"), lire("salaires.json"), lire("projections.json"), lire("dev.json"), lire("hof.json"), lire("coach.json")]);
   SQ.co = (Co?.par_saison?.[Co.saison]?.coachs || []);
+  SQ.trx = ((await chargerTrx())?.items || []).filter(x => x.g === "echange");
   SQ.pw = Object.fromEntries(listeDe(P?.joueurs).concat(listeDe(P?.gardiens)).map(x => [String(x.id), { eq: x.eq, ph: x.ph }]));
   // Les courbes par jour (src/courbes.py : h_jours points également espacés de h_debut au matin du calcul) et leurs
   // repères ; PB Dev % (un point par soir) et PB HOF Probs ([jour, valeur]) à part
@@ -12806,13 +12813,25 @@ function sqLigueHaut(){
       <div><h4 style="color:var(--good)">PB Dominance ▲</h4>${mv.slice(0, 3).filter(x => x.dd > 0).map(x => li(x, `${x.dav}→${x.dap} %`)).join("") || "–"}</div>
       <div><h4 style="color:var(--bad)">PB Dominance ▼</h4>${mv.slice(-3).reverse().filter(x => x.dd < 0).map(x => li(x, `${x.dav}→${x.dap} %`)).join("") || "–"}</div></div></div>`;
 }
+// Les échanges récents, avec leurs joueurs qu'on suit (Mitch, 5 déc. 2026 : « choisir des joueurs qui ont fait partie
+// d'une transaction et les comparer à part du reste ») : chacun sur ses matchs depuis l'échange
+function sqTrades(){
+  const noms = SQ.noms || {}, parNom = {};
+  Object.entries(noms).forEach(([id, n]) => { parNom[n] = id; });
+  return (SQ.trx || []).map(x => {
+    const ids = [...new Set(Object.values(x.recoit || {}).flat().map(p => String(p.id || parNom[p.n] || "")).filter(id => id && (SQ.pw?.[id] || SQ.fo?.[id])))];
+    return { d: x.d, eqs: x.eqs || [], ids };
+  }).filter(x => x.ids.length).slice(0, 40);
+}
 function sqJHaut(){
   const tous = Object.entries(SQ.pw || {}).map(([id, x]) => [id, x]).concat(Object.entries(SQ.fo || {}).filter(([id]) => !SQ.pw?.[id]));
   const noms = SQ.noms || {};
   const opts = tous.filter(([id]) => noms[id] && !SQ.ids.includes(id)).sort((a, b) => noms[a[0]].localeCompare(noms[b[0]]));
   return `<div class="rb-rap"><p>${L("Jusqu'à 4 joueurs, chacun sur ses matchs à lui pendant la même période.", "Up to 4 players, each over his own games in the same period.")}</p>
     <div style="display:flex;flex-wrap:wrap;gap:6px">${SQ.ids.map(id => `<button type="button" class="ln" data-rbjx="${id}" style="border:1px solid var(--line);background:var(--or,#FFB81C);color:#0A2342;border-radius:999px;padding:5px 10px;font:700 13px var(--f-body)">${ech(noms[id] || id)} ✕</button>`).join("")}</div>
-    ${SQ.ids.length < 4 ? `<div class="cl-menus"><label class="on">${L("Ajouter un joueur", "Add a player")}<select data-cl="sqjadd"><option value="">${L("Choisir…", "Pick…")}</option>${opts.map(([id, x]) => `<option value="${id}">${ech(noms[id])} (${x.eq})</option>`).join("")}</select></label></div>` : ""}</div>`;
+    <div class="cl-menus">${SQ.ids.length < 4 ? `<label class="on">${L("Ajouter un joueur", "Add a player")}<select data-cl="sqjadd"><option value="">${L("Choisir…", "Pick…")}</option>${opts.map(([id, x]) => `<option value="${id}">${ech(noms[id])} (${x.eq})</option>`).join("")}</select></label>` : ""}
+      <label class="on">${L("Ou un échange", "Or a trade")}<select data-cl="sqtrx"><option value="">${L("Choisir un échange…", "Pick a trade…")}</option>${sqTrades().map((x, i) => `<option value="${i}">${dCourt(x.d)} · ${x.eqs.join(" ↔ ")} · ${x.ids.map(id => ech(String(noms[id] || id).split(" ").slice(-1)[0])).join(", ")}</option>`).join("")}</select></label></div>
+    ${SQ.trxd ? `<p class="aide" style="margin:0">${L(`Depuis l'échange du ${dCourt(SQ.trxd)} : chacun sur ses matchs à lui.`, `Since the ${dCourt(SQ.trxd)} trade: each one over his own games.`)}</p>` : ""}</div>`;
 }
 // Les chances de séries d'un matin donné (la courbe de la saison : une valeur par jour, la dernière = aujourd'hui)
 function sqSeries(t, jour){
@@ -12852,8 +12871,8 @@ const SQ_GR = {
   c: [["dpp", L("% des pts", "Pts %"), L("vs saison", "vs season"), "pctp"], ["dxg", L("Contrôle du jeu", "Game control"), L("PBxG %, vs saison", "PBxG %, vs season"), "pctp"],
       ["dres", L("Résultats", "Results"), L("(B − PBxG)/match", "(G − PBxG)/game"), "pm"]] };
 // La ligne de l'équipe et celle de son coach : la séquence (t) contre sa saison (t.saison), nos probs avant/après
-function sqEqLignes(t, s0, s1){
-  const s = t.saison, eq = SQ.eq;
+function sqEqLignes(t, s0, s1, eq = SQ.eq){
+  const s = t.saison;
   const fr = (a, b) => a != null && b != null ? a - b : null, pm = (o, k) => o.n ? o[k] / o.n : null;
   const cs = (D?.coupe?.equipes || []).find(x => x.t === eq) || {};
   const auJour = (c, jour) => { if (!c?.length || !D?.date || !jour) return null; const j = Math.round((new Date(D.date + "T12:00") - new Date(jour + "T12:00")) / 864e5), i = c.length - 1 - Math.max(0, j); return i >= 0 && i < c.length ? c[i] : null; };
@@ -12932,13 +12951,14 @@ function sqGrille(P, Gd, EL){
   return bloc(P, SQ_GR.j, L("PB's Biggest Gainers & Fallers · les patineurs", "PB's Biggest Gainers & Fallers · skaters"), "j")
     + bloc(Gd, SQ_GR.g, L("PB's Biggest Gainers & Fallers · les gardiens", "PB's Biggest Gainers & Fallers · goalies"), "g")
     + (EL ? bloc(EL.co, SQ_GR.c, L("PB's Biggest Gainers & Fallers · le coach", "PB's Biggest Gainers & Fallers · the coach"), "c")
-        + bloc([EL.e], SQ_GR.e, L("PB's Biggest Gainers & Fallers · l'équipe", "PB's Biggest Gainers & Fallers · the team"), "e") : "")
+        + bloc(Array.isArray(EL.e) ? EL.e : [EL.e], SQ_GR.e, L("PB's Biggest Gainers & Fallers · l'équipe", "PB's Biggest Gainers & Fallers · the team"), "e") : "")
     + `<p class="aide rb-aide-g" style="margin:0">${L("Chaque case : son gain ▲ ou sa chute ▼ sur la séquence choisie, du matin de son 1er match au matin d'après son dernier ; en petit, avant → après (pour l'équipe et le coach : sa saison → la séquence). Touche le titre d'une colonne pour trier (re-touche : les plus grosses chutes d'abord).",
       "Each cell: his gain ▲ or fall ▼ over the chosen stretch, from the morning of his first game to the morning after his last; in small, before → after (for the team and the coach: its season → the stretch). Tap a column title to sort (tap again: the biggest falls first).")}</p>`;
 }
-function sqRapport(t, s0, s1){
-  const d = SQ.T[SQ.eq], J = sqJoueurs(SQ.eq, d, sqSel(d)), P = J.filter(x => x.pos !== "G"), Gd = J.filter(x => x.pos === "G"), s = t.saison;
-  const nomEq_ = nomEq(SQ.eq), ph = [];
+// Une équipe du rapport : son texte, qui produit, qui est froid, ses joueurs, ses lignes équipe/coach
+function sqRapEq(eq, t, s0, s1){
+  const d = SQ.T[eq], J = sqJoueurs(eq, d, sqSel(d)), P = J.filter(x => x.pos !== "G"), Gd = J.filter(x => x.pos === "G"), s = t.saison;
+  const nomEq_ = nomEq(eq), ph = [];
   const res = t.v > t.d + t.p ? L(`${t.v} victoires en ${t.n} matchs`, `${t.v} wins in ${t.n} games`) : t.v === 0 ? L(`${t.n} matchs sans victoire`, `${t.n} games without a win`) : L(`une fiche de ${t.v}-${t.d}-${t.p}`, `a ${t.v}-${t.d}-${t.p} record`);
   ph.push(L(`${nomEq_} : ${res}, ${t.bp} buts pour et ${t.bc} contre (${nF(t.bp / t.n, 1)} et ${nF(t.bc / t.n, 1)} par match, contre ${nF(s.bp / s.n, 1)} et ${nF(s.bc / s.n, 1)} sur la saison).`,
     `${nomEq_}: ${res}, ${t.bp} goals for and ${t.bc} against (${nF(t.bp / t.n, 1)} and ${nF(t.bc / t.n, 1)} per game, vs ${nF(s.bp / s.n, 1)} and ${nF(s.bc / s.n, 1)} over the season).`));
@@ -12952,33 +12972,48 @@ function sqRapport(t, s0, s1){
   const top = P.slice().sort((a, b) => b.pts - a.pts || b.b - a.b).filter(x => x.pts > 0).slice(0, 4);
   const min = Math.max(2, Math.ceil(t.n / 2));
   const froid = P.filter(x => x.pj >= min && x.sppj >= 0.5 && x.ppj < x.sppj * 0.6).sort((a, b) => (b.sppj - b.ppj) - (a.sppj - a.ppj)).slice(0, 3);
-  const nm = (x) => ech(x.n.split(" ").slice(-1)[0]);
+  return { eq, t, s0, s1, P, Gd, ph, top, froid, EL: sqEqLignes(t, s0, s1, eq) };
+}
+// Le rapport (Mitch, 5 déc. 2026 : « j'aimerais qu'on puisse comparer 2 équipes ») : avec « Comparer à », les deux
+// équipes sur les mêmes dates : le texte de chacune, qui produit et qui est froid de chaque bord, et des grilles
+// communes (les joueurs des deux, l'équipe et le coach avec une ligne chacun) pour les trier ensemble.
+function sqRapport(t, s0, s1){
+  const A = [sqRapEq(SQ.eq, t, s0, s1)];
+  if (SQ.eq2 && SQ.T[SQ.eq2]){ const d2 = SQ.T[SQ.eq2], t2 = sqTot(SQ.eq2, d2, sqSel(d2)); if (t2.n) A.push(sqRapEq(SQ.eq2, t2, sqSeries(SQ.eq2, t2.d0), sqSeries(SQ.eq2, t2.apres))); }
+  const duo = A.length > 1, EQ_DE = {};
+  const tag = (x, eq) => { EQ_DE[x.id] = eq; return duo ? Object.assign({}, x, { n: `${x.n} · ${eq}` }) : x; };
+  A.forEach(a => { a.P = a.P.map(x => tag(x, a.eq)); a.Gd = a.Gd.map(x => tag(x, a.eq)); });
+  const P = A.flatMap(a => a.P), Gd = A.flatMap(a => a.Gd);
+  const nm = (x) => ech(x.n.split(" · ")[0].split(" ").slice(-1)[0]) + (duo ? ` (${EQ_DE[x.id]})` : "");
   const ln = (x, s_) => `<button type="button" class="rb-ln" data-rbj="${x.id}">${nm(x)} · ${s_}</button>`;
   const flp = (x, k) => `<span style="display:block">${nm(x)} · ${pbN(x[k + "av"])} → ${pbN(x[k + "ap"])}</span>`;
   const mvt = (k, dk) => { const H = P.filter(x => x[dk] != null); return [H.slice().sort((a, b) => b[dk] - a[dk]).filter(x => x[dk] > 0).slice(0, 3), H.slice().sort((a, b) => a[dk] - b[dk]).filter(x => x[dk] < 0).slice(0, 3)].map(L2 => L2.map(x => flp(x, k)).join("") || "–"); };
   const [hU, hD] = mvt("h", "dh"), [dU, dD] = mvt("d", "dd"), [iU, iD] = mvt("i", "di");
   // (Mitch, 4 déc. 2026 : « on sélectionne un joueur en plus, en vedette, pis c'est dans le report ; choisir le titre,
   // genre "Slaf ??? Es-tu sérieux toé là ???", pis c'est le titre sur l'image »). Les 2 choix ne sont pas dans l'image.
-  const titreAuto = `${L("Rapport", "Report")} · ${nomEq_} · ${dCourt(t.d0)} → ${dCourt(t.d1)}${SQ.sp ? " · " + sqSpNom(SQ.sp) : ""}`;
+  const titreAuto = `${L("Rapport", "Report")} · ${A.map(a => nomEq(a.eq)).join(" vs ")} · ${dCourt(t.d0)} → ${dCourt(t.d1)}${SQ.sp ? " · " + sqSpNom(SQ.sp) : ""}`;
   const choixV = [...P, ...Gd].slice().sort((a, b) => a.n.localeCompare(b.n));
   // plusieurs joueurs en vedette (Mitch : « pouvoir en highlighter plusieurs ») : ajoutés un par un, ✕ pour l'enlever
   SQ.veds = (SQ.veds || []).filter(id => choixV.some(x => x.id === id));
   const veds = SQ.veds.map(id => choixV.find(x => x.id === id));
+  const deA = (x) => A.find(a => a.eq === EQ_DE[x.id]) || A[0];
+  const prod = (a) => `<div class="rb-2"><div><h4 style="color:var(--good)">${L("Qui produit", "Who produces")}${duo ? ` · ${a.eq}` : ""}</h4>${a.top.map(x => ln(x, `${x.b} ${L("B", "G")}, ${x.a} A`)).join("") || "–"}</div>
+      <div><h4 style="color:var(--bad)">${L("Qui est froid", "Who's cold")}${duo ? ` · ${a.eq}` : ""}</h4>${a.froid.map(x => ln(x, `${x.pts} pt${x.pts > 1 ? "s" : ""} ${L("en", "in")} ${x.pj} (${L("saison", "season")} ${nF(x.sppj, 2)}/${L("match", "game")})`)).join("") || L("Personne de vraiment froid.", "Nobody really cold.")}</div></div>`;
+  const EL = { e: A.map(a => a.EL.e), co: A.flatMap(a => a.EL.co) };
   return `<div class="rb-rap" id="rb-rap"><div class="rb-ctl cl-menus">
       <label class="on">${L("Joueurs en vedette", "Featured players")}<select data-cl="sqved"><option value="">${veds.length ? L("Ajouter un joueur…", "Add a player…") : L("Choisir un joueur…", "Pick a player…")}</option>${choixV.filter(x => !SQ.veds.includes(x.id)).map(x => `<option value="${x.id}">${String(x.n).replace(/</g, "&lt;")}</option>`).join("")}</select></label>
       <label class="on rb-ti">${L("Titre de l'image", "Image title")}<input type="text" class="rb-tin" maxlength="80" placeholder="${titreAuto.replace(/"/g, "&quot;")}" value="${(SQ.titre || "").replace(/"/g, "&quot;")}"></label>
       ${veds.length ? `<div class="rb-vx">${veds.map(x => `<button type="button" class="ln" data-rbvx="${x.id}">${String(x.n).replace(/</g, "&lt;")} ✕</button>`).join("")}</div>` : ""}</div>
     <b class="rb-titre" style="font:800 italic 20px var(--f-display);text-transform:uppercase" data-auto="${titreAuto.replace(/"/g, "&quot;")}">${(SQ.titre || "").trim() ? String(SQ.titre).replace(/</g, "&lt;") : titreAuto}</b>
-    ${veds.map(x => sqVedette(x, t)).join("")}
-    <p>${ph.join(" ")}</p>
-    <div class="rb-2"><div><h4 style="color:var(--good)">${L("Qui produit", "Who produces")}</h4>${top.map(x => ln(x, `${x.b} ${L("B", "G")}, ${x.a} A`)).join("") || "–"}</div>
-      <div><h4 style="color:var(--bad)">${L("Qui est froid", "Who's cold")}</h4>${froid.map(x => ln(x, `${x.pts} pt${x.pts > 1 ? "s" : ""} ${L("en", "in")} ${x.pj} (${L("saison", "season")} ${nF(x.sppj, 2)}/${L("match", "game")})`)).join("") || L("Personne de vraiment froid.", "Nobody really cold.")}</div></div>
+    ${veds.map(x => sqVedette(x, { t: deA(x).eq })).join("")}
+    ${A.map(a => `<p>${a.ph.join(" ")}</p>`).join("")}
+    ${A.map(prod).join("")}
     <div class="dna-g" style="margin:2px 0 -4px">${L("Nos stats PB sur la séquence", "Our PB stats over the stretch")}</div>
-    ${t.dap != null ? `<p>${L("PB Dominance Rating de l'équipe", "Team PB Dominance Rating")} : ${t.dav != null ? pbN(t.dav) + " → " : ""}${pbN(t.dap)}.</p>` : ""}
+    ${A.filter(a => a.t.dap != null).map(a => `<p>${L("PB Dominance Rating de l'équipe", "Team PB Dominance Rating")}${duo ? ` · ${nomEq(a.eq)}` : ""} : ${a.t.dav != null ? pbN(a.t.dav) + " → " : ""}${pbN(a.t.dap)}.</p>`).join("")}
     <div class="rb-2"><div><h4 style="color:var(--good)">PB Heat % ▲</h4>${hU}</div><div><h4 style="color:var(--bad)">PB Heat % ▼</h4>${hD}</div>
       <div><h4 style="color:var(--good)">PB Dominance ▲</h4>${dU}</div><div><h4 style="color:var(--bad)">PB Dominance ▼</h4>${dD}</div>
       <div><h4 style="color:var(--good)">PB Intimidation ▲</h4>${iU}</div><div><h4 style="color:var(--bad)">PB Intimidation ▼</h4>${iD}</div></div>
-    ${sqGrille(P, Gd, sqEqLignes(t, s0, s1))}
+    ${sqGrille(P, Gd, EL)}
     ${Gd.length ? `<div class="dna-g" style="margin:2px 0 -4px">${L("Devant le filet", "In net")}</div><p>${Gd.map(g => `${nm(g)} : ${g.pj} ${L("départ", "start")}${L(g.pj > 1 ? "s" : "", g.pj !== 1 ? "s" : "")}, ${g.v} ${L("victoire", "win")}${L(g.v > 1 ? "s" : "", g.v !== 1 ? "s" : "")}, ${g.sv == null ? "–" : sv3(g.sv)}${g.gsax != null ? `, ${sg(g.gsax, 1)} ${L("but", "goal")}${Math.abs(g.gsax) >= 2 ? "s" : ""} ${L(Math.abs(g.gsax) >= 2 ? "sauvés" : "sauvé", "saved")} ${L("selon le PBxG", "vs PBxG")}` : ""}${g.gap != null ? ` · PB Goalie Confidence ${g.gav != null ? pbN(g.gav) + " → " : ""}${pbN(g.gap)}` : ""}`).join(" · ")}.</p>` : ""}
     <button type="button" class="cl-btn sec" data-rbpt="1">${L("Partager le rapport (image + lien)", "Share the report (image + link)")}</button></div>`;
 }
@@ -13103,7 +13138,8 @@ CLA.seq = async (o = {}) => {
       if (k === "sqd0"){ SQ.d0 = v; return sqRafraichir(cfg); }
       if (k === "sqd1"){ SQ.d1 = v; return sqRafraichir(cfg); }
       if (k === "sqsp"){ SQ.sp = v; return sqRafraichir(cfg); }
-      if (k === "sqjadd" && v){ SQ.ids = [...SQ.ids, v].slice(0, 4); return sqRafraichir(cfg); }
+      if (k === "sqjadd" && v){ SQ.ids = [...SQ.ids, v].slice(0, 4); SQ.trxd = ""; return sqRafraichir(cfg); }
+      if (k === "sqtrx" && v !== ""){ const x = sqTrades()[+v]; if (x){ SQ.ids = x.ids.slice(0, 4); SQ.per = "dates"; SQ.d0 = x.d; SQ.d1 = ""; SQ.clic = null; SQ.rap = false; SQ.trxd = x.d; CL.pos = ""; } return sqRafraichir(cfg); }   // (les gardiens de l'échange aussi)
     } };
   sqConfig(cfg);
   if (SQ.mode === "eq"){ await sqEquipe(SQ.eq); if (SQ.eq2) await sqEquipe(SQ.eq2); }
@@ -13135,7 +13171,7 @@ document.addEventListener("click", async (e) => {
     await window.clPartager(e.target.closest("#cl [data-rbpt]"));       // la séquence + le rapport, en deux images qu'on lit
     return;
   }
-  const x = e.target.closest?.("#cl [data-rbjx]"); if (x){ SQ.ids = SQ.ids.filter(id => id !== x.dataset.rbjx); return sqRafraichir(CL.cfg); }
+  const x = e.target.closest?.("#cl [data-rbjx]"); if (x){ SQ.ids = SQ.ids.filter(id => id !== x.dataset.rbjx); if (!SQ.ids.length) SQ.trxd = ""; return sqRafraichir(CL.cfg); }
   const j = e.target.closest?.("#cl [data-rbj]"); if (j){ fermer(); ouvrirJoueur(j.dataset.rbj); }
 });
 // Le ruban s'ouvre au bout (les matchs les plus récents), ou là où on était
@@ -13178,8 +13214,8 @@ new MutationObserver(() => { clearTimeout(boutons.t); boutons.t = setTimeout(bou
 })();
 </script>
 
-<script src="pub.js?v=26eb01a7" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=26eb01a7" defer></script>
+<script src="pub.js?v=2049728a" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=2049728a" defer></script>
 <script src="nav.js?v=7438d56d19" defer></script>
 </body>
 </html>
