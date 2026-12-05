@@ -407,6 +407,14 @@ html .fen-carr tr.cour td,html .fen-carr tfoot td{color:#fff;font-weight:800;bor
 .wi-carte header .wi-palm::-webkit-scrollbar{display:none}
 .wi-carte header .tr-b small{color:#C9D6EE!important;font:800 11px/1 "Barlow Condensed",var(--f-body)!important;margin-top:1px}
 .tr-b .tr-emb{width:var(--te,26px)!important;height:calc(var(--te,26px) * 1.4)!important}
+/* Les trophées dessinés : l'image entière dans la boîte (posée au fond), la pastille or et le nom dessous */
+.tr-emb.tr-img{object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.tr-b:has(.tr-img){display:inline-flex!important;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;width:calc(var(--te,40px) * 1.1)!important;height:auto!important;
+  background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
+.tr-b .tr-emb.tr-img{width:calc(var(--te,40px) * 1.1)!important;height:calc(var(--te,40px) * 1.5)!important}
+.tr-b .tr-pas{font:800 12px/1 "Barlow Condensed",var(--f-body);font-style:normal;color:#0A2342;background:#FFC23A;border-radius:3px;padding:2px 5px;white-space:nowrap}
+.tr-b .tr-nm{text-decoration:none;font:800 10px/1.05 "Barlow Condensed",var(--f-body);color:#C9D6EE;text-align:center;letter-spacing:.03em;min-height:21px;text-transform:uppercase}
+.tro-h .tro-e .tr-emb.tr-img{width:96px!important;height:132px!important}
 .wi-carte header .tr-b{width:auto!important;height:auto!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
 .tr-b{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;color:#C9D6EE}
 .tr-b small{font:800 10px/1 "Barlow Condensed",var(--f-body);letter-spacing:.03em}
@@ -1173,6 +1181,9 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 /* Coupe Stanley */
 .cp-tete{background:var(--bande);color:#fff;border-radius:6px;padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
 .cp-tete::after{content:"";position:absolute;right:-30px;top:-20px;width:150px;height:150px;border-radius:50%;border:14px solid rgba(255,184,28,.18)}
+.cp-tete.cp-tr:has(.cp-tr-img){padding-right:112px;min-height:128px}
+.cp-tete.cp-tr:has(.cp-tr-img)::after{display:none}
+.cp-tete .cp-tr-img{position:absolute;right:12px;bottom:10px;height:112px;width:92px;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5));z-index:1}
 .cp-tete h2{color:#fff;font-size:30px}
 .cp-tete p{margin:6px 0 0;color:#B9C9DD;font-size:13px;max-width:60ch;position:relative;z-index:1}
 .cp-plus{position:relative;z-index:1;margin-top:10px}
@@ -1342,7 +1353,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=ecd3453e">
+<link rel="stylesheet" href="carte.css?v=4c9a054c">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -3946,7 +3957,7 @@ function coupeHTML(){
       gros: pcTxt(e.p_coupe), sous: `${e.pts} pts · ${L("séries", "playoffs")} ${pcTxt(e.p_series)}` })) });
   const onglets = `<div class="row cp-tri" role="group" aria-label="Classer par">${ETAPES.map(([c, n]) =>
     `<button class="chip" data-ctri="${c}" aria-pressed="${c === k}">${n}</button>`).join("")}</div>`;
-  el.innerHTML = `<div class="cp-tete"><h2>Coupe Stanley</h2>
+  el.innerHTML = `<div class="cp-tete cp-tr">${trTete("coupe")}<h2>Coupe Stanley</h2>
       <p>${C.n_sim.toLocaleString(LANG)} fins de saison simulées à partir d'aujourd'hui (${C.restants} matchs restants), puis les séries au vrai format. La force de chaque équipe (Elo) est recalculée match par match depuis 2008 (${(C.n_matchs || 0).toLocaleString(LANG)} matchs), avec les réglages qui prédisaient le mieux chaque match avant qu'il soit joué.</p></div>
     ${noteVeille(C.veille)}${onglets}${coupeGraphs(eqs, k, nomK)}${ptHaut("coupe", "Partager le classement complet", "Share the full ranking")}<div class="cp-liste">${lignes}</div>${PUBLIC ? `<a class="lien-plus" href="${CH.c}">${EN ? "Stanley Cup page" : "Page de la Coupe Stanley"}</a>` : ""}${test}
     <p class="aide" style="margin-top:10px">Mis à jour le ${C.date}. Réglages Elo : vitesse ${P.K}, avantage de la glace ${P.hfa}, écart de buts ${P.mov}, retour vers la moyenne l'été ${Math.round((P.reg || 0) * 100)} %.</p>`;
@@ -4050,17 +4061,17 @@ function smytheHTML(Ls, P){
     `His chances come from his team's (winning the Cup or reaching the Final: ${P ? Math.round(P.q * 100) : 10}% of winners since 1965 came from the losing finalist) and from his expected playoff points next to his teammates': what he has already done in the playoffs, plus his pace for his team's remaining games (his season, his career, and above all his playoff career). The deeper the playoffs go, the more his real numbers take over.`);
   const test = P ? `<div class="card cp-test"><h2>${L("Testé sur le passé", "Tested on the past")}</h2><div class="cp-resume"><div><b>${P.top1}/${P.n}</b><span>${L("gagnants qui étaient le favori de leur équipe", "winners who were their team's favourite")}</span></div>
       <div><b>${Math.round(Math.exp(P.ll) * 100)} %</b><span>${L("chance moyenne donnée au vrai gagnant (une saison de côté)", "average chance given to the real winner (one season held out)")}</span></div><div><b>${Math.round(Math.exp(P.ll_unif) * 100)} %</b><span>${L("en donnant la même part à tout le monde", "giving everyone the same share")}</span></div></div></div>` : "";
-  el.innerHTML = `<div class="cp-tete"><h2>Conn Smythe</h2><p>${L("Joueur le plus utile en séries (vote).", "Playoff MVP (vote).")} ${txt}</p></div><div class="cp-liste">${lignes}</div>${vpBtn("troph-smythe", nV, Ls.length)}${test}`;
+  el.innerHTML = `<div class="cp-tete cp-tr">${trTete("smythe")}<h2>Conn Smythe</h2><p>${L("Joueur le plus utile en séries (vote).", "Playoff MVP (vote).")} ${txt}</p></div><div class="cp-liste">${lignes}</div>${vpBtn("troph-smythe", nV, Ls.length)}${test}`;
 }
 document.addEventListener("click", (e) => { const r = e.target.closest?.("#coupe .cp[data-pid]"); if (r) ouvrirJoueur(r.dataset.pid); });
 function trophEqHTML(t){
   const el = $("#coupe"), I = TROPH_EQ[t], E = D.coupe?.trophees_equipe;
-  const L = E?.[t];
-  if (!L || !L.length){ el.innerHTML = `<div class="card"><div class="vide">${I.nom} : arrive au prochain calcul.</div></div>`; return; }
-  if (t === "smythe") return smytheHTML(L, E.smythe_params);
-  const mx = Math.max(...L.map(x => x.p), 0.01);
-  const MV = mvtListe(L, x => x.t, x => x.p, x => x.dp);
-  const lignes = L.map((x, i) => `<div class="cp" data-c="${x.t}" style="${eqV(x.t)}">
+  const LT = E?.[t];      // (pas « L » : ça cachait la fonction L() des textes FR/EN)
+  if (!LT || !LT.length){ el.innerHTML = `<div class="card"><div class="vide">${I.nom} : arrive au prochain calcul.</div></div>`; return; }
+  if (t === "smythe") return smytheHTML(LT, E.smythe_params);
+  const mx = Math.max(...LT.map(x => x.p), 0.01);
+  const MV = mvtListe(LT, x => x.t, x => x.p, x => x.dp);
+  const lignes = LT.map((x, i) => `<div class="cp" data-c="${x.t}" style="${eqV(x.t)}">
       <span class="rgn">${i + 1}${mvtHTML(MV[x.t])}</span><img class="lg" src="${LOGO(x.t)}" alt="" loading="lazy">
       <span class="nm">${trophEqNom(t, x)}<small>${trophEqQui(t, x) ? nomEq(x.t) + " · " : ""}${t === "jennings" ? `${x.bc} buts accordés en ${x.pj} matchs, projeté ${x.proj}`
         : t === "adams" ? `${Math.round(x.pct * 100)} % des points projetés, attendu ${Math.round(x.attendu * 100)} % avant la saison`
@@ -4079,15 +4090,15 @@ function trophEqHTML(t){
       <div class="tbl"><table class="serre"><thead><tr><th>Saison</th><th>Gagnant</th><th>Son rang</th><th>Premier</th><th>% donné</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
   }
   const P = E.adams_params;
-  ptReg("trophEq", { titre: I.nom, lib: EN ? TROPH_EN[t] : I.desc, sous: ptDate(), fichier: "trophee-" + t, texte: EN ? `The favorites: ${I.nom}` : `Les favoris : ${I.nom}`,      // ici, L = la liste (pas la fonction de langue)
-    top: L.slice(0, 5).map(x => ({ nom: trophEqNom(t, x), no: x.t, pos: "", coul: coul(x.t), gros: pc1(x.p) + (EN ? "%" : " %"),
+  ptReg("trophEq", { titre: I.nom, lib: EN ? TROPH_EN[t] : I.desc, sous: ptDate(), fichier: "trophee-" + t, texte: EN ? `The favorites: ${I.nom}` : `Les favoris : ${I.nom}`,      // ici, LT = la liste
+    top: LT.slice(0, 5).map(x => ({ nom: trophEqNom(t, x), no: x.t, pos: "", coul: coul(x.t), gros: pc1(x.p) + (EN ? "%" : " %"),
       sous: (t === "jennings" ? `${x.bc} ${EN ? "goals against" : "buts accordés"}` : `${Math.round(x.proj ?? 0)} pts ${EN ? "projected" : "projetés"}`)
         + (x.dp && Math.abs(x.dp) >= 0.001 ? ` · ${x.dp > 0 ? "+" : "−"}${pc1(Math.abs(x.dp))} ${EN ? "pt since yesterday" : "pt depuis hier"}` : "") })) });
   const nC = D.coupe.n_sim.toLocaleString(LANG);
   const comment = t === "presidents" ? L(`Le % de ${nC} fins de saison simulées où l'équipe finit première au classement général.`, `The % of ${nC} simulated season endings where the team finishes first overall.`)
     : t === "jennings" ? L(`Le % de ${nC} fins de saison simulées où ses gardiens accordent le moins de buts.`, `The % of ${nC} simulated season endings where its goalies allow the fewest goals.`)
     : L(`C'est un vote : le % de ${nC} fins de saison simulées où les votants le choisissent.`, `It's a vote: the % of ${nC} simulated season endings where the voters pick him.`);
-  el.innerHTML = `<div class="cp-tete"><h2>${I.nom}</h2><p>${I.desc[0].toUpperCase() + I.desc.slice(1)}. ${comment}</p></div>${noteVeille(E.veille)}${ptHaut("trophEq", "Partager le top 5", "Share the top 5")}<div class="cp-liste">${lignes}</div>${PUBLIC ? `<a class="lien-plus" href="${CH.t}${t}/">${EN ? "Full page" : `Page du ${I.nom}`}</a>` : ""}${test}`;
+  el.innerHTML = `<div class="cp-tete cp-tr">${trTete(t)}<h2>${I.nom}</h2><p>${I.desc[0].toUpperCase() + I.desc.slice(1)}. ${comment}</p></div>${noteVeille(E.veille)}${ptHaut("trophEq", "Partager le top 5", "Share the top 5")}<div class="cp-liste">${lignes}</div>${PUBLIC ? `<a class="lien-plus" href="${CH.t}${t}/">${EN ? "Full page" : `Page du ${I.nom}`}</a>` : ""}${test}`;
 }
 // « ▲ 2,3 » + la raison : l'écart vient seulement des matchs d'hier (l'algo est le même des deux côtés)
 // Filtre par équipe (What if, Salaires, Enforcers) : une rangée de pastilles. S[cle] = l'équipe choisie ("" = toutes).
@@ -4223,7 +4234,7 @@ function trophHTML(t){
   const nS = D.trophees.n_sim.toLocaleString(LANG);
   const comment = t === "art" || t === "rocket" ? L(`Le % de ${nS} fins de saison simulées où il finit avec le plus de ${t === "art" ? "points" : "buts"}.`, `The % of ${nS} simulated season endings where he finishes with the most ${t === "art" ? "points" : "goals"}.`)
     : L(`C'est un vote : le % de ${nS} fins de saison simulées où les votants le choisissent.`, `It's a vote: the % of ${nS} simulated season endings where the voters pick him.`);
-  el.innerHTML = `<div class="cp-tete"><h2>${I.nom}</h2><p>${I.desc[0].toUpperCase() + I.desc.slice(1)}. ${comment}</p></div>
+  el.innerHTML = `<div class="cp-tete cp-tr">${trTete(t)}<h2>${I.nom}</h2><p>${I.desc[0].toUpperCase() + I.desc.slice(1)}. ${comment}</p></div>
     ${noteVeille(B.veille)}${ptHaut("troph", "Partager le top 5", "Share the top 5").replace("</div>", TOUT.length > 5 ? ptHaut("troph20", "Top 20", "Top 20").replace('<div class="pt-top">', "") : "</div>")}<div class="cp-liste">${lignes}</div>${t === "lindsay" ? duoHTML(B.duo) : ""}${PUBLIC ? `<a class="lien-plus" href="${CH.t}${t}/">${EN ? "Full page" : `Page du trophée ${I.nom}`}</a>` : ""}${test}`;
 }
 // ---- Ticker « À surveiller ce soir » (src/ticker.py) : seulement les matchs du soir, change chaque jour ----
@@ -9025,7 +9036,21 @@ const TROPH_NOM = { art: ["ART", "ROSS"], rocket: ["ROCKET", "RICHARD"], hart: [
 // Coupe en or, le reste en marine bordé d'or. Plus petit que 30 px : les initiales (SC, CS, AR...) ; sous 18 px, la
 // bannière seule (le nom est écrit à côté). Pas de logo ni de dessin de trophée.
 const TROPH_INI = { hof: "HOF", coupe: "SC", smythe: "CS", art: "AR", rocket: "RR", hart: "H", lindsay: "TL", norris: "N", vezina: "V", calder: "C", selke: "S", byng: "LB", adams: "JA", presidents: "PT", jennings: "WJ" };
+// Les trophées dessinés par Mitch (4 déc. 2026, maquette « B · trophée seul » choisie) : docs/icones/trophees/<clé>.webp,
+// tirés de ses images (assets/trophees/). Le trophée lui-même, la saison ou « ×N » dans une pastille or, le nom dessous.
+// Le Temple de la renommée : la bague de Mitch (le même fichier, hof.webp).
+const TROPH_IMG = new Set(["hof", "coupe", "smythe", "art", "rocket", "hart", "lindsay", "norris", "vezina", "calder", "selke", "byng", "presidents", "jennings", "adams"]);
+const trophSrc = (k) => (PUBLIC ? "/" : "") + "icones/trophees/" + k + ".webp";
+// Le trophée dans l'en-tête de sa course (PB Awards), à droite, à la place du cercle décoratif
+const trTete = (k) => TROPH_IMG.has(k) ? `<img class="cp-tr-img" src="${trophSrc(k)}" alt="" decoding="async">` : "";
 function trophEmb(k, taille = 28, s = null){
+  if (TROPH_IMG.has(k)){
+    const img = `<img class="tr-emb tr-img" src="${trophSrc(k)}" width="${taille}" height="${Math.round(taille * 1.4)}" alt="" loading="lazy" decoding="async">`;
+    if (taille < 30 || s == null) return img;
+    const N = (TROPH_NOM[k] || [k.toUpperCase()]).map(m => m.replace(/-$/, ""));
+    const nom = k === "hof" ? L("TEMPLE", "HALL OF<br>FAME") : k === "jennings" ? "JENNINGS" : k === "presidents" ? L("PRÉSIDENTS", "PRESIDENTS'") : N.join("<br>");
+    return `${img}<i class="tr-pas">${String(s).startsWith("×") || String(s).length === 4 ? s : sai2(s)}</i><u class="tr-nm">${nom}</u>`;
+  }
   if (!TROPH_ICO[k]) return "";
   const c = k === "coupe", h = k === "hof";
   const bg = h ? "#A9B1BB" : c ? "#FFC23A" : "#0A2342", fg = h ? "#000" : c ? "#0A2342" : "#fff", bd = h ? "#4B525B" : c ? "#fff" : "#FFC23A";
@@ -9380,7 +9405,9 @@ async function ficheDeco(c){
   palmCharger().then(() => {
     const f = c.closest("#fenetre"), nav = f?.querySelector(".fen-ongl");
     if ((f || c).querySelector(".wi-palm")) return;
-    const html = palmEmblemes(id).replace('class="wi-palm" style="--te:40px"', 'class="wi-palm palm-bas" style="--te:46px"');
+    // plus il y a de trophées, plus ils sont petits : jusqu'à 8 sur une rangée d'un cell
+    const html0 = palmEmblemes(id), nT = (html0.match(/class="tr-b"/g) || []).length;
+    const html = html0.replace('class="wi-palm" style="--te:40px"', `class="wi-palm palm-bas" style="--te:${nT <= 6 ? 46 : nT === 7 ? 40 : 36}px"`);
     if (!html) return;
     if (nav) nav.insertAdjacentHTML("beforebegin", html); else c.insertAdjacentHTML("beforeend", html);
   });
@@ -12716,8 +12743,8 @@ new MutationObserver(() => { clearTimeout(boutons.t); boutons.t = setTimeout(bou
 })();
 </script>
 
-<script src="pub.js?v=ecd3453e" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=ecd3453e" defer></script>
+<script src="pub.js?v=4c9a054c" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=4c9a054c" defer></script>
 <script src="nav.js?v=3b8c1c00c3" defer></script>
 </body>
 </html>
