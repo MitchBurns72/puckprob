@@ -1,12 +1,4 @@
 {
- "2026-11-12-story-2026020308": {
-  "fb": "2231913061093875",
-  "ig": "sauté : Instagram en pause jusqu'à 13/11 14:00 (blocage)",
-  "type": "story",
-  "titre": "Story · NYI @ LAK",
-  "publie": true,
-  "quand": "2026-11-12T21:50-05:00"
- },
  "2026-11-13-matin-082511-1-story": {
   "fb": "erreur : Meta 400 : {\"error\":{\"message\":\"Nous limitons le nombre de fois que vous pouvez publier, commenter ou faire autre chose dans un laps de temps donn\\u00e9 afin de prot\\u00e9ger la communaut\\u00e9 contre",
   "ig": "sauté : Instagram en pause jusqu'à 13/11 14:00 (blocage)",
@@ -3825,6 +3817,14 @@
   "titre": "Story · CHI @ STL",
   "publie": true,
   "quand": "2026-12-04T19:50-05:00"
+ },
+ "2026-12-04-story-2026020462": {
+  "fb": "1782913969458250",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · BUF @ VAN",
+  "publie": true,
+  "quand": "2026-12-04T20:50-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
