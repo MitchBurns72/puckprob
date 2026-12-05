@@ -1,14 +1,4 @@
 {
- "2026-11-14-matin-073531-3-story": {
-  "fb": "1527433155881074",
-  "ig": "sauté : Instagram en pause jusqu'à 14/11 14:10 (blocage)",
-  "type": "story",
-  "titre": "Classement final projeté",
-  "publie": true,
-  "quand": "2026-11-14T12:00-05:00",
-  "efface_fb": "erreur : Meta 400 : {\"error\":{\"message\":\"Unsupported delete request. Object with ID '1527433155881074' does not exist, cannot be loaded due to missing permissions, or do",
-  "efface": "2026-11-15T13:20-05:00"
- },
  "2026-11-14-matin-073531-3": {
   "fb": "1508565075663838_122110803033537152",
   "fb_com": "122110803033537152_1471339765186800",
@@ -3775,6 +3765,14 @@
   "titre": "Échange · Nashville 63 % ⇄ Winnipeg 37 %",
   "publie": true,
   "quand": "2026-12-05T14:00-05:00"
+ },
+ "2026-12-05-story-2026020467": {
+  "fb": "1746192087071296",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · NJD @ PIT",
+  "publie": true,
+  "quand": "2026-12-05T14:50-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
