@@ -206,8 +206,10 @@
       IH = d; document.querySelectorAll(".ih-l[data-ih]").forEach(function(e){ e.innerHTML = ihL(e.getAttribute("data-ih")); });
     }).catch(function(){ IHp = null; });
   }
-  // La hauteur qui reste collée en haut : la rangée de pastilles (sticky) compte, la grille (.ppn-g, statique) non
-  function hautPpn(){ return chips.hidden || chips.classList.contains("ppn-g") ? 8 : chips.offsetHeight + 10; }
+  // La hauteur qui reste collée en haut : la rangée de pastilles (sticky) compte ; la grille (.ppn-g) et les cartes des
+  // stats In House (.ppn-ih), statiques, non. (Mitch, 4 déc. 2026 : « le filtre suit pas à la bonne place » : sur les
+  // pages In House, la barre Filtres restait collée au milieu de l'écran, à la hauteur des cartes partie plus haut)
+  function hautPpn(){ return chips.hidden || chips.classList.contains("ppn-g") || chips.classList.contains("ppn-ih") ? 8 : chips.offsetHeight + 10; }
   // Mon équipe (demande de Mitch, 10 nov. 2026) : choisie dans « Tout », gardée sur cet appareil ; ses joueurs et son
   // équipe sont encadrés en jaune avec une étoile dans toutes les listes (les lignes portent data-c = l'équipe)
   var EQS = ["ANA","BOS","BUF","CAR","CBJ","CGY","CHI","COL","DAL","DET","EDM","FLA","LAK","MIN","MTL","NJD","NSH","NYI","NYR","OTT","PHI","PIT","SEA","SJS","STL","TBL","TOR","UTA","VAN","VGK","WPG","WSH"];
