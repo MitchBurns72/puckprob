@@ -1356,7 +1356,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=bf851d53">
+<link rel="stylesheet" href="carte.css?v=fe892843">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -7017,6 +7017,19 @@ function formeDna(id, p){
   const zTxt = (z) => z == null ? "" : z > 0.15 ? L("mieux que sa saison", "better than his season") : z < -0.15 ? L("moins bien que sa saison", "worse than his season") : L("comme sa saison", "like his season");
   const b = (k, n) => dnaBarre(n, zTxt(x.v?.[k]), m[k], null);
   const deux = (a) => a ? `${n1(a[0])}` : "–", sous = (a) => a ? `${L("saison", "season")} ${n1(a[1])}` : "";
+  if (x.pos === "G"){
+    const sv = (a, i) => a?.[i] == null ? "–" : pct3(a[i]);
+    p.innerHTML = `<section class="fen-s">${dnaHaut("PB Heat %", `${L(N[1], N[2])} · ${x.pj} ${L("PJ", "GP")}`, g, `PB Heat % : ${pbN(x.pc)}${AB("PBHI")}`, top,
+        L("Ses 10 derniers matchs joués contre sa propre saison. 100 = le plus en feu de la ligue, la ligne blanche = la médiane.", "His last 10 games played against his own season. 100 = the hottest in the league, the white line = the median."))}
+        ${dnaCourbe(L("Match par match", "Game by game"), formeSpark(x))}
+        <div class="dna-g">${L("Ses 10 derniers matchs", "His last 10 games")}</div>${b("att", L("Ses arrêts (vs PBxG)", "His saves (vs PBxG)"))}${b("def", L("Son % d'arrêts", "His save %"))}${b("use", L("Son utilisation", "His usage"))}
+        <div class="dna-g">${L("10 derniers matchs · sa saison", "Last 10 games · his season")}</div>
+        ${dnaCases([[L("% d'arrêts", "Save %"), sv(x.sv, 0), `${L("saison", "season")} ${sv(x.sv, 1)}`], [L("Buts sauvés / 60", "Goals saved / 60"), deux(x.gsax), sous(x.gsax)],
+          [L("Tirs contre / match", "Shots against / game"), deux(x.sa), sous(x.sa)], [L("Part des départs", "Share of starts"), x.st ? x.st[0] + " %" : "–", x.st ? `${L("saison", "season")} ${x.st[1]} %` : ""]])}
+        <p class="aide">${L("Arrêts : les buts sauvés au-dessus de ce que valaient les tirs contre lui (PBxG). Utilisation : sa part des départs dans les matchs où il est en uniforme. Ça décrit sa forme récente, pas ce qui s'en vient. Toute la ligue dans PB Heat % (In House Stats).",
+          "Saves: goals saved above what the shots against him were worth (PBxG). Usage: his share of starts in the games he dresses for. It describes his recent form, not what comes next. The whole league in PB Heat % (In House Stats).")}</p></section>`;
+    return;
+  }
   p.innerHTML = `<section class="fen-s">${dnaHaut("PB Heat %", `${L(N[1], N[2])} · ${x.pj} ${L("PJ", "GP")}`, g, `PB Heat % : ${pbN(x.pc)}${AB("PBHI")}`, top,
       L("Ses 10 derniers matchs contre sa propre saison. 100 = le plus en feu de la ligue, la ligne blanche = la médiane.", "His last 10 games against his own season. 100 = the hottest in the league, the white line = the median."))}
       ${dnaCourbe(L("Match par match", "Game by game"), formeSpark(x))}
@@ -7611,7 +7624,7 @@ function formeCent(id){
   return rgC(FORME_RG[String(id)], Object.keys(FORME_RG).length);
 }
 const formePc = (x) => x?.pc != null ? pbN(x.pc) : spkHI(x.idx);
-const FORME_ROLE = { A: ["Avant", "Forward"], DO: ["Défenseur offensif", "Offensive D"], DD: ["Défenseur défensif", "Defensive D"] };
+const FORME_ROLE = { A: ["Avant", "Forward"], DO: ["Défenseur offensif", "Offensive D"], DD: ["Défenseur défensif", "Defensive D"], G: ["Gardien", "Goalie"] };
 // Une barre « contre sa saison » : le centre = sa moyenne, à droite = mieux, à gauche = moins bien
 const formeBarre = (lib, z) => { const v = Math.max(-2, Math.min(2, z || 0)), g = v < 0;
   return `<div class="fo-b"><span>${lib}</span><div class="fo-t"><i style="${g ? `right:50%;width:${-v * 25}%` : `left:50%;width:${v * 25}%`};background:${g ? "#7FB0EE" : "#F2A33A"}"></i></div></div>`; };
@@ -7645,7 +7658,8 @@ async function formeOnglet(){
   if (!FORME?.joueurs){ el.innerHTML = tete + `<div class="card"><div class="vide">${L("Arrive au prochain calcul.", "Coming with the next update.")}</div></div>`; return; }
   const sens = S.forme_s || "chaud", pos = S.forme_pos || "";
   $("#f-forme").innerHTML = [["chaud", "Les plus chauds", "Hottest"], ["froid", "Les plus froids", "Coldest"]].map(([k, f_, e_]) => `<button class="chip big" data-forme="${k}" aria-pressed="${sens === k}">${L(f_, e_)}</button>`).join("");
-  $("#f-forme-pos").innerHTML = [["", "Tous", "All"], ["F", "Avants", "Forwards"], ["D", "Défenseurs", "Defensemen"]].map(([k, f_, e_]) => `<button class="chip" data-formep="${k}" aria-pressed="${pos === k}">${L(f_, e_)}</button>`).join("");
+  // (les gardiens : Mitch, 4 déc. 2026 : « PB Heat pour les goalies aussi »)
+  $("#f-forme-pos").innerHTML = [["", "Tous", "All"], ["F", "Avants", "Forwards"], ["D", "Défenseurs", "Defensemen"], ["G", "Gardiens", "Goalies"]].map(([k, f_, e_]) => `<button class="chip" data-formep="${k}" aria-pressed="${pos === k}">${L(f_, e_)}</button>`).join("");
   const feq = S.fe_forme || "", role = S.forme_role || "", q = nrm($("#forme-q")?.value || "");
   $("#forme-q").placeholder = L("Chercher un joueur", "Search a player"); xgMaj("forme");
   $("#fe-forme").innerHTML = filtreEqHTML("fe_forme", [...new Set(Object.values(FORME.joueurs).map(x => x.eq))].sort());
@@ -7653,9 +7667,9 @@ async function formeOnglet(){
   // position choisie seulement
   const roles = [...new Set(Object.values(FORME.joueurs).filter(x => !pos || x.pos === pos).map(x => x.role))].filter(r => FORME_ROLE[r]);
   $("#f-forme-role").innerHTML = `<span class="lbl">${L("Rôle", "Role")}</span>` + [["", ["Tous", "All"]], ...roles.map(r => [r, FORME_ROLE[r]])].map(([k, n]) => `<button class="chip" data-former="${k}" aria-pressed="${role === k}">${L(...n)}</button>`).join("");
-  const Jf = Object.entries(FORME.joueurs).map(([id, f]) => ({ id, ...f })).filter(x => (!pos || x.pos === pos) && (!feq || x.eq === feq) && (!role || x.role === role) && xgOk("forme", x)
+  const Jf = Object.entries(FORME.joueurs).map(([id, f]) => ({ id, ...f })).filter(x => (!pos || x.pos === pos) && (!feq || x.eq === feq) && (!role || x.role === role) && xgOk("forme", x, x.pos === "G")
     && (q.length < 2 || nrm(x.n).includes(q))).sort((a, b) => sens === "chaud" ? b.idx - a.idx : a.idx - b.idx);
-  clReg("forme", Jf, sens);
+  clReg("forme", Jf, sens + ":" + pos);
   const J = Jf.slice(0, 100);
   const no = (x) => (typeof fenPrj === "function" && fenPrj(x.id)?.no) || "";
   // Les places gagnées depuis le dernier soir : seulement sur le classement de toute la ligue (pas filtré)
@@ -7664,11 +7678,12 @@ async function formeOnglet(){
   el.innerHTML = tete + lireHTML(L("son PB Heat % : 0 % = un joueur dans sa forme habituelle, 100 % = le niveau des 3 plus chauds de la ligue.", "his PB Heat %: 0% = a player in his usual form, 100% = the level of the league's 3 hottest."))
     + eqClassementHTML(eqF, L("la moyenne de ses 3 plus chauds", "average of its 3 hottest")) + J.map((x, k) => { const N = FEN_SERIE[x.niv];
     return `<div class="wi-l wi-r fo-l" data-pid="${x.id}" style="${eqV(x.eq)}"><span class="rg">${k + 1}${glob ? mvtHTML(sens === "chaud" ? x.dr : -x.dr) : ""}</span><span class="wi-rond" style="${eqV(x.eq)}">${plaqueIn(no(x), x.n, x.pos)}</span>
-      <span class="nm">${nomP(x.n, "j")}<small>${x.eq} · ${L(...FORME_ROLE[x.role])} · ${n1(x.pts[0])} pt/${L("match", "game")} (${n1(x.pts[1])})</small>
-      <span class="fo-mini">${formeBarre(L("Att.", "Off."), x.v.att)}${formeBarre(L("Déf.", "Def."), x.v.def)}${formeBarre(L("Util.", "Use"), x.v.use)}</span></span>
+      <span class="nm">${nomP(x.n, x.pos === "G" ? "g" : "j")}<small>${x.eq} · ${L(...FORME_ROLE[x.role])} · ${x.pos === "G" ? `${pct3(x.sv?.[0])} (${pct3(x.sv?.[1])})` : `${n1(x.pts[0])} pt/${L("match", "game")} (${n1(x.pts[1])})`}</small>
+      <span class="fo-mini">${x.pos === "G" ? formeBarre(L("Arrêts", "Saves"), x.v.att) + formeBarre(L("% arr.", "Sv%"), x.v.def) + formeBarre(L("Util.", "Use"), x.v.use)
+        : formeBarre(L("Att.", "Off."), x.v.att) + formeBarre(L("Déf.", "Def."), x.v.def) + formeBarre(L("Util.", "Use"), x.v.use)}</span></span>
       <span class="v">${centChip(formeCent(x.id), Object.keys(FORME.joueurs).length)}${formePc(x)}${AB("PBHI")}<small>${L(N[1], N[2])}${formeAv(x)}</small>${formeSpark(x)}</span></div>`; }).join("")
-    + `<p class="aide">${L(`Au moins ${12} matchs joués. Ça évalue sa forme récente, ce qui vient de se passer, pas ce qui s'en vient. Mis à jour le`,
-      `At least ${12} games played. It rates his recent form, what just happened, not what comes next. Updated`)} ${dateCourte(FORME.maj)}.</p>`;
+    + `<p class="aide">${L(`Au moins ${12} matchs joués (8 pour un gardien : ses arrêts contre la valeur des tirs, son % d'arrêts et sa part des départs). Ça évalue sa forme récente, ce qui vient de se passer, pas ce qui s'en vient. Mis à jour le`,
+      `At least ${12} games played (8 for a goalie: his saves against what the shots were worth, his save % and his share of starts). It rates his recent form, what just happened, not what comes next. Updated`)} ${dateCourte(FORME.maj)}.</p>`;
 }
 document.addEventListener("click", (e) => {
   const c = e.target.closest?.("#p-forme [data-forme], #p-forme [data-formep], #p-forme [data-former]");
@@ -8390,7 +8405,11 @@ function fenBrefPB(q){
   }
   // Sa forme : le PB Heat %
   const f = FORME?.joueurs?.[id];
-  if (f && f.pc != null){
+  if (f && f.pc != null && f.pos === "G"){
+    const N = FEN_SERIE[f.niv];
+    ph.push(L(`Côté forme, il est <b>${N[1].toLowerCase()}</b> : <b>${pbTxt(f.pc)}</b> au PB Heat % (${rangFr(f.rg)} de la ligue), ${pct3(f.sv?.[0])} d'arrêts à ses 10 derniers matchs contre ${pct3(f.sv?.[1])} sur la saison.`,
+              `Form-wise he's <b>${N[2].toLowerCase()}</b>: <b>${pbTxt(f.pc)}</b> on the PB Heat % (${rangFr(f.rg)} in the league), ${pct3(f.sv?.[0])} save % over his last 10 games vs ${pct3(f.sv?.[1])} on the season.`));
+  } else if (f && f.pc != null){
     const N = FEN_SERIE[f.niv];
     ph.push(L(`Côté forme, il est <b>${N[1].toLowerCase()}</b> : <b>${pbTxt(f.pc)}</b> au PB Heat % (${rangFr(f.rg)} de la ligue), ${n1(f.pts[0])} point par match à ses 10 derniers contre ${n1(f.pts[1])} sur la saison.`,
                 `Form-wise he's <b>${N[2].toLowerCase()}</b>: <b>${pbTxt(f.pc)}</b> on the PB Heat % (${rangFr(f.rg)} in the league), ${n1(f.pts[0])} points per game over his last 10 vs ${n1(f.pts[1])} on the season.`));
@@ -11968,6 +11987,23 @@ html.cl-ouvert{overflow:hidden}
 .rb-rap{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
 .rb-rap p{margin:0;font-size:14.5px;line-height:1.45}
 .rb-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sg-tab{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.sg-tab table{border-collapse:collapse;min-width:100%;font:600 13px/1.25 var(--f-body)}
+.sg-tab th,.sg-tab td{padding:7px 9px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:right}
+.sg-tab th{font:800 11px/1.15 var(--f-body);text-transform:uppercase;letter-spacing:.03em;color:var(--muted);cursor:pointer;vertical-align:bottom}
+.sg-tab th small{display:block;font-size:9.5px;opacity:.75}
+.sg-tab th.on{color:var(--or,#FFB81C)}
+.sg-tab th:first-child,.sg-tab td:first-child{position:sticky;left:0;background:var(--surface);text-align:left;z-index:1;font-weight:800}
+.sg-tab tbody tr{cursor:pointer}
+.sg-tab tr.sg-ved td{background:#FFF3D1} .sg-tab tr.sg-ved td:first-child{background:#FFE7A3}
+.rb-ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rb-vx{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px} .rb-vx .ln{border:1px solid var(--or,#FFB81C);background:#FFE7A3;color:#0A2342;border-radius:999px;padding:5px 10px;font:700 13px var(--f-body);cursor:pointer} .rb-ctl input{width:100%;font:600 14px var(--f-body);padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.rb-ved{border:2px solid var(--or,#FFB81C);border-radius:12px;padding:10px 12px;background:#FFF8E5;display:flex;flex-direction:column;gap:6px}
+.rb-ved-h{display:flex;align-items:center;gap:10px} .rb-ved-h small{display:block;font:800 11px var(--f-body);text-transform:uppercase;letter-spacing:.06em;color:#B07A00}
+.rb-ved-h b{font:800 italic 22px/1 var(--f-display);text-transform:uppercase} .rb-ved p{margin:0}
+.rb-ved-c{display:flex;flex-wrap:wrap;gap:6px} .rb-ved-c>span{display:flex;flex-direction:column;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.rb-ved-c small{font:800 10px var(--f-body);color:var(--muted)} .rb-ved-c table{border-collapse:collapse} .rb-ved-c td{font:800 15px var(--f-body);padding:0}
+.sg-up{color:var(--good)} .sg-dn{color:var(--bad)} .sg-0{color:var(--muted)} .sg-f{font-weight:900}
 .rb-ln{display:block;width:100%;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;line-height:1.45;text-align:left;cursor:pointer}
 .rb-2 > div{background:var(--surface2);border-radius:9px;padding:8px 10px;font-size:13px;line-height:1.6}
 .rb-2 h4{margin:0 0 2px;font:800 11px var(--f-body);letter-spacing:.08em;text-transform:uppercase}
@@ -12076,11 +12112,12 @@ function fermer(){
 //   - un tableau : le titre, la phrase « Tu regardes », les 15 premières lignes (sans les menus ni l'aide) ;
 //   - les séquences de matchs : 1) la séquence (titre, ruban, tuiles, courbe) ; 2) le rapport, s'il est sorti.
 // On capture une COPIE posée hors de l'écran dans le tableau (les mêmes styles), pour ne rien faire bouger à l'écran.
-async function clCopieCapture(src, enlever, titre){
-  const k = src.cloneNode(true), W = src.getBoundingClientRect().width;
+async function clCopieCapture(src, enlever, titre, largeur){
+  const k = src.cloneNode(true), W = Math.max(src.getBoundingClientRect().width, largeur || 0);
   k.querySelectorAll(enlever).forEach(n => n.remove());
   k.removeAttribute("id"); k.querySelectorAll("[id]").forEach(n => n.removeAttribute("id"));
   k.style.cssText += `;position:absolute;left:-12000px;top:0;width:${W}px;max-width:none;margin:0`;
+  k.querySelectorAll(".sg-tab").forEach(t => { t.style.overflow = "visible"; });
   src.parentNode.appendChild(k);
   try { return await ptCapture({ el: k, titre, style: { position: "static", left: "auto", top: "auto" } }); }
   finally { k.remove(); }
@@ -12093,7 +12130,9 @@ async function clPartager(){
     const base = ".cl-bar button, .cl-filtres, .cl-menus, .cl-q, .cl-lent, .cl-plus, .cl-aide, .cl-btn, [data-rbrap], [data-rbpt], .rb-rap";
     const fs = [await clCopieCapture(cin, seq ? base + ", .cl-tab" : base + ", tbody tr:nth-child(n+16)", titre)];
     const rap = seq && document.getElementById("rb-rap");
-    if (rap) fs.push(await clCopieCapture(rap, "[data-rbpt]", titre));
+    // le rapport : assez large pour que la grille des Gainers & Fallers entre au complet (sans glisser)
+    const gr = rap && Math.max(0, ...[...rap.querySelectorAll(".sg-tab table")].map(t => t.scrollWidth + 60));
+    if (rap) fs.push(await clCopieCapture(rap, "[data-rbpt], .rb-ctl", (SQ.titre || "").trim() || titre, Math.min(900, gr || 0)));
     await ptEnvoyerFichier(fs, seq ? `${L("Séquence", "Stretch")} · ${nomEq(SQ.eq)}` : titre);
   } catch (ex) {}
   finally { if (b){ b.disabled = false; b.textContent = t0; } }
@@ -12119,11 +12158,17 @@ document.addEventListener("change", (e) => {
   const k = s.dataset.cl;
   if (k === "eq") CL.eq = s.value; else if (k === "pos") CL.pos = s.value;
   else if (k === "tri"){ CL.tri = s.value; CL.asc = !!CL.cfg.cols.find(x => x.k === s.value)?.asc; const L_ = CL.cfg.lentilles; if (L_ && !L_[CL.lent][2].includes(s.value)) CL.lent = L_.length - 1; }
+  else if (k === "sqved"){ if (s.value && !(SQ.veds ||= []).includes(s.value)) SQ.veds.push(s.value); const y = document.getElementById("cl")?.scrollTop; rendre(); const el_ = document.getElementById("cl"); if (el_ && y != null) el_.scrollTop = y; return; }
   else if (k.startsWith("m:")) CL.m[k.slice(2)] = s.value;
   else if (CL.cfg?.surMenu) CL.cfg.surMenu(k, s.value);
   CL.n = 60; rendre();
 });
 document.addEventListener("input", (e) => { if (e.target.matches?.("#cl .cl-q")){ CL.q = e.target.value; const p = e.target.selectionStart; rendre(); const i = document.querySelector("#cl .cl-q"); if (i){ i.focus(); try { i.setSelectionRange(p, p); } catch (_){} } } });
+document.addEventListener("input", (e) => {
+  if (!e.target.matches?.("#cl .rb-tin")) return;
+  SQ.titre = e.target.value;
+  const b = document.querySelector("#cl .rb-titre"); if (b) b.textContent = SQ.titre.trim() || b.dataset.auto;
+});
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.getElementById("cl") && !document.getElementById("cl").hidden) fermer(); });
 
 // ---- Le tableau complet d'une stat : la MÊME barre de filtres que sa page leaders ---------------------------------
@@ -12303,13 +12348,21 @@ CLA.pwr = (mode) => {
 };
 
 // PB Heat % (les plus chauds ou les plus froids)
-CLA.forme = (mode) => ({ cat: "PB In House Stats", titre: "PB Heat %", quoi: ["les joueurs", "the players"], nom: J_, tri: "pc", asc: mode === "froid", ouvrir: ouvrirJ,
+CLA.forme = (mode) => { const [sens, pos] = String(mode).split(":");
+  if (pos === "G") return { cat: "PB In House Stats", titre: "PB Heat %", quoi: ["les gardiens", "the goalies"], nom: G_, tri: "pc", asc: sens === "froid", ouvrir: ouvrirJ,
+    note: ["« 10 dern. » : ses 10 derniers matchs joués ; « saison » : toute sa saison.", "\"Last 10\": his last 10 games played; \"season\": his whole season."],
+    cols: [C_NOM, C_PJ, colPB("pc", "Heat", "Heat", (x) => x.pc), C_DR(),
+      { k: "sv10", fr: "% arr. 10 dern.", en: "Sv% last 10", v: (x) => x.sv?.[0], h: (x) => pct3(x.sv?.[0]) }, { k: "svs", fr: "% arr. saison", en: "Sv% season", v: (x) => x.sv?.[1], h: (x) => pct3(x.sv?.[1]) },
+      { k: "gs10", fr: "Sauvés/60 10 dern.", en: "GSAx/60 last 10", v: (x) => x.gsax?.[0], h: (x) => nF(x.gsax?.[0], 2) }, { k: "gss", fr: "Sauvés/60 saison", en: "GSAx/60 season", v: (x) => x.gsax?.[1], h: (x) => nF(x.gsax?.[1], 2) },
+      { k: "st", fr: "Départs 10 dern.", en: "Starts last 10", v: (x) => x.st?.[0], h: (x) => x.st ? x.st[0] + " %" : "–" }],
+    lentilles: [["Forme", "Form", ["n", "pc", "dr", "sv10", "svs"]], ["Arrêts", "Saves", ["n", "pc", "gs10", "gss", "st"]], ["Tout", "All", ["n", "pj", "pc", "dr", "sv10", "svs", "gs10", "gss", "st"]]] };
+  return { cat: "PB In House Stats", titre: "PB Heat %", quoi: pos === "F" ? ["les avants", "the forwards"] : pos === "D" ? ["les défenseurs", "the defensemen"] : ["les joueurs", "the players"], nom: J_, tri: "pc", asc: sens === "froid", ouvrir: ouvrirJ,
   note: ["« 10 dern. » : ses 10 derniers matchs ; « saison » : toute sa saison.", "\"Last 10\": his last 10 games; \"season\": his whole season."],
   cols: [C_NOM, C_PJ, colPB("pc", "Heat", "Heat", (x) => x.pc), C_DR(),
     { k: "p10", fr: "PTS/PJ 10 dern.", en: "PTS/GP last 10", v: (x) => x.pts?.[0], h: (x) => nF(x.pts?.[0], 2) }, { k: "ps", fr: "PTS/PJ saison", en: "PTS/GP season", v: (x) => x.pts?.[1], h: (x) => nF(x.pts?.[1], 2) },
     { k: "x10", fr: "PBxG 10 dern.", en: "PBxG last 10", v: (x) => x.ixg?.[0], h: (x) => nF(x.ixg?.[0], 2) }, { k: "t10", fr: "Tirs 10 dern.", en: "Shots last 10", v: (x) => x.sog?.[0], h: (x) => nF(x.sog?.[0], 1) },
     { k: "toi", fr: "Min. 10 dern.", en: "TOI last 10", v: (x) => x.toi?.[0], h: (x) => nF(x.toi?.[0], 1) }],
-  lentilles: [["Forme", "Form", ["n", "pc", "dr", "p10", "ps"]], ["Attaque", "Offense", ["n", "pc", "p10", "x10", "t10"]], ["Tout", "All", ["n", "pj", "pc", "dr", "p10", "ps", "x10", "t10", "toi"]]] });
+  lentilles: [["Forme", "Form", ["n", "pc", "dr", "p10", "ps"]], ["Attaque", "Offense", ["n", "pc", "p10", "x10", "t10"]], ["Tout", "All", ["n", "pj", "pc", "dr", "p10", "ps", "x10", "t10", "toi"]]] }; };
 
 // PB Player DNA (la stat choisie dans le menu de la page devient une colonne, triée)
 CLA.dna = (mode, extra) => {
@@ -12487,6 +12540,17 @@ const SQ = { mode: "eq", eq: "", eq2: "", jr: "", per: "10", d0: "", d1: "", sp:
 const SEQ_URL = () => new URL(EN ? "./" : "../", document.baseURI).href + "sequences/";
 const dCourt = (j) => j ? new Date(j + "T12:00").toLocaleDateString(EN ? "en-US" : "fr-CA", { day: "numeric", month: "short" }) : "";
 const jPlus = (j, n) => { const d = new Date(j + "T12:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+// La valeur d'une courbe par jour au matin du jour j (la dernière valeur = le matin du calcul ; on recule de « pas »
+// jours par point, à partir de la fin)
+const jN = (s) => new Date(s + "T12:00").getTime() / 864e5;
+function hJour(src, x, j){
+  if (!src || !x?.h?.length || !j) return null;
+  const pas = src.n > 1 && src.debut ? (jN(src.maj) - jN(src.debut)) / (src.n - 1) : 1;
+  const i = x.h.length - 1 - Math.max(0, Math.round((jN(src.maj) - jN(j)) / (pas || 1)));
+  return i >= 0 ? x.h[i] : null;
+}
+// PB HOF Probs : [jour, valeur], la dernière valeur connue au matin de j
+const hDate = (h, j) => { let v = null; for (const [d_, x] of h || []) { if (d_ <= j) v = x; else break; } return v; };
 function phApres(ph, recul){ if (!ph?.length || recul < 0) return null; const i = ph.length - 1 - recul; return i >= 0 ? ph[i] : null; }
 async function sqEquipe(t){
   if (!t) return null;
@@ -12496,8 +12560,18 @@ async function sqEquipe(t){
 async function sqToutes(){ await Promise.all(Object.keys(SQ.idx?.equipes || {}).map(sqEquipe)); }
 async function sqPB(){
   if (SQ.pw) return;
-  const [P, F, Ph, G] = await Promise.all([lire("power.json"), lire("forme.json"), lire("physique.json"), lire("gcr.json")]);
-  SQ.pw = Object.fromEntries(listeDe(P?.joueurs).map(x => [String(x.id), { eq: x.eq, ph: x.ph }]));
+  const [P, F, Ph, G, Dn, Sa, Pr, Dv, Hf] = await Promise.all([lire("power.json"), lire("forme.json"), lire("physique.json"), lire("gcr.json"),
+    lire("dna.json"), lire("salaires.json"), lire("projections.json"), lire("dev.json"), lire("hof.json")]);
+  SQ.pw = Object.fromEntries(listeDe(P?.joueurs).concat(listeDe(P?.gardiens)).map(x => [String(x.id), { eq: x.eq, ph: x.ph }]));
+  // Les courbes par jour (src/courbes.py : h_jours points également espacés de h_debut au matin du calcul) et leurs
+  // repères ; PB Dev % (un point par soir) et PB HOF Probs ([jour, valeur]) à part
+  const parJ = (src, liste, val, cle = (x) => String(x.id)) => src ? { debut: src.h_debut, maj: src.maj, n: src.h_jours,
+    j: Object.fromEntries(listeDe(src[liste]).filter(x => x.h?.length).map(x => [cle(x), { eq: x.eq, h: x.h.map(val) }])) } : null;
+  SQ.dn = parJ(Dn, "joueurs", (v) => v);
+  SQ.sa = parJ(Sa, "joueurs", (v) => v, (x) => String(x.id) + (x.t || "j"));
+  SQ.pr = parJ(Pr, "joueurs", (v) => Array.isArray(v) ? v[2] : v);
+  SQ.dv = Dv ? { maj: Dv.maj, j: Object.fromEntries(Object.entries(Dv.j || {}).map(([id, x]) => [id, { eq: x.eq, h: x.hg || [] }])) } : null;
+  SQ.hf = Hf ? Object.fromEntries((Hf.joueurs || []).map(x => [String(x.id), { eq: x.eq, h: x.h || [] }])) : null;
   SQ.pwe = Object.fromEntries(listeDe(P?.equipes).map(x => [x.t, x.ph]));
   SQ.fo = Object.fromEntries(Object.entries(F?.joueurs || {}).map(([id, x]) => [id, { eq: x.eq, ph: x.ph }]));
   SQ.ph = Object.fromEntries(listeDe(Ph?.joueurs).map(x => [String(x.id), { eq: x.eq, ph: x.ph }]));
@@ -12570,6 +12644,7 @@ function sqJoueurs(t, d, sel, seulement){
     const lit = (src, a, b2) => { const x = src?.[id]; if (!x || x.eq !== t) return; r[a] = k0 > 0 ? phApres(x.ph, nG - k0) : null; r[b2] = phApres(x.ph, nG - 1 - k1); };
     lit(SQ.pw, "dav", "dap"); lit(SQ.fo, "hav", "hap"); lit(SQ.ph, "iav", "iap");
     for (const k of ["d", "h", "i"]) r["d" + k] = r[k + "av"] != null && r[k + "ap"] != null ? r[k + "ap"] - r[k + "av"] : null;
+    sqParJour(r, id, "j", M, ks.length ? G[ks[0]][0] : null, ks.length ? G[ks[ks.length - 1]][0] : null);
     out.push(r);
   }
   // Les gardiens : leurs départs (buts et tirs de l'équipe adverse ; buts sauvés = PBxG contre - buts accordés)
@@ -12582,6 +12657,10 @@ function sqJoueurs(t, d, sel, seulement){
     r.sv = r.tc ? 1 - r.bc / r.tc : null; r.mba = r.bc / r.pj; r.gsax = r.nx ? r.xc - r.bc : null;
     const x = SQ.gc?.[id], k0 = ks[0], k1 = ks[ks.length - 1], nG = deps.length;
     if (x && x.eq === t){ r.gav = k0 > 0 ? phApres(x.ph, nG - k0) : null; r.gap = phApres(x.ph, nG - 1 - k1); r.dg = r.gav != null && r.gap != null ? r.gap - r.gav : null; }
+    // PB Heat % et PB Dominance Rating des gardiens (un point par match joué)
+    const lg = (src, a, b2, dk) => { const y = src?.[id]; if (!y || y.eq !== t || !ks.length) return; r[a] = k0 > 0 ? phApres(y.ph, nG - k0) : null; r[b2] = phApres(y.ph, nG - 1 - k1); r[dk] = r[a] != null && r[b2] != null ? r[b2] - r[a] : null; };
+    lg(SQ.fo, "hav", "hap", "dh"); lg(SQ.pw, "dav", "dap", "dd");
+    sqParJour(r, id, "g", M, ks.length ? deps[ks[0]][1] : null, ks.length ? deps[ks[ks.length - 1]][1] : null);
     out.push(r);
   }
   return out;
@@ -12691,6 +12770,67 @@ function sqSeries(t, jour){
   const j = Math.round((new Date(D.date + "T12:00") - new Date(jour + "T12:00")) / 864e5), i = c.length - 1 - Math.max(0, j);
   return i >= 0 && i < c.length ? c[i] : null;
 }
+// Les stats à courbe par jour, avant (matin de son 1er match de la séquence) et après (matin d'après son dernier)
+function sqParJour(r, id, t, M, i0, i1){
+  if (i0 == null) return;
+  const j0 = M[i0]?.[1], j1 = M[i1]?.[1]; if (!j0 || !j1) return;
+  const j1b = jPlus(j1, 1);
+  const pose = (k, av, ap) => { r[k + "av"] = av; r[k + "ap"] = ap; r["d" + k] = av != null && ap != null ? ap - av : null; };
+  const dans = (src) => src?.j?.[id + (src === SQ.sa ? t : "")];
+  if (t === "j"){
+    const dn = dans(SQ.dn); if (dn) pose("n", hJour(SQ.dn, dn, j0), hJour(SQ.dn, dn, j1b));
+    const pr = dans(SQ.pr); if (pr) pose("p", hJour(SQ.pr, pr, j0), hJour(SQ.pr, pr, j1b));
+    const dv = SQ.dv?.j?.[id]; if (dv) pose("v", hJour({ maj: SQ.dv.maj, n: 0 }, dv, j0), hJour({ maj: SQ.dv.maj, n: 0 }, dv, j1b));
+  }
+  const sa = dans(SQ.sa); if (sa) pose("m", hJour(SQ.sa, sa, j0), hJour(SQ.sa, sa, j1b));
+  const hf = SQ.hf?.[id]; if (hf?.h?.length) pose("f", hDate(hf.h, j0), hDate(hf.h, j1b));
+}
+// PB's Biggest Gainers & Fallers de la séquence (Mitch, 4 déc. 2026 : « une grille, tous les joueurs d'un axe, toutes
+// les In House stats de l'autre, chaque case = son gain ou sa chute sur la période choisie ») : le tri par colonne
+// (touche son titre : les plus gros gains d'abord, re-touche : les plus grosses chutes)
+const SQ_GR = {
+  j: [["dh", "PB Heat %", "PBHI", "pc"], ["dd", "PB Dominance", "PBDR", "pc"], ["di", "PB Intimidation", "PBIR", "pc"], ["dn", "PB Player DNA", "PBDNA", "cent"],
+      ["dm", "PB Market Value", "PBMV", "m"], ["dp", "PB Season Proj.", "PBSP", "pts"], ["dv", "PB Dev %", "PBDV", "pc"], ["df", "PB HOF Probs", "PBHF", "prob"]],
+  g: [["dh", "PB Heat %", "PBHI", "pc"], ["dg", "PB Goalie Conf.", "PBGC", "pc"], ["dd", "PB Dominance", "PBDR", "pc"], ["dm", "PB Market Value", "PBMV", "m"], ["df", "PB HOF Probs", "PBHF", "prob"]] };
+function sqGrCase(v, u){
+  if (v == null) return `<td class="sg-0">–</td>`;
+  // (PB Market Value : la courbe est en dizaines de milliers de $ ; 1978 = 19,78 M$)
+  const z = u === "m" ? v / 100 : u === "prob" ? v * 100 : v;
+  const tx = u === "m" ? `${z > 0 ? "+" : z < 0 ? "−" : ""}${EN ? "$" + Math.abs(z).toFixed(2) + "M" : Math.abs(z).toFixed(2).replace(".", ",") + " M$"}`
+    : u === "cent" ? `${z > 0 ? "+" : z < 0 ? "−" : ""}${Math.abs(z).toFixed(1).replace(".", EN ? "." : ",")}`
+    : u === "pts" ? `${z > 0 ? "+" : z < 0 ? "−" : ""}${Math.abs(Math.round(z))} pts`
+    : `${z > 0 ? "+" : z < 0 ? "−" : ""}${Math.abs(u === "prob" ? Math.round(z * 10) / 10 : Math.round(z))}${u === "prob" ? "" : ""}`;
+  const fort = u === "m" ? Math.abs(z) >= 0.25 : u === "pts" ? Math.abs(z) >= 3 : u === "prob" ? Math.abs(z) >= 2 : Math.abs(z) >= 10;
+  return `<td class="${z > 0 ? "sg-up" : z < 0 ? "sg-dn" : "sg-0"}${fort ? " sg-f" : ""}">${tx}</td>`;
+}
+function sqVedette(x, t){
+  const g = x.pos === "G";
+  const cols = SQ_GR[g ? "g" : "j"].filter(([c]) => x[c] != null);
+  const lig = g ? L(`${x.pj} départ${x.pj > 1 ? "s" : ""}, ${x.v} victoire${x.v > 1 ? "s" : ""}, ${x.sv == null ? "–" : sv3(x.sv)} d'arrêts${x.gsax != null ? `, ${x.gsax >= 0 ? "+" : "−"}${nF(Math.abs(x.gsax), 1)} buts sauvés vs PBxG` : ""}`,
+                  `${x.pj} start${x.pj > 1 ? "s" : ""}, ${x.v} win${x.v > 1 ? "s" : ""}, ${x.sv == null ? "–" : sv3(x.sv)} save %${x.gsax != null ? `, ${x.gsax >= 0 ? "+" : "−"}${nF(Math.abs(x.gsax), 1)} goals saved vs PBxG` : ""}`)
+    : L(`${x.pts} pt${x.pts > 1 ? "s" : ""} (${x.b} B, ${x.a} A) en ${x.pj} match${x.pj > 1 ? "s" : ""}${x.sppj != null ? `, ${nF(x.ppj, 2)} par match contre ${nF(x.sppj, 2)} sur la saison` : ""} · ${x.tirs} tirs · ${nF(x.ixg, 1)} PBxG`,
+        `${x.pts} pt${x.pts > 1 ? "s" : ""} (${x.b} G, ${x.a} A) in ${x.pj} game${x.pj > 1 ? "s" : ""}${x.sppj != null ? `, ${nF(x.ppj, 2)} per game vs ${nF(x.sppj, 2)} on the season` : ""} · ${x.tirs} shots · ${nF(x.ixg, 1)} PBxG`);
+  return `<div class="rb-ved"><div class="rb-ved-h"><span class="wi-rond" style="${eqV(t.t || SQ.eq)}">${plaqueIn(x.no, x.n, g ? "G" : x.pos)}</span><div><small>${L("En vedette", "Featured")}</small><b>${String(x.n).replace(/</g, "&lt;")}</b></div></div>
+    <p>${lig}</p>${cols.length ? `<div class="rb-ved-c">${cols.map(([c, nom, ab, u]) => `<span><small>${ab}</small><table><tr>${sqGrCase(x[c], u)}</tr></table></span>`).join("")}</div>` : ""}</div>`;
+}
+function sqGrille(P, Gd){
+  const bloc = (rows, cols, titre, k) => {
+    cols = cols.filter(([c]) => rows.some(x => x[c] != null));
+    if (!rows.length || !cols.length) return "";
+    const tri = SQ["gt" + k] && cols.some(c => c[0] === SQ["gt" + k]) ? SQ["gt" + k] : cols[0][0], asc = !!SQ["ga" + k];
+    const V = SQ.veds || [];
+    const R = rows.slice().sort((a, b) => { const ia = V.indexOf(a.id), ib = V.indexOf(b.id);          // les joueurs en vedette : en haut, dans l'ordre choisi
+      if (ia >= 0 || ib >= 0) return (ia < 0 ? 1e9 : ia) - (ib < 0 ? 1e9 : ib);
+      const va = a[tri], vb = b[tri]; if (va == null && vb == null) return 0; if (va == null) return 1; if (vb == null) return -1; return asc ? va - vb : vb - va; });
+    return `<div class="dna-g" style="margin:2px 0 -4px">${titre}</div>
+      <div class="sg-tab"><table><thead><tr><th>${L("Joueur", "Player")}</th>${cols.map(([c, nom, ab]) => `<th data-sqg="${k}:${c}"${c === tri ? ` class="on"` : ""}>${nom}<small>${ab}</small>${c === tri ? (asc ? " ▼" : " ▲") : ""}</th>`).join("")}</tr></thead>
+      <tbody>${R.map(x => `<tr data-rbj="${x.id}"${(SQ.veds || []).includes(x.id) ? ' class="sg-ved"' : ""}><td>${String(x.n).replace(/</g, "&lt;")}</td>${cols.map(([c, , , u]) => sqGrCase(x[c], u)).join("")}</tr>`).join("")}</tbody></table></div>`;
+  };
+  return bloc(P, SQ_GR.j, L("PB's Biggest Gainers & Fallers · les patineurs", "PB's Biggest Gainers & Fallers · skaters"), "j")
+    + bloc(Gd, SQ_GR.g, L("PB's Biggest Gainers & Fallers · les gardiens", "PB's Biggest Gainers & Fallers · goalies"), "g")
+    + `<p class="aide" style="margin:0">${L("Chaque case : son gain ▲ ou sa chute ▼ sur la séquence choisie, du matin de son 1er match au matin d'après son dernier. Touche le titre d'une colonne pour trier (re-touche : les plus grosses chutes d'abord).",
+      "Each cell: his gain ▲ or fall ▼ over the chosen stretch, from the morning of his first game to the morning after his last. Tap a column title to sort (tap again: the biggest falls first).")}</p>`;
+}
 function sqRapport(t, s0, s1){
   const d = SQ.T[SQ.eq], J = sqJoueurs(SQ.eq, d, sqSel(d)), P = J.filter(x => x.pos !== "G"), Gd = J.filter(x => x.pos === "G"), s = t.saison;
   const nomEq_ = nomEq(SQ.eq), ph = [];
@@ -12712,7 +12852,19 @@ function sqRapport(t, s0, s1){
   const flp = (x, k) => `<span style="display:block">${nm(x)} · ${pbN(x[k + "av"])} → ${pbN(x[k + "ap"])}</span>`;
   const mvt = (k, dk) => { const H = P.filter(x => x[dk] != null); return [H.slice().sort((a, b) => b[dk] - a[dk]).filter(x => x[dk] > 0).slice(0, 3), H.slice().sort((a, b) => a[dk] - b[dk]).filter(x => x[dk] < 0).slice(0, 3)].map(L2 => L2.map(x => flp(x, k)).join("") || "–"); };
   const [hU, hD] = mvt("h", "dh"), [dU, dD] = mvt("d", "dd"), [iU, iD] = mvt("i", "di");
-  return `<div class="rb-rap" id="rb-rap"><b style="font:800 italic 20px var(--f-display);text-transform:uppercase">${L("Rapport", "Report")} · ${nomEq_} · ${dCourt(t.d0)} → ${dCourt(t.d1)}${SQ.sp ? " · " + sqSpNom(SQ.sp) : ""}</b>
+  // (Mitch, 4 déc. 2026 : « on sélectionne un joueur en plus, en vedette, pis c'est dans le report ; choisir le titre,
+  // genre "Slaf ??? Es-tu sérieux toé là ???", pis c'est le titre sur l'image »). Les 2 choix ne sont pas dans l'image.
+  const titreAuto = `${L("Rapport", "Report")} · ${nomEq_} · ${dCourt(t.d0)} → ${dCourt(t.d1)}${SQ.sp ? " · " + sqSpNom(SQ.sp) : ""}`;
+  const choixV = [...P, ...Gd].slice().sort((a, b) => a.n.localeCompare(b.n));
+  // plusieurs joueurs en vedette (Mitch : « pouvoir en highlighter plusieurs ») : ajoutés un par un, ✕ pour l'enlever
+  SQ.veds = (SQ.veds || []).filter(id => choixV.some(x => x.id === id));
+  const veds = SQ.veds.map(id => choixV.find(x => x.id === id));
+  return `<div class="rb-rap" id="rb-rap"><div class="rb-ctl cl-menus">
+      <label class="on">${L("Joueurs en vedette", "Featured players")}<select data-cl="sqved"><option value="">${veds.length ? L("Ajouter un joueur…", "Add a player…") : L("Choisir un joueur…", "Pick a player…")}</option>${choixV.filter(x => !SQ.veds.includes(x.id)).map(x => `<option value="${x.id}">${String(x.n).replace(/</g, "&lt;")}</option>`).join("")}</select></label>
+      <label class="on rb-ti">${L("Titre de l'image", "Image title")}<input type="text" class="rb-tin" maxlength="80" placeholder="${titreAuto.replace(/"/g, "&quot;")}" value="${(SQ.titre || "").replace(/"/g, "&quot;")}"></label>
+      ${veds.length ? `<div class="rb-vx">${veds.map(x => `<button type="button" class="ln" data-rbvx="${x.id}">${String(x.n).replace(/</g, "&lt;")} ✕</button>`).join("")}</div>` : ""}</div>
+    <b class="rb-titre" style="font:800 italic 20px var(--f-display);text-transform:uppercase" data-auto="${titreAuto.replace(/"/g, "&quot;")}">${(SQ.titre || "").trim() ? String(SQ.titre).replace(/</g, "&lt;") : titreAuto}</b>
+    ${veds.map(x => sqVedette(x, t)).join("")}
     <p>${ph.join(" ")}</p>
     <div class="rb-2"><div><h4 style="color:var(--good)">${L("Qui produit", "Who produces")}</h4>${top.map(x => ln(x, `${x.b} ${L("B", "G")}, ${x.a} A`)).join("") || "–"}</div>
       <div><h4 style="color:var(--bad)">${L("Qui est froid", "Who's cold")}</h4>${froid.map(x => ln(x, `${x.pts} pt${x.pts > 1 ? "s" : ""} ${L("en", "in")} ${x.pj} (${L("saison", "season")} ${nF(x.sppj, 2)}/${L("match", "game")})`)).join("") || L("Personne de vraiment froid.", "Nobody really cold.")}</div></div>
@@ -12721,6 +12873,7 @@ function sqRapport(t, s0, s1){
     <div class="rb-2"><div><h4 style="color:var(--good)">PB Heat % ▲</h4>${hU}</div><div><h4 style="color:var(--bad)">PB Heat % ▼</h4>${hD}</div>
       <div><h4 style="color:var(--good)">PB Dominance ▲</h4>${dU}</div><div><h4 style="color:var(--bad)">PB Dominance ▼</h4>${dD}</div>
       <div><h4 style="color:var(--good)">PB Intimidation ▲</h4>${iU}</div><div><h4 style="color:var(--bad)">PB Intimidation ▼</h4>${iD}</div></div>
+    ${sqGrille(P, Gd)}
     ${Gd.length ? `<div class="dna-g" style="margin:2px 0 -4px">${L("Devant le filet", "In net")}</div><p>${Gd.map(g => `${nm(g)} : ${g.pj} ${L("départ", "start")}${g.pj > 1 ? "s" : ""}, ${g.v} ${L("victoire", "win")}${g.v > 1 ? "s" : ""}, ${g.sv == null ? "–" : sv3(g.sv)}${g.gsax != null ? `, ${sg(g.gsax, 1)} ${L("but", "goal")}${Math.abs(g.gsax) >= 2 ? "s" : ""} ${L("sauvé", "saved")}${Math.abs(g.gsax) >= 2 ? "s" : ""} ${L("selon le PBxG", "per PBxG")}` : ""}${g.gap != null ? ` · PB Goalie Confidence ${g.gav != null ? pbN(g.gav) + " → " : ""}${pbN(g.gap)}` : ""}`).join(" · ")}.</p>` : ""}
     <button type="button" class="cl-btn sec" data-rbpt="1">${L("Partager le rapport (image + lien)", "Share the report (image + link)")}</button></div>`;
 }
@@ -12867,6 +13020,11 @@ document.addEventListener("click", async (e) => {
     CL.lignes = CL.cfg.lignes = sqLignes(); sqLien(); rendre();
     return;
   }
+  const vx = e.target.closest?.("#cl [data-rbvx]");
+  if (vx){ SQ.veds = (SQ.veds || []).filter(id => id !== vx.dataset.rbvx); const y = document.getElementById("cl")?.scrollTop; rendre(); const el_ = document.getElementById("cl"); if (el_ && y != null) el_.scrollTop = y; return; }
+  const sg = e.target.closest?.("#cl [data-sqg]");
+  if (sg){ const [k, c] = sg.dataset.sqg.split(":"); if (SQ["gt" + k] === c) SQ["ga" + k] = !SQ["ga" + k]; else { SQ["gt" + k] = c; SQ["ga" + k] = false; }
+    const y = document.getElementById("cl")?.scrollTop; rendre(); const el_ = document.getElementById("cl"); if (el_ && y != null) el_.scrollTop = y; return; }
   if (e.target.closest?.("#cl [data-rbrap]")){ SQ.rap = !SQ.rap; rendre(); if (SQ.rap) document.getElementById("rb-rap")?.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
   if (e.target.closest?.("#cl [data-rbpt]")){
     await window.clPartager();       // la séquence + le rapport, en deux images qu'on lit
@@ -12915,8 +13073,8 @@ new MutationObserver(() => { clearTimeout(boutons.t); boutons.t = setTimeout(bou
 })();
 </script>
 
-<script src="pub.js?v=bf851d53" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=bf851d53" defer></script>
+<script src="pub.js?v=fe892843" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=fe892843" defer></script>
 <script src="nav.js?v=1a2ae1ad69" defer></script>
 </body>
 </html>
