@@ -363,6 +363,8 @@ html #fenetre .fen-pane .wi-carte > header{display:none}
 .c3-sh #f-troph{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
 .fen-tro .tr-emb{margin-right:-2px}
 .tr-men{position:absolute;left:-7px;bottom:-6px;z-index:3;line-height:0}
+.tr-sc{position:absolute;left:-11px;top:-10px;z-index:3;line-height:0}
+.wi-rond .tr-sc > b{position:absolute;z-index:4;right:-7px;bottom:-4px;font:800 10px/1 var(--f-body);background:#FFB81C;color:#0A2342;border-radius:6px;padding:2px 3px;box-shadow:0 1px 2px rgba(0,0,0,.3)}
 .fen-jauge{flex:0 0 80px;height:8px;border-radius:99px;background:#D7E1EE;overflow:hidden;position:relative}
 .fen-jauge i{position:absolute;left:0;top:0;bottom:0;background:var(--or,#FFB81C);border-radius:99px}
 .fen-tbl{overflow-x:auto}
@@ -1358,7 +1360,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=925f1e4d">
+<link rel="stylesheet" href="carte.css?v=d0dd59c3">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -9176,7 +9178,19 @@ function trophMarquer(){
     rond.insertAdjacentHTML("beforeend", `<span class="tr-men" title="${L("Meneur", "Leading")} : ${K.map(k => TROPH[k]?.nom || k).join(", ")}">${trophEmb(K[0], 16)}</span>`);
   });
 }
-new MutationObserver(() => { clearTimeout(trophMarquer.t); trophMarquer.t = setTimeout(trophMarquer, 80); }).observe(document.documentElement, { childList: true, subtree: true });
+// Ses Coupes Stanley sur son emblème, en haut à gauche (Mitch, 5 déc. 2026 : « je mettrais même les SC ») : partout où
+// il y a un emblème de joueur avec son id (les listes et les fiches)
+function coupesMarquer(){
+  if (!PALM){ if (!coupesMarquer.p) coupesMarquer.p = palmCharger().then(coupesMarquer); return; }
+  document.querySelectorAll(".wi-l:not([data-scm]), .fen-lj:not([data-scm])").forEach(l => {
+    l.dataset.scm = "1";
+    const id = String(l.dataset.id || l.dataset.pid || l.dataset.k || "").replace(/[jg]$/, ""), rond = l.querySelector(".wi-rond");
+    const n = (PALM.joueurs?.[id] || []).filter(t => t[0] === "coupe").length;
+    if (!n || !rond || rond.querySelector(".tr-sc")) return;
+    rond.insertAdjacentHTML("beforeend", `<span class="tr-sc" title="${L("Coupe Stanley", "Stanley Cup")} × ${n}">${trophEmb("coupe", 16)}${n > 1 ? `<b style="font:800 10px/1 var(--f-body);letter-spacing:0">${n}</b>` : ""}</span>`);
+  });
+}
+new MutationObserver(() => { clearTimeout(trophMarquer.t); trophMarquer.t = setTimeout(() => { trophMarquer(); coupesMarquer(); }, 80); }).observe(document.documentElement, { childList: true, subtree: true });
 // ---- La face et la fiche du joueur dans les popups (Mitch, 19 nov. 2026 : « la face du joueur à droite sur les
 // popups » ; « ajoute la grandeur, le poids, la main, l'année, la ronde, le rang et l'équipe du repêchage pour tous les
 // popups de joueur » ; maquette approuvée). Chaque popup de joueur porte data-pid (son id) et data-ms (« saison:équipe »
@@ -9706,8 +9720,11 @@ async function hofOnglet(){
   const eqN = Object.entries(parEq(HOF.joueurs.filter(x => x.statut === "actif"), x => x.eq, x => x.p)).map(([t, a]) => { const sm = a.reduce((s_, [z]) => s_ + z, 0); return { t, v: sm, txt: sm.toFixed(1).replace(".", EN ? "." : ",") }; });
   const tot = HOF.joueurs.length;
   const no = (x) => (typeof fenPrj === "function" && fenPrj(x.id)?.no) || "";
-  const lignes = J.slice(0, 100).map((x, k) => `<div class="wi-l wi-r hof-l" data-pid="${x.id}" style="${eqV(x.eq)}"><span class="rg">${k + 1}${mvtHTML(mv[x.id])}</span><span class="wi-rond" style="${eqV(x.eq)}">${plaqueIn(no(x), x.n, x.pos === "F" ? "" : x.pos)}</span>
-      <span class="nm">${nomP(x.n, x.pos === "G" ? "g" : "j")}<small>${x.eq} · ${x.statut === "actif" ? L(`actif, ${x.age} ans`, `active, age ${x.age}`) : L(`retraité en ${x.der.slice(4)}, ${x.age} ans`, `retired in ${x.der.slice(4)}, age ${x.age}`)}</small><span class="wi-st">${carr(x)}${trTxt(x) ? " · " + trTxt(x) : ""}</span></span>
+  // l'emblème et les puces d'équipes de toutes les listes (Mitch, 5 déc. 2026 : « 3 diff » : son numéro, le logo, ses
+  // équipes en carrière ; le trophée qu'il mène et ses Coupes s'ajoutent tout seuls, comme partout)
+  const em = (x) => ({ n: x.n, no: x.no ?? no(x), pos: x.pos === "F" ? "" : x.pos, eqs: x.eqs?.length ? x.eqs : [[x.eq, 1]], eq: x.eq, act: x.statut === "actif" });
+  const lignes = J.slice(0, 100).map((x, k) => `<div class="wi-l wi-r hof-l" data-pid="${x.id}" style="${eqV(eqPrincipale(em(x)))}"><span class="rg">${k + 1}${mvtHTML(mv[x.id])}</span>${wiRond(em(x))}
+      <span class="nm">${nomP(x.n, x.pos === "G" ? "g" : "j")}<small>${x.eq} · ${x.statut === "actif" ? L(`actif, ${x.age} ans`, `active, age ${x.age}`) : L(`retraité en ${x.der.slice(4)}, ${x.age} ans`, `retired in ${x.der.slice(4)}, age ${x.age}`)}</small>${wiEqs(em(x))}<span class="wi-st">${carr(x)}${trTxt(x) ? " · " + trTxt(x) : ""}</span></span>
       <span class="v">${coteHTML(x.rg, tot, false)}${pbN(hofSc(x))}${AB("PBHF")}<small>PB HOF Probs · ${hofEt(x)}</small>${spk(x)}</span></div>`).join("")
     || `<div class="card"><div class="vide">${L("Personne pour ce filtre.", "No one for this filter.")}</div></div>`;
   el.innerHTML = tete + lireHTML(L("ses PB HOF Probs : ses chances d'être intronisé au Temple de la renommée, un jour. Touche-le pour ses carrières comparables.", "his PB HOF Probs: his chances of being inducted into the Hall of Fame, someday. Tap him for his comparable careers."), true,
@@ -13229,8 +13246,8 @@ new MutationObserver(() => { clearTimeout(boutons.t); boutons.t = setTimeout(bou
 })();
 </script>
 
-<script src="pub.js?v=925f1e4d" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=925f1e4d" defer></script>
+<script src="pub.js?v=d0dd59c3" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=d0dd59c3" defer></script>
 <script src="nav.js?v=7438d56d19" defer></script>
 </body>
 </html>

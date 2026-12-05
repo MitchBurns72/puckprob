@@ -124,8 +124,8 @@ html body .chip.chip.chip.chip.chip[aria-pressed="true"],html body .chip.chip.ch
 .wi-rond.wi-rond b{font-size:22px}.plaque.plaque b{font-size:22px}
 /* Le logo rond dans le coin de l'emblème (19 nov. 2026) dépasse du carré : l'emblème ne coupe plus ce qui dépasse, la
    languette garde elle-même les coins arrondis du bas. */
-.wi-rond.wi-rond:has(> .pl-lg),.plaque.plaque:has(> .pl-lg){overflow:visible}
-.wi-rond.wi-rond:has(> .pl-lg) > i,.plaque.plaque:has(> .pl-lg) > i{border-radius:0 0 7px 7px}
+.wi-rond.wi-rond:has(> .pl-lg),.plaque.plaque:has(> .pl-lg),.wi-rond.wi-rond:has(> .tr-sc),.wi-rond.wi-rond:has(> .tr-men){overflow:visible}
+.wi-rond.wi-rond:has(> .pl-lg) > i,.plaque.plaque:has(> .pl-lg) > i,.wi-rond.wi-rond:has(> .tr-sc) > i,.wi-rond.wi-rond:has(> .tr-men) > i{border-radius:0 0 7px 7px}
 .wi-rond.wi-rond:has(> .pl-lg) > .pl-wm,.plaque.plaque:has(> .pl-lg) > .pl-wm{max-height:70%;object-fit:contain}
 .wi-carte header .wi-rond.wi-rond{box-shadow:none}.wi-carte header .wi-rond.wi-rond b{font-size:26px}
 .tr .ph:has(>.plaque){box-shadow:none!important}
