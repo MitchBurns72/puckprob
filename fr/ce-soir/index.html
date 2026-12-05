@@ -1358,7 +1358,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=2049728a">
+<link rel="stylesheet" href="carte.css?v=925f1e4d">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -9725,14 +9725,20 @@ document.addEventListener("click", (e) => {
 document.addEventListener("input", (e) => { if (e.target.id === "hof-q") hofOnglet(); });
 // ---- Palmarès : le classement de tous les temps de chaque trophée (le même que sa page #trophee/<clé>), avec la
 // recherche et le bassin de joueurs. La position et la dernière saison de chacun viennent de l'index de P.B Stats DB.
-const PALM_T = ["hart", "art", "rocket", "lindsay", "norris", "vezina", "calder", "selke", "byng", "smythe", "coupe", "hof"];
+// (Mitch, 5 déc. 2026 : « le choix de tous les trophées dans les filtres, et les totaux de tous les awards de chaque
+// joueur ») : un menu (pas des puces), « Tous les trophées » en premier = le total de chaque joueur ; + le Jack-Adams
+const PALM_T = ["tous", "hart", "art", "rocket", "lindsay", "norris", "vezina", "calder", "selke", "byng", "smythe", "coupe", "adams", "hof"];
+const PALM_TOT = ["hart", "art", "rocket", "lindsay", "norris", "vezina", "calder", "selke", "byng", "smythe", "coupe"];   // ce qui compte dans le total
 async function palmOnglet(){
   const el = $("#palm");
   if (!PALM || !PBT().idx){ el.innerHTML = `<div class="card"><div class="vide">${L("Chargement…", "Loading…")}</div></div>`; await Promise.all([palmCharger(), pbsIndex()]); }
-  const T_ = PALM?.trophees || {}, ks = PALM_T.filter(k => T_[k]);
+  const T_ = PALM?.trophees || {}, ks = PALM_T.filter(k => k === "tous" || T_[k]);
   if (!ks.includes(S.palm_t)) S.palm_t = ks[0];
-  const k = S.palm_t, T = T_[k], l = EN ? "en" : "fr", q = nrm($("#palm-q").value);
-  $("#f-palm").innerHTML = ks.map(x => `<button class="chip" data-palm="${x}" aria-pressed="${x === k}">${T_[x].nom?.[l] || x}</button>`).join("");
+  const k = S.palm_t, tous_ = k === "tous", l = EN ? "en" : "fr", q = nrm($("#palm-q").value);
+  // « Tous » : un faux trophée qui réunit les autres (de la plus vieille à la plus récente saison)
+  const T = tous_ ? { nom: { fr: "Tous les trophées", en: "All trophies" }, gagnants: [], de: PALM_TOT.map(x => T_[x]?.de).filter(Boolean).sort()[0], a: PALM_TOT.map(x => T_[x]?.a).filter(Boolean).sort().slice(-1)[0] } : T_[k];
+  const nomT = (x) => x === "tous" ? L("Tous les trophées", "All trophies") : T_[x]?.nom?.[l] || x;
+  $("#f-palm").innerHTML = `<select id="palm-t" class="c3-m" aria-label="${L("Trophée", "Trophy")}">${ks.map(x => `<option value="${x}"${x === k ? " selected" : ""}>${nomT(x)}</option>`).join("")}</select>`;
   xgMaj("palm");
   if (!T){ el.innerHTML = `<div class="card"><div class="vide">${L("Arrive au prochain calcul.", "Arrives with the next update.")}</div></div>`; return; }
   // id -> [position (F/D/G), dernière saison] (l'index : [id, nom, pos, éq, de, à, ...] ; les gardiens à part)
@@ -9742,7 +9748,8 @@ async function palmOnglet(){
   const hof = k === "hof", par = new Map();
   // Les saisons (Mitch, 4 déc. 2026 : « choisir les années : plus grand, égal, entre, tout le kit ») : un signe et une ou
   // deux saisons (menus) ; le Temple : l'année de l'intronisation
-  const ans = [...new Set((k === "coupe" ? (T.joueurs || []).flatMap(z => z[2]) : T.gagnants.map(g => g[0])).map(String))].sort();
+  const sDe = (x) => x === "coupe" ? (T_.coupe?.joueurs || []).flatMap(z => z[2]) : (T_[x]?.gagnants || []).map(g => g[0]);
+  const ans = [...new Set((tous_ ? PALM_TOT.flatMap(sDe) : sDe(k)).map(String))].sort();
   const op = S.palm_op || "", sa = ans.includes(S.palm_a) ? S.palm_a : (op === "<=" ? ans[ans.length - 1] : ans[0]), sb = ans.includes(S.palm_b) ? S.palm_b : ans[ans.length - 1];
   const nomA = (x) => hof ? x.slice(0, 4) : sai2(x);
   $("#palm-sai").innerHTML = `<select id="palm-op" class="c3-m" aria-label="${L("Saisons", "Seasons")}">${[["", L("Toutes les saisons", "All seasons")], [">=", L("Depuis (≥)", "Since (≥)")], ["<=", L("Jusqu'à (≤)", "Up to (≤)")], ["=", L("Seulement (=)", "Only (=)")], ["entre", L("Entre", "Between")]]
@@ -9751,12 +9758,17 @@ async function palmOnglet(){
     + (op === "entre" ? `<select id="palm-b" class="c3-m" aria-label="${L("Jusqu'à", "To")}">${ans.map(x => `<option value="${x}"${x === sb ? " selected" : ""}>${nomA(x)}</option>`).join("")}</select>` : "");
   $("#palm-sai").dataset.resume = op ? `${L("Saisons", "Seasons")} ${op === "entre" ? `${nomA(sa)} → ${nomA(sb)}` : `${op === "=" ? "=" : op === ">=" ? "≥" : "≤"} ${nomA(sa)}`}` : "";
   const dansAns = (x) => { x = String(x); return !op || (op === ">=" ? x >= sa : op === "<=" ? x <= sa : op === "=" ? x === sa : x >= (sa < sb ? sa : sb) && x <= (sa < sb ? sb : sa)); };
-  if (k === "coupe") (T.joueurs || []).forEach(([id, n, ss, eq]) => { const s2 = ss.filter(dansAns); if (s2.length) par.set(String(id), { id, n, s: s2.slice(), eq }); });
-  else for (const [s_, id, n, eq] of T.gagnants.filter(g => dansAns(g[0]))){
+  // chaque gagnant : ses saisons (x.s) et, pour « Tous », combien de chaque trophée (x.c)
+  const ajoute = (kk, s_, id, n, eq) => {
     const c = String(id || n);
-    if (!par.has(c)) par.set(c, { id, n, s: [], eq });
-    const x = par.get(c); x.s.push(s_); x.eq = eq || x.eq;
+    if (!par.has(c)) par.set(c, { id, n, s: [], eq, c: {} });
+    const x = par.get(c); x.s.push(s_); x.eq = eq || x.eq; x.c[kk] = (x.c[kk] || 0) + 1;
+  };
+  for (const kk of tous_ ? PALM_TOT : [k]){
+    if (kk === "coupe") (T_.coupe?.joueurs || []).forEach(([id, n, ss, eq]) => ss.filter(dansAns).forEach(s_ => ajoute(kk, s_, id, n, eq)));
+    else (T_[kk]?.gagnants || []).filter(g => dansAns(g[0])).forEach(([s_, id, n, eq]) => ajoute(kk, s_, id, n, eq));
   }
+  par.forEach(x => x.s.sort());
   const tous = [...par.values()];
   const L_ = tous.filter(x => (q.length < 2 || nrm(x.n).includes(q)) && xgOk("palm", { id: x.id, pos: x.id ? INFO.get(String(x.id))?.[0] : (k === "vezina" ? "G" : k === "norris" ? "D" : null) }))
     .sort((a, b) => (hof ? 0 : b.s.length - a.s.length) || String(b.s[b.s.length - 1]).localeCompare(String(a.s[a.s.length - 1])) || a.n.localeCompare(b.n));
@@ -9765,23 +9777,26 @@ async function palmOnglet(){
     if (hof){ r = i + 1; } else if (x.s.length !== prec){ r = i + 1; prec = x.s.length; }
     const qq = (x.id && fenQui(x.id)) || {}, inf = x.id && INFO.get(String(x.id));
     const pos = qq.pos || (inf?.[0] === "G" ? "G" : inf?.[0] === "D" ? "D" : "");
-    const ans = x.s.length > 8 ? x.s.slice(-8).map(sai2).join(" · ") + " …" : x.s.map(sai2).join(" · ");
-    return `<button type="button" class="fen-lj tro-l" ${x.id ? `data-pid="${x.id}"` : ""} style="${eqV(qq.eq || x.eq || "")}"><span class="tro-r">${r}</span>${wiRond({ n: x.n, no: qq.no, pos, eqs: [[qq.eq || x.eq, 1]], eq: qq.eq || x.eq })}
-      <span class="nm"><b>${x.n}</b>${hof ? "" : `<small>${ans}</small><span class="tro-embs">${x.s.map(() => trophEmb(k, 16)).join("")}</span>`}</span>
-      <span class="v">${hof ? `<b>${x.s[0]}</b><small>${L("intronisé", "inducted")}</small>` : `<b>${x.s.length}</b><small>${x.s.length > 1 ? L("fois", "times") : L("fois", "time")}</small>`}</span></button>`;
+    const ans = tous_ ? PALM_TOT.filter(kk => x.c[kk]).map(kk => `${x.c[kk]} ${String(T_[kk]?.nom?.[l] || kk).replace(/^(Trophée |Trophy )/, "").replace(/ (Trophy|Award|Memorial Trophy)$/, "")}`).join(" · ")
+      : x.s.length > 8 ? x.s.slice(-8).map(sai2).join(" · ") + " …" : x.s.map(sai2).join(" · ");
+    const embs = tous_ ? PALM_TOT.flatMap(kk => Array(x.c[kk] || 0).fill(kk)).map(kk => trophEmb(kk, 16)).join("") : x.s.map(() => trophEmb(k, 16)).join("");
+    return `<button type="button" class="fen-lj tro-l" ${x.id && k !== "adams" ? `data-pid="${x.id}"` : ""} style="${eqV(qq.eq || x.eq || "")}"><span class="tro-r">${r}</span>${wiRond({ n: x.n, no: qq.no, pos, eqs: [[qq.eq || x.eq, 1]], eq: qq.eq || x.eq })}
+      <span class="nm"><b>${x.n}</b>${hof ? "" : `<small>${ans}</small><span class="tro-embs">${embs}</span>`}</span>
+      <span class="v">${hof ? `<b>${x.s[0]}</b><small>${L("intronisé", "inducted")}</small>` : tous_ ? `<b>${x.s.length}</b><small>${x.s.length > 1 ? L("trophées", "trophies") : L("trophée", "trophy")}</small>` : `<b>${x.s.length}</b><small>${x.s.length > 1 ? L("fois", "times") : L("fois", "time")}</small>`}</span></button>`;
   }).join("");
   const de = k === "coupe" ? "" : `${sai2(T.de)} ${L("à", "to")} ${sai2(T.a)} · `;
-  el.innerHTML = `<div class="cp-tete cp-tr">${trTete(k)}<h2>${T.nom?.[l] || k}</h2><p>${T.titre?.[l] || ""}. ${de}${tous.length} ${hof ? L("joueurs intronisés", "players inducted") : L("gagnants", "winners")}${op ? " · " + $("#palm-sai").dataset.resume : ""}.</p></div>
+  const titre = tous_ ? L(`Le total de chaque joueur : ${PALM_TOT.map(nomT).join(", ")}`, `Each player's total: ${PALM_TOT.map(nomT).join(", ")}`) : T.titre?.[l] || "";
+  el.innerHTML = `<div class="cp-tete cp-tr">${tous_ ? "" : trTete(k)}<h2>${nomT(k)}</h2><p>${titre}. ${de}${tous.length} ${hof ? L("joueurs intronisés", "players inducted") : L("gagnants", "winners")}${op ? " · " + $("#palm-sai").dataset.resume : ""}.</p></div>
     <div class="fen-ljs palm-l">${lignes || `<div class="card"><div class="vide">${L("Personne avec ces filtres.", "Nobody with these filters.")}</div></div>`}</div>
     ${L_.length > 100 ? `<p class="aide">${L(`Les 100 premiers sur ${L_.length}. Cherche un nom pour les autres.`, `The top 100 of ${L_.length}. Search a name for the others.`)}</p>` : ""}
-    <p class="aide">${hof ? L("Les plus récents d'abord.", "Most recent first.") : L("Classés par nombre de fois.", "Ranked by number of wins.")} ${L("Touche un joueur pour sa fiche.", "Tap a player for his card.")}</p>`;
+    <p class="aide">${hof ? L("Les plus récents d'abord.", "Most recent first.") : tous_ ? L("Classés par nombre de trophées.", "Ranked by number of trophies.") : L("Classés par nombre de fois.", "Ranked by number of wins.")} ${L("Touche un joueur pour sa fiche.", "Tap a player for his card.")}</p>`;
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest?.("[data-palm]"); if (b){ S.palm_t = b.dataset.palm; palmOnglet(); return; }
   const r = e.target.closest?.("#palm .tro-l[data-pid]"); if (r) ouvrirJoueur(r.dataset.pid);
 });
 document.addEventListener("input", (e) => { if (e.target.id === "palm-q") palmOnglet(); });
-document.addEventListener("change", (e) => { const id = e.target.id; if (id === "palm-op" || id === "palm-a" || id === "palm-b"){ S[id.replace("-", "_")] = e.target.value; palmOnglet(); } });
+document.addEventListener("change", (e) => { const id = e.target.id; if (id === "palm-op" || id === "palm-a" || id === "palm-b" || id === "palm-t"){ S[id.replace("-", "_")] = e.target.value; palmOnglet(); } });
 async function faOnglet(){
   const el = $("#fa");
   if (!FA){ el.innerHTML = `<div class="card"><div class="vide">${L("Chargement…", "Loading…")}</div></div>`; await chargerFa(); }
@@ -13214,8 +13229,8 @@ new MutationObserver(() => { clearTimeout(boutons.t); boutons.t = setTimeout(bou
 })();
 </script>
 
-<script src="pub.js?v=2049728a" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=2049728a" defer></script>
+<script src="pub.js?v=925f1e4d" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=925f1e4d" defer></script>
 <script src="nav.js?v=7438d56d19" defer></script>
 </body>
 </html>
