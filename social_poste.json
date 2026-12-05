@@ -1,18 +1,4 @@
 {
- "2026-11-14-matin-073531-3": {
-  "fb": "1508565075663838_122110803033537152",
-  "fb_com": "122110803033537152_1471339765186800",
-  "ig": "sauté : Instagram en pause jusqu'à 14/11 14:10 (blocage)",
-  "type": "classement",
-  "opt": {
-   "hasard": 0.2230368269495362
-  },
-  "lien": "https://puckprob.ca/fr/coupe-stanley/",
-  "lien_en": "https://puckprob.ca/stanley-cup/",
-  "titre": "Classement final projeté",
-  "publie": true,
-  "quand": "2026-11-14T12:00-05:00"
- },
  "2026-11-14-top-buts": {
   "fb": "1508565075663838_122110845687537152",
   "fb_com": "122110845687537152_2928479510860744",
@@ -3773,6 +3759,14 @@
   "titre": "Story · NJD @ PIT",
   "publie": true,
   "quand": "2026-12-05T14:50-05:00"
+ },
+ "2026-12-05-story-2026020468": {
+  "fb": "1453551519763382",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · WSH @ CGY",
+  "publie": true,
+  "quand": "2026-12-05T15:20-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
