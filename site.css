@@ -105,7 +105,7 @@ nav.menu::-webkit-scrollbar{display:none}
 @keyframes tk-pouls{50%{box-shadow:0 0 0 6px rgba(224,53,59,0)}}
 @media (prefers-reduced-motion:reduce){.ticker .tk-piste{animation:none}.ticker .tk-vue{overflow-x:auto}.ticker .tk-lbl::before{animation:none}}
 /* What if : liste + dos de carte de hockey */
-#wi-q,#sal-q,#duo-q,#enf-q,#prj-q,#gcr-q,#arb-q,#pwr-q{width:100%;font:500 16px var(--f-body);padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#wi-q,#palm-q,#sal-q,#duo-q,#enf-q,#prj-q,#gcr-q,#arb-q,#pwr-q{width:100%;font:500 16px var(--f-body);padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .wi-l{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--ink);border:0;border-left:4px solid var(--eq);border-radius:6px;padding:10px 12px;margin:0 0 6px;cursor:pointer;font:inherit}
 .wi-l .rg{font:italic 800 18px/1 var(--f-display);color:var(--muted);text-align:center}
 /* Écarts avec hier : vert = mieux, rouge = pire ; ▲/▼ = places gagnées ou perdues */
@@ -1155,6 +1155,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .cp-tete::after{content:"";position:absolute;right:-30px;top:-20px;width:150px;height:150px;border-radius:50%;border:14px solid rgba(255,184,28,.18)}
 .cp-tete.cp-tr:has(.cp-tr-img){padding-right:112px;min-height:128px}
 .cp-tete.cp-tr:has(.cp-tr-img)::after{display:none}
+.palm-l{display:flex;flex-direction:column;gap:6px}
 .cp-tete .cp-tr-img{position:absolute;right:12px;bottom:10px;height:112px;width:92px;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5));z-index:1}
 .cp-tete h2{color:#fff;font-size:30px}
 .cp-tete p{margin:6px 0 0;color:#B9C9DD;font-size:13px;max-width:60ch;position:relative;z-index:1}
