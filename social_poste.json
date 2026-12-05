@@ -1,18 +1,4 @@
 {
- "2026-11-14-matin-073520-2": {
-  "fb": "1508565075663838_122110782027537152",
-  "fb_com": "122110782027537152_1862661794769090",
-  "ig": "sauté : Instagram en pause jusqu'à 14/11 14:10 (blocage)",
-  "type": "enf",
-  "opt": {
-   "hasard": 0.2894521618960736
-  },
-  "lien": "https://puckprob.ca/fr/ce-soir/#enforcers",
-  "lien_en": "https://puckprob.ca/tonight/#enforcers",
-  "titre": "Jeff Viel",
-  "publie": true,
-  "quand": "2026-11-14T11:01-05:00"
- },
  "2026-11-14-matin-073531-3-story": {
   "fb": "1527433155881074",
   "ig": "sauté : Instagram en pause jusqu'à 14/11 14:10 (blocage)",
@@ -3775,6 +3761,20 @@
   "titre": "Story · CBJ @ NSH",
   "publie": true,
   "quand": "2026-12-05T13:50-05:00"
+ },
+ "trx-4a9522cc7c46-4d279eb90bc": {
+  "fb": "1508565075663838_122118636819537152",
+  "fb_com": "122118636819537152_1695763168598233",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "trx",
+  "opt": {
+   "id": "4a9522cc7c46-4d279eb90bc"
+  },
+  "lien": "https://puckprob.ca/fr/ce-soir/#transactions",
+  "lien_en": "https://puckprob.ca/tonight/#transactions",
+  "titre": "Échange · Nashville 63 % ⇄ Winnipeg 37 %",
+  "publie": true,
+  "quand": "2026-12-05T14:00-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
