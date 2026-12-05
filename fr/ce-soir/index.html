@@ -133,7 +133,7 @@ nav.menu::-webkit-scrollbar{display:none}
 @keyframes tk-pouls{50%{box-shadow:0 0 0 6px rgba(224,53,59,0)}}
 @media (prefers-reduced-motion:reduce){.ticker .tk-piste{animation:none}.ticker .tk-vue{overflow-x:auto}.ticker .tk-lbl::before{animation:none}}
 /* What if : liste + dos de carte de hockey */
-#wi-q,#palm-q,#sal-q,#duo-q,#enf-q,#prj-q,#gcr-q,#arb-q,#pwr-q{width:100%;font:500 16px var(--f-body);padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#wi-q,#palm-q,#hof-q,#sal-q,#duo-q,#enf-q,#prj-q,#gcr-q,#arb-q,#pwr-q{width:100%;font:500 16px var(--f-body);padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .wi-l{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--ink);border:0;border-left:4px solid var(--eq);border-radius:6px;padding:10px 12px;margin:0 0 6px;cursor:pointer;font:inherit}
 .wi-l .rg{font:italic 800 18px/1 var(--f-display);color:var(--muted);text-align:center}
 /* Écarts avec hier : vert = mieux, rouge = pire ; ▲/▼ = places gagnées ou perdues */
@@ -1184,6 +1184,8 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .cp-tete.cp-tr:has(.cp-tr-img){padding-right:112px;min-height:128px}
 .cp-tete.cp-tr:has(.cp-tr-img)::after{display:none}
 .palm-l{display:flex;flex-direction:column;gap:6px}
+.hof-cmp{color:var(--muted)!important;font-style:italic}
+.hof-c{font:800 9px/1 var(--f-body);font-style:normal;color:#0A2342;background:#FFC23A;border-radius:3px;padding:1px 3px;vertical-align:1px}
 .cp-tete .cp-tr-img{position:absolute;right:12px;bottom:10px;height:112px;width:92px;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5));z-index:1}
 .cp-tete h2{color:#fff;font-size:30px}
 .cp-tete p{margin:6px 0 0;color:#B9C9DD;font-size:13px;max-width:60ch;position:relative;z-index:1}
@@ -1354,7 +1356,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=ee3e6a21">
+<link rel="stylesheet" href="carte.css?v=bf851d53">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -1390,6 +1392,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
     <button role="tab" id="t-forme" aria-selected="false" aria-controls="p-forme">PB Heat %</button>
     <button role="tab" id="t-dev" aria-selected="false" aria-controls="p-dev">PB Dev %</button>
     <button role="tab" id="t-dna" aria-selected="false" aria-controls="p-dna">PB Player DNA</button>
+    <button role="tab" id="t-hof" aria-selected="false" aria-controls="p-hof">PB HOF Probs</button>
     <button role="tab" id="t-rum" aria-selected="false" aria-controls="p-rum">Nouvelles</button>
     <button role="tab" id="t-wire" aria-selected="false" aria-controls="p-wire">PB On The Wire</button>
     <button role="tab" id="t-trx" aria-selected="false" aria-controls="p-trx">Transactions</button>
@@ -1537,6 +1540,12 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
   <section id="p-dna" role="tabpanel" aria-labelledby="t-dna" hidden>
     <div class="ctrls"><div class="row" id="f-dna"></div><div class="row" id="f-dna-pos"></div><div class="row" id="f-dna-st"></div><div class="row"><input id="dna-q" type="search" autocomplete="off"></div><div id="fe-dna"></div><div id="xg-dna" class="xg"></div><div class="row sai-r" id="sai-dna"></div></div>
     <div id="dna"></div>
+  </section>
+  <!-- PB HOF Probs (Mitch, 4 déc. 2026) : les chances d'entrer au Temple, actifs de 35 ans et + et retraités en attente
+       (src/hof.py -> docs/hof.json) -->
+  <section id="p-hof" role="tabpanel" aria-labelledby="t-hof" hidden>
+    <div class="ctrls"><div class="row" id="f-hof"></div><div class="row"><input id="hof-q" type="search" placeholder="Chercher un joueur" aria-label="Chercher un joueur" autocomplete="off"></div><div id="fe-hof"></div><div id="xg-hof" class="xg"></div><div class="row sai-r" id="sai-hof"></div></div>
+    <div id="hof"></div>
   </section>
   <!-- PB Dev % (Mitch, 21 nov. 2026) : les jeunes vs leur rang de repêchage, les coachs et les équipes qui développent (src/dev.py -> docs/dev.json) -->
   <section id="p-dev" role="tabpanel" aria-labelledby="t-dev" hidden>
@@ -4128,7 +4137,7 @@ document.addEventListener("click", (e) => {
   // PB Stats : plusieurs équipes à la fois (la loupe au complet)
   if (cle === "px_eq"){ const L0 = pbxListe(S.px_eq), t = b.dataset.t; S.px_eq = (L0.includes(t) ? L0.filter(x => x !== t) : [...L0, t]).join(","); S.px_n = ""; whatif(); return; }
   S[cle] = S[cle] === b.dataset.t ? "" : b.dataset.t;
-  ({ fe_rum: () => rumOnglet(), fe_trx: () => trxOnglet(), fe_fa: () => faOnglet(), fe_wi: () => whatif(), fe_sal: () => salaires(), fe_enf: () => enforcers(), fe_prj: () => projections(), fe_duo: () => duos(), fe_gcr: () => gcrOnglet(), fe_arb: () => arbOnglet(), fe_coach: () => coachOnglet(), fe_pwr: () => pwrOnglet(), fe_forme: () => formeOnglet(), fe_dev: () => devOnglet(), fe_dna: () => dnaOnglet(), fe_tout: () => window.toutOnglet?.() })[cle]?.();
+  ({ fe_hof: () => hofOnglet(), fe_rum: () => rumOnglet(), fe_trx: () => trxOnglet(), fe_fa: () => faOnglet(), fe_wi: () => whatif(), fe_sal: () => salaires(), fe_enf: () => enforcers(), fe_prj: () => projections(), fe_duo: () => duos(), fe_gcr: () => gcrOnglet(), fe_arb: () => arbOnglet(), fe_coach: () => coachOnglet(), fe_pwr: () => pwrOnglet(), fe_forme: () => formeOnglet(), fe_dev: () => devOnglet(), fe_dna: () => dnaOnglet(), fe_tout: () => window.toutOnglet?.() })[cle]?.();
   // Garder la pastille choisie visible dans la rangée (sans faire sauter la page)
   const choisie = document.querySelector(`.peq[data-fe="${cle}"][aria-pressed="true"]`);
   if (choisie) choisie.parentElement.scrollLeft = choisie.offsetLeft - choisie.parentElement.clientWidth / 2;
@@ -4475,7 +4484,8 @@ const SAI_SEC = { enf: ["physique.json", () => { ENF = null; ENF_ch = false; }, 
   cup: ["coupe.json", () => cupReset(), () => trophees()],
   // (Mitch, 4 déc. 2026 : la même rangée Saison partout) : ces trois-là n'existent que pour la saison en cours ; une saison
   // passée choisie ailleurs le dit clairement au lieu de montrer la saison en cours sans prévenir
-  forme: ["forme.json", null, () => formeOnglet()], dna: ["dna.json", null, () => dnaOnglet()], dev: ["dev.json", null, () => devOnglet()] };
+  forme: ["forme.json", null, () => formeOnglet()], dna: ["dna.json", null, () => dnaOnglet()], dev: ["dev.json", null, () => devOnglet()],
+  hof: ["hof.json", null, () => hofOnglet()] };
 // La Coupe et les trophées d'une saison passée (src/machine.py, coupe_passee / trophees_passes) : on remplace D.coupe et
 // D.trophees le temps qu'on la regarde ; « En cours » remet les vrais.
 let CUP0 = null;
@@ -4545,6 +4555,8 @@ function saiBandeau(k){
         `Not possible for ${nomSai(S.sai)}: PB Heat % needs full game sheets, collected only since this season. Go back to "Current".`)}</div></div>`
     : k === "dna" ? `<div class="card"><div class="vide">${L(`Le classement PB Player DNA de ${nomSai(S.sai)} n'existe pas à pareille date. Sa saison au complet est dans la fiche de chaque joueur (onglet PB Player DNA). Reviens à « En cours ».`,
         `The ${nomSai(S.sai)} PB Player DNA ranking doesn't exist on this date. Each player's full season is on his page (PB Player DNA tab). Go back to "Current".`)}</div></div>`
+    : k === "hof" ? `<div class="card"><div class="vide">${L(`Pas possible pour ${nomSai(S.sai)} : PB HOF Probs se lit seulement aujourd'hui (on sait maintenant qui a été élu depuis). Reviens à « En cours ».`,
+        `Not possible for ${nomSai(S.sai)}: PB HOF Probs only reads today (we now know who got in since). Go back to "Current".`)}</div></div>`
     : k === "dev" ? `<div class="card"><div class="vide">${L(`Pas possible pour ${nomSai(S.sai)} : PB Dev % suit les 5 premières saisons de chaque carrière, il se lit seulement aujourd'hui. Reviens à « En cours ».`,
         `Not possible for ${nomSai(S.sai)}: PB Dev % follows each career's first 5 seasons, it only reads as of today. Go back to "Current".`)}</div></div>`
     : `<div class="card"><div class="vide">${L(`Cette section n'est pas encore refaite pour ${nomSai(S.sai)}. Reviens à « En cours ».`, `This section isn't rebuilt for ${nomSai(S.sai)} yet. Go back to "Current".`)}</div>${saiBoutons(k)}</div>`;
@@ -7058,6 +7070,29 @@ function devDna(id, p){
         "Compared with a player drafted at the same slot, same position and same career season; points era-adjusted. The whole league in PB Dev % (In House Stats).")}</p></section>`;
 }
 
+// PB HOF Probs : ses chances d'entrer au Temple, ses vrais chiffres, ses carrières comparables (au même âge)
+let HOF_IX = null;
+const hofProb = (id) => { if (!HOF?.joueurs) return null; if (!HOF_IX) HOF_IX = new Map(HOF.joueurs.map(x => [String(x.id), x])); return HOF_IX.get(String(id).replace(/[jg]$/, "")) || null; };
+function hofDna(id, p){
+  const x = hofProb(id); if (!x){ p.innerHTML = `<section class="fen-s"><p class="aide">${L("Seulement les actifs de 35 ans et plus et les retraités en attente.", "Only active players 35 and over and retired players still waiting.")}</p></section>`; return; }
+  const tot = HOF.joueurs.length, g = rgC(x.rg, tot);
+  const sp = x.h?.length > 1 ? spark(x.h.map(z => z[1]), false, L("Jour après jour", "Day by day"), (z) => pc1(z) + " %") : "";
+  const tr = Object.entries(x.tr || {}).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n > 1 ? n + " " : ""}${HOF_TR[k] || k}`).join(", ");
+  const cases = x.pos === "G" ? [[L("Matchs", "Games"), x.c.pj], [L("Victoires", "Wins"), x.c.v], ["% " + L("arrêts", "saves"), x.c.sv != null ? pct3(x.c.sv) : "–"], [L("Blanchissages", "Shutouts"), x.c.bl]]
+    : [[L("Matchs", "Games"), x.c.pj], [L("Buts", "Goals"), x.c.b], [L("Passes", "Assists"), x.c.a], [L("Points", "Points"), x.c.p]];
+  p.innerHTML = `<section class="fen-s">${dnaHaut("PB HOF Probs", x.statut === "actif" ? L(`actif, ${x.age} ans`, `active, age ${x.age}`) : L(`retraité en ${x.der.slice(4)}`, `retired in ${x.der.slice(4)}`), g,
+      `PB HOF Probs : ${pbN(Math.round(x.p * 100))}${AB("PBHF")}`, L(`${rangFr(x.rg)} des ${tot} candidats`, `${rangFr(x.rg)} of ${tot} candidates`),
+      L("Ses chances d'être intronisé au Temple de la renommée du hockey, un jour.", "His odds of being inducted into the Hockey Hall of Fame, someday."))}
+      ${dnaCourbe(L("Jour après jour", "Day by day"), sp)}
+      <div class="dna-g">${L("Sa carrière (les vrais chiffres)", "His career (real numbers)")}</div>
+      ${dnaCases(cases)}
+      ${tr ? `<p class="aide" style="margin:6px 0">${L("Au palmarès", "Trophy case")} : ${tr}</p>` : ""}
+      ${x.comp?.length ? `<div class="dna-g">${x.statut === "actif" ? L(`Comme lui à ${x.age} ans`, `Like him at ${x.age}`) : L("Les carrières les plus comparables", "The most comparable careers")}</div>
+        <div class="fen-ljs">${x.comp.map(([n, cid, , h]) => `<button type="button" class="fen-lj" data-pid="${cid}"><span class="nm"><b>${String(n).replace(/</g, "&lt;")}</b></span><span class="v">${h ? '<em class="hof-c">HOF</em>' : `<small>${L("pas au Temple", "not in the Hall")}</small>`}</span></button>`).join("")}</div>` : ""}
+      <p class="aide">${L("On le compare aux joueurs d'avant, à la même position et au même âge, avec ce qu'ils avaient accompli. Toute la liste dans PB HOF Probs (In House Stats).",
+        "He's compared with the players before him, same position and same age, with what they had accomplished. The whole list in PB HOF Probs (In House Stats).")}</p></section>`;
+}
+
 // PB Chemistry % : ses meilleurs duos et trios à 5 contre 5
 function duoDna(id, p){
   const L0 = fenDuos(id); if (!L0.length){ p.innerHTML = `<section class="fen-s"><p class="aide">${L("Pas assez de minutes avec un même coéquipier.", "Not enough minutes with the same teammate.")}</p></section>`; return; }
@@ -7843,7 +7878,7 @@ const FEN_O = [["apercu", "Aperçu", "Overview"], ["car", "Carrière", "Career"]
                // manquent dans les profils, avec ce même style »)
                // Le sujet en français (Mitch, 28 nov. 2026), le nom PB de la stat en titre dans l'onglet
                ["forme", "Forme", "Form"], ["pwr", "Domination", "Dominance"], ["dev", "Développement", "Development"], ["duo", "Chimie", "Chemistry"],
-               ["gcr", "Gardien", "Goalie"], ["arb", "Arbitres", "Refs"]];
+               ["gcr", "Gardien", "Goalie"], ["arb", "Arbitres", "Refs"], ["hof", "Temple", "Hall of Fame"]];
 const slugJ = (n) => nrm(n).replace(/ /g, "-");
 const villeNom = (t) => (EN ? { CAR: "Carolina", DET: "Detroit", FLA: "Florida", PHI: "Philadelphia" }[t] : null) || NOMS_EQ[t] || t || "";
 const fenHashDe = (id, o, n) => `#${EN ? "player" : "joueur"}/${n ? slugJ(n) + "-" : ""}${id}${o && o !== "apercu" ? "/" + o : ""}`;
@@ -7990,7 +8025,7 @@ function fenOnglets(q){
   return FEN_O.filter(([o]) => o === "apercu" || (o === "car" && fenWiT(id)) || (o === "sal" && fenSalK(id)) || (o === "prj" && fenPrj(id))
     || (o === "enf" && fenEnf(id)) || (o === "tirs" && (PBXG.idx?.j?.[id] || PBXG.idx?.g?.[id])) || (o === "dna" && DNA_IDS?.has(String(id)))
     || (o === "gcr" && fenGcr(id)) || (o === "arb" && fenArb(id))
-    || (o === "forme" && FORME?.joueurs?.[id]) || (o === "pwr" && fenPwr(id)) || (o === "dev" && DEV?.j?.[id]) || (o === "duo" && fenDuos(id).length));
+    || (o === "forme" && FORME?.joueurs?.[id]) || (o === "pwr" && fenPwr(id)) || (o === "dev" && DEV?.j?.[id]) || (o === "duo" && fenDuos(id).length) || (o === "hof" && hofProb(id)));
 }
 // L'onglet à remplir par une fiche d'avant (salRapport, prjCarte...) : la fenêtre si elle montre ce joueur ; sinon on
 // l'ouvre sur cet onglet (et la fiche sera rappelée). Le robot des posts photographie le popup : il le garde.
@@ -8155,6 +8190,7 @@ async function fenMontrer(o, rendre = true){
   else if (o === "forme"){ await FEN_CH.forme(); formeDna(id, p); return; }
   else if (o === "pwr"){ await chargerPwr(); pwrDna(id, p); return; }
   else if (o === "dev"){ await chargerDev(); devDna(id, p); return; }
+  else if (o === "hof"){ await chargerHof(); hofDna(id, p); return; }
   else if (o === "duo"){ await FEN_CH.duo(); duoDna(id, p); return; }
   else if (o === "tirs"){ await pbxgJoueur(id, p); return; }
   else if (o === "dna"){ await dnaJoueur(id, p); return; }
@@ -8348,7 +8384,7 @@ let BREF_CH = null;
 function fenBrefPB(q){
   const id = String(q.id), ph = [];
   if (!BREF_CH){
-    BREF_CH = Promise.all([FEN_CH.forme(), FEN_CH.enf(), FEN_CH.arb(), FEN_CH.gcr(), chargerPwr(), palmCharger(), chargerDev(),
+    BREF_CH = Promise.all([FEN_CH.forme(), FEN_CH.enf(), FEN_CH.arb(), FEN_CH.gcr(), chargerPwr(), palmCharger(), chargerDev(), chargerHof(),
       DUO ? 1 : fetch("duos.json?v=" + (D?.date || "")).then(r => r.ok ? r.json() : null).then(d => { if (!DUO && d?.duos) DUO = d; }).catch(() => null)])
       .catch(() => null).then(() => { if (FEN.ouvert && FEN.k === "j" && String(FEN.id) === id) fenBrefMaj(q); });
   }
@@ -8366,6 +8402,10 @@ function fenBrefPB(q){
     ph.push(L(`Pour un joueur ${devRep(dv).replace("repêché", "repêché en")}, il donne <b>${pbTxt(dv.pg)}</b> au PB Dev % (${rangFr(dv.rg)} des ${Object.keys(DEV.j).length} jeunes) : ${Math.round(dv.pts)} points pour ${Math.round(dv.att)} attendus à son rang, et ${n1(dv.toi)} minutes par match pour ${n1(dv.toi_att)} attendues.`,
               `For a player ${devRep(dv).replace("drafted", "drafted in")}, he's at <b>${pbTxt(dv.pg)}</b> on the PB Dev % (${rangFr(dv.rg)} of ${Object.keys(DEV.j).length} youngsters): ${Math.round(dv.pts)} points vs ${Math.round(dv.att)} expected at his slot, and ${n1(dv.toi)} minutes a game vs ${n1(dv.toi_att)} expected.`));
   }
+  // Ses PB HOF Probs (35 ans et plus, ou retraité en attente)
+  const hf = hofProb(id);
+  if (hf) ph.push(L(`Au Temple de la renommée : <b>${pc1(hf.p)} %</b> de chances d'y entrer un jour aux PB HOF Probs (${rangFr(hf.rg)} des ${HOF.joueurs.length} candidats).`,
+                    `Hall of Fame: <b>${pc1(hf.p)}%</b> odds of getting in someday on the PB HOF Probs (${rangFr(hf.rg)} of ${HOF.joueurs.length} candidates).`));
   // Le PB Power ranking de la semaine
   const pw = (q.g ? PWR?.gardiens : PWR?.joueurs)?.find(x => String(x.id) === id);
   if (pw?.rg && pw.rg <= 100) ph.push(L(`Il est ${rangFr(pw.rg)} du PB Dominance Rating ${q.g ? "des gardiens" : "des joueurs"} cette semaine${pw.dr ? ` (${pw.dr > 0 ? "+" : "−"}${Math.abs(pw.dr)})` : ""}.`,
@@ -8576,7 +8616,7 @@ async function eqAfficher(t, o){
   f.innerHTML = `<div class="fen-boite"><div class="fen-bar"><button type="button" class="fen-ret">‹ ${L("Retour", "Back")}</button><span class="fen-url"></span></div>
     <div class="vide fen-ch">${L("Chargement de l'équipe…", "Loading team…")}</div></div>`;
   f.querySelector(".fen-ret").onclick = fenFermer;
-  await Promise.all([FEN_CH.sal(), FEN_CH.prj(), FEN_CH.gcr(), chargerCoach(), chargerPwr(), palmCharger(), chargerDev()]);
+  await Promise.all([FEN_CH.sal(), FEN_CH.prj(), FEN_CH.gcr(), chargerCoach(), chargerPwr(), palmCharger(), chargerDev(), chargerHof()]);
   if (FEN.id !== t || FEN.k !== "e") return;
   FEN.disp = false;
   // Un club disparu (pas dans la saison en cours, mais dans StatsDB Équipes) : sa page profil à lui
@@ -8917,7 +8957,8 @@ const XG = {
   arb: { pos: ["F", "D"], rendre: () => arbOnglet() }, pwr: { pos: ["F", "D", "G"], rendre: () => pwrOnglet() }, fa: { pos: null, rendre: () => faOnglet() },
   forme: { pos: null, rendre: () => formeOnglet() }, dna: { pos: null, rendre: () => dnaOnglet() }, dev: { pos: null, rendre: () => devOnglet() },
   tout: { pos: null, rendre: () => window.toutOnglet?.() },
-  palm: { pos: ["F", "D", "G"], pj: false, rendre: () => palmOnglet() } };
+  palm: { pos: ["F", "D", "G"], pj: false, rendre: () => palmOnglet() },
+  hof: { pos: ["F", "D", "G"], pj: false, rendre: () => hofOnglet() } };
 const XG_NAT = ["CAN", "USA", "SWE", "FIN", "RUS", "CZE", "SVK", "GER", "SUI", "DEN", "LAT", "AUT", "NOR", "SLO", "BLR", "FRA"];
 const XG_AGE = [["", "Tous", "All"], ["-23", "23 et -", "23 and under"], ["24-29", "24 à 29", "24 to 29"], ["30-34", "30 à 34", "30 to 34"], ["35-", "35 et +", "35 and over"]];
 const XG_PJ = [["", "Tous", "All"], ["10", "10+", "10+"], ["20", "20+", "20+"], ["40", "40+", "40+"]];
@@ -9606,6 +9647,50 @@ document.addEventListener("click", (e) => { const b = e.target.closest?.("[data-
 let FA = null, FA_p = null;
 const chargerFa = () => FA_p || (FA_p = fetch("agents_libres.json?v=" + (D?.date || Date.now())).then(r => r.ok ? r.json() : null).then(g => (FA = g)).catch(() => null));
 const FA_POS = () => [["", L("Tous", "All")], ["F", L("Avants", "Forwards")], ["D", "D"], ["G", L("Gardiens", "Goalies")]];
+// ---- PB HOF Probs (src/hof.py -> docs/hof.json) : les chances d'entrer au Temple de la renommée --------------------
+let HOF = null, HOF_p = null;
+const chargerHof = () => HOF_p || (HOF_p = fetch("hof.json?v=" + (D?.date || "")).then(r => r.ok ? r.json() : null).catch(() => null).then(x => { HOF_IX = null; return (HOF = x); }));
+const HOF_TR = { hart: "Hart", art: "Art-Ross", rocket: "Rocket", lindsay: "Lindsay", norris: "Norris", vezina: "Vézina", calder: "Calder", selke: "Selke", byng: "Lady-Byng", smythe: "Conn-Smythe", coupe: L("Coupe", "Cup") };
+async function hofOnglet(){
+  const el = $("#hof");
+  if (await saiNon("hof", el)) return;
+  if (!HOF){ el.innerHTML = `<div class="card"><div class="vide">${L("Chargement…", "Loading…")}</div></div>`; await chargerHof(); }
+  const v = S.hof_v || "", feq = S.fe_hof || "", q = nrm($("#hof-q")?.value || "");
+  const tete = `<div class="cp-tete">${titrePB("PB HOF Probs", L("Ses chances d'entrer au Temple", "His Hall of Fame odds"))}<p>${L(
+    "Les actifs de 35 ans et plus et les retraités qui attendent : leurs chances d'être intronisés au Temple de la renommée du hockey. On compare chacun aux joueurs d'avant, au même âge et à la même position, avec ce qu'ils avaient accompli.",
+    "Active players 35 and over and retired players still waiting: their odds of being inducted into the Hockey Hall of Fame. Each one is compared with the players before him, at the same age and position, with what they had accomplished.")}</p></div>`;
+  $("#f-hof").innerHTML = [["", ["Tous", "All"]], ["actif", ["Actifs (35 ans et +)", "Active (35+)"]], ["attente", ["Retraités en attente", "Retired, waiting"]]]
+    .map(([k, n]) => `<button class="chip" data-hofv="${k}" aria-pressed="${v === k}">${L(...n)}</button>`).join("");
+  if (!HOF?.joueurs?.length){ el.innerHTML = tete + `<div class="card"><div class="vide">${L("Arrive au prochain calcul.", "Coming with the next update.")}</div></div>`; return; }
+  const tous = HOF.joueurs.filter(x => !v || x.statut === v);
+  $("#fe-hof").innerHTML = filtreEqHTML("fe_hof", [...new Set(tous.map(x => x.eq))].filter(e => e && VILLES[e]).sort()); xgMaj("hof");
+  const J = tous.filter(x => (!feq || x.eq === feq) && (q.length < 2 || nrm(x.n).includes(q)) && xgOk("hof", x, x.pos === "G"));
+  clReg("hof", J, v || "tous");
+  const mv = mvtListe(J, x => x.id, x => x.p, x => x.h?.length > 1 ? x.p - x.h[x.h.length - 2][1] : null);
+  const trTxt = (x) => Object.entries(x.tr || {}).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n > 1 ? n + " " : ""}${HOF_TR[k] || k}`).join(", ");
+  const carr = (x) => x.pos === "G" ? L(`${x.c.v} victoires en ${x.c.pj} matchs, ${x.c.sv != null ? pct3(x.c.sv) : "–"}`, `${x.c.v} wins in ${x.c.pj} games, ${x.c.sv != null ? pct3(x.c.sv) : "–"}`)
+    : L(`${x.c.p} pts (${x.c.b} B, ${x.c.a} A) en ${x.c.pj} matchs`, `${x.c.p} pts (${x.c.b} G, ${x.c.a} A) in ${x.c.pj} games`);
+  const spk = (x) => x.h?.length > 1 ? spark(x.h.map(z => z[1]), false, L("Jour après jour", "Day by day"), (z) => pc1(z) + " %") : "";
+  const eqN = Object.entries(parEq(HOF.joueurs.filter(x => x.statut === "actif"), x => x.eq, x => x.p)).map(([t, a]) => { const sm = a.reduce((s_, [z]) => s_ + z, 0); return { t, v: sm, txt: sm.toFixed(1).replace(".", EN ? "." : ",") }; });
+  const tot = HOF.joueurs.length;
+  const no = (x) => (typeof fenPrj === "function" && fenPrj(x.id)?.no) || "";
+  const lignes = J.slice(0, 100).map((x, k) => `<div class="wi-l wi-r hof-l" data-pid="${x.id}" style="${eqV(x.eq)}"><span class="rg">${k + 1}${mvtHTML(mv[x.id])}</span><span class="wi-rond" style="${eqV(x.eq)}">${plaqueIn(no(x), x.n, x.pos === "F" ? "" : x.pos)}</span>
+      <span class="nm">${nomP(x.n, x.pos === "G" ? "g" : "j")}<small>${x.eq} · ${x.statut === "actif" ? L(`actif, ${x.age} ans`, `active, age ${x.age}`) : L(`retraité en ${x.der.slice(4)}, ${x.age} ans`, `retired in ${x.der.slice(4)}, age ${x.age}`)}</small><span class="wi-st">${carr(x)}${trTxt(x) ? " · " + trTxt(x) : ""}</span></span>
+      <span class="v">${coteHTML(x.rg, tot, false)}${pbN(Math.round(x.p * 100))}${AB("PBHF")}<small>PB HOF Probs · ${L("chances d'entrer au Temple", "Hall of Fame odds")}</small>${spk(x)}</span></div>`).join("")
+    || `<div class="card"><div class="vide">${L("Personne pour ce filtre.", "No one for this filter.")}</div></div>`;
+  el.innerHTML = tete + lireHTML(L("ses PB HOF Probs : ses chances d'être intronisé au Temple de la renommée, un jour. Touche-le pour ses carrières comparables.", "his PB HOF Probs: his odds of being inducted into the Hall of Fame, someday. Tap him for his comparable careers."), true,
+      { courbe: ["ses chances jour après jour.", "his odds day by day."] })
+    + eqClassementHTML(eqN, L("les futurs membres attendus (la somme des chances de ses actifs)", "expected future members (the sum of its active players' odds)"))
+    + lignes
+    + `<p class="aide">${L(`Mis à jour le ${dateCourte(HOF.maj)}. Les équipes d'étoiles et le hockey international ne sont pas dans nos données, et le Temple reste un comité.`,
+        `Updated ${dateCourte(HOF.maj)}. All-Star teams and international hockey aren't in our data, and the Hall is still a committee.`)}</p>`;
+  ptListeTab("p-hof");
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest?.("[data-hofv]"); if (b){ S.hof_v = b.dataset.hofv; hofOnglet(); return; }
+  const r = e.target.closest?.("#hof .hof-l[data-pid]"); if (r) ouvrirJoueur(r.dataset.pid, "hof");
+});
+document.addEventListener("input", (e) => { if (e.target.id === "hof-q") hofOnglet(); });
 // ---- Palmarès : le classement de tous les temps de chaque trophée (le même que sa page #trophee/<clé>), avec la
 // recherche et le bassin de joueurs. La position et la dernière saison de chacun viennent de l'index de P.B Stats DB.
 const PALM_T = ["hart", "art", "rocket", "lindsay", "norris", "vezina", "calder", "selke", "byng", "smythe", "coupe", "hof"];
@@ -11177,7 +11262,7 @@ function brancher(){
   });
   document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll("nav.tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
-    for (const id of ["joueurs", "matchs", "suivi", "sim", "coupe", "whatif", "salaires", "enf", "prj", "duo", "gcr", "arb", "coach", "pwr", "cor", "forme", "dev", "dna", "rum", "wire", "trx", "cls", "fa", "palm", "gmd", "bets"]) { const p_ = $("#p-" + id); if (p_) p_.hidden = b.id !== "t-" + id; }
+    for (const id of ["joueurs", "matchs", "suivi", "sim", "coupe", "whatif", "salaires", "enf", "prj", "duo", "gcr", "arb", "coach", "pwr", "cor", "forme", "dev", "dna", "hof", "rum", "wire", "trx", "cls", "fa", "palm", "gmd", "bets"]) { const p_ = $("#p-" + id); if (p_) p_.hidden = b.id !== "t-" + id; }
     if (b.id === "t-whatif") whatif();
     if (b.id === "t-salaires") salaires();
     if (b.id === "t-enf") enforcers();
@@ -11194,6 +11279,7 @@ function brancher(){
     if (b.id === "t-forme") formeOnglet();
     if (b.id === "t-dev") devOnglet();
     if (b.id === "t-dna") dnaOnglet();
+    if (b.id === "t-hof") hofOnglet();
     if (b.id === "t-trx") trxOnglet();
     if (b.id === "t-cls") clsOnglet();
     if (b.id === "t-fa") faOnglet();
@@ -11484,6 +11570,7 @@ async function init(){
       $("#t-wire")?.click(); $("#p-wire")?.scrollIntoView({ block: "start" }); }
     else if (/^#(nouvelles|news|rumeurs|rumou?rs)$/i.test(location.hash)){ $("#t-rum")?.click(); $("#p-rum")?.scrollIntoView({ block: "start" }); }
     else if (/^#(transactions|echanges|trades)$/i.test(location.hash)){ $("#t-trx")?.click(); $("#p-trx")?.scrollIntoView({ block: "start" }); }
+    else if (/^#(hof|hof-probs|pb-hof-probs)$/i.test(location.hash)){ $("#t-hof")?.click(); $("#p-hof")?.scrollIntoView({ block: "start" }); }
     else if (/^#(palmares|trophy-history)$/i.test(location.hash)){ $("#t-palm")?.click(); $("#p-palm")?.scrollIntoView({ block: "start" }); }
     else if (/^#(agents-libres|free-agents|upcoming-fa)$/i.test(location.hash)){ $("#t-fa")?.click(); $("#p-fa")?.scrollIntoView({ block: "start" }); }
     else if (/^#(mock-draft|gerry)$/i.test(location.hash)){ $("#t-gmd")?.click(); $("#p-gmd")?.scrollIntoView({ block: "start" }); }
@@ -11508,7 +11595,7 @@ async function init(){
   // PB SIM du menu ne faisait plus rien, car l'adresse ne changeait pas, donc pas de hashchange)
   const HASH_DE = { "t-matchs": EN ? "#games" : "#matchs", "t-sim": "#sim", "t-whatif": "#what-if", "t-salaires": EN ? "#salaries" : "#salaires", "t-enf": "#enforcers",
                     "t-prj": "#projections", "t-duo": "#duos", "t-gcr": "#gcr", "t-joueurs": EN ? "#players" : "#joueurs", "t-suivi": EN ? "#tracking" : "#suivi",
-                    "t-arb": EN ? "#refs" : "#arbitres", "t-coach": "#coach", "t-pwr": "#power", "t-cor": "#correlation", "t-rum": EN ? "#news" : "#nouvelles", "t-palm": EN ? "#trophy-history" : "#palmares", "t-wire": EN ? "#on-the-wire" : "#sur-le-fil", "t-dev": "#dev", "t-dna": "#player-dna", "t-forme": EN ? "#heat-index" : "#forme", "t-trx": "#transactions", "t-cls": EN ? "#league-standings" : "#classement-lnh", "t-fa": EN ? "#free-agents" : "#agents-libres", "t-gmd": "#mock-draft", "t-bets": "#bets", "t-coupe": EN ? "#standings" : "#classement" };
+                    "t-arb": EN ? "#refs" : "#arbitres", "t-coach": "#coach", "t-pwr": "#power", "t-cor": "#correlation", "t-rum": EN ? "#news" : "#nouvelles", "t-palm": EN ? "#trophy-history" : "#palmares", "t-hof": "#hof-probs", "t-wire": EN ? "#on-the-wire" : "#sur-le-fil", "t-dev": "#dev", "t-dna": "#player-dna", "t-forme": EN ? "#heat-index" : "#forme", "t-trx": "#transactions", "t-cls": EN ? "#league-standings" : "#classement-lnh", "t-fa": EN ? "#free-agents" : "#agents-libres", "t-gmd": "#mock-draft", "t-bets": "#bets", "t-coupe": EN ? "#standings" : "#classement" };
   document.querySelectorAll('nav.tabs [role="tab"]').forEach(b => b.addEventListener("click", (ev) => {
     if (!ev.isTrusted) return;                       // clic fait par ouvrirHash : l'adresse est déjà la bonne (#sim=123...)
     const h = HASH_DE[b.id] || "";
@@ -11595,10 +11682,10 @@ init().catch(finCharge);
   // Plus de boutons au-dessus des listes (Mitch, 20 nov. 2026 : « qu'il n'y ait plus de boutons et que ça soit tout
   // dans le filtre ») : chaque section n'a plus que sa loupe ; seul le toggle Réel / PB Era de PB Stats reste dehors.
   var GARDE = { "p-joueurs": [], "p-coupe": [], "p-whatif": ["f-wir", "f-wityp"], "p-salaires": [], "p-enf": [], "p-prj": [], "p-duo": [], "p-gcr": [], "p-arb": [],
-    "p-coach": [], "p-tout": [], "p-rum": [], "p-wire": [], "p-forme": [], "p-dev": [], "p-trx": [], "p-cls": [], "p-fa": [], "p-palm": [], "p-gmd": [], "p-dna": [], "p-pwr": [], "p-matchs": [], "p-bets": ["f-bets"] };
+    "p-coach": [], "p-tout": [], "p-rum": [], "p-wire": [], "p-forme": [], "p-dev": [], "p-trx": [], "p-cls": [], "p-fa": [], "p-palm": [], "p-hof": [], "p-gmd": [], "p-dna": [], "p-pwr": [], "p-matchs": [], "p-bets": ["f-bets"] };
   // Le nom de chaque rangée dans le panneau (celles qui n'ont pas déjà leur étiquette)
   var LBL = { "f-marche": ["Marché", "Market"], "f-troph": ["Afficher", "Show"], "f-sal": ["Afficher", "Show"], "f-enf": ["Afficher", "Show"], "f-prj": ["Afficher", "Show"],
-    "f-duo": ["Afficher", "Show"], "f-palm": ["Trophée", "Trophy"], "f-cls": ["Vue", "View"], "f-dev-v": ["Vue", "View"], "f-dev-t": ["Classer par", "Rank by"], "f-dev-pos": ["Position", "Position"], "f-dev-rep": ["Repêchage", "Draft"], "f-dev-deb": ["Débuts", "Debut"], "f-fa": ["Contrat", "Contract"], "f-dna": ["Afficher", "Show"], "f-dna-pos": ["Position", "Position"], "f-dna-st": ["Stat", "Stat"], "f-trx": ["Type", "Type"], "f-pwr": ["Afficher", "Show"] };
+    "f-duo": ["Afficher", "Show"], "f-palm": ["Trophée", "Trophy"], "f-hof": ["Afficher", "Show"], "f-cls": ["Vue", "View"], "f-dev-v": ["Vue", "View"], "f-dev-t": ["Classer par", "Rank by"], "f-dev-pos": ["Position", "Position"], "f-dev-rep": ["Repêchage", "Draft"], "f-dev-deb": ["Débuts", "Debut"], "f-fa": ["Contrat", "Contract"], "f-dna": ["Afficher", "Show"], "f-dna-pos": ["Position", "Position"], "f-dna-st": ["Stat", "Stat"], "f-trx": ["Type", "Type"], "f-pwr": ["Afficher", "Show"] };
   // Un menu dans une partie cachée du panneau (une option qui n'agit pas dans cette vue, les cases de stats de P.B Stats
   // DB) : pas un filtre, pas dans le résumé (Mitch, 4 déc. 2026 : le résumé listait « 25 · 100 · Matchs · Buts… »)
   function cache(sh, x){
@@ -12046,7 +12133,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document
 // fermeture, elle retourne à sa place. Un seul jeu de filtres pour les deux vues : ce qui est choisi dans le tableau
 // reste choisi dans la page, et l'inverse. La page se redessine à chaque choix et redépose ses lignes (clReg) ; le
 // tableau se redessine avec elles.
-const CL_SEC = { pwr: "p-pwr", forme: "p-forme", dna: "p-dna", sal: "p-salaires", enf: "p-enf", prj: "p-prj", gcr: "p-gcr", dev: "p-dev",
+const CL_SEC = { hof: "p-hof", pwr: "p-pwr", forme: "p-forme", dna: "p-dna", sal: "p-salaires", enf: "p-enf", prj: "p-prj", gcr: "p-gcr", dev: "p-dev",
   duo: "p-duo", arb: "p-arb", coach: "p-coach", pbs: "p-whatif", tout: "p-tout" };
 function cadre(){
   let el = document.getElementById("cl");
@@ -12153,14 +12240,15 @@ CLA.tout = () => ({ cat: "PB In House Stats", titre: L("Tous nos chiffres maison
     colPB("dom", "Dominance", "Dominance", (x) => x.dom), colPB("heat", "Heat", "Heat", (x) => x.heat), { k: "dna", fr: "ADN", en: "DNA", v: (x) => x.dna, h: (x) => x.dna == null ? "–" : nF(x.dna, 1) },
     colM("val", "Valeur", "Value", (x) => x.val), colM("vrai", "Contrat", "Contract", (x) => x.vrai),
     { k: "diff", fr: "Écart", en: "Gap", v: (x) => x.diff, h: (x) => x.diff == null ? "–" : `<span class="${x.diff >= 0 ? "bon" : "mauv"}">${x.diff >= 0 ? "+" : "−"}${mD(Math.abs(x.diff))}</span>` },
-    colPB("intim", "Intimidation", "Intimidation", (x) => x.intim), colPB("dev", "Dev", "Dev", (x) => x.dev), { k: "ppts", fr: "PTS projetés", en: "Proj. PTS", v: (x) => x.ppts }],
+    colPB("intim", "Intimidation", "Intimidation", (x) => x.intim), colPB("dev", "Dev", "Dev", (x) => x.dev), { k: "ppts", fr: "PTS projetés", en: "Proj. PTS", v: (x) => x.ppts },
+    colPB("hof", "HOF Probs", "HOF Probs", (x) => x.hof)],
   lentilles: [["Vue d'ensemble", "Overview", ["n", "dom", "heat", "dna", "val"]], ["Forme", "Form", ["n", "pj", "pts", "heat", "dom", "ppts"]],
-    ["Valeur", "Value", ["n", "val", "vrai", "diff", "dom"]], ["Tout", "All", ["n", "pj", "pts", "dom", "heat", "dna", "val", "vrai", "diff", "intim", "dev", "ppts"]]] });
+    ["Valeur", "Value", ["n", "val", "vrai", "diff", "dom"]], ["Tout", "All", ["n", "pj", "pts", "dom", "heat", "dna", "val", "vrai", "diff", "intim", "dev", "ppts", "hof"]]] });
 // Les lignes de « Tous nos chiffres » (chargées une fois), filtrées par sa barre
 let TOUT0 = null;
 async function toutBase(){
   if (TOUT0) return TOUT0;
-  const [P, F, Dn, Sa, Ph, Pr, Dv] = await Promise.all(["power.json", "forme.json", "dna.json", "salaires.json", "physique.json", "projections.json", "dev.json"].map(lire));
+  const [P, F, Dn, Sa, Ph, Pr, Dv, Hf] = await Promise.all(["power.json", "forme.json", "dna.json", "salaires.json", "physique.json", "projections.json", "dev.json", "hof.json"].map(lire));
   const J = {};
   const prendre = (id, n, eq, pos) => (J[id] ||= { id: String(id), n, eq, pos });
   listeDe(P?.joueurs).forEach(x => Object.assign(prendre(x.id, x.n, x.eq, x.pos), { dom: x.pc, domrg: x.rg, pj: x.pj, pts: x.c?.pts }));
@@ -12171,6 +12259,7 @@ async function toutBase(){
   listeDe(Ph?.joueurs).forEach(x => Object.assign(prendre(x.id, x.n, x.eq, x.pos), { intim: x.pc }));
   listeDe(Pr?.joueurs).forEach(x => Object.assign(prendre(x.id, x.n, x.eq, x.pos), { ppts: x.proj?.pts, pts: J[x.id]?.pts ?? x.c?.pts, pj: J[x.id]?.pj ?? x.pj }));
   Object.entries(Dv?.j || {}).forEach(([id, x]) => Object.assign(prendre(id, x.n, x.eq, x.pos), { dev: x.pg }));
+  (Hf?.joueurs || []).filter(x => x.statut === "actif").forEach(x => Object.assign(prendre(x.id, x.n, x.eq, x.pos), { hof: Math.round(x.p * 100) }));
   return (TOUT0 = Object.values(J).filter(x => x.n && (x.dom != null || x.heat != null || x.val != null)));
 }
 async function toutOnglet(){
@@ -12289,6 +12378,16 @@ CLA.gcr = (mode) => ({ cat: "PB In House Stats", titre: "PB Goalie Confidence %"
   lentilles: [["Confiance", "Confidence", ["n", "pc", "cconf", "ccoach", "gsax"]], ["Arrêts", "Saves", ["n", "pj", "sv", "xsv", "gsax", "fiche"]], ["Tout", "All", ["n", "pj", "pc", "sv", "xsv", "gsax", "cconf", "ccoach", "fiche"]]] });
 
 // PB Dev % (joueurs, coachs ou équipes ; classés par le global, l'offense ou le temps de glace)
+// PB HOF Probs (la vue : actifs, en attente, tous)
+CLA.hof = (mode) => ({ cat: "PB In House Stats", titre: "PB HOF Probs", quoi: mode === "actif" ? ["les actifs de 35 ans et plus", "active players 35 and over"] : mode === "attente" ? ["les retraités en attente", "retired players waiting"] : ["les candidats", "the candidates"],
+  nom: J_, tri: "p", ouvrir: (x) => ouvrirJoueur(x.id),
+  cols: [C_NOM, { k: "p", fr: "HOF Probs", en: "HOF Probs", v: (x) => x.p, h: (x) => pbN(Math.round(x.p * 100)) },
+    { k: "st", fr: "Statut", en: "Status", asc: true, v: (x) => x.statut, h: (x) => x.statut === "actif" ? L("Actif", "Active") : L("En attente", "Waiting") },
+    { k: "age", fr: "Âge", en: "Age", v: (x) => x.age }, { k: "pj", fr: "PJ", en: "GP", v: (x) => x.c?.pj },
+    { k: "pts", fr: "PTS / V", en: "PTS / W", v: (x) => x.pos === "G" ? x.c?.v : x.c?.p },
+    { k: "tr", fr: "Trophées", en: "Awards", v: (x) => Object.entries(x.tr || {}).filter(([k]) => k !== "coupe").reduce((a, [, n]) => a + n, 0) },
+    { k: "cup", fr: "Coupes", en: "Cups", v: (x) => x.tr?.coupe || 0 }],
+  lentilles: [["Vue d'ensemble", "Overview", ["n", "p", "st", "age", "pts"]], ["Tout", "All", ["n", "p", "st", "age", "pj", "pts", "tr", "cup"]]] });
 CLA.dev = (mode) => {
   const [v, t] = mode.split(":"), tri = "p" + (t || "g");
   const parts = [colPB("pg", "Dev", "Dev", (x) => x.pg), colPB("po", "Offense", "Offense", (x) => x.po), colPB("pd", "Temps de glace", "Ice time", (x) => x.pd)];
@@ -12785,7 +12884,7 @@ window.addEventListener("hashchange", sqOuvrirLien);
 setTimeout(sqOuvrirLien, 1200);
 
 // ---- Le bouton « Voir le tableau complet » : le même, au même endroit, dans chaque section In House ---------------
-const SEC_CL = { "p-pwr": "pwr", "p-forme": "forme", "p-dna": "dna", "p-salaires": "sal", "p-enf": "enf", "p-prj": "prj", "p-gcr": "gcr", "p-dev": "dev", "p-duo": "duo", "p-arb": "arb", "p-coach": "coach" };
+const SEC_CL = { "p-hof": "hof", "p-pwr": "pwr", "p-forme": "forme", "p-dna": "dna", "p-salaires": "sal", "p-enf": "enf", "p-prj": "prj", "p-gcr": "gcr", "p-dev": "dev", "p-duo": "duo", "p-arb": "arb", "p-coach": "coach" };
 function boutons(){
   // P.B Stats DB : sous son titre, comme les In House (le tableau de la saison, puis les séquences de matchs)
   const w = document.getElementById("p-whatif"), tw = w && !w.hidden ? w.querySelector("#whatif .cp-tete") : null;
@@ -12816,8 +12915,8 @@ new MutationObserver(() => { clearTimeout(boutons.t); boutons.t = setTimeout(bou
 })();
 </script>
 
-<script src="pub.js?v=ee3e6a21" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=ee3e6a21" defer></script>
-<script src="nav.js?v=737c1ea4ca" defer></script>
+<script src="pub.js?v=bf851d53" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=bf851d53" defer></script>
+<script src="nav.js?v=1a2ae1ad69" defer></script>
 </body>
 </html>
