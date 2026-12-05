@@ -1356,7 +1356,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=a2ec2033">
+<link rel="stylesheet" href="carte.css?v=896f468b">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -7094,8 +7094,9 @@ function hofDna(id, p){
   const cases = x.pos === "G" ? [[L("Matchs", "Games"), x.c.pj], [L("Victoires", "Wins"), x.c.v], ["% " + L("arrêts", "saves"), x.c.sv != null ? pct3(x.c.sv) : "–"], [L("Blanchissages", "Shutouts"), x.c.bl]]
     : [[L("Matchs", "Games"), x.c.pj], [L("Buts", "Goals"), x.c.b], [L("Passes", "Assists"), x.c.a], [L("Points", "Points"), x.c.p]];
   p.innerHTML = `<section class="fen-s">${dnaHaut("PB HOF Probs", x.statut === "actif" ? L(`actif, ${x.age} ans`, `active, age ${x.age}`) : L(`retraité en ${x.der.slice(4)}`, `retired in ${x.der.slice(4)}`), g,
-      `PB HOF Probs : ${pbN(Math.round(x.p * 100))}${AB("PBHF")}`, L(`${rangFr(x.rg)} des ${tot} candidats`, `${rangFr(x.rg)} of ${tot} candidates`),
-      L("Ses chances d'être intronisé au Temple de la renommée du hockey, un jour.", "His odds of being inducted into the Hockey Hall of Fame, someday."))}
+      `PB HOF Probs : ${pbN(hofSc(x))}${AB("PBHF")}`, L(`${rangFr(x.rg)} des ${tot} candidats`, `${rangFr(x.rg)} of ${tot} candidates`),
+      hofAss(x) ? L("Assuré d'entrer au Temple de la renommée ; au-dessus de 100 %, ce qu'il a en plus, comparé à ceux de sa position qui y sont déjà.", "A Hall of Fame lock; above 100%, how much more he has, compared with those at his position already in.")
+        : L("Ses chances d'être intronisé au Temple de la renommée du hockey, un jour.", "His chances of being inducted into the Hockey Hall of Fame, someday."))}
       ${dnaCourbe(L("Jour après jour", "Day by day"), sp)}
       <div class="dna-g">${L("Sa carrière (les vrais chiffres)", "His career (real numbers)")}</div>
       ${dnaCases(cases)}
@@ -8423,8 +8424,11 @@ function fenBrefPB(q){
   }
   // Ses PB HOF Probs (35 ans et plus, ou retraité en attente)
   const hf = hofProb(id);
-  if (hf) ph.push(L(`Au Temple de la renommée : <b>${pc1(hf.p)} %</b> de chances d'y entrer un jour aux PB HOF Probs (${rangFr(hf.rg)} des ${HOF.joueurs.length} candidats).`,
-                    `Hall of Fame: <b>${pc1(hf.p)}%</b> odds of getting in someday on the PB HOF Probs (${rangFr(hf.rg)} of ${HOF.joueurs.length} candidates).`));
+  if (hf) ph.push(hofAss(hf)
+    ? L(`Au Temple de la renommée : assuré, <b>${hofSc(hf)} %</b> aux PB HOF Probs, ce qu'il a en plus des élus de sa position compris (${rangFr(hf.rg)} des ${HOF.joueurs.length} candidats).`,
+        `Hall of Fame: a lock, <b>${hofSc(hf)}%</b> on the PB HOF Probs, counting how much more he has than those at his position already in (${rangFr(hf.rg)} of ${HOF.joueurs.length} candidates).`)
+    : L(`Au Temple de la renommée : <b>${pc1(hf.p)} %</b> de chances d'y entrer un jour aux PB HOF Probs (${rangFr(hf.rg)} des ${HOF.joueurs.length} candidats).`,
+        `Hall of Fame: <b>${pc1(hf.p)}%</b> chances of getting in someday on the PB HOF Probs (${rangFr(hf.rg)} of ${HOF.joueurs.length} candidates).`));
   // Le PB Power ranking de la semaine
   const pw = (q.g ? PWR?.gardiens : PWR?.joueurs)?.find(x => String(x.id) === id);
   if (pw?.rg && pw.rg <= 100) ph.push(L(`Il est ${rangFr(pw.rg)} du PB Dominance Rating ${q.g ? "des gardiens" : "des joueurs"} cette semaine${pw.dr ? ` (${pw.dr > 0 ? "+" : "−"}${Math.abs(pw.dr)})` : ""}.`,
@@ -9669,6 +9673,11 @@ const FA_POS = () => [["", L("Tous", "All")], ["F", L("Avants", "Forwards")], ["
 // ---- PB HOF Probs (src/hof.py -> docs/hof.json) : les chances d'entrer au Temple de la renommée --------------------
 let HOF = null, HOF_p = null;
 const chargerHof = () => HOF_p || (HOF_p = fetch("hof.json?v=" + (D?.date || "")).then(r => r.ok ? r.json() : null).catch(() => null).then(x => { HOF_IX = null; return (HOF = x); }));
+// Au-delà de 100 % (Mitch, 4 déc. 2026) : 100 % = assuré d'entrer ; au-dessus (jusqu'à 125 %), ce qu'il a en plus,
+// comparé aux élus de sa position (src/hof.py, « sc »). Partout pareil : liste, fiche, aperçu, Tous, classeur.
+const hofSc = (x) => x.sc != null ? Math.round(x.sc) : Math.round(x.p * 100);
+const hofAss = (x) => (x.sc || 0) >= 100;
+const hofEt = (x) => hofAss(x) ? L("assuré au Temple, et plus", "Hall of Fame lock, and then some") : L("chances d'entrer au Temple", "Hall of Fame chances");
 const HOF_TR = { hart: "Hart", art: "Art-Ross", rocket: "Rocket", lindsay: "Lindsay", norris: "Norris", vezina: "Vézina", calder: "Calder", selke: "Selke", byng: "Lady-Byng", smythe: "Conn-Smythe", coupe: L("Coupe", "Cup") };
 async function hofOnglet(){
   const el = $("#hof");
@@ -9677,7 +9686,9 @@ async function hofOnglet(){
   const v = S.hof_v || "", feq = S.fe_hof || "", q = nrm($("#hof-q")?.value || "");
   const tete = `<div class="cp-tete">${titrePB("PB HOF Probs", L("Ses chances d'entrer au Temple", "His Hall of Fame chances"))}<p>${L(
     "Les actifs de 35 ans et plus et les retraités qui attendent : leurs chances d'être intronisés au Temple de la renommée du hockey. On compare chacun aux joueurs d'avant, au même âge et à la même position, avec ce qu'ils avaient accompli.",
-    "Active players 35 and over and retired players still waiting: their odds of being inducted into the Hockey Hall of Fame. Each one is compared with the players before him, at the same age and position, with what they had accomplished.")}</p></div>`;
+    "Active players 35 and over and retired players still waiting: their chances of being inducted into the Hockey Hall of Fame. Each one is compared with the players before him, at the same age and position, with what they had accomplished.")} ${L(
+    "À 100 %, il est assuré d'y entrer ; au-dessus (jusqu'à 125 %), ce qu'il a en plus, comparé à ceux de sa position qui y sont déjà.",
+    "At 100%, he's a lock; above that (up to 125%), how much more he has, compared with those at his position already in.")}</p></div>`;
   $("#f-hof").innerHTML = [["", ["Tous", "All"]], ["actif", ["Actifs (35 ans et +)", "Active (35+)"]], ["attente", ["Retraités en attente", "Retired, waiting"]]]
     .map(([k, n]) => `<button class="chip" data-hofv="${k}" aria-pressed="${v === k}">${L(...n)}</button>`).join("");
   if (!HOF?.joueurs?.length){ el.innerHTML = tete + `<div class="card"><div class="vide">${L("Arrive au prochain calcul.", "Coming with the next update.")}</div></div>`; return; }
@@ -9695,11 +9706,11 @@ async function hofOnglet(){
   const no = (x) => (typeof fenPrj === "function" && fenPrj(x.id)?.no) || "";
   const lignes = J.slice(0, 100).map((x, k) => `<div class="wi-l wi-r hof-l" data-pid="${x.id}" style="${eqV(x.eq)}"><span class="rg">${k + 1}${mvtHTML(mv[x.id])}</span><span class="wi-rond" style="${eqV(x.eq)}">${plaqueIn(no(x), x.n, x.pos === "F" ? "" : x.pos)}</span>
       <span class="nm">${nomP(x.n, x.pos === "G" ? "g" : "j")}<small>${x.eq} · ${x.statut === "actif" ? L(`actif, ${x.age} ans`, `active, age ${x.age}`) : L(`retraité en ${x.der.slice(4)}, ${x.age} ans`, `retired in ${x.der.slice(4)}, age ${x.age}`)}</small><span class="wi-st">${carr(x)}${trTxt(x) ? " · " + trTxt(x) : ""}</span></span>
-      <span class="v">${coteHTML(x.rg, tot, false)}${pbN(Math.round(x.p * 100))}${AB("PBHF")}<small>PB HOF Probs · ${L("chances d'entrer au Temple", "Hall of Fame chances")}</small>${spk(x)}</span></div>`).join("")
+      <span class="v">${coteHTML(x.rg, tot, false)}${pbN(hofSc(x))}${AB("PBHF")}<small>PB HOF Probs · ${hofEt(x)}</small>${spk(x)}</span></div>`).join("")
     || `<div class="card"><div class="vide">${L("Personne pour ce filtre.", "No one for this filter.")}</div></div>`;
-  el.innerHTML = tete + lireHTML(L("ses PB HOF Probs : ses chances d'être intronisé au Temple de la renommée, un jour. Touche-le pour ses carrières comparables.", "his PB HOF Probs: his odds of being inducted into the Hall of Fame, someday. Tap him for his comparable careers."), true,
-      { courbe: ["ses chances jour après jour.", "his odds day by day."] })
-    + eqClassementHTML(eqN, L("les futurs membres attendus (la somme des chances de ses actifs)", "expected future members (the sum of its active players' odds)"))
+  el.innerHTML = tete + lireHTML(L("ses PB HOF Probs : ses chances d'être intronisé au Temple de la renommée, un jour. Touche-le pour ses carrières comparables.", "his PB HOF Probs: his chances of being inducted into the Hall of Fame, someday. Tap him for his comparable careers."), true,
+      { courbe: ["ses chances jour après jour.", "his chances day by day."] })
+    + eqClassementHTML(eqN, L("les futurs membres attendus (la somme des chances de ses actifs)", "expected future members (the sum of its active players' chances)"))
     + lignes
     + `<p class="aide">${L(`Mis à jour le ${dateCourte(HOF.maj)}. Les équipes d'étoiles et le hockey international ne sont pas dans nos données, et le Temple reste un comité.`,
         `Updated ${dateCourte(HOF.maj)}. All-Star teams and international hockey aren't in our data, and the Hall is still a committee.`)}</p>`;
@@ -12134,10 +12145,19 @@ async function clCopieCapture(src, enlever, titre, largeur){
   try { return await ptCapture({ el: k, titre, style: { position: "static", left: "auto", top: "auto" } }); }
   finally { k.remove(); }
 }
-async function clPartager(){
+// Le téléphone refuse le partage si l'image a pris plus de ~5 s à se faire (le « toucher » est expiré) : le bouton
+// devient alors « Image prête : touche ici pour l'envoyer », comme dans le menu Partager (Mitch, 4 déc. 2026 : « le
+// bouton share du report marche pu » ; le rapport a grossi avec ses 4 grilles)
+async function clPartager(btn){
   const el = document.getElementById("cl"), cin = el?.querySelector(".cl-in"); if (!cin) return;
+  if (btn?.dataset.pret && PT_PRET){
+    const r = await ptEnvoyerFichier(PT_PRET.f, PT_PRET.titre);
+    if (r !== "encore"){ PT_PRET = null; delete btn.dataset.pret; btn.textContent = btn.dataset.t0 || btn.textContent; }
+    return;
+  }
   const titre = CL.cfg?.titre || "PuckProb", seq = !CL.cle && CL.dern?.cle === "seq";
-  const b = el.querySelector("[data-clpt]"), t0 = b?.textContent; if (b){ b.disabled = true; b.textContent = L("Image…", "Image…"); }
+  const b = btn || el.querySelector("[data-clpt]"), t0 = b?.textContent; let pret = false;
+  if (b){ b.disabled = true; b.textContent = L("Image…", "Image…"); }
   try {
     const base = ".cl-bar button, .cl-filtres, .cl-menus, .cl-q, .cl-lent, .cl-plus, .cl-aide, .cl-btn, [data-rbrap], [data-rbpt], .rb-rap";
     const fs = [await clCopieCapture(cin, seq ? base + ", .cl-tab" : base + ", tbody tr:nth-child(n+16)", titre)];
@@ -12145,9 +12165,13 @@ async function clPartager(){
     // le rapport : assez large pour que la grille des Gainers & Fallers entre au complet (sans glisser)
     const gr = rap && Math.max(0, ...[...rap.querySelectorAll(".sg-tab table")].map(t => t.scrollWidth + 60));
     if (rap) fs.push(await clCopieCapture(rap, "[data-rbpt], .rb-ctl", (SQ.titre || "").trim() || titre, Math.min(900, gr || 0)));
-    await ptEnvoyerFichier(fs, seq ? `${L("Séquence", "Stretch")} · ${nomEq(SQ.eq)}` : titre);
+    // deux images : des noms différents (certains téléphones refusent deux fichiers du même nom)
+    if (fs[1] && fs[1].name === fs[0].name) fs[1] = new File([fs[1]], fs[1].name.replace(/\.png$/, "-rapport.png"), { type: fs[1].type });
+    pret = (await ptEnvoyerFichier(fs, seq ? `${L("Séquence", "Stretch")} · ${nomEq(SQ.eq)}` : titre)) === "encore";
   } catch (ex) {}
-  finally { if (b){ b.disabled = false; b.textContent = t0; } }
+  finally {
+    if (b){ b.disabled = false; if (pret){ b.dataset.pret = "1"; b.dataset.t0 = t0; b.textContent = L("Image prête : touche ici pour l'envoyer", "Image ready: tap here to send it"); } else b.textContent = t0; }
+  }
 }
 window.clPartager = clPartager;
 window.clOuvrir = ouvrir; window.clFermer = fermer; window.clRendre = rendre;
@@ -12157,7 +12181,7 @@ document.addEventListener("click", async (e) => {
   const el = document.getElementById("cl"); if (!el || el.hidden || !el.contains(e.target)) return;
   const t = e.target;
   if (t.closest("[data-clx]")) return fermer();
-  if (t.closest("[data-clpt]")){ await clPartager(); return; }
+  if (t.closest("[data-clpt]")){ await clPartager(t.closest("[data-clpt]")); return; }
   const th = t.closest("th[data-tri]");
   if (th){ const k = th.dataset.tri; if (CL.tri === k || (!CL.tri && triCol().k === k)) CL.asc = !CL.asc; else { CL.tri = k; CL.asc = !!CL.cfg.cols.find(x => x.k === k)?.asc; } CL.n = 60; return rendre(); }
   const b = t.closest("[data-lent]"); if (b){ CL.lent = +b.dataset.lent; const cs = colsVues(); if (!cs.some(x => x.k === triCol().k)) { CL.tri = cs[1]?.k || cs[0].k; CL.asc = !!(cs[1] || cs[0]).asc; } return rendre(); }
@@ -12316,7 +12340,7 @@ async function toutBase(){
   listeDe(Ph?.joueurs).forEach(x => Object.assign(prendre(x.id, x.n, x.eq, x.pos), { intim: x.pc }));
   listeDe(Pr?.joueurs).forEach(x => Object.assign(prendre(x.id, x.n, x.eq, x.pos), { ppts: x.proj?.pts, pts: J[x.id]?.pts ?? x.c?.pts, pj: J[x.id]?.pj ?? x.pj }));
   Object.entries(Dv?.j || {}).forEach(([id, x]) => Object.assign(prendre(id, x.n, x.eq, x.pos), { dev: x.pg }));
-  (Hf?.joueurs || []).filter(x => x.statut === "actif").forEach(x => Object.assign(prendre(x.id, x.n, x.eq, x.pos), { hof: Math.round(x.p * 100) }));
+  (Hf?.joueurs || []).filter(x => x.statut === "actif").forEach(x => Object.assign(prendre(x.id, x.n, x.eq, x.pos), { hof: hofSc(x) }));
   return (TOUT0 = Object.values(J).filter(x => x.n && (x.dom != null || x.heat != null || x.val != null)));
 }
 async function toutOnglet(){
@@ -12446,7 +12470,7 @@ CLA.gcr = (mode) => ({ cat: "PB In House Stats", titre: "PB Goalie Confidence %"
 // PB HOF Probs (la vue : actifs, en attente, tous)
 CLA.hof = (mode) => ({ cat: "PB In House Stats", titre: "PB HOF Probs", quoi: mode === "actif" ? ["les actifs de 35 ans et plus", "active players 35 and over"] : mode === "attente" ? ["les retraités en attente", "retired players waiting"] : ["les candidats", "the candidates"],
   nom: J_, tri: "p", ouvrir: (x) => ouvrirJoueur(x.id),
-  cols: [C_NOM, { k: "p", fr: "HOF Probs", en: "HOF Probs", v: (x) => x.p, h: (x) => pbN(Math.round(x.p * 100)) },
+  cols: [C_NOM, { k: "p", fr: "HOF Probs", en: "HOF Probs", v: (x) => x.sc ?? x.p * 100, h: (x) => pbN(hofSc(x)) },
     { k: "st", fr: "Statut", en: "Status", asc: true, v: (x) => x.statut, h: (x) => x.statut === "actif" ? L("Actif", "Active") : L("En attente", "Waiting") },
     { k: "age", fr: "Âge", en: "Age", v: (x) => x.age }, { k: "pj", fr: "PJ", en: "GP", v: (x) => x.c?.pj },
     { k: "pts", fr: "PTS / V", en: "PTS / W", v: (x) => x.pos === "G" ? x.c?.v : x.c?.p },
@@ -13072,7 +13096,7 @@ document.addEventListener("click", async (e) => {
     const y = document.getElementById("cl")?.scrollTop; rendre(); const el_ = document.getElementById("cl"); if (el_ && y != null) el_.scrollTop = y; return; }
   if (e.target.closest?.("#cl [data-rbrap]")){ SQ.rap = !SQ.rap; rendre(); if (SQ.rap) document.getElementById("rb-rap")?.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
   if (e.target.closest?.("#cl [data-rbpt]")){
-    await window.clPartager();       // la séquence + le rapport, en deux images qu'on lit
+    await window.clPartager(e.target.closest("#cl [data-rbpt]"));       // la séquence + le rapport, en deux images qu'on lit
     return;
   }
   const x = e.target.closest?.("#cl [data-rbjx]"); if (x){ SQ.ids = SQ.ids.filter(id => id !== x.dataset.rbjx); return sqRafraichir(CL.cfg); }
@@ -13118,8 +13142,8 @@ new MutationObserver(() => { clearTimeout(boutons.t); boutons.t = setTimeout(bou
 })();
 </script>
 
-<script src="pub.js?v=a2ec2033" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=a2ec2033" defer></script>
+<script src="pub.js?v=896f468b" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=896f468b" defer></script>
 <script src="nav.js?v=7438d56d19" defer></script>
 </body>
 </html>
