@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-05",
- "maj": "2026-12-05T01:08-05:00",
+ "maj": "2026-12-05T07:50-05:00",
  "publier": true,
  "items": [
   {
@@ -22,6 +22,148 @@
    "avant": null,
    "type": "story",
    "titre": "Story · Fallers"
+  },
+  {
+   "id": "2026-12-05-recap-story-1",
+   "quand": "2026-12-05T08:00-05:00",
+   "story": true,
+   "courte": "matin",
+   "a_8h": true,
+   "decal": 0,
+   "cadre": "social/fil/2026-12-05/recap-story-bilan.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · le bilan d'hier"
+  },
+  {
+   "id": "2026-12-05-recap-story-2",
+   "quand": "2026-12-05T08:01-05:00",
+   "story": true,
+   "courte": "matin",
+   "a_8h": true,
+   "decal": 1,
+   "cadre": "social/fil/2026-12-05/recap-story-series-e.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · chances de séries, l'Est"
+  },
+  {
+   "id": "2026-12-05-recap-story-3",
+   "quand": "2026-12-05T08:02-05:00",
+   "story": true,
+   "courte": "matin",
+   "a_8h": true,
+   "decal": 2,
+   "cadre": "social/fil/2026-12-05/recap-story-series-w.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · chances de séries, l'Ouest"
+  },
+  {
+   "id": "2026-12-05-matin-fil",
+   "quand": "2026-12-05T08:02-05:00",
+   "image": "social/fil/2026-12-05/2026-12-05-matin-fil.jpg",
+   "images": null,
+   "avant": null,
+   "retard": null,
+   "texte": "PB ON THE WIRE · Nylander reste, Edmonton réfléchit, Nashville brasse\n\nWilliam Nylander dit qu'il ne veut pas partir et que Toronto ne le magasine pas. À Edmonton, on hésite entre brasser et attendre, et Nashville met la main sur Nino Niederreiter.\n\nL'article complet : 1er commentaire.\n\nPB ON THE WIRE · Nylander stays, Edmonton ponders, Nashville deals\n\nWilliam Nylander says he doesn't want out and Toronto isn't shopping him. In Edmonton, it's shake it up or sit tight, and Nashville lands Nino Niederreiter.\n\nFull article: first comment.",
+   "texte_ig": "PB ON THE WIRE · Nylander reste, Edmonton réfléchit, Nashville brasse\n\nWilliam Nylander dit qu'il ne veut pas partir et que Toronto ne le magasine pas. À Edmonton, on hésite entre brasser et attendre, et Nashville met la main sur Nino Niederreiter.\n\nL'article complet : lien dans la bio.\n\nPB ON THE WIRE · Nylander stays, Edmonton ponders, Nashville deals\n\nWilliam Nylander says he doesn't want out and Toronto isn't shopping him. In Edmonton, it's shake it up or sit tight, and Nashville lands Nino Niederreiter.\n\nFull article: link in bio.",
+   "com": "Nylander reste, Edmonton réfléchit, Nashville brasse\nhttps://puckprob.ca/fr/sur-le-fil/2026-12-05/\n\nNylander stays, Edmonton ponders, Nashville deals\nhttps://puckprob.ca/on-the-wire/2026-12-05/",
+   "com_ig": "Nylander reste, Edmonton réfléchit, Nashville brasse\nLien dans la bio · Link in bio : puckprob.ca/liens\n\nNylander stays, Edmonton ponders, Nashville deals",
+   "type": "fil",
+   "opt": {
+    "jour": "2026-12-05"
+   },
+   "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-05/",
+   "lien_en": "https://puckprob.ca/on-the-wire/2026-12-05/",
+   "titre": "PB On The Wire · Nylander reste, Edmonton réfléchit, Nashville brasse"
+  },
+  {
+   "id": "2026-12-05-habs-matin-fil",
+   "quand": "2026-12-05T08:02-05:00",
+   "image": "social/fil/2026-12-05/2026-12-05-habs-matin-fil.jpg",
+   "images": null,
+   "avant": null,
+   "retard": null,
+   "texte": "HABS ON THE WIRE · Six de suite, et la Floride en feu ce soir\n\nLe CH reçoit des Panthers à 7-2-1 avec 58,7 % de chances de séries et six défaites de suite. Les vedettes doivent se réveiller.\n\nL'article complet : 1er commentaire.\n\nHABS ON THE WIRE · Six straight, and a red-hot Florida tonight\n\nThe Habs host a 7-2-1 Panthers team with a 58.7% playoff prob and six straight losses. The stars need to wake up.\n\nFull article: first comment.",
+   "texte_ig": "HABS ON THE WIRE · Six de suite, et la Floride en feu ce soir\n\nLe CH reçoit des Panthers à 7-2-1 avec 58,7 % de chances de séries et six défaites de suite. Les vedettes doivent se réveiller.\n\nL'article complet : lien dans la bio.\n\nHABS ON THE WIRE · Six straight, and a red-hot Florida tonight\n\nThe Habs host a 7-2-1 Panthers team with a 58.7% playoff prob and six straight losses. The stars need to wake up.\n\nFull article: link in bio.",
+   "com": "Six de suite, et la Floride en feu ce soir\nhttps://puckprob.ca/fr/sur-le-fil/2026-12-05-habs/\n\nSix straight, and a red-hot Florida tonight\nhttps://puckprob.ca/on-the-wire/2026-12-05-habs/",
+   "com_ig": "Six de suite, et la Floride en feu ce soir\nLien dans la bio · Link in bio : puckprob.ca/liens\n\nSix straight, and a red-hot Florida tonight",
+   "type": "fil",
+   "opt": {
+    "jour": "2026-12-05"
+   },
+   "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-05-habs/",
+   "lien_en": "https://puckprob.ca/on-the-wire/2026-12-05-habs/",
+   "titre": "Habs On The Wire · Six de suite, et la Floride en feu ce soir"
+  },
+  {
+   "id": "2026-12-05-recap-story-4",
+   "quand": "2026-12-05T08:03-05:00",
+   "story": true,
+   "courte": "matin",
+   "a_8h": true,
+   "decal": 3,
+   "cadre": "social/fil/2026-12-05/recap-story-buteurs.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · les marqueurs d'hier"
+  },
+  {
+   "id": "2026-12-05-recap-story-5",
+   "quand": "2026-12-05T08:04-05:00",
+   "story": true,
+   "courte": "matin",
+   "a_8h": true,
+   "decal": 4,
+   "cadre": "social/fil/2026-12-05/recap-story-gardiens.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · les gardiens d'hier"
+  },
+  {
+   "id": "2026-12-05-matin-fil-story",
+   "quand": "2026-12-05T08:04-05:00",
+   "story": true,
+   "courte": "fil",
+   "sans_fin": true,
+   "suit": "2026-12-05-matin-fil",
+   "cadre": "social/fil/2026-12-05/2026-12-05-matin-fil-story.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · PB On The Wire · Nylander reste, Edmonton réfléchit, Nashville brasse"
+  },
+  {
+   "id": "2026-12-05-habs-matin-fil-story",
+   "quand": "2026-12-05T08:04-05:00",
+   "story": true,
+   "courte": "fil",
+   "sans_fin": true,
+   "suit": "2026-12-05-habs-matin-fil",
+   "cadre": "social/fil/2026-12-05/2026-12-05-habs-matin-fil-story.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · Habs On The Wire · Six de suite, et la Floride en feu ce soir"
+  },
+  {
+   "id": "2026-12-05-story-2026020464",
+   "quand": "2026-12-05T12:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-05/story-2026020464.jpg",
+   "avant": "2026-12-05T13:00-05:00",
+   "type": "story",
+   "titre": "Story · DET @ BOS"
+  },
+  {
+   "id": "2026-12-05-story-2026020465",
+   "quand": "2026-12-05T12:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-05/story-2026020465.jpg",
+   "avant": "2026-12-05T13:00-05:00",
+   "type": "story",
+   "titre": "Story · FLA @ MTL"
   }
  ],
  "ig_pause_jusqu": "2026-11-27T01:08-05:00",

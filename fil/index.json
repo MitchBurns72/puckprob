@@ -1,6 +1,50 @@
 {
- "maj": "2026-12-05T01:03-05:00",
+ "maj": "2026-12-05T07:48-05:00",
  "articles": [
+  {
+   "jour": "2026-12-05",
+   "cle": "2026-12-05-habs",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Six de suite, et la Floride en feu ce soir",
+    "en": "Six straight, and a red-hot Florida tonight"
+   },
+   "jusqu": "2026-12-05T12:18",
+   "chapeau": {
+    "fr": "Le CH reçoit des Panthers à 7-2-1 avec 58,7 % de chances de séries et six défaites de suite. Les vedettes doivent se réveiller.",
+    "en": "The Habs host a 7-2-1 Panthers team with a 58.7% playoff prob and six straight losses. The stars need to wake up."
+   },
+   "vedette": "Cole Caufield",
+   "vid": "8481540",
+   "veq": "MTL",
+   "par": "claude",
+   "img": true,
+   "auteur": "Gerry Mitchell",
+   "section": "habs"
+  },
+  {
+   "jour": "2026-12-05",
+   "cle": "2026-12-05",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Nylander reste, Edmonton réfléchit, Nashville brasse",
+    "en": "Nylander stays, Edmonton ponders, Nashville deals"
+   },
+   "jusqu": "2026-12-05T12:20",
+   "chapeau": {
+    "fr": "William Nylander dit qu'il ne veut pas partir et que Toronto ne le magasine pas. À Edmonton, on hésite entre brasser et attendre, et Nashville met la main sur Nino Niederreiter.",
+    "en": "William Nylander says he doesn't want out and Toronto isn't shopping him. In Edmonton, it's shake it up or sit tight, and Nashville lands Nino Niederreiter."
+   },
+   "vedette": "William Nylander",
+   "vid": "8477939",
+   "veq": "TOR",
+   "par": "claude",
+   "img": true,
+   "auteur": "Cloud Talbot",
+   "section": ""
+  },
   {
    "jour": "2026-12-04",
    "cle": "2026-12-04-habs",

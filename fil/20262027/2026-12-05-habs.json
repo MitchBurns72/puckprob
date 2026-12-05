@@ -1,0 +1,105 @@
+{
+ "jour": "2026-12-05",
+ "cle": "2026-12-05-habs",
+ "section": "habs",
+ "par": "claude",
+ "auteur": "Gerry Mitchell",
+ "titre": {
+  "fr": "Six de suite, et la Floride en feu ce soir",
+  "en": "Six straight, and a red-hot Florida tonight"
+ },
+ "titre_court": {
+  "fr": "La Floride ce soir",
+  "en": "Florida tonight"
+ },
+ "chapeau": {
+  "fr": "Le CH reçoit des Panthers à 7-2-1 avec 58,7 % de chances de séries et six défaites de suite. Les vedettes doivent se réveiller.",
+  "en": "The Habs host a 7-2-1 Panthers team with a 58.7% playoff prob and six straight losses. The stars need to wake up."
+ },
+ "corps": {
+  "fr": [
+   {
+    "p": "Le pouls du CH : 15e de nos **Power rankings** (cinq rangs de perdus cette semaine) et 58,7 % de chances de séries. Il y a sept jours, c'était 67,9 %. Six défaites de suite, et ce soir, c'est la Floride qui débarque au Centre Bell."
+   },
+   {
+    "p": "Les Panthers arrivent en feu : 9es de nos Power rankings, 81,9 % de chances de séries, 7-2-1 dans leurs 10 derniers. Nous autres, on a deux jours de repos dans les jambes et la même question sur les épaules : qui va mettre la rondelle dedans ?"
+   },
+   {
+    "p": "Au **PB Heat %**, sur 690 joueurs classés, [[8481540|Cole Caufield]] est 687e, [[8480018|Nick Suzuki]] 636e et [[8483515|Juraj Slafkovský]] 619e. Pendant ce temps-là, [[8482964|Arber Xhekaj]] (74e) et [[8481618|Alex Newhook]] (94e) font la job. Caufield a quand même 12 buts en 29 matchs : le gars sait où est le filet, il faut juste qu'il s'en rappelle à soir."
+   },
+   {
+    "p": "**Ma prédiction, et je ne recule pas : on bat la Floride ce soir, la séquence s'arrête à six.** Si je me trompe, je vous le dirai demain, chiffres à l'appui."
+   },
+   {
+    "p": "Les chances de séries du CH, jour par jour, sont dans la section **Séries** de PuckProb."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, pour PuckProb.ca"
+   }
+  ],
+  "en": [
+   {
+    "p": "The Habs' pulse: 15th in our **Power rankings** (down five spots this week) with a 58.7% playoff prob. Seven days ago, it was 67.9%. Six straight losses, and tonight Florida comes to the Bell Centre."
+   },
+   {
+    "p": "The Panthers arrive red-hot: 9th in our Power rankings, an 81.9% playoff prob, 7-2-1 over their last 10. We've got two days of rest in the legs and the same question on our shoulders: who's going to put the puck in the net?"
+   },
+   {
+    "p": "In **PB Heat %**, out of 690 ranked players, [[8481540|Cole Caufield]] is 687th, [[8480018|Nick Suzuki]] 636th and [[8483515|Juraj Slafkovský]] 619th. Meanwhile, [[8482964|Arber Xhekaj]] (74th) and [[8481618|Alex Newhook]] (94th) are doing the work. Caufield still has 12 goals in 29 games: he knows where the net is, he just has to remember tonight."
+   },
+   {
+    "p": "**My prediction, and I'm not backing down: we beat Florida tonight and the streak ends at six.** If I'm wrong, I'll tell you tomorrow, numbers and all."
+   },
+   {
+    "p": "The Habs' playoff prob, day by day, is in the **Playoffs** section of PuckProb."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, for PuckProb.ca"
+   }
+  ]
+ },
+ "vedette": {
+  "id": "8481540",
+  "n": "Cole Caufield",
+  "eq": "MTL",
+  "no": 13,
+  "etiquette": {
+   "fr": "Doit se réveiller",
+   "en": "Needs to wake up"
+  },
+  "sous": {
+   "fr": "Canadien · 687e sur 690 au PB Heat %",
+   "en": "Canadiens · 687th of 690 in PB Heat %"
+  },
+  "cases": [
+   {
+    "v": "12 B",
+    "v_en": "12 G",
+    "fr": "en 29 matchs",
+    "en": "in 29 games"
+   },
+   {
+    "v": "58,7 %",
+    "v_en": "58.7%",
+    "fr": "chances de séries du CH",
+    "en": "Habs playoff prob"
+   }
+  ]
+ },
+ "points": {
+  "fr": [
+   "Six défaites de suite",
+   "FLA : 7-2-1, 81,9 % pour les séries",
+   "Xhekaj et Newhook tiennent le fort"
+  ],
+  "en": [
+   "Six straight losses",
+   "FLA: 7-2-1, 81.9% playoff prob",
+   "Xhekaj and Newhook hold the fort"
+  ]
+ },
+ "ids": [],
+ "depuis": "2026-12-04T12:18",
+ "jusqu": "2026-12-05T12:18",
+ "saison": "20262027"
+}

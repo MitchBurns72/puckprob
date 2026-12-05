@@ -225,6 +225,8 @@ html .wi-carte.wi-carte header.a-face{padding-right:132px;min-height:170px;align
 .wi-carte header.a-face .wi-x{position:absolute;top:10px;right:10px;margin:0;z-index:3}
 .wi-carte header > img.wi-face{position:absolute;right:-6px;bottom:0;height:158px;width:auto;z-index:1;pointer-events:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
 .wi-carte header > *:not(.wi-face){position:relative;z-index:1}
+.sg-tab td small.sg-aa{display:block;font:600 10px/1.2 var(--f-body);color:var(--muted);white-space:nowrap;margin-top:2px}
+.rb-ved-c td small.sg-aa{display:block;font:600 10px/1.2 var(--f-body);color:var(--muted);white-space:nowrap;margin-top:2px}
 .wi-bio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px 14px 12px}
 .wi-bio div{background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:8px;padding:7px 9px;min-width:0}
 .wi-bio div.l{grid-column:1 / -1}

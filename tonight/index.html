@@ -253,6 +253,8 @@ html .wi-carte.wi-carte header.a-face{padding-right:132px;min-height:170px;align
 .wi-carte header.a-face .wi-x{position:absolute;top:10px;right:10px;margin:0;z-index:3}
 .wi-carte header > img.wi-face{position:absolute;right:-6px;bottom:0;height:158px;width:auto;z-index:1;pointer-events:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
 .wi-carte header > *:not(.wi-face){position:relative;z-index:1}
+.sg-tab td small.sg-aa{display:block;font:600 10px/1.2 var(--f-body);color:var(--muted);white-space:nowrap;margin-top:2px}
+.rb-ved-c td small.sg-aa{display:block;font:600 10px/1.2 var(--f-body);color:var(--muted);white-space:nowrap;margin-top:2px}
 .wi-bio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px 14px 12px}
 .wi-bio div{background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:8px;padding:7px 9px;min-width:0}
 .wi-bio div.l{grid-column:1 / -1}
@@ -1356,7 +1358,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=896f468b">
+<link rel="stylesheet" href="carte.css?v=0d39b59f">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -12846,10 +12848,15 @@ function sqEqLignes(t, s0, s1){
   const c0 = auJour(cs.courbe, t.d0), c1 = auJour(cs.courbe, t.apres), q0 = auJour(cs.hc, t.d0), q1 = auJour(cs.hc, t.apres);
   const sxp = s.nx ? s.xp / (s.xp + s.xc) : null, txp = t.xpc;
   const res = (o) => o.nx ? ((o.bp - o.bc) - (o.xp - o.xc)) / o.n : null;
+  const spp = s.n ? (2 * s.v + s.p) / (2 * s.n) : null;
   const e = { id: eq, n: nomEq(eq), dd: t.dd, ds: fr(s1, s0), dc: fr(c1, c0), dq: fr(q1, q0),
-    dpp: fr(t.ptsp, s.n ? (2 * s.v + s.p) / (2 * s.n) : null), dbp: fr(pm(t, "bp"), pm(s, "bp")), dbc: fr(pm(t, "bc"), pm(s, "bc")),
-    dxg: fr(txp, sxp), dtr: fr(t.tirsp, s.tirsp), dar: fr(t.arr, s.arr), dan: fr(t.anp, s.anp), ddn: fr(t.dnp, s.dnp) };
-  const co = (SQ.co || []).filter(x => x.eq === eq).map(x => ({ id: "c:" + x.id, n: x.n, coach: x.id, dpp: e.dpp, dxg: e.dxg, dres: fr(res(t), res(s)) }));
+    dpp: fr(t.ptsp, spp), dbp: fr(pm(t, "bp"), pm(s, "bp")), dbc: fr(pm(t, "bc"), pm(s, "bc")),
+    dxg: fr(txp, sxp), dtr: fr(t.tirsp, s.tirsp), dar: fr(t.arr, s.arr), dan: fr(t.anp, s.anp), ddn: fr(t.dnp, s.dnp),
+    // avant -> après de chaque case (nos probs : le matin d'avant, celui d'après ; le reste : sa saison, la séquence)
+    dav: t.dav, dap: t.dap, sav: s0, sap: s1, cav: c0, cap: c1, qav: q0, qap: q1, ppav: spp, ppap: t.ptsp, bpav: pm(s, "bp"), bpap: pm(t, "bp"),
+    bcav: pm(s, "bc"), bcap: pm(t, "bc"), xgav: sxp, xgap: txp, trav: s.tirsp, trap: t.tirsp, arav: s.arr, arap: t.arr, anav: s.anp, anap: t.anp, dnav: s.dnp, dnap: t.dnp };
+  const co = (SQ.co || []).filter(x => x.eq === eq).map(x => ({ id: "c:" + x.id, n: x.n, coach: x.id, dpp: e.dpp, dxg: e.dxg, dres: fr(res(t), res(s)),
+    ppav: e.ppav, ppap: e.ppap, xgav: e.xgav, xgap: e.xgap, resav: res(s), resap: res(t) }));
   return { e, co };
 }
 function sqGrCase(v, u, inv){
@@ -12870,6 +12877,22 @@ function sqGrCase(v, u, inv){
   const fort = u === "m" ? Math.abs(z) >= 0.25 : u === "pts" ? Math.abs(z) >= 3 : u === "prob" ? Math.abs(z) >= 2 : Math.abs(z) >= 10;
   return `<td class="${z > 0 ? "sg-up" : z < 0 ? "sg-dn" : "sg-0"}${fort ? " sg-f" : ""}">${tx}</td>`;
 }
+// Les valeurs avant/après d'une case (Mitch, 5 déc. 2026 : « ajoute dans la grille les avant après »)
+function sqVal(v, u){
+  if (v == null) return "–";
+  const d = (n, k) => n.toFixed(k).replace(".", EN ? "." : ",");
+  return sqVal0(v, u, d).replace(/^-/, "−");
+}
+function sqVal0(v, u, d){
+  return u === "pc" ? `${Math.round(v)}${EN ? "%" : " %"}` : u === "cent" ? d(v, 1) : u === "m" ? (EN ? "$" + d(v / 100, 1) + "M" : d(v / 100, 1) + " M$")
+    : u === "pts" ? `${Math.round(v)}` : u === "prob" ? `${d(v * 100, 1)}${EN ? "%" : " %"}` : u === "pctp" ? `${d(v * 100, 1)}${EN ? "%" : " %"}` : u === "pm" ? d(v, 2) : u === "rang" ? d(v, 1) : String(v);
+}
+// (maquette A choisie : l'écart en gros, l'avant → après en petit dessous ; partout pareil, vedettes comprises.
+// La clé : la colonne « dh » -> x.hav / x.hap ; pour l'équipe et le coach, « avant » = sa saison, « après » = la séquence)
+function sqGrCase2(x, c, u, inv){
+  const k = c.slice(1), av = x[k + "av"], ap = x[k + "ap"], td = sqGrCase(x[c], u, inv);
+  return av == null && ap == null ? td : td.replace(/<\/td>$/, `<small class="sg-aa">${sqVal(av, u)} → ${sqVal(ap, u)}</small></td>`);
+}
 function sqVedette(x, t){
   const g = x.pos === "G";
   const cols = SQ_GR[g ? "g" : "j"].filter(([c]) => x[c] != null);
@@ -12878,7 +12901,7 @@ function sqVedette(x, t){
     : L(`${x.pts} pt${x.pts > 1 ? "s" : ""} (${x.b} B, ${x.a} A) en ${x.pj} match${x.pj > 1 ? "s" : ""}${x.sppj != null ? `, ${nF(x.ppj, 2)} par match contre ${nF(x.sppj, 2)} sur la saison` : ""} · ${x.tirs} tirs · ${nF(x.ixg, 1)} PBxG`,
         `${x.pts} pt${x.pts > 1 ? "s" : ""} (${x.b} G, ${x.a} A) in ${x.pj} game${x.pj > 1 ? "s" : ""}${x.sppj != null ? `, ${nF(x.ppj, 2)} per game vs ${nF(x.sppj, 2)} on the season` : ""} · ${x.tirs} shots · ${nF(x.ixg, 1)} PBxG`);
   return `<div class="rb-ved"><div class="rb-ved-h"><span class="wi-rond" style="${eqV(t.t || SQ.eq)}">${plaqueIn(x.no, x.n, g ? "G" : x.pos)}</span><div><small>${L("En vedette", "Featured")}</small><b>${String(x.n).replace(/</g, "&lt;")}</b></div></div>
-    <p>${lig}</p>${cols.length ? `<div class="rb-ved-c">${cols.map(([c, nom, ab, u]) => `<span><small>${ab}</small><table><tr>${sqGrCase(x[c], u)}</tr></table></span>`).join("")}</div>` : ""}</div>`;
+    <p>${lig}</p>${cols.length ? `<div class="rb-ved-c">${cols.map(([c, nom, ab, u]) => `<span><small>${ab}</small><table><tr>${sqGrCase2(x, c, u)}</tr></table></span>`).join("")}</div>` : ""}</div>`;
 }
 function sqGrille(P, Gd, EL){
   const bloc = (rows, cols, titre, k) => {
@@ -12891,14 +12914,14 @@ function sqGrille(P, Gd, EL){
       const va = a[tri], vb = b[tri]; if (va == null && vb == null) return 0; if (va == null) return 1; if (vb == null) return -1; return asc ? va - vb : vb - va; });
     return `<div class="dna-g" style="margin:2px 0 -4px">${titre}</div>
       <div class="sg-tab"><table><thead><tr><th>${k === "e" ? L("Équipe", "Team") : k === "c" ? "Coach" : k === "g" ? L("Gardien", "Goalie") : L("Joueur", "Player")}</th>${cols.map(([c, nom, ab]) => `<th data-sqg="${k}:${c}"${c === tri ? ` class="on"` : ""}>${nom}<small>${ab}</small>${c === tri ? (asc ? " ▼" : " ▲") : ""}</th>`).join("")}</tr></thead>
-      <tbody>${R.map(x => `<tr${k === "e" || k === "c" ? (x.coach ? ` data-coach="${x.coach}"` : "") : ` data-rbj="${x.id}"`}${(SQ.veds || []).includes(x.id) ? ' class="sg-ved"' : ""}><td>${String(x.n).replace(/</g, "&lt;")}</td>${cols.map(([c, , , u, inv]) => sqGrCase(x[c], u, inv)).join("")}</tr>`).join("")}</tbody></table></div>`;
+      <tbody>${R.map(x => `<tr${k === "e" || k === "c" ? (x.coach ? ` data-coach="${x.coach}"` : "") : ` data-rbj="${x.id}"`}${(SQ.veds || []).includes(x.id) ? ' class="sg-ved"' : ""}><td>${String(x.n).replace(/</g, "&lt;")}</td>${cols.map(([c, , , u, inv]) => sqGrCase2(x, c, u, inv)).join("")}</tr>`).join("")}</tbody></table></div>`;
   };
   return bloc(P, SQ_GR.j, L("PB's Biggest Gainers & Fallers · les patineurs", "PB's Biggest Gainers & Fallers · skaters"), "j")
     + bloc(Gd, SQ_GR.g, L("PB's Biggest Gainers & Fallers · les gardiens", "PB's Biggest Gainers & Fallers · goalies"), "g")
     + (EL ? bloc(EL.co, SQ_GR.c, L("PB's Biggest Gainers & Fallers · le coach", "PB's Biggest Gainers & Fallers · the coach"), "c")
         + bloc([EL.e], SQ_GR.e, L("PB's Biggest Gainers & Fallers · l'équipe", "PB's Biggest Gainers & Fallers · the team"), "e") : "")
-    + `<p class="aide" style="margin:0">${L("Chaque case : son gain ▲ ou sa chute ▼ sur la séquence choisie, du matin de son 1er match au matin d'après son dernier. Touche le titre d'une colonne pour trier (re-touche : les plus grosses chutes d'abord).",
-      "Each cell: his gain ▲ or fall ▼ over the chosen stretch, from the morning of his first game to the morning after his last. Tap a column title to sort (tap again: the biggest falls first).")}</p>`;
+    + `<p class="aide" style="margin:0">${L("Chaque case : son gain ▲ ou sa chute ▼ sur la séquence choisie, du matin de son 1er match au matin d'après son dernier ; en petit, avant → après (pour l'équipe et le coach : sa saison → la séquence). Touche le titre d'une colonne pour trier (re-touche : les plus grosses chutes d'abord).",
+      "Each cell: his gain ▲ or fall ▼ over the chosen stretch, from the morning of his first game to the morning after his last; in small, before → after (for the team and the coach: its season → the stretch). Tap a column title to sort (tap again: the biggest falls first).")}</p>`;
 }
 function sqRapport(t, s0, s1){
   const d = SQ.T[SQ.eq], J = sqJoueurs(SQ.eq, d, sqSel(d)), P = J.filter(x => x.pos !== "G"), Gd = J.filter(x => x.pos === "G"), s = t.saison;
@@ -12943,7 +12966,7 @@ function sqRapport(t, s0, s1){
       <div><h4 style="color:var(--good)">PB Dominance ▲</h4>${dU}</div><div><h4 style="color:var(--bad)">PB Dominance ▼</h4>${dD}</div>
       <div><h4 style="color:var(--good)">PB Intimidation ▲</h4>${iU}</div><div><h4 style="color:var(--bad)">PB Intimidation ▼</h4>${iD}</div></div>
     ${sqGrille(P, Gd, sqEqLignes(t, s0, s1))}
-    ${Gd.length ? `<div class="dna-g" style="margin:2px 0 -4px">${L("Devant le filet", "In net")}</div><p>${Gd.map(g => `${nm(g)} : ${g.pj} ${L("départ", "start")}${g.pj > 1 ? "s" : ""}, ${g.v} ${L("victoire", "win")}${g.v > 1 ? "s" : ""}, ${g.sv == null ? "–" : sv3(g.sv)}${g.gsax != null ? `, ${sg(g.gsax, 1)} ${L("but", "goal")}${Math.abs(g.gsax) >= 2 ? "s" : ""} ${L("sauvé", "saved")}${Math.abs(g.gsax) >= 2 ? "s" : ""} ${L("selon le PBxG", "per PBxG")}` : ""}${g.gap != null ? ` · PB Goalie Confidence ${g.gav != null ? pbN(g.gav) + " → " : ""}${pbN(g.gap)}` : ""}`).join(" · ")}.</p>` : ""}
+    ${Gd.length ? `<div class="dna-g" style="margin:2px 0 -4px">${L("Devant le filet", "In net")}</div><p>${Gd.map(g => `${nm(g)} : ${g.pj} ${L("départ", "start")}${L(g.pj > 1 ? "s" : "", g.pj !== 1 ? "s" : "")}, ${g.v} ${L("victoire", "win")}${L(g.v > 1 ? "s" : "", g.v !== 1 ? "s" : "")}, ${g.sv == null ? "–" : sv3(g.sv)}${g.gsax != null ? `, ${sg(g.gsax, 1)} ${L("but", "goal")}${Math.abs(g.gsax) >= 2 ? "s" : ""} ${L(Math.abs(g.gsax) >= 2 ? "sauvés" : "sauvé", "saved")} ${L("selon le PBxG", "vs PBxG")}` : ""}${g.gap != null ? ` · PB Goalie Confidence ${g.gav != null ? pbN(g.gav) + " → " : ""}${pbN(g.gap)}` : ""}`).join(" · ")}.</p>` : ""}
     <button type="button" class="cl-btn sec" data-rbpt="1">${L("Partager le rapport (image + lien)", "Share the report (image + link)")}</button></div>`;
 }
 const sqSpNom = (sp) => sp === "dom" ? L("à domicile", "at home") : sp === "ext" ? L("à l'étranger", "on the road") : sp === "series" ? L("contre des équipes de séries", "vs playoff teams")
@@ -13142,8 +13165,8 @@ new MutationObserver(() => { clearTimeout(boutons.t); boutons.t = setTimeout(bou
 })();
 </script>
 
-<script src="pub.js?v=896f468b" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=896f468b" defer></script>
+<script src="pub.js?v=0d39b59f" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=0d39b59f" defer></script>
 <script src="nav.js?v=7438d56d19" defer></script>
 </body>
 </html>
