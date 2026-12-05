@@ -1,18 +1,4 @@
 {
- "2026-11-14-matin-073505-1": {
-  "fb": "1508565075663838_122110781661537152",
-  "fb_com": "122110781661537152_28735872809442270",
-  "ig": "sauté : Instagram en pause jusqu'à 14/11 14:10 (blocage)",
-  "type": "salaires",
-  "opt": {
-   "hasard": 0.4503317024963631
-  },
-  "lien": "https://puckprob.ca/fr/ce-soir/#salaires",
-  "lien_en": "https://puckprob.ca/tonight/#salaries",
-  "titre": "Jesper Wallstedt",
-  "publie": true,
-  "quand": "2026-11-14T11:01-05:00"
- },
  "2026-11-14-matin-073520-2": {
   "fb": "1508565075663838_122110782027537152",
   "fb_com": "122110782027537152_1862661794769090",
@@ -3781,6 +3767,14 @@
   "titre": "Story · Ce soir, 8 matchs",
   "publie": true,
   "quand": "2026-12-05T13:40-05:00"
+ },
+ "2026-12-05-story-2026020466": {
+  "fb": "2331985974201654",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · CBJ @ NSH",
+  "publie": true,
+  "quand": "2026-12-05T13:50-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
