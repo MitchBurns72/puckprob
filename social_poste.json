@@ -1,14 +1,4 @@
 {
- "2026-11-14-matin-073520-2-story": {
-  "fb": "1723603239099430",
-  "ig": "sauté : Instagram en pause jusqu'à 14/11 14:10 (blocage)",
-  "type": "story",
-  "titre": "Jeff Viel",
-  "publie": true,
-  "quand": "2026-11-14T11:00-05:00",
-  "efface_fb": "erreur : Meta 400 : {\"error\":{\"message\":\"Unsupported delete request. Object with ID '1723603239099430' does not exist, cannot be loaded due to missing permissions, or do",
-  "efface": "2026-11-15T13:20-05:00"
- },
  "2026-11-14-matin-073505-1": {
   "fb": "1508565075663838_122110781661537152",
   "fb_com": "122110781661537152_28735872809442270",
@@ -3783,6 +3773,14 @@
   "titre": "Story · FLA @ MTL",
   "publie": true,
   "quand": "2026-12-05T12:50-05:00"
+ },
+ "2026-12-05-cesoir-story": {
+  "fb": "888722874332809",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Ce soir, 8 matchs",
+  "publie": true,
+  "quand": "2026-12-05T13:40-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
