@@ -1,18 +1,4 @@
 {
- "2026-11-13-matin-082514-2": {
-  "fb": "1508565075663838_122110255317537152",
-  "fb_com": "122110255317537152_1485537913549070",
-  "ig": "sauté : Instagram en pause jusqu'à 13/11 14:00 (blocage)",
-  "type": "coupe",
-  "opt": {
-   "hasard": 0.13800144100223044
-  },
-  "lien": "https://puckprob.ca/fr/coupe-stanley/",
-  "lien_en": "https://puckprob.ca/stanley-cup/",
-  "titre": "Coupe Stanley",
-  "publie": true,
-  "quand": "2026-11-13T11:01-05:00"
- },
  "2026-11-13-matin-082514-3-story": {
   "fb": "erreur : Meta 400 : {\"error\":{\"message\":\"Nous limitons le nombre de fois que vous pouvez publier, commenter ou faire autre chose dans un laps de temps donn\\u00e9 afin de prot\\u00e9ger la communaut\\u00e9 contre",
   "ig": "sauté : Instagram en pause jusqu'à 13/11 14:00 (blocage)",
@@ -3819,6 +3805,14 @@
   "titre": "Story · Fallers",
   "publie": true,
   "quand": "2026-12-05T01:15-05:00"
+ },
+ "2026-12-05-recap-story-1": {
+  "fb": "1603815811516071",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · le bilan d'hier",
+  "publie": true,
+  "quand": "2026-12-05T08:00-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
