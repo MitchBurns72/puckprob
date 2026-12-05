@@ -1356,7 +1356,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=f2d28164">
+<link rel="stylesheet" href="carte.css?v=a2ec2033">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -9675,7 +9675,7 @@ async function hofOnglet(){
   if (await saiNon("hof", el)) return;
   if (!HOF){ el.innerHTML = `<div class="card"><div class="vide">${L("Chargement…", "Loading…")}</div></div>`; await chargerHof(); }
   const v = S.hof_v || "", feq = S.fe_hof || "", q = nrm($("#hof-q")?.value || "");
-  const tete = `<div class="cp-tete">${titrePB("PB HOF Probs", L("Ses chances d'entrer au Temple", "His Hall of Fame odds"))}<p>${L(
+  const tete = `<div class="cp-tete">${titrePB("PB HOF Probs", L("Ses chances d'entrer au Temple", "His Hall of Fame chances"))}<p>${L(
     "Les actifs de 35 ans et plus et les retraités qui attendent : leurs chances d'être intronisés au Temple de la renommée du hockey. On compare chacun aux joueurs d'avant, au même âge et à la même position, avec ce qu'ils avaient accompli.",
     "Active players 35 and over and retired players still waiting: their odds of being inducted into the Hockey Hall of Fame. Each one is compared with the players before him, at the same age and position, with what they had accomplished.")}</p></div>`;
   $("#f-hof").innerHTML = [["", ["Tous", "All"]], ["actif", ["Actifs (35 ans et +)", "Active (35+)"]], ["attente", ["Retraités en attente", "Retired, waiting"]]]
@@ -9695,7 +9695,7 @@ async function hofOnglet(){
   const no = (x) => (typeof fenPrj === "function" && fenPrj(x.id)?.no) || "";
   const lignes = J.slice(0, 100).map((x, k) => `<div class="wi-l wi-r hof-l" data-pid="${x.id}" style="${eqV(x.eq)}"><span class="rg">${k + 1}${mvtHTML(mv[x.id])}</span><span class="wi-rond" style="${eqV(x.eq)}">${plaqueIn(no(x), x.n, x.pos === "F" ? "" : x.pos)}</span>
       <span class="nm">${nomP(x.n, x.pos === "G" ? "g" : "j")}<small>${x.eq} · ${x.statut === "actif" ? L(`actif, ${x.age} ans`, `active, age ${x.age}`) : L(`retraité en ${x.der.slice(4)}, ${x.age} ans`, `retired in ${x.der.slice(4)}, age ${x.age}`)}</small><span class="wi-st">${carr(x)}${trTxt(x) ? " · " + trTxt(x) : ""}</span></span>
-      <span class="v">${coteHTML(x.rg, tot, false)}${pbN(Math.round(x.p * 100))}${AB("PBHF")}<small>PB HOF Probs · ${L("chances d'entrer au Temple", "Hall of Fame odds")}</small>${spk(x)}</span></div>`).join("")
+      <span class="v">${coteHTML(x.rg, tot, false)}${pbN(Math.round(x.p * 100))}${AB("PBHF")}<small>PB HOF Probs · ${L("chances d'entrer au Temple", "Hall of Fame chances")}</small>${spk(x)}</span></div>`).join("")
     || `<div class="card"><div class="vide">${L("Personne pour ce filtre.", "No one for this filter.")}</div></div>`;
   el.innerHTML = tete + lireHTML(L("ses PB HOF Probs : ses chances d'être intronisé au Temple de la renommée, un jour. Touche-le pour ses carrières comparables.", "his PB HOF Probs: his odds of being inducted into the Hall of Fame, someday. Tap him for his comparable careers."), true,
       { courbe: ["ses chances jour après jour.", "his odds day by day."] })
@@ -13118,8 +13118,8 @@ new MutationObserver(() => { clearTimeout(boutons.t); boutons.t = setTimeout(bou
 })();
 </script>
 
-<script src="pub.js?v=f2d28164" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=f2d28164" defer></script>
-<script src="nav.js?v=a73ad99c8c" defer></script>
+<script src="pub.js?v=a2ec2033" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=a2ec2033" defer></script>
+<script src="nav.js?v=7438d56d19" defer></script>
 </body>
 </html>
