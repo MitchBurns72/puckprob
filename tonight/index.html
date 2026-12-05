@@ -1358,7 +1358,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=0d39b59f">
+<link rel="stylesheet" href="carte.css?v=26eb01a7">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -12011,6 +12011,7 @@ html.cl-ouvert{overflow:hidden}
 .rb-svg{display:block;width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--ink)}
 .rb-rap{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
 .rb-rap p{margin:0;font-size:14.5px;line-height:1.45}
+.sg-bloc{display:flex;flex-direction:column;gap:6px}
 .rb-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .sg-tab{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .sg-tab table{border-collapse:collapse;min-width:100%;font:600 13px/1.25 var(--f-body)}
@@ -12164,11 +12165,22 @@ async function clPartager(btn){
     const base = ".cl-bar button, .cl-filtres, .cl-menus, .cl-q, .cl-lent, .cl-plus, .cl-aide, .cl-btn, [data-rbrap], [data-rbpt], .rb-rap";
     const fs = [await clCopieCapture(cin, seq ? base + ", .cl-tab" : base + ", tbody tr:nth-child(n+16)", titre)];
     const rap = seq && document.getElementById("rb-rap");
-    // le rapport : assez large pour que la grille des Gainers & Fallers entre au complet (sans glisser)
-    const gr = rap && Math.max(0, ...[...rap.querySelectorAll(".sg-tab table")].map(t => t.scrollWidth + 60));
-    if (rap) fs.push(await clCopieCapture(rap, "[data-rbpt], .rb-ctl", (SQ.titre || "").trim() || titre, Math.min(900, gr || 0)));
+    // Le rapport en plusieurs images lisibles (Mitch, 5 déc. 2026 : « c'est flou les images envoyées ») : d'un bloc, il
+    // faisait jusqu'à 1800 x 7000 pixels et les applis de messages l'écrasaient. Le texte d'abord, puis une image par
+    // grille (patineurs, gardiens, coach, équipe), chacune avec le titre du rapport en haut.
+    if (rap){
+      const tr = (SQ.titre || "").trim() || titre;
+      fs.push(await clCopieCapture(rap, "[data-rbpt], .rb-ctl, .sg-bloc, .rb-aide-g", tr));
+      for (const bl of rap.querySelectorAll(".sg-bloc")){
+        const t = bl.querySelector(".sg-tab table"), w = Math.min(1400, (t?.scrollWidth || 0) + 40);   // toute la grille, sans couper de colonnes
+        const box = rap.cloneNode(false); box.removeAttribute("id");
+        const ti = rap.querySelector(".rb-titre"); if (ti) box.appendChild(ti.cloneNode(true));
+        box.appendChild(bl.cloneNode(true)); rap.parentNode.appendChild(box);
+        try { fs.push(await clCopieCapture(box, "[data-rbpt]", tr, w)); } finally { box.remove(); }
+      }
+    }
     // deux images : des noms différents (certains téléphones refusent deux fichiers du même nom)
-    if (fs[1] && fs[1].name === fs[0].name) fs[1] = new File([fs[1]], fs[1].name.replace(/\.png$/, "-rapport.png"), { type: fs[1].type });
+    for (let i = 1; i < fs.length; i++) fs[i] = new File([fs[i]], fs[i].name.replace(/\.png$/, `-${i}.png`), { type: fs[i].type });
     pret = (await ptEnvoyerFichier(fs, seq ? `${L("Séquence", "Stretch")} · ${nomEq(SQ.eq)}` : titre)) === "encore";
   } catch (ex) {}
   finally {
@@ -12912,15 +12924,16 @@ function sqGrille(P, Gd, EL){
     const R = rows.slice().sort((a, b) => { const ia = V.indexOf(a.id), ib = V.indexOf(b.id);          // les joueurs en vedette : en haut, dans l'ordre choisi
       if (ia >= 0 || ib >= 0) return (ia < 0 ? 1e9 : ia) - (ib < 0 ? 1e9 : ib);
       const va = a[tri], vb = b[tri]; if (va == null && vb == null) return 0; if (va == null) return 1; if (vb == null) return -1; return asc ? va - vb : vb - va; });
-    return `<div class="dna-g" style="margin:2px 0 -4px">${titre}</div>
+    // (sg-bloc : un bloc par grille, pour que le partage en fasse une image chacune)
+    return `<div class="sg-bloc"><div class="dna-g">${titre}</div>
       <div class="sg-tab"><table><thead><tr><th>${k === "e" ? L("Équipe", "Team") : k === "c" ? "Coach" : k === "g" ? L("Gardien", "Goalie") : L("Joueur", "Player")}</th>${cols.map(([c, nom, ab]) => `<th data-sqg="${k}:${c}"${c === tri ? ` class="on"` : ""}>${nom}<small>${ab}</small>${c === tri ? (asc ? " ▼" : " ▲") : ""}</th>`).join("")}</tr></thead>
-      <tbody>${R.map(x => `<tr${k === "e" || k === "c" ? (x.coach ? ` data-coach="${x.coach}"` : "") : ` data-rbj="${x.id}"`}${(SQ.veds || []).includes(x.id) ? ' class="sg-ved"' : ""}><td>${String(x.n).replace(/</g, "&lt;")}</td>${cols.map(([c, , , u, inv]) => sqGrCase2(x, c, u, inv)).join("")}</tr>`).join("")}</tbody></table></div>`;
+      <tbody>${R.map(x => `<tr${k === "e" || k === "c" ? (x.coach ? ` data-coach="${x.coach}"` : "") : ` data-rbj="${x.id}"`}${(SQ.veds || []).includes(x.id) ? ' class="sg-ved"' : ""}><td>${String(x.n).replace(/</g, "&lt;")}</td>${cols.map(([c, , , u, inv]) => sqGrCase2(x, c, u, inv)).join("")}</tr>`).join("")}</tbody></table></div></div>`;
   };
   return bloc(P, SQ_GR.j, L("PB's Biggest Gainers & Fallers · les patineurs", "PB's Biggest Gainers & Fallers · skaters"), "j")
     + bloc(Gd, SQ_GR.g, L("PB's Biggest Gainers & Fallers · les gardiens", "PB's Biggest Gainers & Fallers · goalies"), "g")
     + (EL ? bloc(EL.co, SQ_GR.c, L("PB's Biggest Gainers & Fallers · le coach", "PB's Biggest Gainers & Fallers · the coach"), "c")
         + bloc([EL.e], SQ_GR.e, L("PB's Biggest Gainers & Fallers · l'équipe", "PB's Biggest Gainers & Fallers · the team"), "e") : "")
-    + `<p class="aide" style="margin:0">${L("Chaque case : son gain ▲ ou sa chute ▼ sur la séquence choisie, du matin de son 1er match au matin d'après son dernier ; en petit, avant → après (pour l'équipe et le coach : sa saison → la séquence). Touche le titre d'une colonne pour trier (re-touche : les plus grosses chutes d'abord).",
+    + `<p class="aide rb-aide-g" style="margin:0">${L("Chaque case : son gain ▲ ou sa chute ▼ sur la séquence choisie, du matin de son 1er match au matin d'après son dernier ; en petit, avant → après (pour l'équipe et le coach : sa saison → la séquence). Touche le titre d'une colonne pour trier (re-touche : les plus grosses chutes d'abord).",
       "Each cell: his gain ▲ or fall ▼ over the chosen stretch, from the morning of his first game to the morning after his last; in small, before → after (for the team and the coach: its season → the stretch). Tap a column title to sort (tap again: the biggest falls first).")}</p>`;
 }
 function sqRapport(t, s0, s1){
@@ -13165,8 +13178,8 @@ new MutationObserver(() => { clearTimeout(boutons.t); boutons.t = setTimeout(bou
 })();
 </script>
 
-<script src="pub.js?v=0d39b59f" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=0d39b59f" defer></script>
+<script src="pub.js?v=26eb01a7" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=26eb01a7" defer></script>
 <script src="nav.js?v=7438d56d19" defer></script>
 </body>
 </html>
