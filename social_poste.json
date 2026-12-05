@@ -1,22 +1,4 @@
 {
- "2026-11-13-story-2026020311": {
-  "fb": "2743638649472280",
-  "ig": "sauté : Instagram en pause jusqu'à 14/11 14:10 (blocage)",
-  "type": "story",
-  "titre": "Story · NSH @ VGK",
-  "publie": true,
-  "quand": "2026-11-13T21:50-05:00"
- },
- "2026-11-14-matin-073505-1-story": {
-  "fb": "1845584443290660",
-  "ig": "sauté : Instagram en pause jusqu'à 14/11 14:10 (blocage)",
-  "type": "story",
-  "titre": "Jesper Wallstedt",
-  "publie": true,
-  "quand": "2026-11-14T11:00-05:00",
-  "efface_fb": "erreur : Meta 400 : {\"error\":{\"message\":\"Unsupported delete request. Object with ID '1845584443290660' does not exist, cannot be loaded due to missing permissions, or do",
-  "efface": "2026-11-15T13:20-05:00"
- },
  "2026-11-14-matin-073520-2-story": {
   "fb": "1723603239099430",
   "ig": "sauté : Instagram en pause jusqu'à 14/11 14:10 (blocage)",
@@ -3785,6 +3767,22 @@
   "titre": "Story · Habs On The Wire · Six de suite, et la Floride en feu ce soir",
   "publie": true,
   "quand": "2026-12-05T08:10-05:00"
+ },
+ "2026-12-05-story-2026020464": {
+  "fb": "2036078483975175",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · DET @ BOS",
+  "publie": true,
+  "quand": "2026-12-05T12:50-05:00"
+ },
+ "2026-12-05-story-2026020465": {
+  "fb": "1741056714205764",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · FLA @ MTL",
+  "publie": true,
+  "quand": "2026-12-05T12:50-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
