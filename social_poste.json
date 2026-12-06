@@ -1,29 +1,4 @@
 {
- "2026-11-14-top-passes": {
-  "fb": "1508565075663838_122110867749537152",
-  "fb_com": "122110867749537152_1897428014952853",
-  "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
-  "type": "top",
-  "opt": {
-   "marche": "passes",
-   "hasard": 0.5
-  },
-  "lien": "https://puckprob.ca/fr/ce-soir/",
-  "lien_en": "https://puckprob.ca/tonight/",
-  "titre": "Top 5 · 1 passe ou plus",
-  "publie": true,
-  "quand": "2026-11-14T15:15-05:00"
- },
- "2026-11-14-story-2026020312": {
-  "fb": "1472930854773487",
-  "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
-  "type": "story",
-  "titre": "Story · WPG @ CHI",
-  "publie": true,
-  "quand": "2026-11-14T15:20-05:00",
-  "efface_fb": "erreur : Meta 400 : {\"error\":{\"message\":\"Unsupported delete request. Object with ID '1472930854773487' does not exist, cannot be loaded due to missing permissions, or do",
-  "efface": "2026-11-15T13:20-05:00"
- },
  "2026-11-14-match-2026020317": {
   "fb": "1508565075663838_122110869087537152",
   "fb_com": "122110869087537152_1138466808991543",
@@ -3736,6 +3711,22 @@
   "titre": "Story · PHI @ MIN",
   "publie": true,
   "quand": "2026-12-05T19:50-05:00"
+ },
+ "2026-12-05-story-2026020474": {
+  "fb": "1820129799239826",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · UTA @ LAK",
+  "publie": true,
+  "quand": "2026-12-05T21:50-05:00"
+ },
+ "2026-12-05-story-2026020475": {
+  "fb": "1200558322411168",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · DAL @ VAN",
+  "publie": true,
+  "quand": "2026-12-05T21:50-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
