@@ -1,6 +1,28 @@
 {
- "maj": "2026-12-06T00:59-05:00",
+ "maj": "2026-12-06T07:52-05:00",
  "articles": [
+  {
+   "jour": "2026-12-06",
+   "cle": "2026-12-06",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Hyman à l'infirmerie, les rappels sortent la boîte à lunch",
+    "en": "Hyman hits IR, the call-ups grab their lunch pails"
+   },
+   "jusqu": "2026-12-06T12:18",
+   "chapeau": {
+    "fr": "Edmonton perd Zach Hyman et rappelle Viljami Marjala, Philadelphie remplace Dan Vladar par Aleksei Kolosov, Buffalo bouche le trou de Mattias Samuelsson. Une journée de calepin, avec du monde qui monte de la Ligue américaine.",
+    "en": "Edmonton loses Zach Hyman and recalls Viljami Marjala, Philadelphia replaces Dan Vladar with Aleksei Kolosov, Buffalo plugs the Mattias Samuelsson hole. A notebook kind of day, with plenty of guys coming up from the AHL."
+   },
+   "vedette": "Zach Hyman",
+   "vid": "8475786",
+   "veq": "EDM",
+   "par": "claude",
+   "img": true,
+   "auteur": "Bubba Lentir",
+   "section": ""
+  },
   {
    "jour": "2026-12-05",
    "cle": "2026-12-05-habs",
