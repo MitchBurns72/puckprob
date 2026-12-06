@@ -1,24 +1,4 @@
 {
- "2026-11-14-story-2026020316": {
-  "fb": "2369658180514955",
-  "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
-  "type": "story",
-  "titre": "Story · DET @ TBL",
-  "publie": true,
-  "quand": "2026-11-14T18:51-05:00",
-  "efface_fb": "erreur : Meta 400 : {\"error\":{\"message\":\"Unsupported delete request. Object with ID '2369658180514955' does not exist, cannot be loaded due to missing permissions, or do",
-  "efface": "2026-11-15T13:20-05:00"
- },
- "2026-11-14-story-2026020317": {
-  "fb": "5556780821212662",
-  "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
-  "type": "story",
-  "titre": "Story · OTT @ PIT",
-  "publie": true,
-  "quand": "2026-11-14T18:52-05:00",
-  "efface_fb": "erreur : Meta 400 : {\"error\":{\"message\":\"Unsupported delete request. Object with ID '5556780821212662' does not exist, cannot be loaded due to missing permissions, or do",
-  "efface": "2026-11-15T13:20-05:00"
- },
  "2026-11-14-story-2026020318": {
   "fb": "1125904240158553",
   "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
@@ -3671,6 +3651,22 @@
   "titre": "Story · NSH @ STL",
   "publie": true,
   "quand": "2026-12-06T16:50-05:00"
+ },
+ "2026-12-06-story-2026020478": {
+  "fb": "1895145078334603",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · OTT @ MTL",
+  "publie": true,
+  "quand": "2026-12-06T18:50-05:00"
+ },
+ "2026-12-06-story-2026020479": {
+  "fb": "2346704392774520",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · EDM @ CHI",
+  "publie": true,
+  "quand": "2026-12-06T18:50-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
