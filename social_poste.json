@@ -1,18 +1,4 @@
 {
- "2026-11-14-match-2026020319": {
-  "fb": "1508565075663838_122110870875537152",
-  "fb_com": "122110870875537152_1672716031199575",
-  "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
-  "type": "match",
-  "opt": {
-   "gameId": 2026020319
-  },
-  "lien": "https://puckprob.ca/fr/ce-soir/#matchs",
-  "lien_en": "https://puckprob.ca/tonight/#games",
-  "titre": "PHI @ CBJ",
-  "publie": true,
-  "quand": "2026-11-14T15:25-05:00"
- },
  "2026-11-14-match-2026020320": {
   "fb": "1508565075663838_122110871121537152",
   "fb_com": "122110871121537152_1617244730085733",
@@ -3715,6 +3701,14 @@
   "titre": "Story · Fallers",
   "publie": true,
   "quand": "2026-12-06T01:10-05:00"
+ },
+ "2026-12-06-recap-story-1": {
+  "fb": "1723321235821279",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · le bilan d'hier",
+  "publie": true,
+  "quand": "2026-12-06T08:00-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
