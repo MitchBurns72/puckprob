@@ -364,7 +364,8 @@ html #fenetre .fen-pane .wi-carte > header{display:none}
 .fen-tro .tr-emb{margin-right:-2px}
 .tr-men{position:absolute;left:-7px;bottom:-6px;z-index:3;line-height:0}
 .tr-sc{position:absolute;left:-11px;top:-10px;z-index:3;line-height:0}
-.wi-rond .tr-sc > b{position:absolute;z-index:4;right:-7px;bottom:-4px;font:800 10px/1 var(--f-body);background:#FFB81C;color:#0A2342;border-radius:6px;padding:2px 3px;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+/* le nombre de Coupes au-dessus du numéro du joueur, pas dessus (Mitch, 5 déc. 2026 : « j'aimerais qu'il cache pas le numéro ») */
+.wi-rond .tr-sc > b{position:absolute;z-index:4;right:-10px;bottom:5px;font:800 10px/1 var(--f-body);background:#FFB81C;color:#0A2342;border-radius:6px;padding:2px 3px;box-shadow:0 1px 2px rgba(0,0,0,.3)}
 .fen-jauge{flex:0 0 80px;height:8px;border-radius:99px;background:#D7E1EE;overflow:hidden;position:relative}
 .fen-jauge i{position:absolute;left:0;top:0;bottom:0;background:var(--or,#FFB81C);border-radius:99px}
 .fen-tbl{overflow-x:auto}
@@ -1360,7 +1361,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=448bbe62">
+<link rel="stylesheet" href="carte.css?v=00ece85d">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -1393,6 +1394,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
     <button role="tab" id="t-coach" aria-selected="false" aria-controls="p-coach">PB Coach Boost %</button>
     <button role="tab" id="t-pwr" aria-selected="false" aria-controls="p-pwr">PB Dominance Rating</button>
     <button role="tab" id="t-cor" aria-selected="false" aria-controls="p-cor">PB Correlation Trend</button>
+    <button role="tab" id="t-seq" aria-selected="false" aria-controls="p-seq">PB Stretch Report</button>
     <button role="tab" id="t-forme" aria-selected="false" aria-controls="p-forme">PB Heat %</button>
     <button role="tab" id="t-dev" aria-selected="false" aria-controls="p-dev">PB Dev %</button>
     <button role="tab" id="t-dna" aria-selected="false" aria-controls="p-dna">PB Player DNA</button>
@@ -1594,6 +1596,9 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
   </section>
   <section id="p-cor" role="tabpanel" aria-labelledby="t-cor" hidden>
     <div id="cor"></div>
+  </section>
+  <section id="p-seq" role="tabpanel" aria-labelledby="t-seq" hidden>
+    <div id="seqo"></div>
   </section>
   <section id="p-pwr" role="tabpanel" aria-labelledby="t-pwr" hidden>
     <div class="ctrls"><div class="row" id="f-pwr"></div><div class="row"><input id="pwr-q" type="search" autocomplete="off"></div><div id="fe-pwr"></div><div id="xg-pwr" class="xg"></div><div class="row sai-r" id="sai-pwr"></div></div>
@@ -8261,8 +8266,8 @@ async function ptCapture(c){
   g.fillStyle = "#FFFFFF"; g.font = "italic 800 52px 'Barlow Condensed', sans-serif"; g.textBaseline = "middle"; g.fillText("PUCKPROB", 36, cv.height + 54);
   g.fillStyle = "#9FB3CB"; g.font = "600 24px Inter, system-ui, sans-serif";
   g.fillText(lienExact().replace(/^https?:\/\//, "").slice(0, 70), 36, cv.height + 112);
-  const bl = await new Promise(ok => c2.toBlob(ok, "image/png"));
-  return new File([bl], "puckprob-" + (nrm(c.titre).replace(/ /g, "-").slice(0, 40) || "page") + ".png", { type: "image/png" });
+  const ty = c.jpeg ? "image/jpeg" : "image/png", bl = await new Promise(ok => c2.toBlob(ok, ty, 0.9));
+  return new File([bl], "puckprob-" + (nrm(c.titre).replace(/ /g, "-").slice(0, 40) || "page") + (c.jpeg ? ".jpg" : ".png"), { type: ty });
 }
 let PT_PRET = null;
 async function ptEnvoyerFichier(f, titre){
@@ -8789,7 +8794,7 @@ function eqBatir(t, o){
         <span class="fen-chips">${N ? `<i style="background:${N[3]}">${se.niv >= 3 ? "▲" : se.niv <= 1 ? "▼" : "–"} ${L(N[1], N[2])} · ${eqFiche(se.v, se.d, se.p)}</i>` : ""}${pw ? `<i>PB Dominance Rating ${pw.pc != null ? pbTxt(pw.pc) : ""} ${cent(rgC(pw.rg, PWR.equipes.length))}</i>` : ""}</span></div></div>
         <img class="fen-logo" src="${LOGO_URL(t, false)}" alt="" onerror="this.remove()"></header>
       ${e ? `<div class="wi-bio eq4">${tuile(L("Séries", "Playoffs"), probH(e.p_series))}${tuile(L("Coupe", "Cup"), probH(e.p_coupe))}${tuile("Projection", Math.round(e.proj) + " pts")}${tuile(L("Buts", "Goals"), `${bp}-${bc}`)}</div>` : ""}
-      <button type="button" class="cl-btn sec" data-clseq="${t}" style="margin:8px 0 4px">${L("Séquences de matchs + rapport", "Game stretches + report")}</button>
+      <button type="button" class="cl-btn sec" data-clseq="${t}" style="margin:8px 0 4px">PB Stretch Report</button>
       <nav class="fen-ongl" role="tablist">${EQF_O.map(([k, fr, en]) => `<button type="button" role="tab" data-fo="${k}" aria-selected="${k === o}">${L(fr, en)}</button>`).join("")}</nav>
       <div class="fen-panes"></div>
     </div></div>`;
@@ -11246,6 +11251,20 @@ function corSVG(G){
     <text class="lab" x="${(W + Lm) / 2}" y="${H - 4}" text-anchor="middle">${L(corStat(COR.x)[1], corStat(COR.x)[2]).toUpperCase()}</text>
     <text class="lab" transform="translate(11 ${(H - Bm + Tm) / 2}) rotate(-90)" text-anchor="middle">${L(corStat(COR.y)[1], corStat(COR.y)[2]).toUpperCase()}</text></svg>` };
 }
+// PB Stretch Report dans Tools (Mitch, 5 déc. 2026 : « le PB Stretch Report devrait maintenant être dans Tools ») :
+// la page de l'onglet, et les boutons qui ouvrent le rapport (ton équipe, une autre, la ligue, des joueurs)
+function seqOnglet(){
+  const el = $("#seqo"); if (!el) return;
+  const club = favLireApp() || "MTL";
+  el.innerHTML = `<div class="cp-tete">${titrePB("PB Stretch Report", L("N'importe quelle séquence de matchs, racontée", "Any stretch of games, told as a story"))}<p>${L(
+    "Choisis des matchs (les derniers, des dates, ou touche-les un par un sur le ruban) et le rapport raconte la séquence : la fiche, le jeu match par match, qui produit, qui est froid, le temps de glace, les gardiens, les échanges et les nouvelles entre les matchs. Compare deux équipes, ou des joueurs échangés. Partage-le en images.",
+    "Pick games (the latest ones, dates, or tap them one by one on the ribbon) and the report tells the stretch: the record, play game by game, who produces, who's cold, ice time, the goalies, trades and news between games. Compare two teams, or traded players. Share it as images.")}</p></div>
+    <div class="cl-entree"><button type="button" class="cl-btn" data-seqo="eq" data-eq="${club}">${nomEq(club)} · ${L("les 10 derniers matchs", "last 10 games")} →</button>
+      <button type="button" class="cl-btn sec" data-seqo="ligue">${L("Toute la ligue, sur la même période", "The whole league, same period")}</button>
+      <button type="button" class="cl-btn sec" data-seqo="j">${L("Des joueurs (ou un échange)", "Players (or a trade)")}</button></div>`;
+}
+document.addEventListener("click", (e) => { const b = e.target.closest?.("#seqo [data-seqo]"); if (!b) return;
+  const m = b.dataset.seqo; window.clOuvrir?.("seq", m === "eq" ? { eq: b.dataset.eq } : { mode: m }); });
 async function corOnglet(){
   const el = $("#cor"); if (!el) return;
   const msg_ = COR.msg; setTimeout(() => { if (COR.msg === msg_) COR.msg = ""; }, 0);    // le message ne reste qu'une fois
@@ -11342,7 +11361,7 @@ function brancher(){
   });
   document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll("nav.tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
-    for (const id of ["joueurs", "matchs", "suivi", "sim", "coupe", "whatif", "salaires", "enf", "prj", "duo", "gcr", "arb", "coach", "pwr", "cor", "forme", "dev", "dna", "hof", "rum", "wire", "trx", "cls", "fa", "palm", "gmd", "bets"]) { const p_ = $("#p-" + id); if (p_) p_.hidden = b.id !== "t-" + id; }
+    for (const id of ["joueurs", "matchs", "suivi", "sim", "coupe", "whatif", "salaires", "enf", "prj", "duo", "gcr", "arb", "coach", "pwr", "cor", "seq", "forme", "dev", "dna", "hof", "rum", "wire", "trx", "cls", "fa", "palm", "gmd", "bets"]) { const p_ = $("#p-" + id); if (p_) p_.hidden = b.id !== "t-" + id; }
     if (b.id === "t-whatif") whatif();
     if (b.id === "t-salaires") salaires();
     if (b.id === "t-enf") enforcers();
@@ -11353,6 +11372,7 @@ function brancher(){
     if (b.id === "t-coach") coachOnglet();
     if (b.id === "t-pwr") pwrOnglet();
     if (b.id === "t-cor") corOnglet();
+    if (b.id === "t-seq") seqOnglet();
     if (b.id === "t-coupe") trophees();               // la saison choisie (ou « En cours ») suit aussi dans les courses
     if (b.id === "t-rum") rumOnglet();
     if (b.id === "t-wire") wireOnglet();
@@ -11655,6 +11675,7 @@ async function init(){
     else if (/^#(agents-libres|free-agents|upcoming-fa)$/i.test(location.hash)){ $("#t-fa")?.click(); $("#p-fa")?.scrollIntoView({ block: "start" }); }
     else if (/^#(mock-draft|gerry)$/i.test(location.hash)){ $("#t-gmd")?.click(); $("#p-gmd")?.scrollIntoView({ block: "start" }); }
     else if (/^#(classement-lnh|league-standings)$/i.test(location.hash)){ $("#t-cls")?.click(); $("#p-cls")?.scrollIntoView({ block: "start" }); }
+    else if (/^#(stretch-report|pb-stretch-report|rapport-sequence)$/i.test(location.hash)){ $("#t-seq")?.click(); $("#p-seq")?.scrollIntoView({ block: "start" }); }
     else if (/^#(correlations?|correlation-trend)$/i.test(location.hash)){ $("#t-cor")?.click(); $("#p-cor")?.scrollIntoView({ block: "start" }); }
     else if (/^#(power|power-?rankings?)$/i.test(location.hash)){ $("#t-pwr")?.click(); $("#p-pwr")?.scrollIntoView({ block: "start" }); }
     else if (/^#(arbitres|refs?)$/i.test(location.hash)){ $("#t-arb")?.click(); $("#p-arb")?.scrollIntoView({ block: "start" }); }
@@ -11675,7 +11696,7 @@ async function init(){
   // PB SIM du menu ne faisait plus rien, car l'adresse ne changeait pas, donc pas de hashchange)
   const HASH_DE = { "t-matchs": EN ? "#games" : "#matchs", "t-sim": "#sim", "t-whatif": "#what-if", "t-salaires": EN ? "#salaries" : "#salaires", "t-enf": "#enforcers",
                     "t-prj": "#projections", "t-duo": "#duos", "t-gcr": "#gcr", "t-joueurs": EN ? "#players" : "#joueurs", "t-suivi": EN ? "#tracking" : "#suivi",
-                    "t-arb": EN ? "#refs" : "#arbitres", "t-coach": "#coach", "t-pwr": "#power", "t-cor": "#correlation", "t-rum": EN ? "#news" : "#nouvelles", "t-palm": EN ? "#trophy-history" : "#palmares", "t-hof": "#hof-probs", "t-wire": EN ? "#on-the-wire" : "#sur-le-fil", "t-dev": "#dev", "t-dna": "#player-dna", "t-forme": EN ? "#heat-index" : "#forme", "t-trx": "#transactions", "t-cls": EN ? "#league-standings" : "#classement-lnh", "t-fa": EN ? "#free-agents" : "#agents-libres", "t-gmd": "#mock-draft", "t-bets": "#bets", "t-coupe": EN ? "#standings" : "#classement" };
+                    "t-arb": EN ? "#refs" : "#arbitres", "t-coach": "#coach", "t-pwr": "#power", "t-cor": "#correlation", "t-seq": "#stretch-report", "t-rum": EN ? "#news" : "#nouvelles", "t-palm": EN ? "#trophy-history" : "#palmares", "t-hof": "#hof-probs", "t-wire": EN ? "#on-the-wire" : "#sur-le-fil", "t-dev": "#dev", "t-dna": "#player-dna", "t-forme": EN ? "#heat-index" : "#forme", "t-trx": "#transactions", "t-cls": EN ? "#league-standings" : "#classement-lnh", "t-fa": EN ? "#free-agents" : "#agents-libres", "t-gmd": "#mock-draft", "t-bets": "#bets", "t-coupe": EN ? "#standings" : "#classement" };
   document.querySelectorAll('nav.tabs [role="tab"]').forEach(b => b.addEventListener("click", (ev) => {
     if (!ev.isTrusted) return;                       // clic fait par ouvrirHash : l'adresse est déjà la bonne (#sim=123...)
     const h = HASH_DE[b.id] || "";
@@ -12198,7 +12219,7 @@ async function clCopieCapture(src, enlever, titre, largeur){
   k.style.cssText += `;position:absolute;left:-12000px;top:0;width:${W}px;max-width:none;margin:0`;
   k.querySelectorAll(".sg-tab").forEach(t => { t.style.overflow = "visible"; });
   src.parentNode.appendChild(k);
-  try { return await ptCapture({ el: k, titre, style: { position: "static", left: "auto", top: "auto" } }); }
+  try { return await ptCapture({ el: k, titre, jpeg: true, style: { position: "static", left: "auto", top: "auto" } }); }
   finally { k.remove(); }
 }
 // Le téléphone refuse le partage si l'image a pris plus de ~5 s à se faire (le « toucher » est expiré) : le bouton
@@ -12224,32 +12245,36 @@ async function clPartager(btn){
     if (rap){
       const tr = (SQ.titre || "").trim() || titre;
       // (le texte un peu plus large que l'écran du téléphone : les lignes « Carrier (MTL) · −38 % → 16 % » entrent)
-      const nTot = 1 + rap.querySelectorAll(".rb-sec").length + rap.querySelectorAll(".sg-bloc").length;
+      // Chrome refuse plus de 10 fichiers d'un coup (Mitch, 5 déc. 2026 : « share marche pas » : 13 images, refusé à
+      // chaque toucher) : les sections de texte groupées par paquets le moins hauts possible (10 images en tout au plus), les grilles par 40 lignes
+      // (le moins haut possible : une image très haute, les applis de messages la réduisent et elle devient floue)
+      const grilles = [...rap.querySelectorAll(".sg-bloc")].map(bl => { const n = bl.querySelectorAll("tbody tr").length, parts = Math.max(1, Math.ceil(n / 40)); return { bl, n, parts, taille: Math.ceil(n / parts) }; });
+      const nGr = grilles.reduce((s_, x) => s_ + x.parts, 0), hs = [...rap.querySelectorAll(".rb-sec")].map(bl => [bl, bl.getBoundingClientRect().height]);
+      const grouper = (seuil) => { const G_ = []; let g = [], h = 0; for (const [bl, hb] of hs){ if (g.length && h + hb > seuil){ G_.push(g); g = []; h = 0; } g.push(bl); h += hb; } if (g.length) G_.push(g); return G_; };
+      let seuil = 1500, groupes = grouper(seuil); while (1 + groupes.length + nGr > 10 && seuil < 6000){ seuil += 300; groupes = grouper(seuil); }
+      const nTot = 1 + groupes.length + nGr;
       const avance = () => { if (b) b.textContent = L(`Image ${fs.length + 1}/${nTot}…`, `Image ${fs.length + 1}/${nTot}…`); };
-      for (const bl of rap.querySelectorAll(".rb-sec")){
+      const boite = () => { const box = rap.cloneNode(false); box.removeAttribute("id"); const ti = rap.querySelector(".rb-titre"); if (ti) box.appendChild(ti.cloneNode(true)); return box; };
+      for (const g of groupes){
         avance();
-        const box = rap.cloneNode(false); box.removeAttribute("id");
-        const ti = rap.querySelector(".rb-titre"); if (ti) box.appendChild(ti.cloneNode(true));
-        box.appendChild(bl.cloneNode(true)); rap.parentNode.appendChild(box);
-        const wt = Math.min(1100, Math.max(560, ...[...bl.querySelectorAll("table")].map(tb => tb.scrollWidth + 40)));
+        const box = boite(); g.forEach(bl => box.appendChild(bl.cloneNode(true))); rap.parentNode.appendChild(box);
+        const wt = Math.min(1100, Math.max(560, ...g.flatMap(bl => [...bl.querySelectorAll("table")].map(tb => tb.scrollWidth + 40))));
         try { fs.push(await clCopieCapture(box, "[data-rbpt]", tr, wt)); } finally { box.remove(); }
       }
-      for (const bl of rap.querySelectorAll(".sg-bloc")){
+      for (const { bl, parts, taille } of grilles){
         const t = bl.querySelector(".sg-tab table"), w = Math.min(1400, (t?.scrollWidth || 0) + 40);   // toute la grille, sans couper de colonnes
-        // une longue grille (les deux équipes en duel) : en morceaux de 25 lignes au plus, l'en-tête sur chacun
-        const n = bl.querySelectorAll("tbody tr").length, parts = Math.max(1, Math.ceil(n / 25)), taille = Math.ceil(n / parts);
         for (let q = 0; q < parts; q++){
           avance();
-          const box = rap.cloneNode(false); box.removeAttribute("id");
-          const ti = rap.querySelector(".rb-titre"); if (ti) box.appendChild(ti.cloneNode(true));
+          const box = boite();
           const c = bl.cloneNode(true); [...c.querySelectorAll("tbody tr")].forEach((r, i) => { if (i < q * taille || i >= (q + 1) * taille) r.remove(); });
           box.appendChild(c); rap.parentNode.appendChild(box);
           try { fs.push(await clCopieCapture(box, "[data-rbpt]", tr, w)); } finally { box.remove(); }
         }
       }
+      if (fs.length > 10) fs.splice(10);
     }
     // deux images : des noms différents (certains téléphones refusent deux fichiers du même nom)
-    for (let i = 1; i < fs.length; i++) fs[i] = new File([fs[i]], fs[i].name.replace(/\.png$/, `-${i}.png`), { type: fs[i].type });
+    for (let i = 1; i < fs.length; i++) fs[i] = new File([fs[i]], fs[i].name.replace(/\.(png|jpg)$/, `-${i}.$1`), { type: fs[i].type });
     pret = (await ptEnvoyerFichier(fs, seq ? `${L("Séquence", "Stretch")} · ${nomEq(SQ.eq)}` : titre)) === "encore";
   } catch (ex) {}
   finally {
@@ -13434,8 +13459,7 @@ function sqRapport(t, s0, s1){
     <div class="rb-2"><div><h4 style="color:var(--good)">PB Heat % ▲</h4>${hU}</div><div><h4 style="color:var(--bad)">PB Heat % ▼</h4>${hD}</div>
       <div><h4 style="color:var(--good)">PB Dominance ▲</h4>${dU}</div><div><h4 style="color:var(--bad)">PB Dominance ▼</h4>${dD}</div>
       <div><h4 style="color:var(--good)">PB Intimidation ▲</h4>${iU}</div><div><h4 style="color:var(--bad)">PB Intimidation ▼</h4>${iD}</div></div></div>
-    ${sqGrille(P, Gd, EL)}
-    <button type="button" class="cl-btn sec" data-rbpt="1">${L("Partager le rapport (image + lien)", "Share the report (image + link)")}</button></div>`;
+    ${sqGrille(P, Gd, EL)}</div>`;
 }
 const sqSpNom = (sp) => sp === "dom" ? L("à domicile", "at home") : sp === "ext" ? L("à l'étranger", "on the road") : sp === "series" ? L("contre des équipes de séries", "vs playoff teams")
   : sp === "hors" ? L("contre des équipes hors séries", "vs non-playoff teams") : sp === "b2b" ? L("2e soir d'un back-to-back", "2nd night of a back-to-back")
@@ -13515,7 +13539,7 @@ CLA.seq = async (o = {}) => {
   Object.assign(SQ, { mode: o.mode || "eq", eq: o.eq && E[o.eq] ? o.eq : E[club] ? club : E.MTL ? "MTL" : Object.keys(E)[0], eq2: o.eq2 && E[o.eq2] ? o.eq2 : "", jr: "",
     per: o.per || "10", d0: o.d0 || "", d1: o.d1 || "", sp: o.sp || "", clic: null, rap: false, ids: (o.ids || []).filter(id => SQ.noms[id]), prev: null });
   const eqs = Object.keys(E).sort((a, b) => nomEq(a).localeCompare(nomEq(b)));
-  const cfg = { cat: "P.B Stats DB", titre: L("Séquences de matchs", "Game stretches"), tri: "pts", sansEq: true,
+  const cfg = { cat: "Tools", titre: "PB Stretch Report", tri: "pts", sansEq: true,
     note: ["Saison en cours, saison régulière. Un joueur échangé : ses matchs avec cette équipe. « En position de séries » : nos chances de séries de 50 % et plus ce matin.",
       "Current regular season. A traded player: his games with this team. \"Playoff teams\": our playoff chances of 50% or more this morning."],
     ou: () => {
@@ -13613,8 +13637,7 @@ function boutons(){
   if (tw && !tw.nextElementSibling?.classList?.contains("cl-entree")){
     w.querySelectorAll(".cl-entree").forEach(e => e.remove());
     const d = document.createElement("div"); d.className = "cl-entree";
-    d.innerHTML = `<button type="button" class="cl-btn" data-clo="pbs">${L("Voir le tableau complet", "See the full table")} →</button>`
-      + `<button type="button" class="cl-btn sec" data-clo="seq">${L("Séquences de matchs + rapport", "Game stretches + report")}</button>`;
+    d.innerHTML = `<button type="button" class="cl-btn" data-clo="pbs">${L("Voir le tableau complet", "See the full table")} →</button>`;
     tw.after(d);
   }
   for (const [sec, cle] of Object.entries(SEC_CL)){
@@ -13637,8 +13660,8 @@ new MutationObserver(() => { clearTimeout(boutons.t); boutons.t = setTimeout(bou
 })();
 </script>
 
-<script src="pub.js?v=448bbe62" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=448bbe62" defer></script>
-<script src="nav.js?v=7438d56d19" defer></script>
+<script src="pub.js?v=00ece85d" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=00ece85d" defer></script>
+<script src="nav.js?v=84bfbd6b56" defer></script>
 </body>
 </html>
