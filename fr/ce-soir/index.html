@@ -1360,7 +1360,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=39a7e932">
+<link rel="stylesheet" href="carte.css?v=448bbe62">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -8240,14 +8240,18 @@ const chargerH2I = () => H2I_p || (H2I_p = new Promise((ok, ko) => { const sc = 
   sc.src = "https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"; sc.onload = () => ok(window.htmlToImage); sc.onerror = () => { H2I_p = null; ko(new Error("capture")); };
   document.head.appendChild(sc); }));
 const PT_VIDE = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
+// Les polices intégrées UNE fois (Mitch, 5 déc. 2026 : « le share du rapport est encore jammé ») : sans ça, chaque
+// image relisait toutes les feuilles de style et réintégrait les polices ; le rapport en fait une dizaine d'un coup.
+let PT_FONTS = null;
 async function ptCapture(c){
   const h2i = await chargerH2I(), el = c.el;
+  if (PT_FONTS == null) PT_FONTS = await h2i.getFontEmbedCSS(document.body).catch(() => "");
   // Les longues listes : on garde le haut (les téléphones refusent les images trop hautes)
   const W = Math.ceil(el.getBoundingClientRect().width), H = Math.min(Math.ceil(el.scrollHeight), 3600);
   // Le fond : celui de l'élément lui-même s'il en a un (le rapport est pâle : sur le bleu de la page, son texte foncé
   // disparaissait), sinon celui de la page
   const fe = getComputedStyle(el).backgroundColor, fond = fe && !/rgba\(.*,\s*0\)|transparent/.test(fe) ? fe : getComputedStyle(document.body).backgroundColor || "#061a33";
-  const cv = await h2i.toCanvas(el, { pixelRatio: 2, width: W, height: H, backgroundColor: fond, imagePlaceholder: PT_VIDE, cacheBust: false,
+  const cv = await h2i.toCanvas(el, { pixelRatio: 2, width: W, height: H, backgroundColor: fond, imagePlaceholder: PT_VIDE, cacheBust: false, fontEmbedCSS: PT_FONTS || undefined,
     style: Object.assign({ maxHeight: "none", overflow: "hidden", margin: "0" }, c.style || {}),
     filter: (n) => !(n.classList && (n.classList.contains("fen-bar") || n.classList.contains("pt-sec") || n.classList.contains("pt-btn") || n.id === "pt-menu" || n.classList.contains("chf"))) });
   // La bande PuckProb, avec le lien
@@ -12041,6 +12045,8 @@ html.cl-ouvert{overflow:hidden}
 .rb-g button.J0{background:var(--surface2);color:var(--muted)}.rb-g button.J1{background:var(--chip);color:var(--ice)}.rb-g button.J2{background:var(--or,#FFB81C);color:#0A2342}
 .rb-g button.JX{background:none;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}.rb-g button.JX.in{box-shadow:inset 0 0 0 2px var(--or,#FFB81C)}
 .rb-svg{display:block;width:100%;height:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+.rb-cv{margin:10px 0 4px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 12px 2px}.rb-cv .rb-svg{border:0;border-radius:0;background:none}.rb-sec .rb-cv{margin:0 0 6px}.rb-tgb{display:inline-block;height:7px;width:calc(var(--w) * .5px);background:var(--ice);opacity:.55;border-radius:3px;margin-right:6px;vertical-align:1px}.rb-tg td:nth-child(3){text-align:left}.rb-tg td.bon{color:var(--good);font-weight:700}.rb-tg td.mal{color:var(--bad);font-weight:700}.rb-ct{margin:0 0 8px;font:500 13px/1.45 var(--f-body);color:var(--muted)}.rb-ct b{display:block;font:800 16px/1.25 var(--f-body);color:var(--ink);margin-bottom:2px}
+.rb-cl{font:500 11.5px/1.7 var(--f-body);color:var(--muted);margin:6px 0 10px}.rb-cl i{display:inline-block;width:11px;height:11px;border-radius:2px;background:var(--c);vertical-align:-1px;margin:0 4px 0 6px}.rb-cl i:first-child{margin-left:0}.rb-cl i.t{height:0;width:14px;border-radius:0;background:none;border-top:2.5px solid var(--c);vertical-align:3px}.rb-cl svg{vertical-align:-1px;margin:0 2px 0 6px}
 .rb-rap{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
 .rb-mx{display:flex;flex-wrap:wrap;gap:5px}
 .rb-sec{display:flex;flex-direction:column;gap:8px} .rb-h{margin:2px 0 0;font:800 italic 15px var(--f-display);text-transform:uppercase}
@@ -12218,7 +12224,10 @@ async function clPartager(btn){
     if (rap){
       const tr = (SQ.titre || "").trim() || titre;
       // (le texte un peu plus large que l'écran du téléphone : les lignes « Carrier (MTL) · −38 % → 16 % » entrent)
+      const nTot = 1 + rap.querySelectorAll(".rb-sec").length + rap.querySelectorAll(".sg-bloc").length;
+      const avance = () => { if (b) b.textContent = L(`Image ${fs.length + 1}/${nTot}…`, `Image ${fs.length + 1}/${nTot}…`); };
       for (const bl of rap.querySelectorAll(".rb-sec")){
+        avance();
         const box = rap.cloneNode(false); box.removeAttribute("id");
         const ti = rap.querySelector(".rb-titre"); if (ti) box.appendChild(ti.cloneNode(true));
         box.appendChild(bl.cloneNode(true)); rap.parentNode.appendChild(box);
@@ -12230,6 +12239,7 @@ async function clPartager(btn){
         // une longue grille (les deux équipes en duel) : en morceaux de 25 lignes au plus, l'en-tête sur chacun
         const n = bl.querySelectorAll("tbody tr").length, parts = Math.max(1, Math.ceil(n / 25)), taille = Math.ceil(n / parts);
         for (let q = 0; q < parts; q++){
+          avance();
           const box = rap.cloneNode(false); box.removeAttribute("id");
           const ti = rap.querySelector(".rb-titre"); if (ti) box.appendChild(ti.cloneNode(true));
           const c = bl.cloneNode(true); [...c.querySelectorAll("tbody tr")].forEach((r, i) => { if (i < q * taille || i >= (q + 1) * taille) r.remove(); });
@@ -12815,28 +12825,135 @@ function sqDuel(a, oa, b, ob){
   return `<div class="cl-tab"><table><thead><tr><th></th><th>${a}</th><th>${b}</th></tr></thead><tbody>${L_.map(([nom, f, v]) => { const k = c(v(oa), v(ob));
     return `<tr><td>${nom}</td><td class="${k[0]}">${f(oa)}</td><td class="${k[1]}">${f(ob)}</td></tr>`; }).join("")}</tbody></table></div>`;
 }
-// La courbe : chaque match choisi, buts (points) et PBxG (traits) pour et contre
+// La courbe qui parle (Mitch, 5 déc. 2026 : « personne va comprendre ça... fais-le parler plus que ça »).
+// Deux étages : en haut, chaque match en papillon (buts pour vers le haut, contre vers le bas, le trait = le PBxG),
+// avec les matchs qui disent quelque chose déjà annotés ; en bas, le fil cumulatif réel vs PBxG, qui montre d'un coup
+// d'œil si la séquence vient du jeu ou de la finition/des gardiens. Une phrase au-dessus résume avant même de lire le dessin.
+// Les échanges qui touchent l'équipe (ou le joueur) pendant la séquence : avant quel match ils tombent (k), pour la ligne pointillée
+function sqTrxK(dates, eq, jid){
+  return (SQ.trx || []).filter(x => x.d > dates[0] && x.d <= dates[dates.length - 1]
+      && (jid ? Object.values(x.recoit || {}).flat().some(p => String(p.id || "") === String(jid)) || (SQ.noms?.[jid] && JSON.stringify(x.desc || "").includes(SQ.noms[jid])) : (x.eqs || []).includes(eq)))
+    .map(x => { const r = (x.recoit?.[eq] || [])[0]?.n || (String(x.desc?.[eq] || "").match(/Acquired (?:[A-Z]{1,2} )?[A-Z][\w'.-]+ ([A-Z][\w'.-]+)/) || [])[1] || "";
+      return { k: dates.findIndex(j => j >= x.d), x, qui: jid ? "" : String(r).split(" ").slice(-1)[0] }; }).filter(o => o.k > 0).slice(0, 3);
+}
+// Le fil cumulatif commun aux deux versions : réel (plein) vs PBxG (pointillé), l'écart rempli vert/rouge
+function sqFil(reel, att, X, y0, h, lab){ // X(k) doit laisser ~60 px à droite pour les étiquettes
+  const cr = [], ca = []; reel.reduce((s, v, k) => (cr[k] = s + v), 0); att.reduce((s, v, k) => (ca[k] = s + v), 0);
+  const lo = Math.min(0, ...cr, ...ca), hi = Math.max(1, ...cr, ...ca), Y = (v) => y0 + (1 - (v - lo) / (hi - lo || 1)) * h;
+  const f = (v) => v.toFixed(1);
+  // L'écart, segment par segment : vert quand le réel passe au-dessus du PBxG, rouge en dessous
+  const zones = cr.slice(1).map((_, j) => { const k = j + 1, s = (cr[k] - ca[k]) + (cr[j] - ca[j]);
+    return `<path d="M${f(X(j))},${f(Y(cr[j]))}L${f(X(k))},${f(Y(cr[k]))}L${f(X(k))},${f(Y(ca[k]))}L${f(X(j))},${f(Y(ca[j]))}Z" fill="${s >= 0 ? "var(--good)" : "var(--bad)"}" opacity=".2"/>`; }).join("");
+  const ln = (c) => c.map((v, k) => `${k ? "L" : "M"}${f(X(k))},${f(Y(v))}`).join(""), n = cr.length - 1;
+  const zero = lo < 0 ? `<line x1="${f(X(0))}" x2="${f(X(n))}" y1="${f(Y(0))}" y2="${f(Y(0))}" stroke="currentColor" opacity=".25"/>` : "";
+  // Les deux valeurs finales au bout des lignes, écartées si elles se chevauchent
+  let yr = Y(cr[n]), ya = Y(ca[n]); if (Math.abs(yr - ya) < 11){ const m = (yr + ya) / 2, s = yr <= ya ? -1 : 1; yr = m + s * 5.5; ya = m - s * 5.5; }
+  return `${zones}${zero}<path d="${ln(ca)}" fill="none" stroke="var(--ice)" stroke-width="2" stroke-dasharray="4 3"/>
+    <path d="${ln(cr)}" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="${f(X(n))}" cy="${f(Y(cr[n]))}" r="3" fill="currentColor"/>
+    <text x="${f(X(n) + 7)}" y="${f(yr + 3.5)}" font-size="10" font-weight="800" fill="currentColor">${lab[0](cr[n])}</text>
+    <text x="${f(X(n) + 7)}" y="${f(ya + 3.5)}" font-size="10" font-weight="700" fill="var(--ice)">${lab[1](ca[n])}</text>`;
+}
 function sqCourbe(d, sel, jr){
   const M = d.m, I = [...sel].sort((a, b) => a - b); if (I.length < 2) return "";
-  const W = 340, H = 150, g0 = 22, h0 = 10, b0 = 20, dx = (W - g0 - 8) / Math.max(1, I.length - 1);
+  const W = 360, g0 = jr ? 26 : 32, d0 = 10, f = (v) => v.toFixed(1), sg = (v, k = 1) => (v > 0 ? "+" : v < 0 ? "−" : "") + nF(Math.abs(v), k);
+  const cadre = (H, aria, corps) => `<svg viewBox="0 0 ${W} ${H}" class="rb-svg" role="img" aria-label="${aria}" font-family="var(--f-body)">${corps}</svg>`;
+  const titre = (y, t) => `<text x="${g0 - 16}" y="${y}" font-size="10.5" font-weight="800" fill="currentColor" letter-spacing=".04em">${t}</text>`;
+  const trait = (k, X, y1, y2) => `<line x1="${f(X(k) - (X(1) - X(0)) / 2)}" x2="${f(X(k) - (X(1) - X(0)) / 2)}" y1="${y1}" y2="${y2}" stroke="#E9A20F" stroke-width="1.6" stroke-dasharray="3 3"/>`;
   if (jr){
     const G = (d.j[jr]?.[3] || []).filter(g => sel.has(g[0])); if (G.length < 2) return "";
-    const mx = Math.max(3, ...G.map(g => g[1] + g[2])), X = (k) => g0 + k * (W - g0 - 8) / Math.max(1, G.length - 1), Y = (v) => h0 + (1 - v / mx) * (H - h0 - b0);
-    return `<svg viewBox="0 0 ${W} ${H}" class="rb-svg" role="img" aria-label="${L("Ses points et son PBxG, match par match", "His points and PBxG, game by game")}">
-      ${G.map((g, k) => `<rect x="${(X(k) - 4).toFixed(1)}" y="${Y(g[1] + g[2]).toFixed(1)}" width="8" height="${(H - b0 - Y(g[1] + g[2])).toFixed(1)}" rx="2" fill="var(--or,#FFB81C)"/>`).join("")}
-      <path d="${G.map((g, k) => `${k ? "L" : "M"}${X(k).toFixed(1)},${Y(g[9] || 0).toFixed(1)}`).join("")}" fill="none" stroke="var(--ice)" stroke-width="2"/>
-      <text x="${g0}" y="${H - 5}" font-size="10" fill="currentColor" opacity=".6">${dCourt(M[G[0][0]][1])}</text><text x="${W - 8}" y="${H - 5}" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">${dCourt(M[G[G.length - 1][0]][1])}</text></svg>
-      <p class="prj-leg"><span style="--c:var(--or,#FFB81C)"></span>${L("Ses points", "His points")} · <span style="--c:var(--ice)"></span>${L("son PBxG", "his PBxG")}</p>`;
+    const n = G.length, cw = (W - g0 - d0) / n, X = (k) => g0 + cw * (k + .5), bw = Math.min(16, cw * .66);
+    const pts = G.map(g => g[1] + g[2]), B = G.reduce((s, g) => s + g[1], 0), A = G.reduce((s, g) => s + g[2], 0), XG = G.reduce((s, g) => s + (g[9] || 0), 0);
+    const mx = Math.max(2, ...pts, ...G.map(g => g[9] || 0)), yT = 44, hT = 112, Y = (v) => yT + (1 - v / mx) * hT, yB = yT + hT;
+    // La plus longue série de matchs avec un point, et la plus longue disette (3 matchs et plus) : les deux bandes de fond
+    const serie = (ok) => { let b = [0, -1], c = -1; pts.forEach((p, k) => { if (ok(p)){ if (c < 0) c = k; if (k - c > b[1] - b[0]) b = [c, k]; } else c = -1; }); return b; };
+    const sP = serie(p => p > 0), sZ = serie(p => p === 0), lP = sP[1] - sP[0] + 1, lZ = sZ[1] - sZ[0] + 1;
+    const bande = (s, c, t, haut) => `<rect x="${f(X(s[0]) - cw / 2)}" y="${yT - 30}" width="${f(cw * (s[1] - s[0] + 1))}" height="${hT + 30}" fill="${c}" opacity=".1" rx="4"/>
+      <text x="${f(Math.min(W - d0 - 50, Math.max(g0 + 50, (X(s[0]) + X(s[1])) / 2)))}" y="${yT - 18}" text-anchor="middle" font-size="9" font-weight="800" fill="${c}">${t}</text>`;
+    const meil = pts.indexOf(Math.max(...pts)), trx = sqTrxK(G.map(g => M[g[0]][1]), null, jr);
+    const yL = yB + 4, yI = yL + (n <= 16 ? 36 : 28), hI = 34, yF = yI + hI + 34, hF = 72, H = yF + hF + 12;
+    // Le temps de glace, match par match (Mitch, 5 déc. 2026 : « temps de glace des joueurs aussi »), avec sa moyenne de la saison en pointillé
+    const tg = G.map(g => g[4] || 0), tgS = (d.j[jr][3] || []).filter(g => g[4]), tgM = tgS.length ? tgS.reduce((s, g) => s + g[4], 0) / tgS.length : null;
+    const tgO = sqAilleurs(jr, SQ.eq)[0], tgR = tgO ? tgO.toi : tgM;
+    const tgX = Math.max(1, ...tg, tgR || 0) * 1.08, YI = (v) => yI + hI - v / tgX * hI, tgP = tg.reduce((s, v) => s + v, 0) / n;
+    const corps = `${lP >= 3 ? bande(sP, "var(--good)", L(`${lP} matchs de suite avec un point`, `${lP}-game point streak`)) : ""}
+      ${lZ >= 3 ? bande(sZ, "var(--bad)", L(`${lZ} matchs sans point`, `${lZ} games without a point`)) : ""}
+      <line x1="${g0 - 4}" x2="${W - d0}" y1="${yB}" y2="${yB}" stroke="currentColor" opacity=".35"/>
+      ${G.map((g, k) => { const yb = Y(g[1]), ya = Y(g[1] + g[2]), yx = Y(g[9] || 0), x = X(k);
+        return `${g[1] ? `<rect x="${f(x - bw / 2)}" y="${f(yb)}" width="${f(bw)}" height="${f(yB - yb)}" fill="var(--or,#FFB81C)" rx="1.5"/>` : ""}
+          ${g[2] ? `<rect x="${f(x - bw / 2)}" y="${f(ya)}" width="${f(bw)}" height="${f(yb - ya - (g[1] ? 1 : 0))}" fill="#FFDB8A" rx="1.5"/>` : ""}
+          <line x1="${f(x - bw / 2 - 2)}" x2="${f(x + bw / 2 + 2)}" y1="${f(yx)}" y2="${f(yx)}" stroke="var(--ice)" stroke-width="2.4" stroke-linecap="round"/>
+          ${n <= 16 ? `<text x="${f(x)}" y="${yL + 10}" text-anchor="middle" font-size="${n <= 10 ? 9 : 7.5}" fill="currentColor" opacity=".7">${M[g[0]][2]}</text>` : ""}`; }).join("")}
+      ${pts[meil] >= 2 ? `<text x="${f(X(meil))}" y="${f(Y(pts[meil]) - 4)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="currentColor">${pts[meil]} pts</text>` : ""}
+      ${trx.map(o => `${trait(o.k, X, yT - 30, yB)}<text x="${f(X(o.k) - cw / 2 + 3)}" y="${yT - 20}" font-size="8.5" font-weight="800" fill="#D98E04">${L("échangé", "traded")}</text>`).join("")}
+      ${n > 16 ? `<text x="${g0}" y="${yL + 10}" font-size="9" fill="currentColor" opacity=".6">${dCourt(M[G[0][0]][1])}</text><text x="${W - d0}" y="${yL + 10}" text-anchor="end" font-size="9" fill="currentColor" opacity=".6">${dCourt(M[G[n - 1][0]][1])}</text>` : ""}
+      ${titre(yI - 8, L("TEMPS DE GLACE", "ICE TIME"))}
+      <text x="${W - d0}" y="${yI - 8}" text-anchor="end" font-size="9.5" font-weight="700" fill="currentColor" opacity=".75">${sqMin(tgP)}${tgO ? ` ${L("par match · avec", "per game · with")} ${tgO.eq} ${sqMin(tgO.toi)}` : tgM ? ` ${L("par match · saison", "per game · season")} ${sqMin(tgM)}` : ""}</text>
+      ${tg.map((v, k) => `<rect x="${f(X(k) - bw / 2)}" y="${f(YI(v))}" width="${f(bw)}" height="${f(yI + hI - YI(v))}" fill="var(--ice)" opacity="${tgR && v >= tgR ? .85 : .45}" rx="1.5"/>
+        ${n <= 12 && v ? `<text x="${f(X(k))}" y="${f(YI(v) - 2.5)}" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor" opacity=".8">${Math.round(v)}</text>` : ""}`).join("")}
+      ${tgR ? `<line x1="${g0 - 4}" x2="${W - d0}" y1="${f(YI(tgR))}" y2="${f(YI(tgR))}" stroke="${tgO ? "#D98E04" : "currentColor"}" stroke-dasharray="3 3" opacity="${tgO ? .9 : .5}"/>` : ""}
+      <line x1="${g0 - 4}" x2="${W - d0}" y1="${yI + hI}" y2="${yI + hI}" stroke="currentColor" opacity=".3"/>
+      ${titre(yF - 10, L("SES BUTS CUMULÉS vs SON PBxG CUMULÉ", "HIS GOALS vs HIS PBxG, RUNNING TOTAL"))}
+      ${sqFil(G.map(g => g[1]), G.map(g => g[9] || 0), (k) => g0 + k * (W - g0 - d0 - 62) / (n - 1), yF, hF, [(v) => `${v} ${L(v > 1 ? "buts" : "but", v === 1 ? "goal" : "goals")}`, (v) => `${nF(v, 1)} PBxG`])}`;
+    const ec = B - XG, nP = pts.reduce((s, p) => s + p, 0), tête = `${nP} ${nP > 1 ? L("points en", "points in") : L("point en", nP ? "point in" : "points in")} ${n} ${L("matchs", "games")} (${B} ${L("B", "G")}, ${A} ${L("A", "A")})`, nB = `${B} ${L(B > 1 ? "buts" : "but", B === 1 ? "goal" : "goals")}`;
+    const sous = Math.abs(ec) < 1.5 ? L(`${nB} sur ${nF(XG, 1)} PBxG : il marque à peu près ce que ses chances valent.`, `${nB} on ${nF(XG, 1)} PBxG: he's scoring about what his chances are worth.`)
+      : ec > 0 ? L(`${nB} sur ${nF(XG, 1)} PBxG : ${sg(ec)} au-dessus de ses chances, il est en feu devant le filet.`, `${nB} on ${nF(XG, 1)} PBxG: ${sg(ec)} above his chances, he's on fire around the net.`)
+      : L(`${nB} sur ${nF(XG, 1)} PBxG : ${sg(ec)} sous ses chances, les rondelles finissent par rentrer quand les chances sont là.`, `${nB} on ${nF(XG, 1)} PBxG: ${sg(ec)} under his chances, pucks tend to go in when the chances are there.`);
+    return `<div class="rb-cv"><p class="rb-ct"><b>${tête}</b>${sous}</p>
+      ${cadre(H, L("Ses points et son PBxG, match par match", "His points and PBxG, game by game"), corps)}
+      <p class="rb-cl"><i style="--c:var(--or,#FFB81C)"></i>${L("buts", "goals")} <i style="--c:#FFDB8A"></i>${L("passes", "assists")} <i class="t" style="--c:var(--ice)"></i>${L("PBxG du match (buts que ses chances valaient)", "game PBxG (goals his chances were worth)")}<br><i style="--c:var(--ice)"></i>${tgO ? L(`minutes jouées (foncé = plus que sa moyenne avec ${tgO.eq}, en pointillé orange)`, `minutes played (dark = above his ${tgO.eq} average, orange dashed line)`) : L("minutes jouées (foncé = plus que sa moyenne de la saison, en pointillé)", "minutes played (dark = above his season average, dashed)")}</p></div>`;
   }
-  const mx = Math.max(4, ...I.map(i => Math.max(M[i][4], M[i][5], M[i][9] || 0, M[i][10] || 0)));
-  const X = (k) => g0 + k * dx, Y = (v) => h0 + (1 - v / mx) * (H - h0 - b0);
-  const tr = (j) => I.map((i, k) => `${k ? "L" : "M"}${X(k).toFixed(1)},${Y(M[i][j] || 0).toFixed(1)}`).join("");
-  return `<svg viewBox="0 0 ${W} ${H}" class="rb-svg" role="img" aria-label="${L("Buts et PBxG, pour et contre, match par match", "Goals and PBxG, for and against, game by game")}">
-    <path d="${tr(9)}" fill="none" stroke="var(--good)" stroke-width="2" stroke-dasharray="4 3"/><path d="${tr(10)}" fill="none" stroke="var(--bad)" stroke-width="2" stroke-dasharray="4 3"/>
-    ${I.map((i, k) => `<circle cx="${X(k).toFixed(1)}" cy="${Y(M[i][4]).toFixed(1)}" r="3.6" fill="var(--good)"/><circle cx="${X(k).toFixed(1)}" cy="${Y(M[i][5]).toFixed(1)}" r="3.6" fill="none" stroke="var(--bad)" stroke-width="2"/>`).join("")}
-    <text x="${g0}" y="${H - 5}" font-size="10" fill="currentColor" opacity=".6">${dCourt(M[I[0]][1])}</text><text x="${W - 8}" y="${H - 5}" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">${dCourt(M[I[I.length - 1]][1])}</text></svg>
-    <p class="prj-leg"><span style="--c:var(--good)"></span>${L("buts pour (points) et PBxG pour (pointillé)", "goals for (dots) and PBxG for (dashed)")}<br><span style="--c:var(--bad)"></span>${L("buts contre (ronds) et PBxG contre (pointillé)", "goals against (rings) and PBxG against (dashed)")}</p>`;
+  // L'équipe : papillon par match
+  const n = I.length, cw = (W - g0 - d0) / n, X = (k) => g0 + cw * (k + .5), bw = Math.min(16, cw * .62), m = I.map(i => M[i]);
+  const mx = Math.max(4, ...m.map(r => Math.max(r[4], r[5], r[9] || 0, r[10] || 0))), yT = 34, hD = 70, y0 = yT + hD, Yh = (v) => y0 - v / mx * hD, Yb = (v) => y0 + v / mx * hD;
+  const yL = y0 + hD + 6, yF = yL + (n <= 16 ? 72 : 50), hF = 72, H = yF + hF + 12;
+  const coul = { V: "var(--good)", D: "var(--bad)", P: "var(--muted)" };
+  // Les matchs où le résultat contredit le jeu : gagnés en se faisant dominer, perdus en dominant
+  const vol = m.map(r => r[6] === "V" && (r[10] || 0) - (r[9] || 0) >= .5), mal = m.map(r => r[6] !== "V" && (r[9] || 0) - (r[10] || 0) >= .5);
+  const ec = m.map(r => r[4] - r[5]), kB = ec.indexOf(Math.max(...ec)), kP = ec.indexOf(Math.min(...ec));
+  const etoile = (x, y) => `<path d="M${f(x)},${f(y - 4.5)}l1.3,2.8 3.1,.3 -2.3,2.1 .7,3 -2.8,-1.6 -2.8,1.6 .7,-3 -2.3,-2.1 3.1,-.3z" fill="var(--or,#FFB81C)"/>`;
+  const losange = (x, y) => `<path d="M${f(x)},${f(y - 4)}l4,4 -4,4 -4,-4z" fill="none" stroke="var(--ice)" stroke-width="1.8"/>`;
+  const trx = sqTrxK(m.map(r => r[1]), SQ.eq, null);
+  const bulle = (k, haut) => { const r = m[k], x = Math.min(W - d0 - (haut ? 30 : 62), Math.max(g0 + (haut ? 30 : 62), X(k))), y = haut ? Math.max(yT - 6, Yh(Math.max(r[4], r[9] || 0)) - 13) : yL + 22;
+    return `<text x="${f(x)}" y="${f(y)}" text-anchor="middle" font-size="9" font-weight="800" fill="${haut ? "var(--good)" : "var(--bad)"}">${r[4]}-${r[5]} ${r[3] ? L("vs", "vs") : "@"} ${r[2]}</text>`; };
+  const rot = (y, c, t) => `<text x="12" y="${y}" transform="rotate(-90 12 ${y})" text-anchor="middle" font-size="8.5" font-weight="800" fill="${c}" letter-spacing=".05em">${t}</text>`;
+  const corps = `${rot(y0 - hD / 2, "var(--good)", L("POUR ▲", "FOR ▲"))}${rot(y0 + hD / 2, "var(--bad)", L("▼ CONTRE", "▼ AGAINST"))}
+    ${m.map((r, k) => { const x = X(k);
+      return `<rect x="${f(x - cw / 2 + .5)}" y="${yT + 4}" width="${f(cw - 1)}" height="${2 * hD - 8}" fill="${coul[r[6]] || "var(--muted)"}" opacity=".07" rx="3"/>
+        ${r[4] ? `<rect x="${f(x - bw / 2)}" y="${f(Yh(r[4]))}" width="${f(bw)}" height="${f(y0 - Yh(r[4]) - 1)}" fill="var(--good)" rx="1.5"/>` : ""}
+        ${r[5] ? `<rect x="${f(x - bw / 2)}" y="${y0 + 1}" width="${f(bw)}" height="${f(Yb(r[5]) - y0 - 1)}" fill="var(--bad)" rx="1.5"/>` : ""}
+        <line x1="${f(x - bw / 2 - 2)}" x2="${f(x + bw / 2 + 2)}" y1="${f(Yh(r[9] || 0))}" y2="${f(Yh(r[9] || 0))}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="${f(x - bw / 2 - 2)}" x2="${f(x + bw / 2 + 2)}" y1="${f(Yb(r[10] || 0))}" y2="${f(Yb(r[10] || 0))}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        ${vol[k] ? etoile(x, Yh(Math.max(r[4], r[9] || 0)) - 5) : ""}${mal[k] ? losange(x, Yb(Math.max(r[5], r[10] || 0)) + 5) : ""}
+        ${n <= 16 ? `<circle cx="${f(x)}" cy="${yL + 7}" r="${n <= 10 ? 7 : 5.5}" fill="${coul[r[6]] || "var(--muted)"}"/>
+          <text x="${f(x)}" y="${yL + 10}" text-anchor="middle" font-size="${n <= 10 ? 8.5 : 7}" font-weight="800" fill="#fff">${r[6] === "V" ? L("V", "W") : r[6] === "D" ? L("D", "L") : L("P", "OT")}</text>
+          <text x="${f(x)}" y="${yL + 26}" text-anchor="middle" font-size="${n <= 10 ? 8.5 : 7}" fill="currentColor" opacity=".7">${r[3] ? "" : "@"}${r[2]}</text>
+          <text x="${f(x)}" y="${yL + 38}" text-anchor="middle" font-size="${n <= 10 ? 9 : 7.5}" font-weight="${k === kB || k === kP ? 900 : 700}" fill="${k === kB && ec[k] >= 2 ? "var(--good)" : k === kP && ec[k] <= -2 ? "var(--bad)" : "currentColor"}">${r[4]}-${r[5]}</text>` : `<rect x="${f(x - cw / 2 + .5)}" y="${yL + 3}" width="${f(cw - 1)}" height="6" fill="${coul[r[6]] || "var(--muted)"}" rx="1"/>`}`; }).join("")}
+    <line x1="${g0 - 4}" x2="${W - d0}" y1="${y0}" y2="${y0}" stroke="currentColor" opacity=".45"/>
+    ${n > 16 ? (ec[kB] >= 2 ? bulle(kB, true) : "") + (ec[kP] <= -2 && kP !== kB ? bulle(kP, false) : "") : ""}
+    ${trx.map(o => `${trait(o.k, X, yT - 12, yL)}<text x="${f(Math.min(W - d0 - 60, X(o.k) - cw / 2 + 3))}" y="${yT - 4}" font-size="8.5" font-weight="800" fill="#D98E04">${L("échange", "trade")}${o.qui ? " · " + ech(o.qui) : ""}</text>`).join("")}
+    ${n > 16 ? `<text x="${g0}" y="${yL + 22}" font-size="9" fill="currentColor" opacity=".6">${dCourt(m[0][1])}</text><text x="${W - d0}" y="${yL + 22}" text-anchor="end" font-size="9" fill="currentColor" opacity=".6">${dCourt(m[n - 1][1])}</text>` : ""}
+    ${titre(yF - 10, L("DIFFÉRENTIEL CUMULÉ : RÉEL vs PBxG", "RUNNING DIFFERENTIAL: ACTUAL vs PBxG"))}
+    ${sqFil(ec, m.map(r => (r[9] || 0) - (r[10] || 0)), (k) => g0 + k * (W - g0 - d0 - 62) / (n - 1), yF, hF, [(v) => `${sg(v, 0)} ${L("réel", "actual")}`, (v) => `${sg(v)} PBxG`])}`;
+  // La phrase qui résume : le jeu (PBxG), la finition (buts vs PBxG pour) et les gardiens (PBxG contre vs buts contre)
+  const S = (j) => m.reduce((s, r) => s + (r[j] || 0), 0), bp = S(4), bc = S(5), xp = S(9), xc = S(10), fin = bp - xp, gar = xc - bc;
+  const v = m.filter(r => r[6] === "V").length, dd = m.filter(r => r[6] === "D").length, p = n - v - dd, nv = vol.filter(Boolean).length, nm = mal.filter(Boolean).length;
+  const jeu = xp - xc >= 1 ? L(`Ils ont mené le jeu (PBxG ${nF(xp, 1)} à ${nF(xc, 1)})`, `They drove play (PBxG ${nF(xp, 1)} to ${nF(xc, 1)})`)
+    : xc - xp >= 1 ? L(`Ils se sont fait dominer (PBxG ${nF(xp, 1)} à ${nF(xc, 1)})`, `They got outplayed (PBxG ${nF(xp, 1)} to ${nF(xc, 1)})`)
+    : L(`Le jeu était égal (PBxG ${nF(xp, 1)} à ${nF(xc, 1)})`, `Play was even (PBxG ${nF(xp, 1)} to ${nF(xc, 1)})`);
+  const bouts = [Math.abs(fin) >= 2 ? (fin > 0 ? L(`l'attaque a marqué ${sg(fin)} de plus que ses chances`, `the offence scored ${sg(fin)} over its chances`) : L(`l'attaque a raté ${nF(-fin, 1)} buts sur ses chances`, `the offence left ${nF(-fin, 1)} goals on the table`)) : "",
+    Math.abs(gar) >= 2 ? (gar > 0 ? L(`les gardiens ont sauvé ${nF(gar, 1)} buts de plus que prévu`, `the goalies saved ${nF(gar, 1)} goals above expected`) : L(`les gardiens en ont laissé passer ${nF(-gar, 1)} de trop`, `the goalies let in ${nF(-gar, 1)} too many`)) : ""].filter(Boolean);
+  const sous = `${jeu}${bouts.length ? `${L(" ; ", "; ")}${bouts.join(L(" et ", " and "))}` : L(", et les résultats ont suivi le jeu", ", and results followed play")}.`
+    + (nv || nm ? ` ${[nv ? L(`${nv} victoire${nv > 1 ? "s" : ""} en se faisant dominer`, `${nv} win${nv > 1 ? "s" : ""} while outplayed`) : "", nm ? L(`${nm} défaite${nm > 1 ? "s" : ""} en dominant`, `${nm} loss${nm > 1 ? "es" : ""} while dominating`) : ""].filter(Boolean).join(", ")}.` : "");
+  return `<div class="rb-cv"><p class="rb-ct"><b>${v}-${dd}-${p} · ${bp}-${bc} ${L("au total", "overall")}</b>${sous}</p>
+    ${cadre(H, L("Buts et PBxG, pour et contre, match par match", "Goals and PBxG, for and against, game by game"), corps)}
+    <p class="rb-cl"><i style="--c:var(--good)"></i>${L("buts pour", "goals for")} <i style="--c:var(--bad)"></i>${L("buts contre", "goals against")} <i class="t" style="--c:var(--ink)"></i>${L("PBxG (buts que les chances valaient)", "PBxG (goals the chances were worth)")}<br>
+      <svg width="11" height="11" viewBox="-5.5 -5.5 11 11"><path d="M0,-4.5l1.3,2.8 3.1,.3 -2.3,2.1 .7,3 -2.8,-1.6 -2.8,1.6 .7,-3 -2.3,-2.1 3.1,-.3z" fill="var(--or,#FFB81C)"/></svg> ${L("gagné en se faisant dominer", "won while outplayed")}
+      <svg width="11" height="11" viewBox="-5.5 -5.5 11 11"><path d="M0,-4l4,4 -4,4 -4,-4z" fill="none" stroke="var(--ice)" stroke-width="1.8"/></svg> ${L("perdu en dominant", "lost while dominating")}<br>
+      ${L("En bas : la ligne pleine au-dessus du pointillé = plus de victoires au tableau que le jeu en méritait (vert), en dessous = moins (rouge).", "Bottom: solid line above the dashed one = a better goal differential than play earned (green), below = worse (red).")}</p></div>`;
 }
+// La courbe de l'équipe dans le rapport (la même qu'au-dessus du bouton) : sur ses propres matchs choisis
+function sqCourbeEq(eq){ const d = SQ.T[eq]; if (!d?.m?.length) return ""; const sel = sqSel(d); if (sel.size < 2) return "";
+  const e0 = SQ.eq; SQ.eq = eq; try { return sqCourbe(d, sel, ""); } finally { SQ.eq = e0; } }
 function sqRuban(){
   if (SQ.mode !== "eq") return SQ.mode === "ligue" ? sqLigueHaut() : sqJHaut();
   const d = SQ.T[SQ.eq], M = d?.m || [];
@@ -12852,7 +12969,7 @@ function sqRuban(){
       <b>${o.n ? `${dCourt(o.d0)} → ${dCourt(o.d1)} · ${o.n} ${L("matchs", "games")}` : L("aucun match", "no game")}</b></div></div>
     ${o.n ? (o2 ? sqDuel(SQ.eq, o, SQ.eq2, o2) : sqTuiles(o)) : ""}
     ${s0 != null && s1 != null && o.n ? `<p class="cl-tu">${L("Chances de séries", "Playoff chances")} : ${probH(s0, 1)} ${L("avant", "before")} → ${probH(s1, 1)} ${L("après", "after")}</p>` : ""}
-    ${o.n > 1 ? sqCourbe(d, sel, jr) : ""}
+    ${o.n > 1 && (!SQ.rap || jr) ? sqCourbe(d, sel, jr) : ""}
     ${o.n ? `<button type="button" class="cl-btn" data-rbrap="1">${SQ.rap ? L("Cacher le rapport", "Hide the report") : `${L("Sortir le rapport de ces", "Get the report for these")} ${o.n} ${L("matchs", "games")}`}</button>` : ""}
     ${SQ.rap && o.n ? sqRapport(o, s0, s1) : ""}`;
 }
@@ -13225,6 +13342,35 @@ function sqMeneurs(P, nm, n){
     return T3.length ? `<div class="rb-t"><small>${lab}</small>${T3.map((x, k) => `<span class="rb-ldl"><em>${k + 1}</em>${nm(x)} <b>${fmt(f(x))}</b></span>`).join("")}</div>` : "";
   }).join("")}</div>`;
 }
+// Ses matchs avec les autres équipes (les fichiers déjà chargés) : une séquence pendant un échange, le joueur échangé se
+// compare à lui-même dans son ancienne (ou nouvelle) équipe, pas à ses quelques matchs ici (Mitch, 5 déc. 2026 :
+// « faudrait voir la diff entre Dach MTL et Dach DET, pas entre Dach MTL et Dach MTL »)
+function sqAilleurs(id, eq){
+  return Object.entries(SQ.T || {}).filter(([e, d]) => e !== eq && d?.j?.[id]).map(([e, d]) => {
+    const G = (d.j[id][3] || []).filter(g => g[4]); if (!G.length) return null;
+    return { eq: e, pj: G.length, toi: G.reduce((s, g) => s + g[4], 0) / G.length, d0: d.m[G[0][0]]?.[1] || "" };
+  }).filter(Boolean).sort((a, b) => b.pj - a.pj);
+}
+// Le temps de glace (Mitch, 5 déc. 2026 : « temps de glace des joueurs aussi ») : qui le coach envoie sur la glace pendant
+// la séquence vs sa moyenne de la saison. La phrase nomme qui gagne et qui perd le plus de minutes ; le tableau, tout le monde.
+function sqGlace(P, nm, n){
+  const R = P.filter(x => x.pj && x.toipj).sort((a, b) => b.toipj - a.toipj); if (!R.length) return "";
+  // l'échangé : son autre équipe, et dans quel ordre (avant / après) selon la date de son premier match là-bas
+  const TR = {}; R.forEach(x => { const o = sqAilleurs(x.id, x.eq)[0]; if (!o) return; const ici = SQ.T[x.eq]?.m?.[x.pg[0]?.[0]]?.[1] || "";
+    TR[x.id] = { o, avant: o.d0 < ici }; });
+  const ecT = (x) => { const t = TR[x.id]; return t.avant ? x.toipj - t.o.toi : t.o.toi - x.toipj; };
+  const ec = (x) => TR[x.id] ? ecT(x) : x.stoipj == null || x.spj <= x.pj ? null : x.toipj - x.stoipj, reg = R.filter(x => x.pj >= Math.max(1, Math.ceil(n / 2)) && ec(x) != null);
+  const regI = reg.filter(x => !TR[x.id]), up = regI.slice().sort((a, b) => ec(b) - ec(a))[0], dn = regI.slice().sort((a, b) => ec(a) - ec(b))[0];
+  const m = (v) => Math.abs(v) < 1 / 120 ? "0:00" : `${v >= 0 ? "+" : "−"}${sqMin(Math.abs(v))}`;
+  const ph = [up && ec(up) >= 1 ? L(`${nm(up)} gagne le plus de terrain (${m(ec(up))} par match, ${sqMin(up.stoipj)} → ${sqMin(up.toipj)})`, `${nm(up)} gains the most (${m(ec(up))} per game, ${sqMin(up.stoipj)} → ${sqMin(up.toipj)})`) : "",
+    dn && ec(dn) <= -1 ? L(`${nm(dn)} en perd le plus (${m(ec(dn))}, ${sqMin(dn.stoipj)} → ${sqMin(dn.toipj)})`, `${nm(dn)} loses the most (${m(ec(dn))}, ${sqMin(dn.stoipj)} → ${sqMin(dn.toipj)})`) : ""].filter(Boolean);
+  const mx = R[0].toipj, ech_ = R.filter(x => TR[x.id]).map(x => { const t = TR[x.id], a = t.avant ? [t.o.eq, t.o.toi] : [x.eq, x.toipj], b = t.avant ? [x.eq, x.toipj] : [t.o.eq, t.o.toi];
+    return L(`${nm(x)} passe de ${sqMin(a[1])} (${a[0]}) à ${sqMin(b[1])} (${b[0]})`, `${nm(x)} goes from ${sqMin(a[1])} (${a[0]}) to ${sqMin(b[1])} (${b[0]})`); });
+  return `<p style="margin:0">${L(`${nm(R[0])} est le plus utilisé (${sqMin(R[0].toipj)} par match)`, `${nm(R[0])} is used the most (${sqMin(R[0].toipj)} per game)`)}${ph.length ? L(" ; ", "; ") + ph.join(L(" ; ", "; ")) : ""}.</p>
+    ${ech_.length ? `<p style="margin:0"><b>${L("L'échange", "The trade")}</b> : ${ech_.join(L(" ; ", "; "))}.</p>` : ""}
+    <div class="rb-tab"><table class="rb-tg"><thead><tr><th>${L("Joueur", "Player")}</th><th>${L("PJ", "GP")}</th><th>${L("Séquence", "Stretch")}</th><th>${L("Comparé à", "Compared to")}</th><th>${L("Écart", "Diff.")}</th></tr></thead><tbody>${R.map(x => { const e = ec(x), t = TR[x.id];
+      return `<tr><td>${nm(x)} <small>${x.pos === "D" ? "D" : "A"}</small></td><td>${x.pj}</td><td><span class="rb-tgb" style="--w:${Math.round(x.toipj / mx * 100)}"></span>${sqMin(x.toipj)}</td><td>${t ? (t.avant ? `${t.o.eq} ${sqMin(t.o.toi)} →` : `→ ${t.o.eq} ${sqMin(t.o.toi)}`) : e == null ? "–" : sqMin(x.stoipj)}</td><td class="${e == null || Math.abs(e) < .5 ? "" : e > 0 ? "bon" : "mal"}">${e == null ? "–" : m(e)}</td></tr>`; }).join("")}</tbody></table></div>`;
+}
 // Devant le filet : chaque partant, ses matchs de la séquence (sa fiche, % d'arrêts, buts sauvés vs le PBxG) + PB Goalie Confidence
 function sqGardiens(A, Gd, duo){
   const lignes = A.flatMap(a => a.GL.map(g => ({ ...g, eq: a.eq })));
@@ -13277,10 +13423,11 @@ function sqRapport(t, s0, s1){
     <div class="rb-sec">${veds.map(x => sqVedette(x, { t: deA(x).eq })).join("")}
     ${A.map(a => `${duo ? `<h4 class="rb-h">${a.titre}</h4>` : ""}${a.strip}${a.ph.map(x => `<p>${x}</p>`).join("")}`).join("")}</div>
     <div class="rb-sec"><div class="dna-g">${L("Le bilan en chiffres", "The stretch in numbers")}</div>${A.map(a => `${duo ? `<h4 class="rb-h">${nomEq(a.eq)}</h4>` : ""}${a.board}`).join("")}</div>
-    <div class="rb-sec"><div class="dna-g">${L("Match par match", "Game by game")}</div>${A.map(a => `${duo ? `<h4 class="rb-h">${nomEq(a.eq)}</h4>` : ""}${a.matchs}`).join("")}</div>
+    <div class="rb-sec"><div class="dna-g">${L("Match par match", "Game by game")}</div>${A.map(a => `${duo ? `<h4 class="rb-h">${nomEq(a.eq)}</h4>` : ""}${sqCourbeEq(a.eq)}${a.matchs}`).join("")}</div>
     ${A.some(a => a.nouvelles) ? `<div class="rb-sec"><div class="dna-g">${L("Pendant la séquence", "During the stretch")}</div>${A.map(a => a.nouvelles ? `${duo ? `<h4 class="rb-h">${nomEq(a.eq)}</h4>` : ""}${a.nouvelles}` : "").join("")}</div>` : ""}
     <div class="rb-sec"><div class="dna-g">${L("La DNA de la séquence · centiles vs la ligue", "The stretch DNA · percentiles vs the league")}</div>${sqDnaHTML(P, nm, t, duo)}</div>
     <div class="rb-sec"><div class="dna-g">${L("Les meneurs de la séquence", "The stretch leaders")}</div>${sqMeneurs(P, nm, t.n)}${A.map(prod).join("")}</div>
+    <div class="rb-sec"><div class="dna-g">${L("Le temps de glace", "Ice time")}</div>${sqGlace(P, nm, t.n)}</div>
     ${A.some(a => a.GL.length) ? `<div class="rb-sec"><div class="dna-g">${L("Devant le filet", "In net")}</div>${sqGardiens(A, Gd, duo)}</div>` : ""}
     <div class="rb-sec"><div class="dna-g">${L("Nos stats PB sur la séquence", "Our PB stats over the stretch")}</div>
     ${A.filter(a => a.t.dap != null).map(a => `<p>${L("PB Dominance Rating de l'équipe", "Team PB Dominance Rating")}${duo ? ` · ${nomEq(a.eq)}` : ""} : ${a.t.dav != null ? pbN(a.t.dav) + " → " : ""}${pbN(a.t.dap)}.</p>`).join("")}
@@ -13490,8 +13637,8 @@ new MutationObserver(() => { clearTimeout(boutons.t); boutons.t = setTimeout(bou
 })();
 </script>
 
-<script src="pub.js?v=39a7e932" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=39a7e932" defer></script>
+<script src="pub.js?v=448bbe62" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=448bbe62" defer></script>
 <script src="nav.js?v=7438d56d19" defer></script>
 </body>
 </html>
