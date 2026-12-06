@@ -1,18 +1,4 @@
 {
- "2026-11-14-match-2026020324": {
-  "fb": "1508565075663838_122110875141537152",
-  "fb_com": "122110875141537152_1144942141369875",
-  "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
-  "type": "match",
-  "opt": {
-   "gameId": 2026020324
-  },
-  "lien": "https://puckprob.ca/fr/ce-soir/#matchs",
-  "lien_en": "https://puckprob.ca/tonight/#games",
-  "titre": "NYI @ ANA",
-  "publie": true,
-  "quand": "2026-11-14T15:35-05:00"
- },
  "2026-11-14-match-2026020325": {
   "fb": "1508565075663838_122110876959537152",
   "fb_com": "122110876959537152_1928236941471310",
@@ -3684,6 +3670,14 @@
   "titre": "Story · les gardiens d'hier",
   "publie": true,
   "quand": "2026-12-06T08:06-05:00"
+ },
+ "2026-12-06-matin-fil-story": {
+  "fb": "29351843391177048",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · PB On The Wire · Hyman à l'infirmerie, les rappels sortent la boîte à lunch",
+  "publie": true,
+  "quand": "2026-12-06T08:10-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
