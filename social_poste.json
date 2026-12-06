@@ -1,18 +1,4 @@
 {
- "2026-11-14-match-2026020325": {
-  "fb": "1508565075663838_122110876959537152",
-  "fb_com": "122110876959537152_1928236941471310",
-  "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
-  "type": "match",
-  "opt": {
-   "gameId": 2026020325
-  },
-  "lien": "https://puckprob.ca/fr/ce-soir/#matchs",
-  "lien_en": "https://puckprob.ca/tonight/#games",
-  "titre": "CGY @ LAK",
-  "publie": true,
-  "quand": "2026-11-14T15:40-05:00"
- },
  "2026-11-14-story-2026020313": {
   "fb": "1892391961748619",
   "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
@@ -3678,6 +3664,19 @@
   "titre": "Story · PB On The Wire · Hyman à l'infirmerie, les rappels sortent la boîte à lunch",
   "publie": true,
   "quand": "2026-12-06T08:10-05:00"
+ },
+ "2026-12-06-recap-reel": {
+  "fb": "1155017360872338",
+  "video": true,
+  "fb_com": "1155017360872338_4592595304332849",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "recap",
+  "opt": {},
+  "lien": "https://puckprob.ca/fr/coupe-stanley/",
+  "lien_en": "https://puckprob.ca/stanley-cup/",
+  "titre": "Reel · hier soir",
+  "publie": true,
+  "quand": "2026-12-06T10:40-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
