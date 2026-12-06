@@ -335,6 +335,7 @@ html #fenetre .fen-pane .wi-carte > header{display:none}
 .c3-sh #f-troph{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
 .fen-tro .tr-emb{margin-right:-2px}
 .tr-men{position:absolute;left:-7px;bottom:-6px;z-index:3;line-height:0}
+.palm-x{position:relative;padding:0}.palm-x summary{list-style:none;cursor:pointer;padding:8px 30px 8px 10px}.palm-x summary::-webkit-details-marker{display:none}.palm-x > div{position:absolute;z-index:20;left:0;top:calc(100% + 4px);min-width:250px;display:flex;flex-direction:column;gap:2px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.3)}.palm-x label{display:flex;align-items:center;gap:6px;padding:5px 4px;font:600 14px var(--f-body);cursor:pointer}.palm-x label input{width:18px;height:18px;accent-color:var(--or,#FFB81C)}.palm-x .chip{align-self:flex-start;margin-bottom:4px}
 .tr-sc{position:absolute;left:-11px;top:-10px;z-index:3;line-height:0}
 /* le nombre de Coupes au-dessus du numéro du joueur, pas dessus (Mitch, 5 déc. 2026 : « j'aimerais qu'il cache pas le numéro ») */
 .wi-rond .tr-sc > b{position:absolute;z-index:4;right:-10px;bottom:5px;font:800 10px/1 var(--f-body);background:#FFB81C;color:#0A2342;border-radius:6px;padding:2px 3px;box-shadow:0 1px 2px rgba(0,0,0,.3)}
