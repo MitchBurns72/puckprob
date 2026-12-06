@@ -1360,7 +1360,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=a548d6b7">
+<link rel="stylesheet" href="carte.css?v=39a7e932">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -7091,7 +7091,7 @@ function devDna(id, p){
 let HOF_IX = null;
 const hofProb = (id) => { if (!HOF?.joueurs) return null; if (!HOF_IX) HOF_IX = new Map(HOF.joueurs.map(x => [String(x.id), x])); return HOF_IX.get(String(id).replace(/[jg]$/, "")) || null; };
 function hofDna(id, p){
-  const x = hofProb(id); if (!x){ p.innerHTML = `<section class="fen-s"><p class="aide">${L("Seulement les actifs de 35 ans et plus et les retraités en attente.", "Only active players 35 and over and retired players still waiting.")}</p></section>`; return; }
+  const x = hofProb(id); if (!x){ p.innerHTML = `<section class="fen-s"><p class="aide">${L("Seulement les actifs de 35 ans et plus et les retraités pas encore élus qui ont encore une chance (1 % et plus).", "Only active players 35 and over and retired players not yet inducted who still have a chance (1% or more).")}</p></section>`; return; }
   const tot = HOF.joueurs.length, g = rgC(x.rg, tot);
   const sp = x.h?.length > 1 ? spark(x.h.map(z => z[1]), false, L("Jour après jour", "Day by day"), (z) => pc1(z) + " %") : "";
   const tr = Object.entries(x.tr || {}).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n > 1 ? n + " " : ""}${HOF_TR[k] || k}`).join(", ");
@@ -9701,8 +9701,8 @@ async function hofOnglet(){
   if (!HOF){ el.innerHTML = `<div class="card"><div class="vide">${L("Chargement…", "Loading…")}</div></div>`; await chargerHof(); }
   const v = S.hof_v || "", feq = S.fe_hof || "", q = nrm($("#hof-q")?.value || "");
   const tete = `<div class="cp-tete">${titrePB("PB HOF Probs", L("Ses chances d'entrer au Temple", "His Hall of Fame chances"))}<p>${L(
-    "Les actifs de 35 ans et plus et les retraités qui attendent : leurs chances d'être intronisés au Temple de la renommée du hockey. On compare chacun aux joueurs d'avant, au même âge et à la même position, avec ce qu'ils avaient accompli.",
-    "Active players 35 and over and retired players still waiting: their chances of being inducted into the Hockey Hall of Fame. Each one is compared with the players before him, at the same age and position, with what they had accomplished.")} ${L(
+    "Les actifs de 35 ans et plus et les retraités pas encore élus (depuis 1970) qui ont encore une chance : leurs chances d'être intronisés au Temple de la renommée du hockey. On compare chacun aux joueurs d'avant, au même âge et à la même position, avec ce qu'ils avaient accompli ; pour un retraité, on tient compte des années qu'il attend déjà (certains entrent 15 ou 20 ans plus tard).",
+    "Active players 35 and over and retired players not yet inducted (since 1970) who still have a chance: their chances of being inducted into the Hockey Hall of Fame. Each one is compared with the players before him, at the same age and position, with what they had accomplished; for a retired player, the years he has already waited count (some get in 15 or 20 years later).")} ${L(
     "À 100 %, il est assuré d'y entrer ; au-dessus (jusqu'à 125 %), ce qu'il a en plus, comparé à ceux de sa position qui y sont déjà.",
     "At 100%, he's a lock; above that (up to 125%), how much more he has, compared with those at his position already in.")}</p></div>`;
   $("#f-hof").innerHTML = [["", ["Tous", "All"]], ["actif", ["Actifs (35 ans et +)", "Active (35+)"]], ["attente", ["Retraités en attente", "Retired, waiting"]]]
@@ -9724,7 +9724,7 @@ async function hofOnglet(){
   // équipes en carrière ; le trophée qu'il mène et ses Coupes s'ajoutent tout seuls, comme partout)
   const em = (x) => ({ n: x.n, no: x.no ?? no(x), pos: x.pos === "F" ? "" : x.pos, eqs: x.eqs?.length ? x.eqs : [[x.eq, 1]], eq: x.eq, act: x.statut === "actif" });
   const lignes = J.slice(0, 100).map((x, k) => `<div class="wi-l wi-r hof-l" data-pid="${x.id}" style="${eqV(eqPrincipale(em(x)))}"><span class="rg">${k + 1}${mvtHTML(mv[x.id])}</span>${wiRond(em(x))}
-      <span class="nm">${nomP(x.n, x.pos === "G" ? "g" : "j")}<small>${x.eq} · ${x.statut === "actif" ? L(`actif, ${x.age} ans`, `active, age ${x.age}`) : L(`retraité en ${x.der.slice(4)}, ${x.age} ans`, `retired in ${x.der.slice(4)}, age ${x.age}`)}</small>${wiEqs(em(x))}<span class="wi-st">${carr(x)}${trTxt(x) ? " · " + trTxt(x) : ""}</span></span>
+      <span class="nm">${nomP(x.n, x.pos === "G" ? "g" : "j")}<small>${x.eq} · ${x.statut === "actif" ? L(`actif, ${x.age} ans`, `active, age ${x.age}`) : L(`retraité en ${x.der.slice(4)} à ${x.age} ans`, `retired in ${x.der.slice(4)} at age ${x.age}`)}</small>${wiEqs(em(x))}<span class="wi-st">${carr(x)}${trTxt(x) ? " · " + trTxt(x) : ""}</span></span>
       <span class="v">${coteHTML(x.rg, tot, false)}${pbN(hofSc(x))}${AB("PBHF")}<small>PB HOF Probs · ${hofEt(x)}</small>${spk(x)}</span></div>`).join("")
     || `<div class="card"><div class="vide">${L("Personne pour ce filtre.", "No one for this filter.")}</div></div>`;
   el.innerHTML = tete + lireHTML(L("ses PB HOF Probs : ses chances d'être intronisé au Temple de la renommée, un jour. Touche-le pour ses carrières comparables.", "his PB HOF Probs: his chances of being inducted into the Hall of Fame, someday. Tap him for his comparable careers."), true,
@@ -13490,8 +13490,8 @@ new MutationObserver(() => { clearTimeout(boutons.t); boutons.t = setTimeout(bou
 })();
 </script>
 
-<script src="pub.js?v=a548d6b7" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=a548d6b7" defer></script>
+<script src="pub.js?v=39a7e932" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=39a7e932" defer></script>
 <script src="nav.js?v=7438d56d19" defer></script>
 </body>
 </html>
