@@ -1,16 +1,4 @@
 {
- "2026-11-15-recap": {
-  "fb": "1508565075663838_122111307687537152",
-  "fb_com": "122111307687537152_1679521187091872",
-  "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
-  "type": "recap",
-  "opt": {},
-  "lien": "https://puckprob.ca/fr/coupe-stanley/",
-  "lien_en": "https://puckprob.ca/stanley-cup/",
-  "titre": "Récap · séries, marqueurs, gardiens",
-  "publie": true,
-  "quand": "2026-11-15T11:36-05:00"
- },
  "2026-11-15-recap-story-3": {
   "fb": "4120198051608946",
   "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
@@ -3643,6 +3631,20 @@
   "titre": "Story · PB On The Wire · McDavid à 56 % pour l'Art Ross, et trois séquences de sept",
   "publie": true,
   "quand": "2026-12-07T08:20-05:00"
+ },
+ "2026-12-07-matin-080013-8": {
+  "fb": "1508565075663838_122119150227537152",
+  "fb_com": "122119150227537152_1502021521803320",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "power",
+  "opt": {
+   "mode": "eq"
+  },
+  "lien": "https://puckprob.ca/fr/ce-soir/#power",
+  "lien_en": "https://puckprob.ca/tonight/#power",
+  "titre": "PB Dominance Rating",
+  "publie": true,
+  "quand": "2026-12-07T10:25-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
