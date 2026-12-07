@@ -363,7 +363,7 @@ html #fenetre .fen-pane .wi-carte > header{display:none}
 .c3-sh #f-troph{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
 .fen-tro .tr-emb{margin-right:-2px}
 .tr-men{position:absolute;left:-7px;bottom:-6px;z-index:3;line-height:0}
-.palm-x{position:relative;padding:0}.palm-x summary{list-style:none;cursor:pointer;padding:8px 30px 8px 10px}.palm-x summary::-webkit-details-marker{display:none}.palm-x > div{position:absolute;z-index:20;left:0;top:calc(100% + 4px);min-width:250px;display:flex;flex-direction:column;gap:2px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.3)}.palm-x label{display:flex;align-items:center;gap:6px;padding:5px 4px;font:600 14px var(--f-body);cursor:pointer}.palm-x label input{width:18px;height:18px;accent-color:var(--or,#FFB81C)}.palm-x .chip{align-self:flex-start;margin-bottom:4px}
+#f-palm-x .palm-x{position:relative;padding:0;flex:1 1 180px;border:1.5px solid var(--goal,#FFB81C);border-radius:10px;background:#fff;color:var(--ink)}.palm-x summary{list-style:none;cursor:pointer;padding:9px 34px 9px 12px;font-weight:700;position:relative}.palm-x summary::after{content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg)}.palm-x summary::-webkit-details-marker{display:none}.palm-x > div{position:absolute;z-index:20;left:0;top:calc(100% + 4px);min-width:250px;display:flex;flex-direction:column;gap:2px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.3)}.palm-x label{display:flex;align-items:center;gap:6px;padding:5px 4px;font:600 14px var(--f-body);cursor:pointer}.palm-x label input{width:18px;height:18px;accent-color:var(--or,#FFB81C)}.palm-x .chip{align-self:flex-start;margin-bottom:4px}
 .tr-sc{position:absolute;left:-11px;top:-10px;z-index:3;line-height:0}
 /* le nombre de Coupes au-dessus du numéro du joueur, pas dessus (Mitch, 5 déc. 2026 : « j'aimerais qu'il cache pas le numéro ») */
 .wi-rond .tr-sc > b{position:absolute;z-index:4;right:-10px;bottom:5px;font:800 10px/1 var(--f-body);background:#FFB81C;color:#0A2342;border-radius:6px;padding:2px 3px;box-shadow:0 1px 2px rgba(0,0,0,.3)}
@@ -1362,7 +1362,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=4f6e3223">
+<link rel="stylesheet" href="carte.css?v=c50f3876">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -1582,7 +1582,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
   <!-- Palmarès (Mitch, 4 déc. 2026 : « les pages de classement de trophée, mets-les accessibles par League news aussi,
        avec les filtres de bassin de joueurs ») : le classement de chaque trophée, de tous les temps -->
   <section id="p-palm" role="tabpanel" aria-labelledby="t-palm" hidden>
-    <div class="ctrls"><div class="row" id="f-palm"></div><div class="row" id="palm-sai"></div><div class="row">
+    <div class="ctrls"><div class="row" id="f-palm"></div><div class="row" id="f-palm-eq"></div><div class="row" id="f-palm-x"></div><div class="row" id="palm-sai"></div><div class="row">
       <input id="palm-q" type="search" placeholder="Chercher un joueur" aria-label="Chercher un joueur" autocomplete="off">
     </div><div id="xg-palm" class="xg"></div></div>
     <div id="palm"></div>
@@ -9775,9 +9775,11 @@ async function palmOnglet(){
   const eqsLa = [...new Set((tous_ ? TOT : [k]).flatMap(x => x === "coupe" ? (T_.coupe?.gagnants || []).map(g => g[3]) : (T_[x]?.gagnants || []).map(g => g[3])).filter(Boolean))]
     .sort((a, b) => eqDe(a).localeCompare(eqDe(b)));
   const feq = eqsLa.includes(S.palm_eq) ? S.palm_eq : "";
-  $("#f-palm").innerHTML = `<select id="palm-t" class="c3-m" aria-label="${L("Trophée", "Trophy")}">${ks.map(x => `<option value="${x}"${x === k ? " selected" : ""}>${nomT(x)}</option>`).join("")}</select>`
-    + (k === "hof" ? "" : `<select id="palm-eq" class="c3-m" aria-label="${L("Équipe", "Team")}"><option value="">${L("Toutes les équipes", "All teams")}</option>${eqsLa.map(x => `<option value="${x}"${x === feq ? " selected" : ""}>${eqDe(x)}</option>`).join("")}</select>`)
-    + (tous_ ? `<details class="c3-m palm-x"><summary>${L("Trophées", "Trophies")} : ${TOT.length === PALM_TOT.filter(x => T_[x]).length ? L("tous", "all") : `${TOT.length} ${L("sur", "of")} ${PALM_TOT.filter(x => T_[x]).length}`}</summary><div>
+  $("#f-palm").innerHTML = `<select id="palm-t" class="c3-m" aria-label="${L("Trophée", "Trophy")}">${ks.map(x => `<option value="${x}"${x === k ? " selected" : ""}>${nomT(x)}</option>`).join("")}</select>`;
+  // l'équipe et les trophées comptés : chacun sa rangée avec son titre (Mitch, 6 déc. 2026 : « pas capable de le filtrer par team » ; collés à côté du trophée, on ne les voyait pas)
+  $("#f-palm-eq").hidden = k === "hof"; $("#f-palm-x").hidden = !tous_;
+  $("#f-palm-eq").innerHTML = (k === "hof" ? "" : `<select id="palm-eq" class="c3-m" aria-label="${L("Équipe", "Team")}"><option value="">${L("Toutes les équipes", "All teams")}</option>${eqsLa.map(x => `<option value="${x}"${x === feq ? " selected" : ""}>${eqDe(x)}</option>`).join("")}</select>`);
+  $("#f-palm-x").innerHTML = (tous_ ? `<details class="c3-m palm-x"><summary>${L("Trophées", "Trophies")} : ${TOT.length === PALM_TOT.filter(x => T_[x]).length ? L("tous", "all") : `${TOT.length} ${L("sur", "of")} ${PALM_TOT.filter(x => T_[x]).length}`}</summary><div>
         <button type="button" class="chip" data-palmx="*">${L("Tout cocher", "Check all")}</button>${PALM_TOT.filter(x => T_[x]).map(x => `<label><input type="checkbox" data-palmx="${x}"${exclus.includes(x) ? "" : " checked"}> ${trophEmb(x, 16)} ${nomT(x)}</label>`).join("")}</div></details>` : "");
   $("#f-palm").dataset.resume = [feq ? eqDe(feq) : "", tous_ && exclus.length ? `${L("sans", "without")} ${exclus.map(nomT).join(", ")}` : ""].filter(Boolean).join(" · ");
   xgMaj("palm");
@@ -9839,12 +9841,12 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("input", (e) => { if (e.target.id === "palm-q") palmOnglet(); });
 document.addEventListener("change", (e) => { const id = e.target.id; if (id === "palm-op" || id === "palm-a" || id === "palm-b" || id === "palm-t" || id === "palm-eq"){ S[id.replace("-", "_")] = e.target.value; palmOnglet(); return; }
-  const c = e.target.closest?.("#f-palm input[data-palmx]");
+  const c = e.target.closest?.("#f-palm-x input[data-palmx]");
   if (c){ const ex = (S.palm_x || "").split(",").filter(Boolean), k = c.dataset.palmx;
     S.palm_x = (c.checked ? ex.filter(x => x !== k) : ex.concat(k)).join(","); palmRouvrir(); } });
 // le menu des trophées reste ouvert pendant qu'on coche (redessiné à chaque case)
-function palmRouvrir(){ palmOnglet().then(() => { const d = document.querySelector("#f-palm .palm-x"); if (d) d.open = true; }); }
-document.addEventListener("click", (e) => { const b = e.target.closest?.("#f-palm button[data-palmx]"); if (b){ S.palm_x = ""; palmRouvrir(); } });
+function palmRouvrir(){ palmOnglet().then(() => { const d = document.querySelector("#f-palm-x .palm-x"); if (d) d.open = true; }); }
+document.addEventListener("click", (e) => { const b = e.target.closest?.("#f-palm-x button[data-palmx]"); if (b){ S.palm_x = ""; palmRouvrir(); } });
 async function faOnglet(){
   const el = $("#fa");
   if (!FA){ el.innerHTML = `<div class="card"><div class="vide">${L("Chargement…", "Loading…")}</div></div>`; await chargerFa(); }
@@ -11808,7 +11810,7 @@ init().catch(finCharge);
     "p-coach": [], "p-tout": [], "p-rum": [], "p-wire": [], "p-forme": [], "p-dev": [], "p-trx": [], "p-cls": [], "p-fa": [], "p-palm": [], "p-hof": [], "p-gmd": [], "p-dna": [], "p-pwr": [], "p-matchs": [], "p-bets": ["f-bets"] };
   // Le nom de chaque rangée dans le panneau (celles qui n'ont pas déjà leur étiquette)
   var LBL = { "f-marche": ["Marché", "Market"], "f-troph": ["Afficher", "Show"], "f-sal": ["Afficher", "Show"], "f-enf": ["Afficher", "Show"], "f-prj": ["Afficher", "Show"],
-    "f-duo": ["Afficher", "Show"], "f-palm": ["Trophée", "Trophy"], "palm-sai": ["Saisons", "Seasons"], "f-hof": ["Afficher", "Show"], "f-cls": ["Vue", "View"], "f-dev-v": ["Vue", "View"], "f-dev-t": ["Classer par", "Rank by"], "f-dev-pos": ["Position", "Position"], "f-dev-rep": ["Repêchage", "Draft"], "f-dev-deb": ["Débuts", "Debut"], "f-fa": ["Contrat", "Contract"], "f-dna": ["Afficher", "Show"], "f-dna-pos": ["Position", "Position"], "f-dna-st": ["Stat", "Stat"], "f-trx": ["Type", "Type"], "f-pwr": ["Afficher", "Show"] };
+    "f-duo": ["Afficher", "Show"], "f-palm": ["Trophée", "Trophy"], "f-palm-eq": ["Équipe", "Team"], "f-palm-x": ["Trophées comptés", "Trophies counted"], "palm-sai": ["Saisons", "Seasons"], "f-hof": ["Afficher", "Show"], "f-cls": ["Vue", "View"], "f-dev-v": ["Vue", "View"], "f-dev-t": ["Classer par", "Rank by"], "f-dev-pos": ["Position", "Position"], "f-dev-rep": ["Repêchage", "Draft"], "f-dev-deb": ["Débuts", "Debut"], "f-fa": ["Contrat", "Contract"], "f-dna": ["Afficher", "Show"], "f-dna-pos": ["Position", "Position"], "f-dna-st": ["Stat", "Stat"], "f-trx": ["Type", "Type"], "f-pwr": ["Afficher", "Show"] };
   // Un menu dans une partie cachée du panneau (une option qui n'agit pas dans cette vue, les cases de stats de P.B Stats
   // DB) : pas un filtre, pas dans le résumé (Mitch, 4 déc. 2026 : le résumé listait « 25 · 100 · Matchs · Buts… »)
   function cache(sh, x){
@@ -13682,8 +13684,8 @@ new MutationObserver(() => { clearTimeout(boutons.t); boutons.t = setTimeout(bou
 })();
 </script>
 
-<script src="pub.js?v=4f6e3223" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=4f6e3223" defer></script>
+<script src="pub.js?v=c50f3876" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=c50f3876" defer></script>
 <script src="nav.js?v=84bfbd6b56" defer></script>
 </body>
 </html>
