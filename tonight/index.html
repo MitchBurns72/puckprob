@@ -1362,7 +1362,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=8c8cd5d4">
+<link rel="stylesheet" href="carte.css?v=314506ad">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -13085,7 +13085,23 @@ function sqJHaut(){
     <div style="display:flex;flex-wrap:wrap;gap:6px">${SQ.ids.map(id => `<button type="button" class="ln" data-rbjx="${id}" style="border:1px solid var(--line);background:var(--or,#FFB81C);color:#0A2342;border-radius:999px;padding:5px 10px;font:700 13px var(--f-body)">${ech(noms[id] || id)} ✕</button>`).join("")}</div>
     <div class="cl-menus">${SQ.ids.length < 4 ? `<label class="on">${L("Ajouter un joueur", "Add a player")}<select data-cl="sqjadd"><option value="">${L("Choisir…", "Pick…")}</option>${opts.map(([id, x]) => `<option value="${id}">${ech(noms[id])} (${x.eq})</option>`).join("")}</select></label>` : ""}
       <label class="on">${L("Ou un échange", "Or a trade")}<select data-cl="sqtrx"><option value="">${L("Choisir un échange…", "Pick a trade…")}</option>${sqTrades().map((x, i) => `<option value="${i}">${dCourt(x.d)} · ${x.eqs.join(" ↔ ")} · ${x.ids.map(id => ech(String(noms[id] || id).split(" ").slice(-1)[0])).join(", ")}</option>`).join("")}</select></label></div>
-    ${SQ.trxd ? `<p class="aide" style="margin:0">${L(`Depuis l'échange du ${dCourt(SQ.trxd)} : chacun sur ses matchs à lui.`, `Since the ${dCourt(SQ.trxd)} trade: each one over his own games.`)}</p>` : ""}</div>`;
+    ${SQ.trxd ? `<p class="aide" style="margin:0">${L(`Depuis l'échange du ${dCourt(SQ.trxd)} : chacun sur ses matchs à lui.`, `Since the ${dCourt(SQ.trxd)} trade: each one over his own games.`)}</p>` : ""}</div>
+    ${sqJHistoire()}`;
+}
+// L'histoire d'un joueur (ou de 2 à 4 côte à côte) sur la séquence (Mitch, 6 déc. 2026 : « fais joueur et équipe ») :
+// une phrase qui compare, puis le graphique qui parle de chacun (points match par match, séquences, buts vs PBxG,
+// temps de glace, échange marqué), le même que dans la vue Équipe.
+function sqJHistoire(){
+  if (!SQ.ids.length) return "";
+  const R = sqLignes().filter(x => x.pj), f2 = (v) => nF(v, 2);
+  const tete = R.length > 1 ? `<p class="rb-ct" style="margin:10px 2px 4px;color:#C9D6E6"><b style="color:#fff">${L("Sur la même période", "Over the same period")}</b>${R.slice().sort((a, b) => b.pts / b.pj - a.pts / a.pj)
+    .map(x => L(`${ech(x.n)} : ${x.pts} pts en ${x.pj} matchs (${f2(x.pts / x.pj)}/match)${x.toipj ? `, ${sqMin(x.toipj)} de glace` : ""}`,
+                `${ech(x.n)}: ${x.pts} pts in ${x.pj} games (${f2(x.pts / x.pj)}/game)${x.toipj ? `, ${sqMin(x.toipj)} TOI` : ""}`)).join(" · ")}</p>` : "";
+  return tete + SQ.ids.map(id => {
+    const t = SQ.pw?.[id]?.eq || SQ.fo?.[id]?.eq || SQ.jeq?.[id], d = SQ.T[t]; if (!d?.j?.[id]) return "";
+    const e0 = SQ.eq; SQ.eq = t;
+    try { return `<h4 class="rb-h" style="margin:14px 2px 6px;color:#FFB81C;font:800 16px var(--f-body)">${ech((SQ.noms || {})[id] || "")} · ${nomEq(t)}</h4>${sqCourbe(d, sqSel(d), id)}`; } finally { SQ.eq = e0; }
+  }).join("");
 }
 // Les chances de séries d'un matin donné (la courbe de la saison : une valeur par jour, la dernière = aujourd'hui)
 function sqSeries(t, jour){
@@ -13720,8 +13736,8 @@ new MutationObserver(() => { clearTimeout(boutons.t); boutons.t = setTimeout(bou
 })();
 </script>
 
-<script src="pub.js?v=8c8cd5d4" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=8c8cd5d4" defer></script>
+<script src="pub.js?v=314506ad" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=314506ad" defer></script>
 <script src="nav.js?v=84bfbd6b56" defer></script>
 </body>
 </html>
