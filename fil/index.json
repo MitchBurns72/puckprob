@@ -1,6 +1,28 @@
 {
- "maj": "2026-12-07T00:49-05:00",
+ "maj": "2026-12-07T07:48-05:00",
  "articles": [
+  {
+   "jour": "2026-12-07",
+   "cle": "2026-12-07",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "McDavid à 56 % pour l'Art Ross, et trois séquences de sept",
+    "en": "McDavid at 56% for the Art Ross, and three seven-game streaks"
+   },
+   "jusqu": "2026-12-07T12:18",
+   "chapeau": {
+    "fr": "Pas de gros échange en fin de semaine, alors on regarde les chiffres : McDavid écrase ses courses aux trophées, le New Jersey et le Colorado alignent sept victoires, Vancouver sept défaites. Et Crosby rappelle qu'il est encore là.",
+    "en": "No big trade this weekend, so let's look at the numbers: McDavid is crushing his trophy races, New Jersey and Colorado have won seven straight, Vancouver has lost seven. And Crosby reminds everyone he's still around."
+   },
+   "vedette": "Connor McDavid",
+   "vid": "8478402",
+   "veq": "EDM",
+   "par": "claude",
+   "img": true,
+   "auteur": "Artii Fishälsen",
+   "section": ""
+  },
   {
    "jour": "2026-12-06",
    "cle": "2026-12-06",
