@@ -1,14 +1,4 @@
 {
- "2026-11-15-recap-story-2": {
-  "fb": "2433274104231124",
-  "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
-  "type": "story",
-  "titre": "Story · récap 2",
-  "publie": true,
-  "quand": "2026-11-15T11:35-05:00",
-  "efface_fb": "erreur : Meta 400 : {\"error\":{\"message\":\"Unsupported delete request. Object with ID '2433274104231124' does not exist, cannot be loaded due to missing permissions, or do",
-  "efface": "2026-11-16T08:00-05:00"
- },
  "2026-11-15-recap": {
   "fb": "1508565075663838_122111307687537152",
   "fb_com": "122111307687537152_1679521187091872",
@@ -3645,6 +3635,14 @@
   "titre": "Story · les gardiens d'hier",
   "publie": true,
   "quand": "2026-12-07T08:10-05:00"
+ },
+ "2026-12-07-matin-fil-story": {
+  "fb": "1656689042438861",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · PB On The Wire · McDavid à 56 % pour l'Art Ross, et trois séquences de sept",
+  "publie": true,
+  "quand": "2026-12-07T08:20-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
