@@ -1,14 +1,4 @@
 {
- "2026-11-14-story-2026020323": {
-  "fb": "1640130944316453",
-  "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
-  "type": "story",
-  "titre": "Story · SJS @ UTA",
-  "publie": true,
-  "quand": "2026-11-14T20:50-05:00",
-  "efface_fb": "erreur : Meta 400 : {\"error\":{\"message\":\"Unsupported delete request. Object with ID '1640130944316453' does not exist, cannot be loaded due to missing permissions, or do",
-  "efface": "2026-11-15T13:20-05:00"
- },
  "2026-11-14-story-2026020324": {
   "fb": "40041156235529003",
   "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
@@ -3659,6 +3649,14 @@
   "titre": "Story · Fallers",
   "publie": true,
   "quand": "2026-12-07T01:00-05:00"
+ },
+ "2026-12-07-recap-story-1": {
+  "fb": "1448431614149718",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · le bilan d'hier",
+  "publie": true,
+  "quand": "2026-12-07T08:00-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
