@@ -1,28 +1,4 @@
 {
- "2026-11-15-matin-080723-1": {
-  "fb": "1508565075663838_122111296251537152",
-  "fb_com": "122111296251537152_2554176771730754",
-  "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
-  "type": "prj",
-  "opt": {
-   "hasard": 0.3543851300099531
-  },
-  "lien": "https://puckprob.ca/fr/ce-soir/#projections",
-  "lien_en": "https://puckprob.ca/tonight/#projections",
-  "titre": "Nathan MacKinnon",
-  "publie": true,
-  "quand": "2026-11-15T11:00-05:00"
- },
- "2026-11-15-recap-story-1": {
-  "fb": "4564509593807442",
-  "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
-  "type": "story",
-  "titre": "Story · récap 1",
-  "publie": true,
-  "quand": "2026-11-15T11:35-05:00",
-  "efface_fb": "erreur : Meta 400 : {\"error\":{\"message\":\"Unsupported delete request. Object with ID '4564509593807442' does not exist, cannot be loaded due to missing permissions, or do",
-  "efface": "2026-11-16T08:00-05:00"
- },
  "2026-11-15-recap-story-2": {
   "fb": "2433274104231124",
   "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
@@ -3653,6 +3629,22 @@
   "titre": "Story · chances de séries, l'Ouest",
   "publie": true,
   "quand": "2026-12-07T08:05-05:00"
+ },
+ "2026-12-07-recap-story-4": {
+  "fb": "1861912894819566",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · les marqueurs d'hier",
+  "publie": true,
+  "quand": "2026-12-07T08:10-05:00"
+ },
+ "2026-12-07-recap-story-5": {
+  "fb": "4628052677483773",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · les gardiens d'hier",
+  "publie": true,
+  "quand": "2026-12-07T08:10-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
