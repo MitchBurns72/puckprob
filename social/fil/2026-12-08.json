@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-08",
- "maj": "2026-12-08T00:57-05:00",
+ "maj": "2026-12-08T07:47-05:00",
  "publier": true,
  "items": [
   {
@@ -22,6 +22,126 @@
    "avant": null,
    "type": "story",
    "titre": "Story · Fallers"
+  },
+  {
+   "id": "2026-12-08-matin-fil-story",
+   "quand": "2026-12-08T07:53-05:00",
+   "story": true,
+   "courte": "fil",
+   "sans_fin": true,
+   "cadre": "social/fil/2026-12-08/2026-12-08-matin-fil-story.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · PB On The Wire · Kucherov dans la rumeur à Vegas, Edvinsson vide son sac"
+  },
+  {
+   "id": "2026-12-08-habs-matin-fil",
+   "quand": "2026-12-08T07:58-05:00",
+   "image": "social/fil/2026-12-08/2026-12-08-habs-matin-fil.jpg",
+   "images": null,
+   "avant": null,
+   "retard": null,
+   "texte": "HABS ON THE WIRE · Sept défaites en huit : vendre? Pas si vite\n\nOn se demande déjà si le CH doit magasiner. À 57,6 % pour les séries, avec Vegas au Centre Bell ce soir, Gerry dit non : le problème est en avant, pas sur le marché.\n\nL'article complet : 1er commentaire.\n\nHABS ON THE WIRE · Seven losses in eight: sell? Not so fast\n\nSome are already asking whether the Habs should go shopping. At 57.6% for the playoffs, with Vegas at the Bell Centre tonight, Gerry says no: the problem is up front, not on the market.\n\nFull article: first comment.",
+   "texte_ig": "HABS ON THE WIRE · Sept défaites en huit : vendre? Pas si vite\n\nOn se demande déjà si le CH doit magasiner. À 57,6 % pour les séries, avec Vegas au Centre Bell ce soir, Gerry dit non : le problème est en avant, pas sur le marché.\n\nL'article complet : lien dans la bio.\n\nHABS ON THE WIRE · Seven losses in eight: sell? Not so fast\n\nSome are already asking whether the Habs should go shopping. At 57.6% for the playoffs, with Vegas at the Bell Centre tonight, Gerry says no: the problem is up front, not on the market.\n\nFull article: link in bio.",
+   "com": "Sept défaites en huit : vendre? Pas si vite\nhttps://puckprob.ca/fr/sur-le-fil/2026-12-08-habs/\n\nSeven losses in eight: sell? Not so fast\nhttps://puckprob.ca/on-the-wire/2026-12-08-habs/",
+   "com_ig": "Sept défaites en huit : vendre? Pas si vite\nLien dans la bio · Link in bio : puckprob.ca/liens\n\nSeven losses in eight: sell? Not so fast",
+   "type": "fil",
+   "opt": {
+    "jour": "2026-12-08"
+   },
+   "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-08-habs/",
+   "lien_en": "https://puckprob.ca/on-the-wire/2026-12-08-habs/",
+   "titre": "Habs On The Wire · Sept défaites en huit : vendre? Pas si vite"
+  },
+  {
+   "id": "2026-12-08-recap-story-1",
+   "quand": "2026-12-08T08:00-05:00",
+   "story": true,
+   "courte": "matin",
+   "a_8h": true,
+   "decal": 0,
+   "cadre": "social/fil/2026-12-08/recap-story-bilan.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · le bilan d'hier"
+  },
+  {
+   "id": "2026-12-08-habs-matin-fil-story",
+   "quand": "2026-12-08T08:00-05:00",
+   "story": true,
+   "courte": "fil",
+   "sans_fin": true,
+   "suit": "2026-12-08-habs-matin-fil",
+   "cadre": "social/fil/2026-12-08/2026-12-08-habs-matin-fil-story.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · Habs On The Wire · Sept défaites en huit : vendre? Pas si vite"
+  },
+  {
+   "id": "2026-12-08-recap-story-2",
+   "quand": "2026-12-08T08:01-05:00",
+   "story": true,
+   "courte": "matin",
+   "a_8h": true,
+   "decal": 1,
+   "cadre": "social/fil/2026-12-08/recap-story-series-e.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · chances de séries, l'Est"
+  },
+  {
+   "id": "2026-12-08-recap-story-3",
+   "quand": "2026-12-08T08:02-05:00",
+   "story": true,
+   "courte": "matin",
+   "a_8h": true,
+   "decal": 2,
+   "cadre": "social/fil/2026-12-08/recap-story-series-w.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · chances de séries, l'Ouest"
+  },
+  {
+   "id": "2026-12-08-recap-story-4",
+   "quand": "2026-12-08T08:03-05:00",
+   "story": true,
+   "courte": "matin",
+   "a_8h": true,
+   "decal": 3,
+   "cadre": "social/fil/2026-12-08/recap-story-buteurs.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · les marqueurs d'hier"
+  },
+  {
+   "id": "2026-12-08-recap-story-5",
+   "quand": "2026-12-08T08:04-05:00",
+   "story": true,
+   "courte": "matin",
+   "a_8h": true,
+   "decal": 4,
+   "cadre": "social/fil/2026-12-08/recap-story-gardiens.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · les gardiens d'hier"
+  },
+  {
+   "id": "2026-12-08-recap-reel",
+   "quand": "2026-12-08T10:28-05:00",
+   "video": "social/fil/2026-12-08/recap-reel.mp4",
+   "image": "social/fil/2026-12-08/recap-reel.jpg",
+   "images": null,
+   "avant": null,
+   "retard": null,
+   "texte": "Hier soir : les marqueurs, les gardiens, les plus grosses montées PB et les chances de séries.\nL. Evangelista : 6 points, et I. Sorokin à 35 arrêts.\n\nLast night: the scorers, the goalies, the biggest PB risers and the playoff chances.\nL. Evangelista: 6 points, and I. Sorokin with 35 saves.\n\nTous les % : 1er commentaire · All the %: first comment\n#LNH #NHL #hockey #PuckProb",
+   "texte_ig": "Hier soir : les marqueurs, les gardiens, les plus grosses montées PB et les chances de séries.\nL. Evangelista : 6 points, et I. Sorokin à 35 arrêts.\n\nLast night: the scorers, the goalies, the biggest PB risers and the playoff chances.\nL. Evangelista: 6 points, and I. Sorokin with 35 saves.\n\nTous les % : 1er commentaire · All the %: first comment\n#LNH #NHL #hockey #PuckProb",
+   "com": "Tous les % · All the %\nhttps://puckprob.ca/fr/coupe-stanley/\nhttps://puckprob.ca/stanley-cup/",
+   "com_ig": "Tous les % · All the %\nLien dans la bio · Link in bio : puckprob.ca/liens",
+   "type": "recap",
+   "opt": {},
+   "lien": "https://puckprob.ca/fr/coupe-stanley/",
+   "lien_en": "https://puckprob.ca/stanley-cup/",
+   "titre": "Reel · hier soir"
   }
  ],
  "ig_pause_jusqu": "2026-11-27T01:08-05:00",

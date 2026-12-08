@@ -1,0 +1,101 @@
+{
+ "jour": "2026-12-08",
+ "cle": "2026-12-08-habs",
+ "section": "habs",
+ "par": "claude",
+ "auteur": "Gerry Mitchell",
+ "titre": {
+  "fr": "Sept défaites en huit : vendre? Pas si vite",
+  "en": "Seven losses in eight: sell? Not so fast"
+ },
+ "titre_court": {
+  "fr": "Vendre? Pas si vite",
+  "en": "Sell? Not so fast"
+ },
+ "chapeau": {
+  "fr": "On se demande déjà si le CH doit magasiner. À 57,6 % pour les séries, avec Vegas au Centre Bell ce soir, Gerry dit non : le problème est en avant, pas sur le marché.",
+  "en": "Some are already asking whether the Habs should go shopping. At 57.6% for the playoffs, with Vegas at the Bell Centre tonight, Gerry says no: the problem is up front, not on the market."
+ },
+ "corps": {
+  "fr": [
+   {
+    "p": "Le pouls du CH : 15e de nos **Power rankings** (-3 cette semaine), 57,6 % de chances de séries. Il y a une semaine, on était à 64,3 %. [The Hockey Writers](https://thehockeywriters.com/should-the-canadiens-explore-the-trade-market-amid-recent-struggles/) pose la question qui brûle les lèvres : après sept défaites en huit matchs, faut-il aller sur le marché?"
+   },
+   {
+    "p": "Je l'avais dit : on battait la Floride. 4-2, et la séquence s'est arrêtée à six. Mais ensuite, 1-2 contre Ottawa. Pis le portrait n'a pas bougé : [[8481540|Cole Caufield]] est 700e sur 702 au **PB Heat %**, [[8483515|Juraj Slafkovský]] 621e, [[8480018|Nick Suzuki]] 488e. Pendant ce temps, [[8482964|Arber Xhekaj]] (42e), [[8478851|Alexandre Carrier]] (54e) et [[8482775|Oliver Kapanen]] (105e) font la job. Mon avis : on n'échange pas pour réveiller des gars qui valent 10,9 M$ (Caufield) et 12,8 M$ (Suzuki) en PB Market Value. On attend qu'ils se réveillent. 57,6 %, c'est encore mieux qu'un pile ou face."
+   },
+   {
+    "p": "Ce soir, Vegas débarque : 8e de nos Power rankings, 97,4 % pour les séries, [[8478403|Jack Eichel]] avec 39 points en 31 matchs. La dernière fois, ç'a fini 6-2 pour eux. Ma prédiction : le CH va chercher au moins un point ce soir."
+   },
+   {
+    "p": "La courbe de nos chances de séries se suit match après match dans la section **Séries** de PuckProb."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, pour PuckProb.ca"
+   }
+  ],
+  "en": [
+   {
+    "p": "The Habs' pulse: 15th in our **Power rankings** (-3 this week), 57.6% playoff prob. A week ago, we were at 64.3%. [The Hockey Writers](https://thehockeywriters.com/should-the-canadiens-explore-the-trade-market-amid-recent-struggles/) asks the burning question: after seven losses in eight games, should Montreal hit the trade market?"
+   },
+   {
+    "p": "I called it: we beat Florida. 4-2, and the skid stopped at six. But then, 1-2 against Ottawa. And the picture hasn't moved: [[8481540|Cole Caufield]] is 700th of 702 in **PB Heat %**, [[8483515|Juraj Slafkovský]] 621st, [[8480018|Nick Suzuki]] 488th. Meanwhile, [[8482964|Arber Xhekaj]] (42nd), [[8478851|Alexandre Carrier]] (54th) and [[8482775|Oliver Kapanen]] (105th) are doing the job. My take: you don't trade to wake up guys worth $10.9M (Caufield) and $12.8M (Suzuki) in PB Market Value. You wait for them to wake up. 57.6% is still better than a coin flip."
+   },
+   {
+    "p": "Tonight, Vegas comes to town: 8th in our Power rankings, 97.4% for the playoffs, [[8478403|Jack Eichel]] with 39 points in 31 games. Last time, it ended 6-2 for them. My prediction: the Habs get at least a point tonight."
+   },
+   {
+    "p": "Follow our playoff prob curve game by game in PuckProb's **Playoffs** section."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, for PuckProb.ca"
+   }
+  ]
+ },
+ "vedette": {
+  "id": "8481540",
+  "n": "Cole Caufield",
+  "eq": "MTL",
+  "no": 13,
+  "etiquette": {
+   "fr": "Doit se réveiller",
+   "en": "Needs to wake up"
+  },
+  "sous": {
+   "fr": "Canadien · 700e sur 702 au PB Heat %",
+   "en": "Canadiens · 700th of 702 in PB Heat %"
+  },
+  "cases": [
+   {
+    "v": "12 B",
+    "v_en": "12 G",
+    "fr": "en 31 matchs",
+    "en": "in 31 games"
+   },
+   {
+    "v": "57,6 %",
+    "v_en": "57.6%",
+    "fr": "chances de séries du CH",
+    "en": "Habs playoff prob"
+   }
+  ]
+ },
+ "points": {
+  "fr": [
+   "Sept défaites en huit",
+   "Vegas au Centre Bell ce soir",
+   "Xhekaj et Carrier font la job"
+  ],
+  "en": [
+   "Seven losses in eight",
+   "Vegas at the Bell Centre tonight",
+   "Xhekaj and Carrier do the job"
+  ]
+ },
+ "ids": [
+  "n:4c14054a8419"
+ ],
+ "depuis": "2026-12-07T12:18",
+ "jusqu": "2026-12-08T12:23",
+ "saison": "20262027"
+}

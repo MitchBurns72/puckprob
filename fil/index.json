@@ -1,6 +1,50 @@
 {
- "maj": "2026-12-08T00:53-05:00",
+ "maj": "2026-12-08T07:46-05:00",
  "articles": [
+  {
+   "jour": "2026-12-08",
+   "cle": "2026-12-08-habs",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Sept défaites en huit : vendre? Pas si vite",
+    "en": "Seven losses in eight: sell? Not so fast"
+   },
+   "jusqu": "2026-12-08T12:23",
+   "chapeau": {
+    "fr": "On se demande déjà si le CH doit magasiner. À 57,6 % pour les séries, avec Vegas au Centre Bell ce soir, Gerry dit non : le problème est en avant, pas sur le marché.",
+    "en": "Some are already asking whether the Habs should go shopping. At 57.6% for the playoffs, with Vegas at the Bell Centre tonight, Gerry says no: the problem is up front, not on the market."
+   },
+   "vedette": "Cole Caufield",
+   "vid": "8481540",
+   "veq": "MTL",
+   "par": "claude",
+   "img": true,
+   "auteur": "Gerry Mitchell",
+   "section": "habs"
+  },
+  {
+   "jour": "2026-12-08",
+   "cle": "2026-12-08",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Kucherov dans la rumeur à Vegas, Edvinsson vide son sac",
+    "en": "Kucherov in the Vegas rumour mill, Edvinsson clears the air"
+   },
+   "jusqu": "2026-12-08T12:23",
+   "chapeau": {
+    "fr": "Les rumeurs mettent Kucherov et Vegas dans la même phrase, Simon Edvinsson explique enfin sa demande d'échange, et Winnipeg tourne déjà la page sur Lyubushkin. Café en main, on y va.",
+    "en": "The rumour mill puts Kucherov and Vegas in the same sentence, Simon Edvinsson finally explains his trade request, and Winnipeg is already moving on from Lyubushkin. Coffee in hand, let's go."
+   },
+   "vedette": "Nikita Kucherov",
+   "vid": "8476453",
+   "veq": "TBL",
+   "par": "claude",
+   "img": true,
+   "auteur": "Cloud Talbot",
+   "section": ""
+  },
   {
    "jour": "2026-12-07",
    "cle": "2026-12-07",
