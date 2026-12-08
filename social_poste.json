@@ -1,18 +1,4 @@
 {
- "2026-11-16-matin-074658-9": {
-  "fb": "1508565075663838_122112005031537152",
-  "fb_com": "122112005031537152_2626824831079743",
-  "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
-  "type": "power",
-  "opt": {
-   "mode": "j"
-  },
-  "lien": "https://puckprob.ca/fr/ce-soir/#power",
-  "lien_en": "https://puckprob.ca/tonight/#power",
-  "titre": "PB Dominance Rating",
-  "publie": true,
-  "quand": "2026-11-16T12:10-05:00"
- },
  "2026-11-16-tous": {
   "fb": "1508565075663838_122112049737537152",
   "fb_com": "122112049737537152_2284583122116811",
@@ -3620,6 +3606,14 @@
   "titre": "Les 10 matchs du soir · Tonight's 10 games",
   "publie": true,
   "quand": "2026-12-08T14:15-05:00"
+ },
+ "2026-12-08-cesoir-story": {
+  "fb": "1724684188998467",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Ce soir, 10 matchs",
+  "publie": true,
+  "quand": "2026-12-08T17:00-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
