@@ -1,24 +1,4 @@
 {
- "2026-11-15-story-2026020328": {
-  "fb": "28963783979959599",
-  "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
-  "type": "story",
-  "titre": "Story · CGY @ ANA",
-  "publie": true,
-  "quand": "2026-11-15T19:50-05:00",
-  "efface_fb": "erreur : Meta 400 : {\"error\":{\"message\":\"Unsupported delete request. Object with ID '28963783979959599' does not exist, cannot be loaded due to missing permissions, or d",
-  "efface": "2026-11-16T08:00-05:00"
- },
- "2026-11-15-story-2026020329": {
-  "fb": "1107251282073161",
-  "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
-  "type": "story",
-  "titre": "Story · VAN @ VGK",
-  "publie": true,
-  "quand": "2026-11-15T20:50-05:00",
-  "efface_fb": "erreur : Meta 400 : {\"error\":{\"message\":\"Unsupported delete request. Object with ID '1107251282073161' does not exist, cannot be loaded due to missing permissions, or do",
-  "efface": "2026-11-16T08:00-05:00"
- },
  "2026-11-15-story-2026020330": {
   "fb": "1835041287691033",
   "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
@@ -3631,6 +3611,22 @@
   "titre": "Story · WSH @ VAN",
   "publie": true,
   "quand": "2026-12-07T20:50-05:00"
+ },
+ "2026-12-08-nuit-story-up": {
+  "fb": "1586238296642353",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Gainers",
+  "publie": true,
+  "quand": "2026-12-08T00:45-05:00"
+ },
+ "2026-12-08-nuit-story-down": {
+  "fb": "2830472404052197",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Fallers",
+  "publie": true,
+  "quand": "2026-12-08T00:45-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
