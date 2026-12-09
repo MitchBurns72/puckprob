@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-09",
- "maj": "2026-12-09T00:54-05:00",
+ "maj": "2026-12-09T07:46-05:00",
  "publier": true,
  "items": [
   {
@@ -22,6 +22,97 @@
    "avant": null,
    "type": "story",
    "titre": "Story · Fallers"
+  },
+  {
+   "id": "2026-12-09-matin-fil",
+   "quand": "2026-12-09T07:52-05:00",
+   "image": "social/fil/2026-12-09/2026-12-09-matin-fil.jpg",
+   "images": null,
+   "avant": null,
+   "retard": null,
+   "texte": "PB ON THE WIRE · Le Wild rôde autour de Crosby, McDavid n'a besoin de personne\n\nLe Minnesota surveillerait Sidney Crosby, Edmonton se cherche un ailier pour un McDavid à 69 points, et les Flyers préparent la vente de Ristolainen. Café en main, on y va.\n\nL'article complet : 1er commentaire.\n\nPB ON THE WIRE · The Wild circle Crosby, McDavid needs nobody\n\nMinnesota is reportedly watching Sidney Crosby, Edmonton is shopping for a winger for a 69-point McDavid, and the Flyers are getting Ristolainen ready for sale. Coffee in hand, let's go.\n\nFull article: first comment.",
+   "texte_ig": "PB ON THE WIRE · Le Wild rôde autour de Crosby, McDavid n'a besoin de personne\n\nLe Minnesota surveillerait Sidney Crosby, Edmonton se cherche un ailier pour un McDavid à 69 points, et les Flyers préparent la vente de Ristolainen. Café en main, on y va.\n\nL'article complet : lien dans la bio.\n\nPB ON THE WIRE · The Wild circle Crosby, McDavid needs nobody\n\nMinnesota is reportedly watching Sidney Crosby, Edmonton is shopping for a winger for a 69-point McDavid, and the Flyers are getting Ristolainen ready for sale. Coffee in hand, let's go.\n\nFull article: link in bio.",
+   "com": "Le Wild rôde autour de Crosby, McDavid n'a besoin de personne\nhttps://puckprob.ca/fr/sur-le-fil/2026-12-09/\n\nThe Wild circle Crosby, McDavid needs nobody\nhttps://puckprob.ca/on-the-wire/2026-12-09/",
+   "com_ig": "Le Wild rôde autour de Crosby, McDavid n'a besoin de personne\nLien dans la bio · Link in bio : puckprob.ca/liens\n\nThe Wild circle Crosby, McDavid needs nobody",
+   "type": "fil",
+   "opt": {
+    "jour": "2026-12-09"
+   },
+   "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-09/",
+   "lien_en": "https://puckprob.ca/on-the-wire/2026-12-09/",
+   "titre": "PB On The Wire · Le Wild rôde autour de Crosby, McDavid n'a besoin de personne"
+  },
+  {
+   "id": "2026-12-09-matin-fil-story",
+   "quand": "2026-12-09T07:54-05:00",
+   "story": true,
+   "courte": "fil",
+   "sans_fin": true,
+   "suit": "2026-12-09-matin-fil",
+   "cadre": "social/fil/2026-12-09/2026-12-09-matin-fil-story.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · PB On The Wire · Le Wild rôde autour de Crosby, McDavid n'a besoin de personne"
+  },
+  {
+   "id": "2026-12-09-recap-story-1",
+   "quand": "2026-12-09T08:00-05:00",
+   "story": true,
+   "courte": "matin",
+   "a_8h": true,
+   "decal": 0,
+   "cadre": "social/fil/2026-12-09/recap-story-bilan.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · le bilan d'hier"
+  },
+  {
+   "id": "2026-12-09-recap-story-2",
+   "quand": "2026-12-09T08:01-05:00",
+   "story": true,
+   "courte": "matin",
+   "a_8h": true,
+   "decal": 1,
+   "cadre": "social/fil/2026-12-09/recap-story-series-e.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · chances de séries, l'Est"
+  },
+  {
+   "id": "2026-12-09-recap-story-3",
+   "quand": "2026-12-09T08:02-05:00",
+   "story": true,
+   "courte": "matin",
+   "a_8h": true,
+   "decal": 2,
+   "cadre": "social/fil/2026-12-09/recap-story-series-w.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · chances de séries, l'Ouest"
+  },
+  {
+   "id": "2026-12-09-recap-story-4",
+   "quand": "2026-12-09T08:03-05:00",
+   "story": true,
+   "courte": "matin",
+   "a_8h": true,
+   "decal": 3,
+   "cadre": "social/fil/2026-12-09/recap-story-buteurs.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · les marqueurs d'hier"
+  },
+  {
+   "id": "2026-12-09-recap-story-5",
+   "quand": "2026-12-09T08:04-05:00",
+   "story": true,
+   "courte": "matin",
+   "a_8h": true,
+   "decal": 4,
+   "cadre": "social/fil/2026-12-09/recap-story-gardiens.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · les gardiens d'hier"
   }
  ],
  "ig_pause_jusqu": "2026-11-27T01:08-05:00",

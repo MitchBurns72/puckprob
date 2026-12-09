@@ -1,6 +1,28 @@
 {
- "maj": "2026-12-09T00:50-05:00",
+ "maj": "2026-12-09T07:46-05:00",
  "articles": [
+  {
+   "jour": "2026-12-09",
+   "cle": "2026-12-09",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Le Wild rôde autour de Crosby, McDavid n'a besoin de personne",
+    "en": "The Wild circle Crosby, McDavid needs nobody"
+   },
+   "jusqu": "2026-12-09T12:17",
+   "chapeau": {
+    "fr": "Le Minnesota surveillerait Sidney Crosby, Edmonton se cherche un ailier pour un McDavid à 69 points, et les Flyers préparent la vente de Ristolainen. Café en main, on y va.",
+    "en": "Minnesota is reportedly watching Sidney Crosby, Edmonton is shopping for a winger for a 69-point McDavid, and the Flyers are getting Ristolainen ready for sale. Coffee in hand, let's go."
+   },
+   "vedette": "Sidney Crosby",
+   "vid": "8471675",
+   "veq": "PIT",
+   "par": "claude",
+   "img": true,
+   "auteur": "Cloud Talbot",
+   "section": ""
+  },
   {
    "jour": "2026-12-08",
    "cle": "2026-12-08-habs",
