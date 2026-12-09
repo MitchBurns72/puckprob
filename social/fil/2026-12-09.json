@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-09",
- "maj": "2026-12-09T16:48-05:00",
+ "maj": "2026-12-09T16:59-05:00",
  "publier": true,
  "items": [
   {
@@ -35,7 +35,7 @@
   },
   {
    "id": "2026-12-09-cesoir-story",
-   "quand": "2026-12-09T17:00-05:00",
+   "quand": "2026-12-09T17:02-05:00",
    "story": true,
    "courte": "match",
    "cadre": "social/fil/2026-12-09/cesoir-story.jpg",
