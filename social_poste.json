@@ -1,14 +1,4 @@
 {
- "2026-11-17-recap-story-1": {
-  "fb": "1455761575973726",
-  "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
-  "type": "story",
-  "titre": "Story · chances de séries, l'Est",
-  "publie": true,
-  "quand": "2026-11-17T08:00-05:00",
-  "efface_fb": "erreur : Meta 400 : {\"error\":{\"message\":\"Unsupported delete request. Object with ID '1455761575973726' does not exist, cannot be loaded due to missing permissions, or do",
-  "efface": "2026-11-18T08:00-05:00"
- },
  "2026-11-17-recap-story-2": {
   "fb": "1144933064685951",
   "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
@@ -3604,6 +3594,14 @@
   "titre": "Story · PHI @ WPG",
   "publie": true,
   "quand": "2026-12-08T18:51-05:00"
+ },
+ "2026-12-08-story-2026020489": {
+  "fb": "1727099199059666",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · CHI @ PIT",
+  "publie": true,
+  "quand": "2026-12-08T19:20-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
