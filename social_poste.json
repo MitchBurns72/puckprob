@@ -1,34 +1,4 @@
 {
- "2026-11-17-recap-story-2": {
-  "fb": "1144933064685951",
-  "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
-  "type": "story",
-  "titre": "Story · chances de séries, l'Ouest",
-  "publie": true,
-  "quand": "2026-11-17T08:05-05:00",
-  "efface_fb": "erreur : Meta 400 : {\"error\":{\"message\":\"Unsupported delete request. Object with ID '1144933064685951' does not exist, cannot be loaded due to missing permissions, or do",
-  "efface": "2026-11-18T08:00-05:00"
- },
- "2026-11-17-recap-story-3": {
-  "fb": "1856742338686474",
-  "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
-  "type": "story",
-  "titre": "Story · les marqueurs d'hier",
-  "publie": true,
-  "quand": "2026-11-17T08:05-05:00",
-  "efface_fb": "erreur : Meta 400 : {\"error\":{\"message\":\"Unsupported delete request. Object with ID '1856742338686474' does not exist, cannot be loaded due to missing permissions, or do",
-  "efface": "2026-11-18T08:00-05:00"
- },
- "2026-11-17-recap-story-4": {
-  "fb": "4609574632628613",
-  "ig": "sauté : Instagram en pause jusqu'à 17/11 14:25 (blocage)",
-  "type": "story",
-  "titre": "Story · les gardiens d'hier",
-  "publie": true,
-  "quand": "2026-11-17T08:05-05:00",
-  "efface_fb": "erreur : Meta 400 : {\"error\":{\"message\":\"Unsupported delete request. Object with ID '4609574632628613' does not exist, cannot be loaded due to missing permissions, or do",
-  "efface": "2026-11-18T08:00-05:00"
- },
  "2026-11-17-matin-074819-1": {
   "fb": "1508565075663838_122112378987537152",
   "fb_com": "122112378987537152_2351919235594127",
@@ -3602,6 +3572,30 @@
   "titre": "Story · CHI @ PIT",
   "publie": true,
   "quand": "2026-12-08T19:20-05:00"
+ },
+ "2026-12-08-story-2026020491": {
+  "fb": "2025301575094918",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · COL @ STL",
+  "publie": true,
+  "quand": "2026-12-08T19:50-05:00"
+ },
+ "2026-12-08-story-2026020493": {
+  "fb": "3578703262297726",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · NSH @ CGY",
+  "publie": true,
+  "quand": "2026-12-08T19:50-05:00"
+ },
+ "2026-12-08-story-2026020494": {
+  "fb": "982120264722125",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · EDM @ MIN",
+  "publie": true,
+  "quand": "2026-12-08T19:51-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
