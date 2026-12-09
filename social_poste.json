@@ -1,24 +1,4 @@
 {
- "2026-11-17-story-2026020333": {
-  "fb": "1142624075190555",
-  "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
-  "type": "story",
-  "titre": "Story · LAK @ BOS",
-  "publie": true,
-  "quand": "2026-11-17T18:50-05:00",
-  "efface_fb": "erreur : Meta 400 : {\"error\":{\"message\":\"Unsupported delete request. Object with ID '1142624075190555' does not exist, cannot be loaded due to missing permissions, or do",
-  "efface": "2026-11-18T08:00-05:00"
- },
- "2026-11-17-story-2026020335": {
-  "fb": "2773365206411125",
-  "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
-  "type": "story",
-  "titre": "Story · EDM @ FLA",
-  "publie": true,
-  "quand": "2026-11-17T18:50-05:00",
-  "efface_fb": "erreur : Meta 400 : {\"error\":{\"message\":\"Unsupported delete request. Object with ID '2773365206411125' does not exist, cannot be loaded due to missing permissions, or do",
-  "efface": "2026-11-18T08:00-05:00"
- },
  "2026-11-17-story-2026020336": {
   "fb": "914588078410511",
   "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
@@ -3582,6 +3562,28 @@
   "titre": "Story · Fallers",
   "publie": true,
   "quand": "2026-12-09T01:00-05:00"
+ },
+ "2026-12-09-recap-story-1": {
+  "fb": "2972687749772425",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · le bilan d'hier",
+  "publie": true,
+  "quand": "2026-12-09T08:00-05:00"
+ },
+ "2026-12-09-matin-fil": {
+  "fb": "1508565075663838_122119666803537152",
+  "fb_com": "122119666803537152_1685283093067348",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "fil",
+  "opt": {
+   "jour": "2026-12-09"
+  },
+  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-09/",
+  "lien_en": "https://puckprob.ca/on-the-wire/2026-12-09/",
+  "titre": "PB On The Wire · Le Wild rôde autour de Crosby, McDavid n'a besoin de personne",
+  "publie": true,
+  "quand": "2026-12-09T08:00-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
