@@ -1,42 +1,4 @@
 {
- "2026-11-18-nuit-story-down": {
-  "fb": "1687643336203838",
-  "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
-  "type": "story",
-  "titre": "Story · Fallers",
-  "publie": true,
-  "quand": "2026-11-18T00:55-05:00"
- },
- "2026-11-18-recap-story-1": {
-  "fb": "29043020605355801",
-  "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
-  "type": "story",
-  "titre": "Story · chances de séries, l'Est",
-  "publie": true,
-  "quand": "2026-11-18T08:00-05:00",
-  "efface_fb": "erreur : Meta 400 : {\"error\":{\"message\":\"Unsupported delete request. Object with ID '29043020605355801' does not exist, cannot be loaded due to missing permissions, or d",
-  "efface": "2026-11-19T08:00-05:00"
- },
- "2026-11-18-recap-story-2": {
-  "fb": "1762808344791210",
-  "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
-  "type": "story",
-  "titre": "Story · chances de séries, l'Ouest",
-  "publie": true,
-  "quand": "2026-11-18T08:05-05:00",
-  "efface_fb": "erreur : Meta 400 : {\"error\":{\"message\":\"Unsupported delete request. Object with ID '1762808344791210' does not exist, cannot be loaded due to missing permissions, or do",
-  "efface": "2026-11-19T08:00-05:00"
- },
- "2026-11-18-recap-story-3": {
-  "fb": "29438995282405527",
-  "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
-  "type": "story",
-  "titre": "Story · les marqueurs d'hier",
-  "publie": true,
-  "quand": "2026-11-18T08:05-05:00",
-  "efface_fb": "erreur : Meta 400 : {\"error\":{\"message\":\"Unsupported delete request. Object with ID '29438995282405527' does not exist, cannot be loaded due to missing permissions, or d",
-  "efface": "2026-11-19T08:00-05:00"
- },
  "2026-11-18-recap-story-4": {
   "fb": "1173117758385148",
   "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
@@ -3572,6 +3534,38 @@
   "titre": "Story · SJS @ LAK",
   "publie": true,
   "quand": "2026-12-09T21:20-05:00"
+ },
+ "2026-12-10-nuit-story-up": {
+  "fb": "1724394539332395",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Gainers",
+  "publie": true,
+  "quand": "2026-12-10T08:00-05:00"
+ },
+ "2026-12-10-nuit-story-down": {
+  "fb": "29161495416852216",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Fallers",
+  "publie": true,
+  "quand": "2026-12-10T08:00-05:00"
+ },
+ "2026-12-10-matin-fil-story": {
+  "fb": "1875747960128716",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · PB On The Wire · Neuf de suite : les Devils ne demandent plus la permission",
+  "publie": true,
+  "quand": "2026-12-10T08:01-05:00"
+ },
+ "2026-12-10-recap-story-1": {
+  "fb": "1583148773875642",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · le bilan d'hier",
+  "publie": true,
+  "quand": "2026-12-10T08:01-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
