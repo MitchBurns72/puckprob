@@ -1,14 +1,4 @@
 {
- "2026-11-18-story-2026020346": {
-  "fb": "2319943208840797",
-  "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
-  "type": "story",
-  "titre": "Story · COL @ UTA",
-  "publie": true,
-  "quand": "2026-11-18T21:50-05:00",
-  "efface_fb": "erreur : Meta 400 : {\"error\":{\"message\":\"Unsupported delete request. Object with ID '2319943208840797' does not exist, cannot be loaded due to missing permissions, or do",
-  "efface": "2026-11-19T08:00-05:00"
- },
  "2026-11-19-nuit-story-up": {
   "fb": "1725707035805220",
   "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
@@ -3559,6 +3549,14 @@
   "titre": "Les 10 matchs du soir · Tonight's 10 games",
   "publie": true,
   "quand": "2026-12-10T14:25-05:00"
+ },
+ "2026-12-10-cesoir-story": {
+  "fb": "1473641464234426",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Ce soir, 10 matchs",
+  "publie": true,
+  "quand": "2026-12-10T17:00-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
