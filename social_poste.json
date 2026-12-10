@@ -1,52 +1,4 @@
 {
- "2026-11-18-recap-story-4": {
-  "fb": "1173117758385148",
-  "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
-  "type": "story",
-  "titre": "Story · les gardiens d'hier",
-  "publie": true,
-  "quand": "2026-11-18T08:06-05:00",
-  "efface_fb": "erreur : Meta 400 : {\"error\":{\"message\":\"Unsupported delete request. Object with ID '1173117758385148' does not exist, cannot be loaded due to missing permissions, or do",
-  "efface": "2026-11-19T08:00-05:00"
- },
- "2026-11-18-matin-074625-1": {
-  "fb": "1508565075663838_122112806283537152",
-  "fb_com": "122112806283537152_2281963052364738",
-  "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
-  "type": "movers",
-  "opt": {},
-  "lien": "https://puckprob.ca/fr/",
-  "lien_en": "https://puckprob.ca/",
-  "titre": "Last Night's Biggest Movers",
-  "publie": true,
-  "quand": "2026-11-18T09:25-05:00"
- },
- "2026-11-18-recap": {
-  "fb": "1508565075663838_122112849963537152",
-  "fb_com": "122112849963537152_1444475624465698",
-  "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
-  "type": "recap",
-  "opt": {},
-  "lien": "https://puckprob.ca/fr/coupe-stanley/",
-  "lien_en": "https://puckprob.ca/stanley-cup/",
-  "titre": "Récap · séries, marqueurs, gardiens",
-  "publie": true,
-  "quand": "2026-11-18T11:40-05:00"
- },
- "2026-11-18-tous": {
-  "fb": "1508565075663838_122112894543537152",
-  "fb_com": "122112894543537152_972773142202449",
-  "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
-  "type": "tous",
-  "opt": {
-   "n": 3
-  },
-  "lien": "https://puckprob.ca/fr/ce-soir/",
-  "lien_en": "https://puckprob.ca/tonight/",
-  "titre": "Les 3 matchs du soir · Tonight's 3 games",
-  "publie": true,
-  "quand": "2026-11-18T14:10-05:00"
- },
  "2026-11-18-story-2026020344": {
   "fb": "2099499974019533",
   "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
@@ -3566,6 +3518,38 @@
   "titre": "Story · le bilan d'hier",
   "publie": true,
   "quand": "2026-12-10T08:01-05:00"
+ },
+ "2026-12-10-recap-story-2": {
+  "fb": "1159848413305452",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · chances de séries, l'Est",
+  "publie": true,
+  "quand": "2026-12-10T08:05-05:00"
+ },
+ "2026-12-10-recap-story-3": {
+  "fb": "2960525417660063",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · chances de séries, l'Ouest",
+  "publie": true,
+  "quand": "2026-12-10T08:05-05:00"
+ },
+ "2026-12-10-recap-story-4": {
+  "fb": "1476292014079640",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · les marqueurs d'hier",
+  "publie": true,
+  "quand": "2026-12-10T08:06-05:00"
+ },
+ "2026-12-10-recap-story-5": {
+  "fb": "1256655590018353",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · les gardiens d'hier",
+  "publie": true,
+  "quand": "2026-12-10T08:06-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
