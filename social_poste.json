@@ -1,12 +1,4 @@
 {
- "2026-11-18-nuit-story-up": {
-  "fb": "1480417407355459",
-  "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
-  "type": "story",
-  "titre": "Story · Gainers",
-  "publie": true,
-  "quand": "2026-11-18T00:55-05:00"
- },
  "2026-11-18-nuit-story-down": {
   "fb": "1687643336203838",
   "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
@@ -3572,6 +3564,14 @@
   "titre": "Story · TOR @ DAL",
   "publie": true,
   "quand": "2026-12-09T19:20-05:00"
+ },
+ "2026-12-09-story-2026020498": {
+  "fb": "1154316917586478",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · SJS @ LAK",
+  "publie": true,
+  "quand": "2026-12-09T21:20-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
