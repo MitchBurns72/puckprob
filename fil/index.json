@@ -1,6 +1,28 @@
 {
- "maj": "2026-12-10T05:58-05:00",
+ "maj": "2026-12-10T07:46-05:00",
  "articles": [
+  {
+   "jour": "2026-12-10",
+   "cle": "2026-12-10",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Neuf de suite : les Devils ne demandent plus la permission",
+    "en": "Nine straight: the Devils stop asking for permission"
+   },
+   "jusqu": "2026-12-10T12:17",
+   "chapeau": {
+    "fr": "Un tour du chapeau de Nico Hischier, une 9e victoire de suite et un bond de quatre places dans nos Power rankings : le New Jersey a passé une bonne soirée. Detroit, beaucoup moins.",
+    "en": "A Nico Hischier hat trick, a ninth straight win and a four-spot jump in our Power rankings: New Jersey had a good night. Detroit, much less so."
+   },
+   "vedette": "Nico Hischier",
+   "vid": "8480002",
+   "veq": "NJD",
+   "par": "claude",
+   "img": true,
+   "auteur": "Artii Fishälsen",
+   "section": ""
+  },
   {
    "jour": "2026-12-09",
    "cle": "2026-12-09",
