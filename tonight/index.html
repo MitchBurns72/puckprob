@@ -1362,7 +1362,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=27c0d135">
+<link rel="stylesheet" href="carte.css?v=af51fb60">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -8868,8 +8868,8 @@ const eqLigneJ = (id, n, no, eq, pos, sous, val, lib) => `<button type="button" 
 function eqBref(t){
   const e = eqC(t), r = eqRangs(t), se = eqSerie(e), ph = [], nom = eqSurnom(t);
   if (!e) return "";
-  if (se && se.niv !== 2) ph.push(L(`Les ${nom} sont <b>${FEN_SERIE[se.niv][1].toLowerCase()}s</b> : ${se.v} victoires à leurs ${se.n} derniers matchs (${eqFiche(se.v, se.d, se.p)}).`,
-                                    `The ${nom} are <b>${FEN_SERIE[se.niv][2].toLowerCase()}</b>: ${se.v} wins in their last ${se.n} games (${eqFiche(se.v, se.d, se.p)}).`));
+  if (se && se.niv !== 2) ph.push(L(`Les ${nom} sont <b>${FEN_SERIE[se.niv][1].toLowerCase()}s</b> : ${se.v} victoire${se.v > 1 ? "s" : ""} à leurs ${se.n} derniers matchs (${eqFiche(se.v, se.d, se.p)}).`,
+                                    `The ${nom} are <b>${FEN_SERIE[se.niv][2].toLowerCase()}</b>: ${se.v} win${se.v !== 1 ? "s" : ""} in their last ${se.n} games (${eqFiche(se.v, se.d, se.p)}).`));
   if (r) ph.push(L(`${rangFr(r.rd)} de la division ${r.div} avec ${e.pts} points en ${e.pj} matchs, PuckProb leur donne <b>${pcTxt(e.p_series)}</b> de chances de faire les séries et les projette à <b>${Math.round(e.proj)} points</b>.`,
                    `${rangFr(r.rd)} in the ${r.div} with ${e.pts} points in ${e.pj} games, PuckProb gives them a <b>${pcTxt(e.p_series)}</b> chance to make the playoffs and projects them at <b>${Math.round(e.proj)} points</b>.`));
   const J = Object.values(PRJ?.joueurs || {}).filter(x => x.eq === t).sort((a, b) => (b.c?.pts || 0) - (a.c?.pts || 0));
@@ -12177,6 +12177,25 @@ html.cl-ouvert{overflow:hidden}
 .rb-tab{overflow-x:auto} .rb-tab table{border-collapse:collapse;width:100%;font:500 12.5px/1.3 var(--f-body)} .rb-tab th{font:700 10px var(--f-body);color:var(--muted);text-transform:uppercase;text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
 .rb-tab td{padding:5px 6px;border-bottom:1px solid var(--line);white-space:nowrap} .rb-tab tr.V td:first-child{box-shadow:inset 3px 0 var(--good)} .rb-tab tr.D td:first-child{box-shadow:inset 3px 0 var(--bad)} .rb-tab tr.P td:first-child{box-shadow:inset 3px 0 #E8A33D}
 .rb-ev p{margin:0 0 4px;font-size:13.5px}
+/* Le rapport au style de la fiche d'équipe (11 déc. 2026) : les règles de la fenêtre équipe, hors de #fenetre */
+.rb-rap .wi-carte.rb-fiche{width:auto;max-height:none;overflow:visible;margin:0;padding:0 12px 14px;border-radius:12px}
+.rb-fiche > header.a-logo{position:relative;margin:0 -12px;overflow:hidden}
+.rb-fiche > header.a-logo::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,color-mix(in srgb,var(--pt,#fff) 28%,transparent) 100%)}
+.rb-fiche > header > *{position:relative;z-index:1}
+.rb-fiche .fen-logo{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:128px;height:128px;padding:10px;border-radius:50%;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:1}
+.rb-fiche header .wi-hd > div > b{font:800 italic 30px/.95 "Barlow Condensed",var(--f-display);text-transform:uppercase}
+.rb-fiche header .wi-hd > div > b small{display:block;font:700 15px/1.2 "Barlow Condensed",var(--f-body);font-style:normal;letter-spacing:.12em;color:#C9D6EE}
+.rb-fiche header .wi-hd > div > span{white-space:normal}
+.rb-fiche header .wi-hd > div > span b{font:inherit;font-weight:800;color:#fff;text-transform:none}
+.rb-fiche .wi-bio.eq4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rb-fiche .rb-h{color:#fff;margin:12px 0 6px}
+.rb-fiche .fen-bref .rb-li::before{background:currentColor}
+.rb-fiche .rb-tab,.rb-fiche .rb-tu,.rb-fiche .rb-ld,.rb-fiche .rb-2,.rb-fiche .rb-ev,.rb-fiche > .fen-s > p{color:#DCE6F2}
+@media (max-width:420px){ .rb-fiche > header.a-logo{padding-right:112px} .rb-fiche .fen-logo{width:92px;height:92px} }
+html .rb-rap .wi-carte.wi-carte.rb-fiche > header{background:linear-gradient(100deg,var(--df,var(--pf)) 0 80%,var(--dl,var(--pb)) 80% 100%);color:var(--dt,#fff);border-bottom:4px solid var(--dl,var(--pb));padding:14px 150px 14px 14px;min-height:170px}
+html .rb-rap .rb-fiche header .wi-hd .rb-titre{display:block;font:inherit;color:inherit;white-space:normal;margin:0;letter-spacing:0}
+html .rb-rap .rb-fiche .fen-logo{position:absolute;right:12px;top:50%;transform:translateY(-50%);margin:0}
+@media (max-width:420px){ html .rb-rap .wi-carte.wi-carte.rb-fiche > header{padding-right:112px} }
 .rb-li{display:block;position:relative;padding-left:14px;margin-top:3px} .rb-li::before{content:"";position:absolute;left:3px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--muted)}
 .rb-dna td.rb-c{text-align:center;padding:4px 3px} .rb-dna td.rb-c span{display:inline-block;min-width:28px;padding:2px 4px;border-radius:6px;background:var(--c);color:#fff;font:800 12px/1.2 var(--f-display)} .rb-dna th{text-align:center} .rb-dna th:first-child,.rb-dna td:first-child{text-align:left} .rb-dna td small{color:var(--muted);font-size:10px}
 .rb-m{display:flex;flex-direction:column;align-items:center;min-width:52px;padding:4px 6px;border-radius:8px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--muted)}
@@ -13531,7 +13550,7 @@ function sqRapEq(eq, t, s0, s1){
   const d = SQ.T[eq], J = sqJoueurs(eq, d, sqSel(d)), P = J.filter(x => x.pos !== "G"), Gd = J.filter(x => x.pos === "G"), s = t.saison;
   const top = P.slice().sort((a, b) => b.pts - a.pts || b.b - a.b).filter(x => x.pts > 0).slice(0, 4);
   const min = Math.max(2, Math.ceil(t.n / 2));
-  const froid = P.filter(x => x.pj >= min && x.sppj >= 0.5 && x.ppj < x.sppj * 0.6).sort((a, b) => (b.sppj - b.ppj) - (a.sppj - a.ppj)).slice(0, 3);
+  const froid = P.filter(x => x.pj >= min && x.sppj >= 0.5 && x.ppj < x.sppj * 0.6 && !top.some(y => y.id === x.id)).sort((a, b) => (b.sppj - b.ppj) - (a.sppj - a.ppj)).slice(0, 3);
   const H = sqHistoire(eq, t, P, top, froid, s0, s1, sqCentiles(t.d0, t.d1, t.n));
   return { eq, t, s0, s1, P, Gd, ...H, top, froid, EL: sqEqLignes(t, s0, s1, eq) };
 }
@@ -13560,29 +13579,71 @@ function sqRapport(t, s0, s1){
   SQ.veds = (SQ.veds || []).filter(id => choixV.some(x => x.id === id));
   const veds = SQ.veds.map(id => choixV.find(x => x.id === id));
   const deA = (x) => A.find(a => a.eq === EQ_DE[x.id]) || A[0];
-  const prod = (a) => `<div class="rb-2"><div><h4 style="color:var(--good)">${L("Qui produit", "Who produces")}${duo ? ` · ${a.eq}` : ""}</h4>${a.top.map(x => ln(x, `${x.b} ${L("B", "G")}, ${x.a} A`)).join("") || "–"}</div>
-      <div><h4 style="color:var(--bad)">${L("Qui est froid", "Who's cold")}${duo ? ` · ${a.eq}` : ""}</h4>${a.froid.map(x => ln(x, `${x.pts} pt${x.pts > 1 ? "s" : ""} ${L("en", "in")} ${x.pj} (${L("saison", "season")} ${nF(x.sppj, 2)}/${L("match", "game")})`)).join("") || L("Personne de vraiment froid.", "Nobody really cold.")}</div></div>`;
   const EL = { e: A.map(a => a.EL.e), co: A.flatMap(a => a.EL.co) };
+  // ---- Le rapport au style de la fiche d'équipe (Mitch, 11 déc. 2026 : « que le style des reports ressemble plus
+  // aux pages de profils » ; « une seule page, faut que ce soit share friendly ») : l'entête aux couleurs de l'équipe,
+  // 4 tuiles, « En bref », puis chaque partie en section de fiche (titre jaune, carte blanche, rangées avec plaque).
+  // Une seule page de haut en bas, pas d'onglets : elle se partage d'un bloc.
+  const ttl = (h) => { const m = /^<b>([^<]+)<\/b>\s*/.exec(h || ""); return m ? [m[1].replace(/[.:]\s*$/, ""), h.slice(m[0].length)] : ["", h]; };
+  const parts = (a) => { const o = {}; a.ph.forEach(h => { const [k, c] = ttl(h); o[k] = c; }); return o; };
+  const K = { fil: L("Le fil", "The story"), entre: L("Entre les matchs", "Between games"), tour: L("Le tournant", "The turning point"), pq: L("Pourquoi", "Why"),
+    vis: L("Les visages", "The faces"), fac: L("La facture", "The bill") };
+  const pa = A.map(parts);
+  const sec = (t_, c_, em) => c_ ? `<section class="fen-s"><h3>${t_}${em ? ` <em>${em}</em>` : ""}</h3>${c_}</section>` : "";
+  const parEq = (f) => A.map((a, k) => { const c_ = f(a, k); return c_ ? (duo ? `<h4 class="rb-h">${nomEq(a.eq)}</h4>` : "") + c_ : ""; }).join("");
+  const bref = (c_) => c_ ? `<div class="fen-bref">${c_}</div>` : "";
+  const nomL = (x) => ech(nf(x));
+  const lj = (x, eq, sous, v, lib) => eqLigneJ(x.id, nomL(x), x.no, eq, x.pos || "", sous, v, lib);
+  const R_ = { V: ["V", "W", "v"], D: ["D", "L", "d"], P: ["DP", "OTL", "dp"] };
+  const forme = (a) => { const d_ = SQ.T[a.eq], M_ = d_?.m || [], I_ = [...sqSel(d_)].sort((x, y) => x - y);
+    return `<div class="fen-forme">${I_.map(i => M_[i]).filter(Boolean).map(m => { const r_ = R_[m[6]] || R_.D;
+      return `<i class="${r_[2]}" title="${dCourt(m[1])} · ${m[3] ? "vs" : "@"} ${m[2]}">${L(r_[0], r_[1])}<small>${m[4]}-${m[5]}</small><small>${m[2]}</small></i>`; }).join("")}</div>`; };
+  const tuiles = (a) => { const t_ = a.t;
+    return `<div class="wi-bio eq4"><div><small>${L("Fiche", "Record")}</small><b>${t_.v}-${t_.d}-${t_.p}</b></div><div><small>${L("Buts", "Goals")}</small><b>${t_.bp}-${t_.bc}</b></div>`
+      + (t_.nx ? `<div><small>${L("% des PBxG", "PBxG %")}</small><b>${Math.round(100 * t_.xp / ((t_.xp + t_.xc) || 1))}${EN ? "%" : " %"}</b></div>` : `<div><small>${L("Tirs", "Shots")}</small><b>${t_.tp}-${t_.tc}</b></div>`)
+      + (a.s1 != null ? `<div><small>${L("Séries", "Playoffs")}</small><b><span class="pbp">${Math.round(a.s1 * 100)}<i>%</i></span></b></div>`
+        : `<div><small>${L("% des pts", "Pts %")}</small><b>${Math.round((t_.ptsp ?? 0) * 100)}${EN ? "%" : " %"}</b></div>`) + `</div>`; };
+  const eq0 = A[0].eq, nomE0 = nomEq(eq0);
+  const grosAuto = duo ? A.map(a => nomEq(a.eq)).join(" vs ") : (A[0].titre.startsWith(nomE0) ? A[0].titre.slice(nomE0.length).replace(/^\s*:?\s*/, "") : A[0].titre).replace(/^./, c => c.toUpperCase());
+  const t0 = A[0].t, pp0 = t0.ptsp ?? 0, sp0 = t0.saison?.ptsp;
+  const puce = duo ? "" : pp0 >= 0.7 ? `<i style="background:#D9462F">▲ ${L("En feu", "On fire")} · ${t0.v}-${t0.d}-${t0.p}</i>` : pp0 <= 0.35 ? `<i style="background:#3F7FD6">▼ ${L("Froid", "Cold")} · ${t0.v}-${t0.d}-${t0.p}</i>` : "";
+  const puceS = duo ? "" : A[0].s0 != null && A[0].s1 != null ? `<i>${L("Séries", "Playoffs")} ${pcTxt(A[0].s0)} → ${pcTxt(A[0].s1)}</i>` : "";
+  const tete = `<header class="a-logo"><div class="wi-hd"><div><b><small>${duo ? "" : nomE0 + " · "}PB Stretch Report</small><span class="rb-titre" data-auto="${grosAuto.replace(/"/g, "&quot;")}">${(SQ.titre || "").trim() ? String(SQ.titre).replace(/</g, "&lt;") : grosAuto}</span></b>
+      <span>${dCourt(t.d0)} → ${dCourt(t.d1)} · <b>${t.n} ${L("matchs", "games")}</b>${SQ.sp ? " · " + sqSpNom(SQ.sp) : ""}</span>
+      ${duo ? "" : `<span><b>${t0.v}-${t0.d}-${t0.p}</b> · ${t0.bp} ${L("buts pour", "goals for")}, ${t0.bc} ${L("contre", "against")}</span>`}
+      ${duo || sp0 == null ? "" : `<span>${Math.round(pp0 * 100)}${EN ? "%" : " %"} ${L("des points", "of the points")} (${L("saison", "season")} ${Math.round(sp0 * 100)}${EN ? "%" : " %"})</span>`}
+      ${puce || puceS ? `<span class="fen-chips">${puce}${puceS}</span>` : ""}</div></div>
+      ${duo ? "" : `<img class="fen-logo" src="${LOGO_URL(eq0, false)}" alt="" onerror="this.remove()">`}</header>`;
+  const enBref = parEq((a, k) => bref([pa[k][K.fil], pa[k][K.fac]].filter(Boolean).join(" ")));
+  const gardiens = parEq((a) => a.GL.length ? `<div class="fen-ljs">${a.GL.map(g => { const c_ = a.Gd.find(z => String(z.id) === String(g.id)) || { id: g.id, n: g.nom, pos: "G" };
+    return lj(c_, a.eq, `${g.n} ${L(`départ${g.n > 1 ? "s" : ""}`, `start${g.n !== 1 ? "s" : ""}`)} · ${g.v}-${g.d}-${g.p}${g.nx ? ` · ${sg(g.xc - g.ga, 1)} vs PBxG` : ""}`, g.sv != null ? sv3(g.sv) : "–", L("% arr.", "sv%")); }).join("")}</div>` : "");
   return `<div class="rb-rap" id="rb-rap"><div class="rb-ctl cl-menus">
       <label class="on">${L("Joueurs en vedette", "Featured players")}<select data-cl="sqved"><option value="">${veds.length ? L("Ajouter un joueur…", "Add a player…") : L("Choisir un joueur…", "Pick a player…")}</option>${choixV.filter(x => !SQ.veds.includes(x.id)).map(x => `<option value="${x.id}">${String(x.n).replace(/</g, "&lt;")}</option>`).join("")}</select></label>
       <label class="on rb-ti">${L("Titre de l'image", "Image title")}<input type="text" class="rb-tin" maxlength="80" placeholder="${titreAuto.replace(/"/g, "&quot;")}" value="${(SQ.titre || "").replace(/"/g, "&quot;")}"></label>
       ${veds.length ? `<div class="rb-vx">${veds.map(x => `<button type="button" class="ln" data-rbvx="${x.id}">${String(x.n).replace(/</g, "&lt;")} ✕</button>`).join("")}</div>` : ""}</div>
-    <b class="rb-titre" style="font:800 italic 20px var(--f-display);text-transform:uppercase" data-auto="${titreAuto.replace(/"/g, "&quot;")}">${(SQ.titre || "").trim() ? String(SQ.titre).replace(/</g, "&lt;") : titreAuto}</b>
-    <div class="rb-sec">${veds.map(x => sqVedette(x, { t: deA(x).eq })).join("")}
-    ${A.map(a => `${duo ? `<h4 class="rb-h">${a.titre}</h4>` : ""}${a.strip}${a.ph.map(x => `<p>${x}</p>`).join("")}`).join("")}</div>
-    <div class="rb-sec"><div class="dna-g">${L("Le bilan en chiffres", "The stretch in numbers")}</div>${A.map(a => `${duo ? `<h4 class="rb-h">${nomEq(a.eq)}</h4>` : ""}${a.board}`).join("")}</div>
-    <div class="rb-sec"><div class="dna-g">${L("Match par match", "Game by game")}</div>${A.map(a => `${duo ? `<h4 class="rb-h">${nomEq(a.eq)}</h4>` : ""}${sqCourbeEq(a.eq)}${a.matchs}`).join("")}</div>
-    ${A.some(a => a.nouvelles) ? `<div class="rb-sec"><div class="dna-g">${L("Pendant la séquence", "During the stretch")}</div>${A.map(a => a.nouvelles ? `${duo ? `<h4 class="rb-h">${nomEq(a.eq)}</h4>` : ""}${a.nouvelles}` : "").join("")}</div>` : ""}
-    <div class="rb-sec"><div class="dna-g">${L("La DNA de la séquence · centiles vs la ligue", "The stretch DNA · percentiles vs the league")}</div>${sqDnaHTML(P, nm, t, duo)}</div>
-    <div class="rb-sec"><div class="dna-g">${L("Les meneurs de la séquence", "The stretch leaders")}</div>${sqMeneurs(P, nm, t.n)}${A.map(prod).join("")}</div>
-    <div class="rb-sec"><div class="dna-g">${L("Le temps de glace", "Ice time")}</div>${sqGlace(P, nm, t.n)}</div>
-    ${A.some(a => a.GL.length) ? `<div class="rb-sec"><div class="dna-g">${L("Devant le filet", "In net")}</div>${sqGardiens(A, Gd, duo)}</div>` : ""}
-    <div class="rb-sec"><div class="dna-g">${L("Nos stats PB sur la séquence", "Our PB stats over the stretch")}</div>
-    ${A.filter(a => a.t.dap != null).map(a => `<p>${L("PB Dominance Rating de l'équipe", "Team PB Dominance Rating")}${duo ? ` · ${nomEq(a.eq)}` : ""} : ${a.t.dav != null ? pbN(a.t.dav) + " → " : ""}${pbN(a.t.dap)}.</p>`).join("")}
+    <div class="wi-carte fen fen-eq rb-fiche" style="${eqV(eq0)}">${tete}
+    ${duo ? A.map(a => `<h4 class="rb-h">${nomEq(a.eq)}</h4>${tuiles(a)}`).join("") : tuiles(A[0])}
+    ${veds.length ? `<section class="fen-s">${veds.map(x => sqVedette(x, { t: deA(x).eq })).join("")}</section>` : ""}
+    ${sec(L("En bref", "At a glance"), enBref)}
+    ${sec(duo ? L("Les matchs", "The games") : L(`Les ${t.n} matchs`, `The ${t.n} games`), parEq(forme), duo ? "" : `${t0.v}-${t0.d}-${t0.p}`)}
+    ${sec(K.pq, parEq((a, k) => bref(pa[k][K.pq])))}
+    ${sec(K.tour, parEq((a, k) => bref(pa[k][K.tour])))}
+    ${sec(K.entre, parEq((a, k) => bref(pa[k][K.entre])))}
+    ${sec(K.vis, parEq((a, k) => bref(pa[k][K.vis])))}
+    ${sec(L("Qui produit", "Who produces"), parEq((a) => a.top.length ? `<div class="fen-ljs">${a.top.map(x => lj(x, a.eq, `${x.b} ${L("B", "G")} · ${x.a} A · ${x.tirs} ${L("tirs", "shots")}`, x.pts, "pts")).join("")}</div>` : ""))}
+    ${sec(L("Qui est froid", "Who's cold"), parEq((a) => a.froid.length ? `<div class="fen-ljs">${a.froid.map(x => lj(x, a.eq, `${x.pts} pt${x.pts > 1 ? "s" : ""} ${L("en", "in")} ${x.pj} · ${L("saison", "season")} ${nF(x.sppj, 2)}/${L("match", "game")}`, x.pts, "pts")).join("")}</div>` : ""))}
+    ${A.some(a => a.GL.length) ? sec(L("Devant le filet", "In net"), gardiens + sqGardiens(A, Gd, duo)) : ""}
+    ${sec(L("Le bilan en chiffres", "The stretch in numbers"), parEq((a) => a.board))}
+    ${sec(L("Match par match", "Game by game"), parEq((a) => sqCourbeEq(a.eq) + a.matchs))}
+    ${A.some(a => a.nouvelles) ? sec(L("Pendant la séquence", "During the stretch"), parEq((a) => a.nouvelles)) : ""}
+    ${sec(L("La DNA de la séquence", "The stretch DNA"), sqDnaHTML(P, nm, t, duo), L("centiles vs la ligue", "percentiles vs the league"))}
+    ${sec(L("Les meneurs de la séquence", "The stretch leaders"), sqMeneurs(P, nm, t.n))}
+    ${sec(L("Le temps de glace", "Ice time"), sqGlace(P, nm, t.n))}
+    ${sec(L("Nos stats PB sur la séquence", "Our PB stats over the stretch"), `${A.filter(a => a.t.dap != null).map(a => `<p>${L("PB Dominance Rating de l'équipe", "Team PB Dominance Rating")}${duo ? ` · ${nomEq(a.eq)}` : ""} : ${a.t.dav != null ? pbN(a.t.dav) + " → " : ""}${pbN(a.t.dap)}.</p>`).join("")}
     <div class="rb-2"><div><h4 style="color:var(--good)">PB Heat % ▲</h4>${hU}</div><div><h4 style="color:var(--bad)">PB Heat % ▼</h4>${hD}</div>
       <div><h4 style="color:var(--good)">PB Dominance ▲</h4>${dU}</div><div><h4 style="color:var(--bad)">PB Dominance ▼</h4>${dD}</div>
-      <div><h4 style="color:var(--good)">PB Intimidation ▲</h4>${iU}</div><div><h4 style="color:var(--bad)">PB Intimidation ▼</h4>${iD}</div></div></div>
-    ${sqGrille(P, Gd, EL)}</div>`;
+      <div><h4 style="color:var(--good)">PB Intimidation ▲</h4>${iU}</div><div><h4 style="color:var(--bad)">PB Intimidation ▼</h4>${iD}</div></div>`)}
+    <section class="fen-s">${sqGrille(P, Gd, EL)}</section></div></div>`;
 }
 const sqSpNom = (sp) => sp === "dom" ? L("à domicile", "at home") : sp === "ext" ? L("à l'étranger", "on the road") : sp === "series" ? L("contre des équipes de séries", "vs playoff teams")
   : sp === "hors" ? L("contre des équipes hors séries", "vs non-playoff teams") : sp === "b2b" ? L("2e soir d'un back-to-back", "2nd night of a back-to-back")
@@ -13785,8 +13846,8 @@ new MutationObserver(() => { clearTimeout(boutons.t); boutons.t = setTimeout(bou
 })();
 </script>
 
-<script src="pub.js?v=27c0d135" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=27c0d135" defer></script>
+<script src="pub.js?v=af51fb60" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=af51fb60" defer></script>
 <script src="nav.js?v=84bfbd6b56" defer></script>
 </body>
 </html>

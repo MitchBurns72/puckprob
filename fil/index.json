@@ -1,6 +1,50 @@
 {
- "maj": "2026-12-11T06:15-05:00",
+ "maj": "2026-12-11T13:42-05:00",
  "articles": [
+  {
+   "jour": "2026-12-11",
+   "cle": "2026-12-11-habs",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Trois de suite, et sous la barre des 50 %",
+    "en": "Three straight, and under the 50% line"
+   },
+   "jusqu": "2026-12-11T12:24",
+   "chapeau": {
+    "fr": "Le CH glisse à 48,9 % pour les séries après une 3e défaite de suite. Caufield est encore froid, la direction ne vend pas Dobson, et Columbus attend samedi.",
+    "en": "The Habs slip to 48.9% for the playoffs after a third straight loss. Caufield is still cold, management isn't selling Dobson, and Columbus awaits Saturday."
+   },
+   "vedette": "Cole Caufield",
+   "vid": "8481540",
+   "veq": "MTL",
+   "par": "claude",
+   "img": true,
+   "auteur": "Gerry Mitchell",
+   "section": "habs"
+  },
+  {
+   "jour": "2026-12-11",
+   "cle": "2026-12-11",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Severson sur la passerelle, Hughes dans la vitrine",
+    "en": "Severson in the press box, Hughes in the window"
+   },
+   "jusqu": "2026-12-11T12:24",
+   "chapeau": {
+    "fr": "Columbus gagne cinq de suite et laisse quand même Severson et Voronkov de côté. Buffalo et les Rangers s'échangent deux contrats trop chers, et Quinn Hughes fait déjà saliver New York.",
+    "en": "Columbus wins five straight and still leaves Severson and Voronkov out. Buffalo and the Rangers swap two pricey contracts, and Quinn Hughes already has New York drooling."
+   },
+   "vedette": "Damon Severson",
+   "vid": "8476923",
+   "veq": "CBJ",
+   "par": "claude",
+   "img": true,
+   "auteur": "Cloud Talbot",
+   "section": ""
+  },
   {
    "jour": "2026-12-10",
    "cle": "2026-12-10",

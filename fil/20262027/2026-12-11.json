@@ -1,0 +1,153 @@
+{
+ "jour": "2026-12-11",
+ "par": "claude",
+ "auteur": "Cloud Talbot",
+ "titre": {
+  "fr": "Severson sur la passerelle, Hughes dans la vitrine",
+  "en": "Severson in the press box, Hughes in the window"
+ },
+ "titre_court": {
+  "fr": "Severson sur la passerelle",
+  "en": "Severson in the press box"
+ },
+ "chapeau": {
+  "fr": "Columbus gagne cinq de suite et laisse quand même Severson et Voronkov de côté. Buffalo et les Rangers s'échangent deux contrats trop chers, et Quinn Hughes fait déjà saliver New York.",
+  "en": "Columbus wins five straight and still leaves Severson and Voronkov out. Buffalo and the Rangers swap two pricey contracts, and Quinn Hughes already has New York drooling."
+ },
+ "corps": {
+  "fr": [
+   {
+    "p": "Café en main, on y va. À Columbus, on gagne… et on laisse plus de 10 M$ de contrats sur la passerelle. Selon [The Hockey Writers](https://thehockeywriters.com/blue-jackets-gameday-notebook-johnson-severson-voronkov-scratched-again-12-10-2026/), [[8476923|Damon Severson]], [[8481716|Dmitri Voronkov]] et Kent Johnson sont encore laissés de côté. Le fil ne dit pas pourquoi, et je ne vais pas l'inventer. Mais les chiffres parlent : Severson, c'est 13 points en 27 matchs et le **57e rang sur 714 au PB Heat %**. Payé 6,2 M$, PB Market Value de 5,5 M$. Voronkov, lui, c'est 5 points en 19 matchs (4,0 M$ de valeur contre 4,2 M$ de contrat)."
+   },
+   {
+    "p": "Les Blue Jackets ont gagné 5 de suite et grimpé au 21e rang de nos **Power rankings** (+6 cette semaine). Ils restent à 30,4 % de chances de séries. Mon avis : on ne touche pas à un alignement qui gagne. Mais un défenseur à 6,2 M$ qui regarde de la passerelle, ça finit toujours par sonner au téléphone des autres DG."
+   },
+   {
+    "h": "Buffalo et New York s'échangent leurs maux de tête"
+   },
+   {
+    "p": "Le seul vrai échange de la journée : Buffalo envoie [[8480802|Ryan McLeod]] aux Rangers contre [[8482073|Braden Schneider]] ([Daily Faceoff](https://www.dailyfaceoff.com/news/ryan-mcleod-braden-schneider-trade-new-york-rangers-buffalo-sabres), [Pro Hockey Rumors](https://www.prohockeyrumors.com/2026/12/sabres-trade-ryan-mcleod-to-rangers-for-braden-schneider.html)). McLeod a encore deux ans à 5 M$ ; Schneider finit un an à 5,5 M$. Notre PB Market Value met les deux au plancher (0,8 M$) : 8 points en 27 matchs contre 3 en 31. Mon avis : Buffalo gagne ce deal-là au calendrier : se débarrasser d'une année de trop, c'est aussi naturel qu'une poutine avec du fromage. Les Rangers, 22es (-5) et à 29,9 % de chances de séries, s'achètent un an de plus d'un contrat que nos chiffres trouvent trop cher."
+   },
+   {
+    "h": "Hughes, le dossier de l'été"
+   },
+   {
+    "p": "[Pro Hockey Rumors](https://www.prohockeyrumors.com/2026/12/morning-notes-hughes-buium-edvinsson.html) écrit que si [[8480800|Quinn Hughes]] se rend au marché, les Rangers vont lever la main. Logique : 36 points en 28 matchs, 3e de notre course au Norris (9,5 %), et une PB Market Value de 12,7 M$ pour un contrat de 7,85 M$. Ma prédiction : le Wild (5e, 97,1 % de chances de séries, 6,1 % pour la Coupe) ne bouge pas Hughes à la date limite. On ne vend pas son meilleur défenseur quand on est un des quatre favoris de la Coupe."
+   },
+   {
+    "h": "Édition grandes rafales"
+   },
+   {
+    "liste": [
+     "Il y a deux jours, je prédisais que [[8471675|Sidney Crosby]] serait encore un Penguin le 1er janvier. [The Hockey Writers](https://thehockeywriters.com/nhl-rumors-canadiens-dobson-talk-oilers-crosby-hiller-leafs-senators-ready-12-10-2026/) remet son avenir sur la table, mais Pittsburgh est rendu à 4,7 % de chances de séries (6,6 % mercredi). Je maintiens.",
+     "Seattle place [[8482713|Mackie Samoskevich]] sur la liste des blessés (19 points en 28 matchs, PB Market Value 5,5 M$ contre 3,9 M$) et rappelle Oscar Fisker Molgaard. Le Kraken est à 27,8 %.",
+     "[[8484783|Artyom Levshunov]] est rayé de l'alignement à Chicago pour une « remise à zéro » ([Pro Hockey Rumors](https://www.prohockeyrumors.com/2026/12/artyom-levshunov-healthy-scratched-for-reset.html)) : 3 points en 32 matchs.",
+     "[[8482221|Devon Levi]] revient sur son passage à Buffalo ([Daily Faceoff](https://www.dailyfaceoff.com/news/edmonton-oilers-devon-levi-reflects-on-time-buffalo-sabres-nhl-trade-didnt-understand-why-didnt-like-me)). 15 victoires, 5,0 M$ de valeur pour 0,8 M$. Edmonton (6 de suite) n'a toujours fait aucun échange majeur : ma prédiction du 5 décembre tient.",
+     "[[8483482|Tristan Luneau]] fait taire les sceptiques à Anaheim ([RDS](https://www.rds.ca/hockey/lnh/article/un-envol-spectaculaire-pour-tristan-luneau/)) : 22 points en 33 matchs, PB Market Value de 4,7 M$.",
+     "Buffalo réactive [[8482896|Tyson Kozak]] ([Pro Hockey Rumors](https://www.prohockeyrumors.com/2026/12/sabres-activate-tyson-kozak-reassign-caleb-jones.html)), Pittsburgh ramène Nicholas Robertson, St. Louis soumet Arseni Koromyslov au ballottage ([Pro Hockey Rumors](https://www.prohockeyrumors.com/2026/12/blues-place-arseni-koromyslov-on-unconditional-waivers.html)). Ottawa donne un contrat d'entrée de 3 ans à Jaxon Cover."
+    ]
+   },
+   {
+    "p": "Chaque échange de la saison est noté sur 100 % dans la section **Transactions** de PuckProb."
+   },
+   {
+    "p": "— Cloud Talbot, pour PuckProb.ca"
+   }
+  ],
+  "en": [
+   {
+    "p": "Coffee in hand, let's go. In Columbus, they keep winning… and they're leaving over $10M of contracts in the press box. According to [The Hockey Writers](https://thehockeywriters.com/blue-jackets-gameday-notebook-johnson-severson-voronkov-scratched-again-12-10-2026/), [[8476923|Damon Severson]], [[8481716|Dmitri Voronkov]] and Kent Johnson are scratched again. Our feed doesn't say why, and I won't make it up. But the numbers talk: Severson has 13 points in 27 games and sits **57th of 714 in PB Heat %**. Paid $6.2M, PB Market Value $5.5M. Voronkov has 5 points in 19 games ($4.0M of value against a $4.2M deal)."
+   },
+   {
+    "p": "The Blue Jackets have won 5 straight and climbed to 21st in our **Power rankings** (+6 this week). They still sit at a 30.4% playoff prob. My take: you don't mess with a lineup that wins. But a $6.2M defenceman watching from the press box always ends up ringing other GMs' phones."
+   },
+   {
+    "h": "Buffalo and New York swap headaches"
+   },
+   {
+    "p": "The only real trade of the day: Buffalo sends [[8480802|Ryan McLeod]] to the Rangers for [[8482073|Braden Schneider]] ([Daily Faceoff](https://www.dailyfaceoff.com/news/ryan-mcleod-braden-schneider-trade-new-york-rangers-buffalo-sabres), [Pro Hockey Rumors](https://www.prohockeyrumors.com/2026/12/sabres-trade-ryan-mcleod-to-rangers-for-braden-schneider.html)). McLeod has two more years at $5M; Schneider is finishing a one-year, $5.5M deal. Our PB Market Value puts both at the floor ($0.8M): 8 points in 27 games vs 3 in 31. My take: Buffalo wins this one on the calendar: shedding an extra year is a no-brainer. The Rangers, 22nd (-5) with a 29.9% playoff prob, just bought an extra year of a contract our numbers find too pricey."
+   },
+   {
+    "h": "Hughes, the summer's big file"
+   },
+   {
+    "p": "[Pro Hockey Rumors](https://www.prohockeyrumors.com/2026/12/morning-notes-hughes-buium-edvinsson.html) writes that if [[8480800|Quinn Hughes]] reaches the market, the Rangers will put their hand up. Makes sense: 36 points in 28 games, 3rd in our Norris race (9.5%), and a PB Market Value of $12.7M on a $7.85M contract. My prediction: the Wild (5th, 97.1% playoff prob, 6.1% Cup prob) do not move Hughes at the deadline. You don't sell your best defenceman when you're one of the four Cup favourites."
+   },
+   {
+    "h": "Gale-force quick hits"
+   },
+   {
+    "liste": [
+     "Two days ago, I predicted [[8471675|Sidney Crosby]] would still be a Penguin on January 1. [The Hockey Writers](https://thehockeywriters.com/nhl-rumors-canadiens-dobson-talk-oilers-crosby-hiller-leafs-senators-ready-12-10-2026/) puts his future back on the table, but Pittsburgh is down to a 4.7% playoff prob (6.6% on Wednesday). I'm sticking with it.",
+     "Seattle puts [[8482713|Mackie Samoskevich]] on injured reserve (19 points in 28 games, PB Market Value $5.5M vs $3.9M) and recalls Oscar Fisker Molgaard. The Kraken sit at 27.8%.",
+     "[[8484783|Artyom Levshunov]] is a healthy scratch in Chicago for a \"reset\" ([Pro Hockey Rumors](https://www.prohockeyrumors.com/2026/12/artyom-levshunov-healthy-scratched-for-reset.html)): 3 points in 32 games.",
+     "[[8482221|Devon Levi]] looks back on his time in Buffalo ([Daily Faceoff](https://www.dailyfaceoff.com/news/edmonton-oilers-devon-levi-reflects-on-time-buffalo-sabres-nhl-trade-didnt-understand-why-didnt-like-me)). 15 wins, $5.0M of value for $0.8M. Edmonton (6 straight) still hasn't made a major trade: my December 5 prediction holds.",
+     "[[8483482|Tristan Luneau]] is silencing the sceptics in Anaheim ([RDS](https://www.rds.ca/hockey/lnh/article/un-envol-spectaculaire-pour-tristan-luneau/)): 22 points in 33 games, a $4.7M PB Market Value.",
+     "Buffalo activates [[8482896|Tyson Kozak]] ([Pro Hockey Rumors](https://www.prohockeyrumors.com/2026/12/sabres-activate-tyson-kozak-reassign-caleb-jones.html)), Pittsburgh brings back Nicholas Robertson, St. Louis puts Arseni Koromyslov on waivers ([Pro Hockey Rumors](https://www.prohockeyrumors.com/2026/12/blues-place-arseni-koromyslov-on-unconditional-waivers.html)). Ottawa gives Jaxon Cover a 3-year entry-level deal."
+    ]
+   },
+   {
+    "p": "Every trade of the season is graded out of 100% in PuckProb's **Transactions** section."
+   },
+   {
+    "p": "— Cloud Talbot, for PuckProb.ca"
+   }
+  ]
+ },
+ "vedette": {
+  "id": "8476923",
+  "n": "Damon Severson",
+  "eq": "CBJ",
+  "no": 78,
+  "etiquette": {
+   "fr": "Encore sur la passerelle",
+   "en": "Scratched again"
+  },
+  "sous": {
+   "fr": "Blue Jackets · 57e sur 714 au PB Heat %",
+   "en": "Blue Jackets · 57th of 714 in PB Heat %"
+  },
+  "cases": [
+   {
+    "v": "13",
+    "fr": "points en 27 matchs",
+    "en": "points in 27 games"
+   },
+   {
+    "v": "5,5 M$",
+    "v_en": "$5.5M",
+    "fr": "PB Market Value (contrat 6,2 M$)",
+    "en": "PB Market Value ($6.2M contract)"
+   }
+  ]
+ },
+ "points": {
+  "fr": [
+   "McLeod aux Rangers, Schneider à Buffalo",
+   "Hughes : 12,7 M$ de valeur, 7,85 M$ payé",
+   "Samoskevich sur la liste des blessés"
+  ],
+  "en": [
+   "McLeod to the Rangers, Schneider to Buffalo",
+   "Hughes: $12.7M value, $7.85M paid",
+   "Samoskevich on injured reserve"
+  ]
+ },
+ "ids": [
+  "n:1e97bb460595",
+  "n:5f4288f8959b",
+  "n:72f175d57c23",
+  "d9b1057f016c",
+  "n:a70aee2d62d4",
+  "n:55944fe3f5ed",
+  "n:cd6575771f46",
+  "d03356a2dc7b",
+  "n:2c770863134e",
+  "n:3f72b99261c7",
+  "n:121d148609b3",
+  "cdd867667880"
+ ],
+ "depuis": "2026-12-10T12:17",
+ "jusqu": "2026-12-11T12:24",
+ "saison": "20262027"
+}

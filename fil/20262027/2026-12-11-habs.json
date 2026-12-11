@@ -1,0 +1,107 @@
+{
+ "jour": "2026-12-11",
+ "cle": "2026-12-11-habs",
+ "section": "habs",
+ "par": "claude",
+ "auteur": "Gerry Mitchell",
+ "titre": {
+  "fr": "Trois de suite, et sous la barre des 50 %",
+  "en": "Three straight, and under the 50% line"
+ },
+ "titre_court": {
+  "fr": "Sous la barre des 50 %",
+  "en": "Under the 50% line"
+ },
+ "chapeau": {
+  "fr": "Le CH glisse à 48,9 % pour les séries après une 3e défaite de suite. Caufield est encore froid, la direction ne vend pas Dobson, et Columbus attend samedi.",
+  "en": "The Habs slip to 48.9% for the playoffs after a third straight loss. Caufield is still cold, management isn't selling Dobson, and Columbus awaits Saturday."
+ },
+ "corps": {
+  "fr": [
+   {
+    "p": "Le pouls du CH : 16e de nos **Power rankings** (-4 cette semaine), 48,9 % de chances de séries. Il y a une semaine, on était à 59,2 %. Le 20 novembre, à 84,1 %. Trois défaites de suite : 1-2 contre Ottawa, 3-5 contre Vegas, 3-4 en prolongation contre Anaheim. Une victoire dans les 10 derniers (1-7-2)."
+   },
+   {
+    "p": "Je me suis trompé : j'avais dit qu'on irait chercher un point contre Vegas. Rien. Et le portrait ne change pas : [[8481540|Cole Caufield]] est 711e sur 714 au **PB Heat %**, [[8480018|Nick Suzuki]] 687e, [[8476479|Phillip Danault]] 688e. Pendant ce temps, [[8482964|Arber Xhekaj]] (69e) et [[8482775|Oliver Kapanen]] (91e) tirent la charrue."
+   },
+   {
+    "p": "Dans le bruit, [The Hockey Writers](https://thehockeywriters.com/nhl-rumors-canadiens-dobson-talk-oilers-crosby-hiller-leafs-senators-ready-12-10-2026/) rapporte que le CH repousse les rumeurs d'échange autour de [[8480865|Noah Dobson]]. Mon avis : bonne affaire. Dobson, c'est 10 points en 33 matchs et une PB Market Value de 2,9 M$ pour un contrat de 9,5 M$. Vendre là, c'est vendre au plus bas."
+   },
+   {
+    "p": "Samedi, on va à Columbus, qui a gagné cinq de suite. Ma prédiction : la séquence s'arrête à trois, le CH gagne à Columbus."
+   },
+   {
+    "p": "La courbe de nos chances de séries se suit match après match dans la section **Séries** de PuckProb."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, pour PuckProb.ca"
+   }
+  ],
+  "en": [
+   {
+    "p": "The Habs' pulse: 16th in our **Power rankings** (-4 this week), 48.9% playoff prob. A week ago, we were at 59.2%. On November 20, 84.1%. Three straight losses: 1-2 against Ottawa, 3-5 against Vegas, 3-4 in overtime against Anaheim. One win in the last 10 (1-7-2)."
+   },
+   {
+    "p": "I was wrong: I said we'd get a point against Vegas. Nothing. And the picture doesn't change: [[8481540|Cole Caufield]] is 711th of 714 in **PB Heat %**, [[8480018|Nick Suzuki]] 687th, [[8476479|Phillip Danault]] 688th. Meanwhile, [[8482964|Arber Xhekaj]] (69th) and [[8482775|Oliver Kapanen]] (91st) are pulling the cart."
+   },
+   {
+    "p": "Amid the noise, [The Hockey Writers](https://thehockeywriters.com/nhl-rumors-canadiens-dobson-talk-oilers-crosby-hiller-leafs-senators-ready-12-10-2026/) reports the Habs are pushing back on trade talk around [[8480865|Noah Dobson]]. My take: good call. Dobson has 10 points in 33 games and a $2.9M PB Market Value on a $9.5M contract. Selling now means selling at the bottom."
+   },
+   {
+    "p": "Saturday, we visit Columbus, winners of five straight. My prediction: the skid stops at three, the Habs win in Columbus."
+   },
+   {
+    "p": "Follow our playoff prob curve game by game in PuckProb's **Playoffs** section."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, for PuckProb.ca"
+   }
+  ]
+ },
+ "vedette": {
+  "id": "8481540",
+  "n": "Cole Caufield",
+  "eq": "MTL",
+  "no": 13,
+  "etiquette": {
+   "fr": "Toujours froid",
+   "en": "Still cold"
+  },
+  "sous": {
+   "fr": "Canadien · 711e sur 714 au PB Heat %",
+   "en": "Canadiens · 711th of 714 in PB Heat %"
+  },
+  "cases": [
+   {
+    "v": "12 B",
+    "v_en": "12 G",
+    "fr": "en 33 matchs",
+    "en": "in 33 games"
+   },
+   {
+    "v": "48,9 %",
+    "v_en": "48.9%",
+    "fr": "chances de séries du CH",
+    "en": "Habs playoff prob"
+   }
+  ]
+ },
+ "points": {
+  "fr": [
+   "Trois défaites de suite",
+   "Le CH garde Dobson",
+   "Samedi à Columbus"
+  ],
+  "en": [
+   "Three straight losses",
+   "Habs keep Dobson",
+   "Saturday in Columbus"
+  ]
+ },
+ "ids": [
+  "n:72f175d57c23"
+ ],
+ "depuis": "2026-12-10T12:17",
+ "jusqu": "2026-12-11T12:24",
+ "saison": "20262027"
+}
