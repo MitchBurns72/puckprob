@@ -1362,7 +1362,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
 .ab{font:700 11px var(--f-body,system-ui);font-style:normal;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:baseline}.st-pb{margin:-2px 0 6px!important;font:700 13px var(--f-body,system-ui)!important;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 </style>
 <!-- Le style « carte » de PuckProb (fond marine, rangées pâles, titres Teko) : docs/carte.css, après le style de base -->
-<link rel="stylesheet" href="carte.css?v=314506ad">
+<link rel="stylesheet" href="carte.css?v=27c0d135">
 <meta name="google-adsense-account" content="ca-pub-1129267228196054">
 <script data-goatcounter="https://puckprob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -1446,6 +1446,7 @@ a.fiche:hover{text-decoration:underline;text-decoration-color:var(--goal);text-u
   </section>
 
   <section id="p-coupe" role="tabpanel" aria-labelledby="t-coupe" hidden>
+    <div class="ppn-ih tr-k" id="tr-cartes"></div>
     <div class="ctrls"><div class="row" id="f-troph">
       <button class="chip big" data-v="coupe" aria-pressed="true">Coupe</button>
       <button class="chip big" data-v="classement" aria-pressed="false">Classement</button>
@@ -3907,24 +3908,45 @@ function spark(vals, inv = false, titre = null, fmt = null, pm = null){
   v.forEach((_, i) => pos.push(i ? pos[i - 1] + 1 + (m ? m[i] : 0) : 0));
   const fin = m ? m[v.length] : 0, tot = pos[v.length - 1] + fin || 1, u = 100 / tot;
   const XX = (q) => (q * u).toFixed(1);
-  let d = "", ab = "", bandes = "", p0 = null, p1 = null, prec = null, nm = 0;
-  const bande = (a, b) => b > a ? `<rect class="spk-m" x="${a.toFixed(1)}" y="0" width="${(b - a).toFixed(1)}" height="26"/>` : "";
+  let d = "", ab = "", p0 = null, p1 = null, prec = null, nm = 0;
+  // Une absence d'un bloc = une seule bande rouge, et le pointillé tout le long (Mitch, 10 déc. 2026 : « les matchs
+  // manqués, sorte bizarre dans les petits graphs »). Une courbe jour par jour (trophées, src/absences.par_jours)
+  // garde un point chaque matin, même les jours sans match de son équipe (pm = -1 : rien joué, rien manqué) : chaque
+  // match manqué faisait sa petite bande, coupée par le point du lendemain = des rayures. Sur ces courbes-là, les
+  // jours sans match pris entre deux matchs manqués font partie de l'absence. Sur une courbe d'un point par match
+  // joué, un point entre deux absences est un match joué : les bandes restent séparées.
+  const m0 = Array.isArray(pm) && m ? pm.map(x => +x || 0) : null, quot = !!m0 && m0.some(x => x < 0);
+  const ab_ = v.map((_, i) => !!(m && i && m[i] > 0));
+  if (quot){
+    const fin_ = m[v.length] > 0;
+    for (let i = 1; i < v.length; i++){
+      if (ab_[i] || m0[i] >= 0) continue;
+      let a_ = i - 1; while (a_ > 0 && !ab_[a_] && m0[a_] < 0) a_--;
+      let b_ = i + 1; while (b_ < v.length && !ab_[b_] && m0[b_] < 0) b_++;
+      if (a_ > 0 && ab_[a_] && (b_ < v.length ? ab_[b_] : fin_)) ab_[i] = "relie";
+    }
+  }
+  const BB = [];
+  let precAb = false;
   v.forEach((x, i) => {
     if (x == null || isNaN(x)) return;
-    const X = XX(pos[i]), q = [X, Y(x), x], man = m && i && prec ? m[i] : 0;
-    if (man){
-      nm += man;
-      bandes += bande(+prec[0] + u / 2, +X - u / 2);
+    const X = XX(pos[i]), q = [X, Y(x), x], dedans = !!(prec && ab_[i]);
+    if (dedans){
+      nm += ab_[i] === "relie" ? 0 : m[i];
+      const a0 = +prec[0] + u / 2, b0 = +X - u / 2;
+      if (quot && precAb && BB.length) BB[BB.length - 1][1] = Math.max(BB[BB.length - 1][1], b0);
+      else if (b0 > a0) BB.push([a0, b0]);
       ab += `M${prec[0]},${prec[1]}L${X},${q[1]}`;
       d += `M${X},${q[1]}`;
     } else d += `${d ? "L" : "M"}${X},${q[1]}`;
-    p1 = q; prec = q; if (!p0) p0 = q;
+    precAb = dedans; p1 = q; prec = q; if (!p0) p0 = q;
   });
   if (fin && p1){
     nm += fin;
-    bandes += bande(+p1[0] + u / 2, 100);
+    if (quot && precAb && BB.length) BB[BB.length - 1][1] = 100; else BB.push([+p1[0] + u / 2, 100]);
     ab += `M${p1[0]},${p1[1]}L100,${p1[1]}`;
   }
+  const bandes = BB.filter(([a, b]) => b > a).map(([a, b]) => `<rect class="spk-m" x="${a.toFixed(1)}" y="0" width="${(b - a).toFixed(1)}" height="26"/>`).join("");
   const pt = (q, c) => `<path class="${c}" d="M${q[0]},${q[1]}h0"/>`;
   const lab = (q, c) => fmt ? `<span class="${c}">${fmt(q[2])}</span>` : "";
   const t = (titre || L("Jour après jour", "Day by day")) + (nm ? ` · ${nm} ${L(nm > 1 ? "matchs manqués" : "match manqué", nm > 1 ? "missed games" : "missed game")}${fin ? L(` (absent depuis ${fin} match${fin > 1 ? "s" : ""})`, ` (out the last ${fin})`) : ""}` : "");
@@ -11080,8 +11102,35 @@ function simSaison(vite, graine){
   pas();
 }
 document.addEventListener("click", (e) => { if (e.target.closest?.("#sv-go")){ $("#sv-go").textContent = L("Rejouer une autre saison", "Play another season"); simSaison(false); } });
+// Les cartes qu'on glisse en haut des trophées, comme les In House Stats (Mitch, 10 déc. 2026 : « les probs de
+// trophées, qu'on puisse scroller le truc comme dans In House ») : une carte par trophée avec son n° 1 de ce matin ;
+// toucher une carte = toucher sa pastille du filtre (même chemin, même adresse). Les classes .ih-* viennent de nav.js :
+// le même look que les cartes In House, au pixel près.
+function trCartes(v){
+  const el = $("#tr-cartes");
+  if (!el) return;
+  const nomC = (n) => String(n || "").replace(/<[^>]+>/g, "").split(" ").slice(-1)[0];
+  const T = D.trophees?.trophees || {}, E = D.coupe?.equipes || [], TE = D.coupe?.trophees_equipe || {};
+  const chef = (k) => {
+    if (k === "coupe"){ const x = E.slice().sort((a, b) => (b.p_coupe || 0) - (a.p_coupe || 0))[0]; return x ? [nomEq(x.t), pcTxt(x.p_coupe)] : null; }
+    if (k === "classement"){ const x = E.slice().sort((a, b) => (b.pts || 0) - (a.pts || 0) || (a.pj || 0) - (b.pj || 0))[0]; return x ? [nomEq(x.t), `${x.pts} pts`] : null; }
+    if (TROPH_EQ[k]){ const x = (TE[k] || [])[0]; return x ? [k === "smythe" || k === "adams" ? nomC(trophEqNom(k, x)) : nomEq(x.t), pcTxt(x.p)] : null; }
+    const x = T[k]?.dispo && T[k].top?.[0]; return x ? [nomC(x.nom), pcTxt(x.p)] : null;
+  };
+  const eqK = new Set(["coupe", "classement", "presidents", "jennings", "adams"]);
+  el.innerHTML = `<div class="ih-r">` + [...document.querySelectorAll("#f-troph .chip[data-v]")].map(b => {
+    const k = b.dataset.v, c = chef(k), g = eqK.has(k) ? 0 : 1;
+    return `<a class="ih-k g${g}" href="#${k}" data-trk="${k}"${k === v ? ' aria-current="page"' : ""}><small>${g ? L("Joueurs", "Players") : L("Équipes", "Teams")}</small>`
+      + `<span class="ih-n"><i>${TROPH_ICO[k] || TROPH_IMG.has(k) ? trophEmb(k, 22) : ""}</i><b>${b.textContent.trim()}</b></span>`
+      + `<span class="ih-l">${c ? `1. <b>${c[0]}</b> ${c[1]}` : "&nbsp;"}</span></a>`; }).join("") + "</div>";
+  const cc = el.querySelector("[aria-current]"), rr = el.querySelector(".ih-r");
+  if (cc && rr) requestAnimationFrame(() => { if (cc.offsetLeft < rr.scrollLeft || cc.offsetLeft + cc.offsetWidth > rr.scrollLeft + rr.clientWidth) rr.scrollLeft = Math.max(0, cc.offsetLeft - 14); });
+}
+document.addEventListener("click", (e) => { const a = e.target.closest?.("[data-trk]"); if (!a) return; e.preventDefault();
+  document.querySelector(`#f-troph .chip[data-v="${a.dataset.trk}"]`)?.click(); });
 function trophees(){
   const v = S.troph || "coupe";
+  trCartes(v);
   // La pastille allumée suit toujours ce qui est affiché (une adresse ou un lien qui change S.troph sans cliquer)
   document.querySelectorAll("#f-troph .chip[data-v]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
   if (S.sai && !CUP0 && SAI?.saisons?.[S.sai]){ cupSai(); return; }
@@ -13736,8 +13785,8 @@ new MutationObserver(() => { clearTimeout(boutons.t); boutons.t = setTimeout(bou
 })();
 </script>
 
-<script src="pub.js?v=314506ad" data-client="ca-pub-1129267228196054" defer></script>
-<script src="club.js?v=314506ad" defer></script>
+<script src="pub.js?v=27c0d135" data-client="ca-pub-1129267228196054" defer></script>
+<script src="club.js?v=27c0d135" defer></script>
 <script src="nav.js?v=84bfbd6b56" defer></script>
 </body>
 </html>
