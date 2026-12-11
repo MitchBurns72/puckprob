@@ -148,7 +148,7 @@ async function clPartager(btn){
       // Mitch, 11 déc. 2026) ; le site en garde une copie (/logos/, src/site_public.py) que la capture, elle, peut lire
       if (PUBLIC) k.querySelectorAll('img[src*="assets.nhle.com/logos/nhl/svg/"]').forEach(im => { const m = /\/([A-Z]{2,3})_(light|dark)\.svg/.exec(im.src); if (m) im.src = `/logos/${m[1]}_${m[2]}.svg`; });
       box.appendChild(k); fiche.closest(".cl-in, #cl")?.appendChild(box);
-      const f = await clCopieCapture(box, ".rb-ctl", t, 430, u);
+      const f = await clCopieCapture(box, ".rb-ctl", t, 0, u);
       pret = (await ptEnvoyerFichier(f, t, u)) === "encore";
     } catch (ex) {}
     finally {
