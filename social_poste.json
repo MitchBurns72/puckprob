@@ -1,12 +1,4 @@
 {
- "2026-11-20-nuit-story-up": {
-  "fb": "1774017634108089",
-  "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
-  "type": "story",
-  "titre": "Story · Gainers",
-  "publie": true,
-  "quand": "2026-11-20T00:55-05:00"
- },
  "2026-11-20-nuit-story-down": {
   "fb": "2974822522879978",
   "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
@@ -3555,6 +3547,14 @@
   "titre": "PB On The Wire · Severson sur la passerelle, Hughes dans la vitrine",
   "publie": true,
   "quand": "2026-12-11T13:55-05:00"
+ },
+ "2026-12-11-matin-fil-story": {
+  "fb": "1920952552693037",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · PB On The Wire · Severson sur la passerelle, Hughes dans la vitrine",
+  "publie": true,
+  "quand": "2026-12-11T14:00-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
