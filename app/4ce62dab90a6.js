@@ -6673,20 +6673,20 @@ async function ptCapture(c){
   g.fillStyle = "#FFB81C"; g.fillRect(0, cv.height, c2.width, 8);
   g.fillStyle = "#FFFFFF"; g.font = "italic 800 52px 'Barlow Condensed', sans-serif"; g.textBaseline = "middle"; g.fillText("PUCKPROB", 36, cv.height + 54);
   g.fillStyle = "#9FB3CB"; g.font = "600 24px Inter, system-ui, sans-serif";
-  g.fillText(lienExact().replace(/^https?:\/\//, "").slice(0, 70), 36, cv.height + 112);
+  g.fillText((c.lien || lienExact()).replace(/^https?:\/\//, "").slice(0, 70), 36, cv.height + 112);
   const ty = c.jpeg ? "image/jpeg" : "image/png", bl = await new Promise(ok => c2.toBlob(ok, ty, 0.9));
   return new File([bl], "puckprob-" + (nrm(c.titre).replace(/ /g, "-").slice(0, 40) || "page") + (c.jpeg ? ".jpg" : ".png"), { type: ty });
 }
 let PT_PRET = null;
-async function ptEnvoyerFichier(f, titre){
-  const texte = `${titre} · ${lienExact()}`, fs = Array.isArray(f) ? f : [f];
+async function ptEnvoyerFichier(f, titre, lien){
+  const texte = `${titre} · ${lien || lienExact()}`, fs = Array.isArray(f) ? f : [f];
   if (navigator.canShare?.({ files: fs })){
     try { await navigator.share({ files: fs, text: texte, title: "PuckProb" }); return "ok"; }
-    catch (e){ if (e.name === "AbortError") return "ok"; if (e.name === "NotAllowedError"){ PT_PRET = { f, titre }; return "encore"; } }
+    catch (e){ if (e.name === "AbortError") return "ok"; if (e.name === "NotAllowedError"){ PT_PRET = { f, titre, lien }; return "encore"; } }
   }
   // Ordinateur : les images se téléchargent, le lien est copié
   fs.forEach((x, i) => setTimeout(() => { const a = document.createElement("a"); a.href = URL.createObjectURL(x); a.download = x.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, i * 400));
-  navigator.clipboard?.writeText(lienExact()).catch(() => {});
+  navigator.clipboard?.writeText(lien || lienExact()).catch(() => {});
   return "telecharge";
 }
 function ptMenu(sec){

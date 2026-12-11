@@ -100,14 +100,14 @@ function fermer(){
 //   - un tableau : le titre, la phrase « Tu regardes », les 15 premières lignes (sans les menus ni l'aide) ;
 //   - les séquences de matchs : 1) la séquence (titre, ruban, tuiles, courbe) ; 2) le rapport, s'il est sorti.
 // On capture une COPIE posée hors de l'écran dans le tableau (les mêmes styles), pour ne rien faire bouger à l'écran.
-async function clCopieCapture(src, enlever, titre, largeur){
+async function clCopieCapture(src, enlever, titre, largeur, lien){
   const k = src.cloneNode(true), W = Math.max(src.getBoundingClientRect().width, largeur || 0);
   k.querySelectorAll(enlever).forEach(n => n.remove());
   k.removeAttribute("id"); k.querySelectorAll("[id]").forEach(n => n.removeAttribute("id"));
   k.style.cssText += `;position:absolute;left:-12000px;top:0;width:${W}px;max-width:none;margin:0`;
   k.querySelectorAll(".sg-tab").forEach(t => { t.style.overflow = "visible"; });
   src.parentNode.appendChild(k);
-  try { return await ptCapture({ el: k, titre, jpeg: true, style: { position: "static", left: "auto", top: "auto" } }); }
+  try { return await ptCapture({ el: k, titre, lien, jpeg: true, style: { position: "static", left: "auto", top: "auto" } }); }
   finally { k.remove(); }
 }
 // Le téléphone refuse le partage si l'image a pris plus de ~5 s à se faire (le « toucher » est expiré) : le bouton
@@ -116,18 +116,42 @@ async function clCopieCapture(src, enlever, titre, largeur){
 async function clPartager(btn){
   const el = document.getElementById("cl"), cin = el?.querySelector(".cl-in"); if (!cin) return;
   if (btn?.dataset.pret && PT_PRET){
-    const r = await ptEnvoyerFichier(PT_PRET.f, PT_PRET.titre);
+    const r = await ptEnvoyerFichier(PT_PRET.f, PT_PRET.titre, PT_PRET.lien);
     if (r !== "encore"){ PT_PRET = null; delete btn.dataset.pret; btn.textContent = btn.dataset.t0 || btn.textContent; }
     return;
   }
   const titre = CL.cfg?.titre || "PuckProb", seq = !CL.cle && CL.dern?.cle === "seq";
-  // Le Stretch Report se partage en LIEN (Mitch, 6 déc. 2026 : « 8 pics c'est gossant » ; le lien = tout le rapport,
-  // triable, la même séquence et les mêmes filtres). Appelé tout de suite, dans le toucher : le téléphone l'accepte.
+  // Le Stretch Report (Mitch, 11 déc. 2026 : « ça prendrait un bouton share qui share l'image aussi ») : rapport
+  // ouvert, UNE image (le haut du rapport : l'entête, les tuiles, En bref, les matchs, Pourquoi) + le lien qui ouvre ce
+  // rapport-là, aux dates exactes (sqLienPartage). Rapport fermé : juste le lien du tableau. (Avant, le 6 déc. :
+  // « 8 pics c'est gossant » ; le rapport tient maintenant sur une page, le haut fait une seule image lisible.)
   if (seq){
-    sqLien();
-    const u = lienExact(), t = `PB Stretch Report · ${String(CL.cfg?.ou?.() || "").replace(/<[^>]+>/g, "")}`;
-    if (navigator.share) navigator.share({ title: t, text: t, url: u }).catch(() => {});
-    else navigator.clipboard?.writeText(u).then(() => toastPt(L("Lien copié", "Link copied"))).catch(() => {});
+    const fiche = SQ.rap && document.querySelector("#rb-rap .rb-fiche");
+    const u = sqLienPartage(!!fiche), deE = SQ.mode === "eq" ? nomEq(SQ.eq) + (SQ.eq2 ? " vs " + nomEq(SQ.eq2) : "") : "";
+    const quand = SQ.dd?.[0] ? `${dCourt(SQ.dd[0])} → ${dCourt(SQ.dd[1])}` : "";
+    const t = ["PB Stretch Report", deE, quand].filter(Boolean).join(" · ");
+    if (!fiche){
+      sqLien();
+      if (navigator.share) navigator.share({ title: t, text: t, url: u }).catch(() => {});
+      else navigator.clipboard?.writeText(u).then(() => toastPt(L("Lien copié", "Link copied"))).catch(() => {});
+      return;
+    }
+    const b = btn || el.querySelector("[data-clpt]"), t0 = b?.textContent; let pret = false;
+    if (b){ b.disabled = true; b.textContent = L("Image…", "Image…"); }
+    const box = document.createElement("div"); box.className = "rb-rap"; box.style.cssText = "padding:0;border:0;background:#0B1220;box-shadow:none";
+    try {
+      const k = fiche.cloneNode(true); let n = 0;
+      // on garde l'entête, les tuiles, les joueurs en vedette et les 3 premières sections ; tout ce qui suit part
+      let fin = false;
+      [...k.children].forEach(c => { if (fin) { c.remove(); return; } if (c.matches("section.fen-s") && c.querySelector(":scope > h3") && ++n === 3) fin = true; });
+      box.appendChild(k); fiche.closest(".cl-in, #cl")?.appendChild(box);
+      const f = await clCopieCapture(box, ".rb-ctl", t, 430, u);
+      pret = (await ptEnvoyerFichier(f, t, u)) === "encore";
+    } catch (ex) {}
+    finally {
+      box.remove();
+      if (b){ b.disabled = false; if (pret){ b.dataset.pret = "1"; b.dataset.t0 = t0; b.textContent = L("Image prête : touche ici pour l'envoyer", "Image ready: tap here to send it"); } else b.textContent = t0; }
+    }
     return;
   }
   const b = btn || el.querySelector("[data-clpt]"), t0 = b?.textContent; let pret = false;
@@ -1329,6 +1353,7 @@ function sqRapEq(eq, t, s0, s1){
 // équipes sur les mêmes dates : le texte de chacune, qui produit et qui est froid de chaque bord, et des grilles
 // communes (les joueurs des deux, l'équipe et le coach avec une ligne chacun) pour les trier ensemble.
 function sqRapport(t, s0, s1){
+  SQ.dd = [t.d0, t.d1];                                // les dates exactes, pour le lien partagé (sqLienPartage)
   const A = [sqRapEq(SQ.eq, t, s0, s1)];
   if (SQ.eq2 && SQ.T[SQ.eq2]){ const d2 = SQ.T[SQ.eq2], t2 = sqTot(SQ.eq2, d2, sqSel(d2)); if (t2.n) A.push(sqRapEq(SQ.eq2, t2, sqSeries(SQ.eq2, t2.d0), sqSeries(SQ.eq2, t2.apres))); }
   const duo = A.length > 1, EQ_DE = {};
@@ -1425,15 +1450,25 @@ const sqSpNom = (sp) => sp === "dom" ? L("à domicile", "at home") : sp === "ext
 function sqLien(){
   const p = SQ.mode === "j" ? ["j", SQ.ids.join(",") || "-"] : SQ.mode === "ligue" ? ["ligue", "-"] : ["eq", SQ.eq];
   const per = SQ.per === "ruban" || SQ.per === "dates" ? `${SQ.d0 || "-"}_${SQ.d1 || "-"}` : SQ.per;
-  const h = `#sequence/${p[0]}/${p[1]}/${per}${SQ.sp ? "/" + SQ.sp.replace(":", "-") : "/-"}${SQ.eq2 ? "/" + SQ.eq2 : ""}`;
+  const h = `#sequence/${p[0]}/${p[1]}/${per}${SQ.sp ? "/" + SQ.sp.replace(":", "-") : "/-"}${SQ.eq2 ? "/" + SQ.eq2 : ""}${SQ.rap ? "/r" : ""}`;
   if (SQ.prev == null) SQ.prev = hashV();
   // le chemin de la page en plus (Mitch, 6 déc. 2026 : son lien ouvrait puckprob.ca/#sequence/... , une page vide) :
   // avec <base href="../">, « #sequence/... » tout seul pointait la racine du site
   try { remplacerH(h); } catch (e) {}
 }
+// Le lien du rapport à partager (Mitch, 11 déc. 2026 : « le mieux ») : les dates exactes de la séquence (pas « les 10
+// derniers », qui bougent à chaque match : la personne voit exactement le rapport de l'image, même dans un mois) et
+// « /r » : il s'ouvre direct sur le rapport. L'adresse de la page ne change pas (pas de replaceState ici).
+function sqLienPartage(rap){
+  const p = SQ.mode === "j" ? ["j", SQ.ids.join(",") || "-"] : SQ.mode === "ligue" ? ["ligue", "-"] : ["eq", SQ.eq];
+  const per = rap && SQ.dd?.[0] && SQ.dd?.[1] ? `${SQ.dd[0]}_${SQ.dd[1]}` : SQ.per === "ruban" || SQ.per === "dates" ? `${SQ.d0 || "-"}_${SQ.d1 || "-"}` : SQ.per;
+  const h = `#sequence/${p[0]}/${p[1]}/${per}${SQ.sp ? "/" + SQ.sp.replace(":", "-") : "/-"}${SQ.eq2 ? "/" + SQ.eq2 : ""}${rap ? "/r" : ""}`;
+  const base = /puckprob\.ca$/.test(location.host) ? location.origin : PT_PROD;
+  return base + adrPour(h);
+}
 function sqLireLien(h){
-  const m = /^#sequence\/(eq|ligue|j)\/([^/]+)\/([^/]+)(?:\/([^/]+))?(?:\/([A-Z]{3}))?$/.exec(h || ""); if (!m) return null;
-  const o = { mode: m[1], per: m[3], sp: m[4] && m[4] !== "-" ? m[4].replace("-", ":") : "", eq2: m[5] || "" };
+  const m = /^#sequence\/(eq|ligue|j)\/([^/]+)\/([^/]+)(?:\/([^/]+))?(?:\/([A-Z]{3}))?(\/r)?$/.exec(h || ""); if (!m) return null;
+  const o = { mode: m[1], per: m[3], sp: m[4] && m[4] !== "-" ? m[4].replace("-", ":") : "", eq2: m[5] || "", rap: !!m[6] };
   if (m[1] === "eq") o.eq = m[2]; if (m[1] === "j") o.ids = m[2] === "-" ? [] : m[2].split(",");
   if (/_/.test(o.per)){ const [a, b] = o.per.split("_"); o.d0 = a === "-" ? "" : a; o.d1 = b === "-" ? "" : b; o.per = "dates"; }
   return o;
@@ -1494,7 +1529,12 @@ CLA.seq = async (o = {}) => {
   const club = (() => { try { const c = localStorage.getItem("pp_club") || ""; return /^[A-Z]{3}$/.test(c) ? c : ""; } catch (e){ return ""; } })();
   const E = SQ.idx.equipes;
   Object.assign(SQ, { mode: o.mode || "eq", eq: o.eq && E[o.eq] ? o.eq : E[club] ? club : E.MTL ? "MTL" : Object.keys(E)[0], eq2: o.eq2 && E[o.eq2] ? o.eq2 : "", jr: "",
-    per: o.per || "10", d0: o.d0 || "", d1: o.d1 || "", sp: o.sp || "", clic: null, rap: false, ids: (o.ids || []).filter(id => SQ.noms[id]), prev: null });
+    per: o.per || "10", d0: o.d0 || "", d1: o.d1 || "", sp: o.sp || "", clic: null, rap: !!o.rap, ids: (o.ids || []).filter(id => SQ.noms[id]), prev: null });
+  // Le lien partagé du rapport (« …/r ») : il s'ouvre direct sur le rapport (Mitch, 11 déc. 2026 : la personne de Reddit
+  // tombe dessus sans rien toucher)
+  if (o.rap) (async () => { if (!sqToutesLa()) await sqToutes(); if (!SQ.rap) return; rendre();
+    for (let i = 0; i < 50 && !document.getElementById("rb-rap"); i++) await new Promise(ok => setTimeout(ok, 100));
+    document.getElementById("rb-rap")?.scrollIntoView({ block: "start" }); })();
   const eqs = Object.keys(E).sort((a, b) => nomEq(a).localeCompare(nomEq(b)));
   const cfg = { cat: "Tools", titre: "PB Stretch Report", tri: "pts", sansEq: true, videOk: true,
     note: ["Saison en cours, saison régulière. Un joueur échangé : ses matchs avec cette équipe. « En position de séries » : nos chances de séries de 50 % et plus ce matin.",
