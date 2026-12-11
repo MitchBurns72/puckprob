@@ -1,20 +1,4 @@
 {
- "2026-11-19-story-2026020357": {
-  "fb": "1647799663754149",
-  "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
-  "type": "story",
-  "titre": "Story · VAN @ SEA",
-  "publie": true,
-  "quand": "2026-11-19T21:30-05:00"
- },
- "2026-11-19-story-2026020358": {
-  "fb": "1452768839715405",
-  "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
-  "type": "story",
-  "titre": "Story · DAL @ VGK",
-  "publie": true,
-  "quand": "2026-11-19T21:50-05:00"
- },
  "2026-11-20-nuit-story-up": {
   "fb": "1774017634108089",
   "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
@@ -3549,6 +3533,28 @@
   "titre": "Habs On The Wire · Trois de suite, et sous la barre des 50 %",
   "publie": true,
   "quand": "2026-12-11T13:50-05:00"
+ },
+ "2026-12-11-habs-matin-fil-story": {
+  "fb": "4092026667595002",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Habs On The Wire · Trois de suite, et sous la barre des 50 %",
+  "publie": true,
+  "quand": "2026-12-11T13:55-05:00"
+ },
+ "2026-12-11-matin-fil": {
+  "fb": "1508565075663838_122120281953537152",
+  "fb_com": "122120281953537152_1679236643581710",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "fil",
+  "opt": {
+   "jour": "2026-12-11"
+  },
+  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-11/",
+  "lien_en": "https://puckprob.ca/on-the-wire/2026-12-11/",
+  "titre": "PB On The Wire · Severson sur la passerelle, Hughes dans la vitrine",
+  "publie": true,
+  "quand": "2026-12-11T13:55-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
