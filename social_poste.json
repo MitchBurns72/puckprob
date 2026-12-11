@@ -1,12 +1,4 @@
 {
- "2026-11-20-recap-story-1": {
-  "fb": "2297203644189950",
-  "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
-  "type": "story",
-  "titre": "Story · chances de séries, l'Est",
-  "publie": true,
-  "quand": "2026-11-20T08:00-05:00"
- },
  "2026-11-20-recap-story-2": {
   "fb": "2401554807267230",
   "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
@@ -3561,6 +3553,14 @@
   "titre": "Les 4 matchs du soir · Tonight's 4 games",
   "publie": true,
   "quand": "2026-12-11T14:20-05:00"
+ },
+ "2026-12-11-cesoir-story": {
+  "fb": "4635241033461604",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Ce soir, 4 matchs",
+  "publie": true,
+  "quand": "2026-12-11T17:00-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
