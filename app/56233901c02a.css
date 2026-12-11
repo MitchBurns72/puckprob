@@ -86,6 +86,14 @@ html.cl-ouvert{overflow:hidden}
 html .rb-rap .wi-carte.wi-carte.rb-fiche > header{background:linear-gradient(100deg,var(--df,var(--pf)) 0 80%,var(--dl,var(--pb)) 80% 100%);color:var(--dt,#fff);border-bottom:4px solid var(--dl,var(--pb));padding:14px 150px 14px 14px;min-height:170px}
 html .rb-rap .rb-fiche header .wi-hd .rb-titre{display:block;font:inherit;color:inherit;white-space:normal;margin:0;letter-spacing:0}
 html .rb-rap .rb-fiche .fen-logo{position:absolute;right:12px;top:50%;transform:translateY(-50%);margin:0}
+/* Rien ne se chevauche dans l'entête, même quand le titre passe sur 2 lignes (vu par Mitch sur son cell, 11 déc. 2026,
+   dans l'image partagée) : les lignes s'empilent, la petite ligne du haut reste sur une ligne, les pastilles ne se cassent pas */
+html .rb-rap .rb-fiche header .wi-hd > div{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+html .rb-rap .rb-fiche header .wi-hd > div > b{display:block;line-height:1.02;max-width:100%}
+html .rb-rap .rb-fiche header .wi-hd > div > b small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-bottom:3px;line-height:1.2}
+html .rb-rap .rb-fiche header .wi-hd > div > span{display:block;line-height:1.35}
+html .rb-rap .rb-fiche .fen-chips{display:flex;flex-wrap:wrap;gap:6px}
+html .rb-rap .rb-fiche .fen-chips i,html .rb-rap .rb-fiche .fen-s > h3 em{white-space:nowrap}
 @media (max-width:420px){ html .rb-rap .wi-carte.wi-carte.rb-fiche > header{padding-right:112px} }
 .rb-li{display:block;position:relative;padding-left:14px;margin-top:3px} .rb-li::before{content:"";position:absolute;left:3px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--muted)}
 .rb-dna td.rb-c{text-align:center;padding:4px 3px} .rb-dna td.rb-c span{display:inline-block;min-width:28px;padding:2px 4px;border-radius:6px;background:var(--c);color:#fff;font:800 12px/1.2 var(--f-display)} .rb-dna th{text-align:center} .rb-dna th:first-child,.rb-dna td:first-child{text-align:left} .rb-dna td small{color:var(--muted);font-size:10px}

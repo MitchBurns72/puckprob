@@ -144,6 +144,9 @@ async function clPartager(btn){
       // on garde l'entête, les tuiles, les joueurs en vedette et les 3 premières sections ; tout ce qui suit part
       let fin = false;
       [...k.children].forEach(c => { if (fin) { c.remove(); return; } if (c.matches("section.fen-s") && c.querySelector(":scope > h3") && ++n === 3) fin = true; });
+      // Les logos viennent du site de la LNH : la capture ne peut pas les lire (le rond restait blanc sur le cell de
+      // Mitch, 11 déc. 2026) ; le site en garde une copie (/logos/, src/site_public.py) que la capture, elle, peut lire
+      if (PUBLIC) k.querySelectorAll('img[src*="assets.nhle.com/logos/nhl/svg/"]').forEach(im => { const m = /\/([A-Z]{2,3})_(light|dark)\.svg/.exec(im.src); if (m) im.src = `/logos/${m[1]}_${m[2]}.svg`; });
       box.appendChild(k); fiche.closest(".cl-in, #cl")?.appendChild(box);
       const f = await clCopieCapture(box, ".rb-ctl", t, 430, u);
       pret = (await ptEnvoyerFichier(f, t, u)) === "encore";
