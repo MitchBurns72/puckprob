@@ -1,104 +1,8 @@
 {
  "jour": "2026-12-11",
- "maj": "2026-12-11T13:42-05:00",
+ "maj": "2026-12-11T15:54-05:00",
  "publier": true,
  "items": [
-  {
-   "id": "2026-12-11-habs-matin-fil",
-   "quand": "2026-12-11T13:48-05:00",
-   "image": "social/fil/2026-12-11/2026-12-11-habs-matin-fil.jpg",
-   "images": null,
-   "avant": null,
-   "retard": null,
-   "texte": "HABS ON THE WIRE · Trois de suite, et sous la barre des 50 %\n\nLe CH glisse à 48,9 % pour les séries après une 3e défaite de suite. Caufield est encore froid, la direction ne vend pas Dobson, et Columbus attend samedi.\n\nL'article complet : 1er commentaire.\n\nHABS ON THE WIRE · Three straight, and under the 50% line\n\nThe Habs slip to 48.9% for the playoffs after a third straight loss. Caufield is still cold, management isn't selling Dobson, and Columbus awaits Saturday.\n\nFull article: first comment.",
-   "texte_ig": "HABS ON THE WIRE · Trois de suite, et sous la barre des 50 %\n\nLe CH glisse à 48,9 % pour les séries après une 3e défaite de suite. Caufield est encore froid, la direction ne vend pas Dobson, et Columbus attend samedi.\n\nL'article complet : lien dans la bio.\n\nHABS ON THE WIRE · Three straight, and under the 50% line\n\nThe Habs slip to 48.9% for the playoffs after a third straight loss. Caufield is still cold, management isn't selling Dobson, and Columbus awaits Saturday.\n\nFull article: link in bio.",
-   "com": "Trois de suite, et sous la barre des 50 %\nhttps://puckprob.ca/fr/sur-le-fil/2026-12-11-habs/\n\nThree straight, and under the 50% line\nhttps://puckprob.ca/on-the-wire/2026-12-11-habs/",
-   "com_ig": "Trois de suite, et sous la barre des 50 %\nLien dans la bio · Link in bio : puckprob.ca/liens\n\nThree straight, and under the 50% line",
-   "type": "fil",
-   "opt": {
-    "jour": "2026-12-11"
-   },
-   "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-11-habs/",
-   "lien_en": "https://puckprob.ca/on-the-wire/2026-12-11-habs/",
-   "titre": "Habs On The Wire · Trois de suite, et sous la barre des 50 %"
-  },
-  {
-   "id": "2026-12-11-habs-matin-fil-story",
-   "quand": "2026-12-11T13:50-05:00",
-   "story": true,
-   "courte": "fil",
-   "sans_fin": true,
-   "suit": "2026-12-11-habs-matin-fil",
-   "cadre": "social/fil/2026-12-11/2026-12-11-habs-matin-fil-story.jpg",
-   "avant": null,
-   "type": "story",
-   "titre": "Story · Habs On The Wire · Trois de suite, et sous la barre des 50 %"
-  },
-  {
-   "id": "2026-12-11-matin-fil",
-   "quand": "2026-12-11T13:55-05:00",
-   "image": "social/fil/2026-12-11/2026-12-11-matin-fil.jpg",
-   "images": null,
-   "avant": null,
-   "retard": null,
-   "texte": "PB ON THE WIRE · Severson sur la passerelle, Hughes dans la vitrine\n\nColumbus gagne cinq de suite et laisse quand même Severson et Voronkov de côté. Buffalo et les Rangers s'échangent deux contrats trop chers, et Quinn Hughes fait déjà saliver New York.\n\nL'article complet : 1er commentaire.\n\nPB ON THE WIRE · Severson in the press box, Hughes in the window\n\nColumbus wins five straight and still leaves Severson and Voronkov out. Buffalo and the Rangers swap two pricey contracts, and Quinn Hughes already has New York drooling.\n\nFull article: first comment.",
-   "texte_ig": "PB ON THE WIRE · Severson sur la passerelle, Hughes dans la vitrine\n\nColumbus gagne cinq de suite et laisse quand même Severson et Voronkov de côté. Buffalo et les Rangers s'échangent deux contrats trop chers, et Quinn Hughes fait déjà saliver New York.\n\nL'article complet : lien dans la bio.\n\nPB ON THE WIRE · Severson in the press box, Hughes in the window\n\nColumbus wins five straight and still leaves Severson and Voronkov out. Buffalo and the Rangers swap two pricey contracts, and Quinn Hughes already has New York drooling.\n\nFull article: link in bio.",
-   "com": "Severson sur la passerelle, Hughes dans la vitrine\nhttps://puckprob.ca/fr/sur-le-fil/2026-12-11/\n\nSeverson in the press box, Hughes in the window\nhttps://puckprob.ca/on-the-wire/2026-12-11/",
-   "com_ig": "Severson sur la passerelle, Hughes dans la vitrine\nLien dans la bio · Link in bio : puckprob.ca/liens\n\nSeverson in the press box, Hughes in the window",
-   "type": "fil",
-   "opt": {
-    "jour": "2026-12-11"
-   },
-   "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-11/",
-   "lien_en": "https://puckprob.ca/on-the-wire/2026-12-11/",
-   "titre": "PB On The Wire · Severson sur la passerelle, Hughes dans la vitrine"
-  },
-  {
-   "id": "2026-12-11-matin-fil-story",
-   "quand": "2026-12-11T13:57-05:00",
-   "story": true,
-   "courte": "fil",
-   "sans_fin": true,
-   "suit": "2026-12-11-matin-fil",
-   "cadre": "social/fil/2026-12-11/2026-12-11-matin-fil-story.jpg",
-   "avant": null,
-   "type": "story",
-   "titre": "Story · PB On The Wire · Severson sur la passerelle, Hughes dans la vitrine"
-  },
-  {
-   "id": "2026-12-11-tous",
-   "quand": "2026-12-11T14:19-05:00",
-   "image": "social/fil/2026-12-11/tous-1.jpg",
-   "images": [
-    "social/fil/2026-12-11/tous-1.jpg",
-    "social/fil/2026-12-11/tous-2.jpg",
-    "social/fil/2026-12-11/tous-3.jpg",
-    "social/fil/2026-12-11/tous-4.jpg"
-   ],
-   "avant": null,
-   "retard": null,
-   "texte": "Les 4 matchs de ce soir : qui gagne, combien de buts, qui marque. Glisse pour tout voir.\nTous les % de chaque joueur : https://puckprob.ca/fr/ce-soir/\n\nTonight's 4 games: who wins, how many goals, who scores. Swipe through them all.\nEvery player's %: https://puckprob.ca/tonight/\n#LNH #NHL #hockey #PuckProb\nPour le divertissement seulement. Pas un conseil de pari. 18+",
-   "texte_ig": "Les 4 matchs de ce soir : qui gagne, combien de buts, qui marque. Glisse pour tout voir.\nLien dans la bio · Link in bio : puckprob.ca/liens\n\nTonight's 4 games: who wins, how many goals, who scores. Swipe through them all.\n#LNH #NHL #hockey #PuckProb\nPour le divertissement seulement. Pas un conseil de pari. 18+",
-   "com": "Tous les % du soir · Tonight's %\nhttps://puckprob.ca/fr/ce-soir/",
-   "com_ig": "Tous les % du soir · Tonight's %\nLien dans la bio · Link in bio : puckprob.ca/liens",
-   "type": "tous",
-   "opt": {
-    "n": 4
-   },
-   "lien": "https://puckprob.ca/fr/ce-soir/",
-   "lien_en": "https://puckprob.ca/tonight/",
-   "titre": "Les 4 matchs du soir · Tonight's 4 games"
-  },
-  {
-   "id": "2026-12-11-cesoir-story",
-   "quand": "2026-12-11T17:00-05:00",
-   "story": true,
-   "courte": "match",
-   "cadre": "social/fil/2026-12-11/cesoir-story.jpg",
-   "avant": "2026-12-11T19:00-05:00",
-   "type": "story",
-   "titre": "Story · Ce soir, 4 matchs"
-  },
   {
    "id": "2026-12-11-story-2026020510",
    "quand": "2026-12-11T18:50-05:00",
@@ -138,6 +42,16 @@
    "avant": "2026-12-11T22:00-05:00",
    "type": "story",
    "titre": "Story · LAK @ SJS"
+  },
+  {
+   "id": "2026-12-11-cesoir-story",
+   "quand": "2026-12-11T17:00-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-11/cesoir-story.jpg",
+   "avant": "2026-12-11T19:00-05:00",
+   "type": "story",
+   "titre": "Story · Ce soir, 4 matchs"
   }
  ],
  "ig_pause_jusqu": "2026-11-27T01:08-05:00",
