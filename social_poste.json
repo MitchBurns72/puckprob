@@ -1,12 +1,4 @@
 {
- "2026-11-19-story-2026020348": {
-  "fb": "2189284401626442",
-  "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
-  "type": "story",
-  "titre": "Story · PHI @ OTT",
-  "publie": true,
-  "quand": "2026-11-19T18:50-05:00"
- },
  "2026-11-19-story-2026020350": {
   "fb": "2083715778999043",
   "ig": "sauté : Instagram en pause jusqu'à 20/11 14:31 (blocage)",
@@ -3543,6 +3535,14 @@
   "titre": "Story · NSH @ VAN",
   "publie": true,
   "quand": "2026-12-10T20:50-05:00"
+ },
+ "2026-12-10-story-2026020509": {
+  "fb": "1212740931291614",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · WSH @ SEA",
+  "publie": true,
+  "quand": "2026-12-10T21:20-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
