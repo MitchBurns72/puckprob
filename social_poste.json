@@ -1,18 +1,4 @@
 {
- "2026-11-21-matin-fil-r2": {
-  "fb": "1508565075663838_122114011539537152",
-  "fb_com": "122114011539537152_4119561215012603",
-  "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
-  "type": "fil",
-  "opt": {
-   "jour": "2026-11-21"
-  },
-  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-11-21/",
-  "lien_en": "https://puckprob.ca/on-the-wire/2026-11-21/",
-  "titre": "PB On The Wire · Les Rangers perdent Bjorkstrand et vont chercher Sasson",
-  "publie": true,
-  "quand": "2026-11-21T10:30-05:00"
- },
  "2026-11-21-recap": {
   "fb": "1508565075663838_122114029353537152",
   "fb_com": "122114029353537152_1648298787055631",
@@ -3537,6 +3523,19 @@
   "titre": "Story · les gardiens d'hier",
   "publie": true,
   "quand": "2026-12-12T08:06-05:00"
+ },
+ "2026-12-12-recap-reel": {
+  "fb": "2404313323717705",
+  "video": true,
+  "fb_com": "2404313323717705_1497193989005103",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "recap",
+  "opt": {},
+  "lien": "https://puckprob.ca/fr/coupe-stanley/",
+  "lien_en": "https://puckprob.ca/stanley-cup/",
+  "titre": "Reel · hier soir",
+  "publie": true,
+  "quand": "2026-12-12T09:50-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
