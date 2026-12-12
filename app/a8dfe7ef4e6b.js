@@ -59,6 +59,9 @@ function rendre(){
   ].join("");
   const tete = cols.map(x => `<th data-tri="${x.k}"${x.k === k.k ? ` aria-sort="${CL.asc ? "ascending" : "descending"}"` : ""}>${L(x.fr, x.en)}${x.k === k.k ? (CL.asc ? " ▲" : " ▼") : ""}</th>`).join("");
   const corps = L2.slice(0, CL.n).map((x, i) => `<tr data-i="${CL.lignes.indexOf(x)}">${cols.map((col, j) => `<td>${j === 0 ? `<span class="rg">${i + 1}</span>` : ""}${col.h ? col.h(x) : (col.v(x) == null ? "–" : col.v(x))}</td>`).join("")}</tr>`).join("");
+  // Le Stretch Report (Mitch, 12 déc. 2026 : « dans les filtres, juste la vue pis la période… garde juste le report ») :
+  // ses menus, puis le rapport ; pas de recherche, de colonnes, de tri ni de tableau
+  if (c.rapSeul){ el.querySelector(".cl-zone").innerHTML = `<div class="cl-menus">${c.periode()}</div>${c.avant ? c.avant() : ""}`; return; }
   el.querySelector(".cl-zone").innerHTML = `<div class="cl-menus">${menus}</div>
     <input class="cl-q" type="search" placeholder="${L(c.cherche?.[0] || "Chercher un joueur", c.cherche?.[1] || "Search a player")}" value="${ech(CL.q)}" aria-label="${L("Chercher", "Search")}">
     <p class="cl-tu">${phrase(L2.length)}</p>
@@ -126,9 +129,9 @@ async function clPartager(btn){
   // chacune) + le lien qui ouvre ce rapport-là seul (sqLienPartage). Rapport fermé : juste le lien du tableau.
   if (seq){
     // (les joueurs comparés : une fiche par joueur + la fiche côte à côte, toujours affichées ; Mitch, 12 déc. 2026)
-    const fiches = (SQ.rap || SQ.mode === "j") ? [...document.querySelectorAll("#rb-rap > .rb-fiche")] : [], fiche = fiches[0];
+    const fiches = [...document.querySelectorAll("#rb-rap .rb-fiche")], fiche = fiches[0];
     const nomsJ = SQ.mode === "j" ? SQ.ids.map(id => (SQ.noms?.[id] || "").split(" ").slice(-1)[0]).filter(Boolean).join(" vs ") : "";
-    const u = sqLienPartage(!!fiche), deE = SQ.mode === "eq" ? nomEq(SQ.eq) + (SQ.eq2 ? " vs " + nomEq(SQ.eq2) : "") : nomsJ;
+    const u = sqLienPartage(!!fiche), deE = SQ.mode === "eq" ? nomEq(SQ.eq) : SQ.mode === "ligue" ? L("Toute la ligue", "Whole league") : nomsJ;
     const quand = fiche && SQ.dd?.[0] ? `${dCourt(SQ.dd[0])} → ${dCourt(SQ.dd[1])}` : "";
     const t = ["PB Stretch Report", deE, quand].filter(Boolean).join(" · ");
     sqLien();
@@ -158,7 +161,7 @@ async function clPartager(btn){
       const n = morceaux.length, fs = [], parent = fiche.closest(".cl-in, #cl");
       for (let i = 0; i < n; i++){
         const [fi, mc] = morceaux[i], k = fi.cloneNode(false);
-        if (i && !mc[0].matches("header")) k.insertAdjacentHTML("beforeend", `<div class="pt-suite">${deE ? deE + " · " : ""}PB Stretch Report · ${i + 1}/${n}</div>`);
+        if (i && !mc[0].matches("header, .rb-vs")) k.insertAdjacentHTML("beforeend", `<div class="pt-suite">${deE ? deE + " · " : ""}PB Stretch Report · ${i + 1}/${n}</div>`);
         mc.forEach(c => k.appendChild(c.cloneNode(true)));
         // les tableaux qui défilent de côté (matchs, gardiens) : coupés dans une image ; ils restent dans le lien
         k.querySelectorAll("table").forEach(tb => { const w = tb.parentElement; (w && w.children.length === 1 && w !== k ? w : tb).remove(); });
@@ -925,32 +928,36 @@ function sqCourbeEq(eq){ const d = SQ.T[eq]; if (!d?.m?.length) return ""; const
 function sqRuban(){
   if (SQ.mode !== "eq") return SQ.mode === "ligue" ? sqLigueHaut() : sqJHaut();
   const d = SQ.T[SQ.eq], M = d?.m || [];
-  if (!M.length) return `<div class="card"><div class="vide">${L("Le ruban de cette équipe arrive au prochain calcul.", "This team's ribbon arrives with the next update.")}</div></div>`;
-  const sel = sqSel(d), o = sqTot(SQ.eq, d, sel), jr = SQ.jr && d.j[SQ.jr] ? SQ.jr : "";
-  const pj = jr ? Object.fromEntries(d.j[jr][3].map(g => [g[0], g])) : null;
-  const g = M.map((m, i) => { const p_ = pj?.[i], cl = jr ? (p_ ? (p_[1] + p_[2] >= 2 ? "J2" : p_[1] + p_[2] === 1 ? "J1" : "J0") : "JX") : m[6];
-    return `<button type="button" class="${cl}${sel.has(i) ? " in" : ""}" data-rb="${i}" aria-label="${dCourt(m[1])} ${m[3] ? L("contre", "vs") : "@"} ${m[2]} ${m[4]}-${m[5]}">${m[2]}<b>${jr ? (p_ ? p_[1] + p_[2] : "–") : m[4] + "-" + m[5]}</b></button>`; }).join("");
-  const s0 = sqSeries(SQ.eq, o.d0), s1 = sqSeries(SQ.eq, o.apres);
-  const o2 = SQ.eq2 && SQ.T[SQ.eq2] ? sqTot(SQ.eq2, SQ.T[SQ.eq2], sqSel(SQ.T[SQ.eq2])) : null;
-  return `<div class="rb"><div class="rb-g" id="rb-g">${g}</div>
-      <div class="rb-d"><span>${SQ.clic != null ? `<b>${L("Touche maintenant le dernier match", "Now tap the last game")}</b>` : L("Touche un match pour commencer, puis le dernier", "Tap a game to start, then the last one")}</span>
-      <b>${o.n ? `${dCourt(o.d0)} → ${dCourt(o.d1)} · ${o.n} ${L("matchs", "games")}` : L("aucun match", "no game")}</b></div></div>
-    ${o.n ? (o2 ? sqDuel(SQ.eq, o, SQ.eq2, o2) : sqTuiles(o)) : ""}
-    ${s0 != null && s1 != null && o.n ? `<p class="cl-tu">${L("Chances de séries", "Playoff chances")} : ${probH(s0, 1)} ${L("avant", "before")} → ${probH(s1, 1)} ${L("après", "after")}</p>` : ""}
-    ${o.n > 1 && (!SQ.rap || jr) ? sqCourbe(d, sel, jr) : ""}
-    ${o.n ? `<button type="button" class="cl-btn" data-rbrap="1">${SQ.rap ? L("Cacher le rapport", "Hide the report") : `${L("Sortir le rapport de ces", "Get the report for these")} ${o.n} ${L("matchs", "games")}`}</button>` : ""}
-    ${SQ.rap && o.n ? sqRapport(o, s0, s1) : ""}`;
+  if (!M.length) return `<div class="vide">${L("Les matchs de cette équipe arrivent au prochain calcul.", "This team's games arrive with the next update.")}</div>`;
+  const o = sqTot(SQ.eq, d, sqSel(d));
+  if (!o.n) return `<div class="vide">${L("Aucun match sur cette période.", "No game in this period.")}</div>`;
+  SQ.rap = true;
+  return sqRapport(o, sqSeries(SQ.eq, o.d0), sqSeries(SQ.eq, o.apres));
 }
+// La vue Ligue au style des rapports (Mitch, 12 déc. 2026 : « garde juste le report avec le new style ») : les 32
+// équipes classées sur la même période, les plus chaudes et les plus froides ; toucher une équipe ouvre son rapport
 function sqLigueHaut(){
   const L_ = sqLignes(); if (!L_.length) return "";
-  const t = L_.slice().sort((a, b) => b.ptsp - a.ptsp || (b.bp - b.bc) - (a.bp - a.bc)), haut = t.slice(0, 3), bas = t.slice(-3).reverse();
+  const t = L_.slice().sort((a, b) => b.ptsp - a.ptsp || (b.bp - b.bc) - (a.bp - a.bc)), haut = t[0], bas = t[t.length - 1];
   const mv = L_.filter(x => x.dd != null).sort((a, b) => b.dd - a.dd);
-  const li = (x, s) => `<span style="display:block">${nomEq(x.eq)} · ${s}</span>`;
-  return `<div class="rb-rap"><p>${L("Les 32 équipes sur la même période. Touche une équipe pour ses joueurs et son ruban.", "All 32 teams over the same period. Tap a team for its players and its ribbon.")}</p>
-    <div class="rb-2"><div><h4 style="color:var(--good)">${L("Les plus chaudes", "Hottest")}</h4>${haut.map(x => li(x, `${x.v}-${x.d}-${x.p}, ${x.bp}-${x.bc}`)).join("")}</div>
-      <div><h4 style="color:var(--bad)">${L("Les plus froides", "Coldest")}</h4>${bas.map(x => li(x, `${x.v}-${x.d}-${x.p}, ${x.bp}-${x.bc}`)).join("")}</div>
-      <div><h4 style="color:var(--good)">PB Dominance ▲</h4>${mv.slice(0, 3).filter(x => x.dd > 0).map(x => li(x, `${x.dav}→${x.dap} %`)).join("") || "–"}</div>
-      <div><h4 style="color:var(--bad)">PB Dominance ▼</h4>${mv.slice(-3).reverse().filter(x => x.dd < 0).map(x => li(x, `${x.dav}→${x.dap} %`)).join("") || "–"}</div></div></div>`;
+  let dmin = null, dmax = null;
+  Object.values(SQ.T).forEach(d => { if (!d?.m) return; sqSel(d).forEach(i => { const j_ = d.m[i]?.[1]; if (!j_) return; if (!dmin || j_ < dmin) dmin = j_; if (!dmax || j_ > dmax) dmax = j_; }); });
+  SQ.dd = dmin && dmax ? [dmin, dmax] : null;
+  const sec = (t_, c_, em) => c_ ? `<section class="fen-s"><h3>${t_}${em ? ` <em>${em}</em>` : ""}</h3>${c_}</section>` : "";
+  const fi = (x) => `${x.v}-${x.d}-${x.p}`, df = (x) => sg(x.bp - x.bc);
+  const bref = [L(`La plus chaude : <b>${nomEq(haut.eq)}</b>, ${fi(haut)} (${df(haut)}).`, `Hottest: <b>${nomEq(haut.eq)}</b>, ${fi(haut)} (${df(haut)}).`),
+    L(`La plus froide : <b>${nomEq(bas.eq)}</b>, ${fi(bas)} (${df(bas)}).`, `Coldest: <b>${nomEq(bas.eq)}</b>, ${fi(bas)} (${df(bas)}).`)];
+  if (mv.length && mv[0].dd > 0) bref.push(L(`Le plus gros bond en PB Dominance : <b>${nomEq(mv[0].eq)}</b>, ${mv[0].dav} → ${mv[0].dap} %.`, `Biggest jump in PB Dominance: <b>${nomEq(mv[0].eq)}</b>, ${mv[0].dav} → ${mv[0].dap}%.`));
+  const z = mv[mv.length - 1]; if (z && z.dd < 0) bref.push(L(`La plus grosse chute : <b>${nomEq(z.eq)}</b>, ${z.dav} → ${z.dap} %.`, `Biggest drop: <b>${nomEq(z.eq)}</b>, ${z.dav} → ${z.dap}%.`));
+  const rangs = `<div class="rb-lg">${t.map((x, i) => `<button type="button" data-rbeq="${x.eq}" style="${eqV(x.eq)}"><span class="rg">${i + 1}</span>
+      <img src="${LOGO_URL(x.eq, false)}" alt="" onerror="this.style.visibility='hidden'"><b>${nomEq(x.eq)}<small>${x.nm} ${L("matchs", "games")} · ${df(x)}</small></b>
+      <i>${fi(x)}<small>${pct(x.ptsp, 0)}</small></i>${x.dd != null ? `<em class="${x.dd > 0 ? "bon" : x.dd < 0 ? "mauv" : ""}">${x.dd > 0 ? "▲" : x.dd < 0 ? "▼" : "·"}</em>` : "<em></em>"}</button>`).join("")}</div>`;
+  const solo = SQ.solo ? `<button type="button" class="rb-tout" data-rbtout>${L("Voir tout le Stretch Report", "See the full Stretch Report")} ›</button>` : "";
+  return `<div class="rb-rap${SQ.solo ? " rb-solo" : ""}" id="rb-rap"><div class="wi-carte fen fen-eq rb-fiche rb-flg">
+    <header class="a-logo"><div class="wi-hd"><div><b><small>PB Stretch Report</small><span class="rb-titre">${L("Toute la ligue", "Whole league")}</span></b>
+      <span>${dmin ? dCourt(dmin) : ""} → ${dmax ? dCourt(dmax) : ""} · <b>${L("32 équipes", "32 teams")}</b></span></div></div></header>
+    ${sec(L("En bref", "At a glance"), `<div class="fen-bref">${bref.join(" ")}</div>`)}
+    ${sec(L("Le classement de la période", "Standings over the period"), rangs, L("fiche · % pts · PB Dominance", "record · pts% · PB Dominance"))}</div>${solo}</div>`;
 }
 // Les échanges récents, avec leurs joueurs qu'on suit (Mitch, 5 déc. 2026 : « choisir des joueurs qui ont fait partie
 // d'une transaction et les comparer à part du reste ») : chacun sur ses matchs depuis l'échange
@@ -966,7 +973,7 @@ function sqJHaut(){
   const tous = Object.entries(SQ.pw || {}).map(([id, x]) => [id, x]).concat(Object.entries(SQ.fo || {}).filter(([id]) => !SQ.pw?.[id]));
   const noms = SQ.noms || {};
   const opts = tous.filter(([id]) => noms[id] && !SQ.ids.includes(id)).sort((a, b) => noms[a[0]].localeCompare(noms[b[0]]));
-  return `<div class="rb-rap"><p>${L("Jusqu'à 4 joueurs, chacun sur ses matchs à lui pendant la même période.", "Up to 4 players, each over his own games in the same period.")}</p>
+  return `<div class="rb-pick"><p>${L("Jusqu'à 4 joueurs, chacun sur ses matchs à lui pendant la même période.", "Up to 4 players, each over his own games in the same period.")}</p>
     <div style="display:flex;flex-wrap:wrap;gap:6px">${SQ.ids.map(id => `<button type="button" class="ln" data-rbjx="${id}" style="border:1px solid var(--line);background:var(--or,#FFB81C);color:#0A2342;border-radius:999px;padding:5px 10px;font:700 13px var(--f-body)">${ech(noms[id] || id)} ✕</button>`).join("")}</div>
     <div class="cl-menus">${SQ.ids.length < 4 ? `<label class="on">${L("Ajouter un joueur", "Add a player")}<select data-cl="sqjadd"><option value="">${L("Choisir…", "Pick…")}</option>${opts.map(([id, x]) => `<option value="${id}">${ech(noms[id])} (${x.eq})</option>`).join("")}</select></label>` : ""}
       <label class="on">${L("Ou un échange", "Or a trade")}<select data-cl="sqtrx"><option value="">${L("Choisir un échange…", "Pick a trade…")}</option>${sqTrades().map((x, i) => `<option value="${i}">${dCourt(x.d)} · ${x.eqs.join(" ↔ ")} · ${x.ids.map(id => ech(String(noms[id] || id).split(" ").slice(-1)[0])).join(", ")}</option>`).join("")}</select></label></div>
@@ -1039,11 +1046,17 @@ function sqJHistoire(){
       [L("% tirs", "Sh%"), x => x.tirsp != null ? pc_(x.tirsp * 100) : "–"], [L("Glace/match", "TOI/game"), x => x.toipj ? sqMin(x.toipj) : "–"],
       ["PB Heat", x => x.hap != null ? pc_(x.hap) : "–"]];
     const meilleur = P_.slice().sort((a, b) => b.ppj - a.ppj)[0];
-    cote = `<div class="wi-carte fen fen-eq rb-fiche" style="${eqV(meilleur.eq)}"><header class="a-logo"><div class="wi-hd"><div><b><small>PB Stretch Report</small><span class="rb-titre">${(() => { const nf = P_.map(x => x.n.split(" ").slice(-1)[0]);
-        // (deux Hutson : l'initiale du prénom en plus)
-        return P_.map((x, i) => ech(nf.filter(v => v === nf[i]).length > 1 ? x.n.split(" ")[0][0] + ". " + nf[i] : nf[i])).join(" vs "); })()}</span></b>
-      <span>${dmin ? dCourt(dmin) : ""} → ${dmax ? dCourt(dmax) : ""}</span>
-      <span>${L("Le meilleur rythme : ", "Best pace: ")}<b>${ech(meilleur.n)}</b>, ${f2(meilleur.ppj)} pts/${L("match", "game")}</span></div></div></header>
+    // le vis-à-vis (Mitch, 12 déc. 2026 : « les pics proches, genre un vis-à-vis ») : chaque joueur sur les couleurs de
+    // son club, sa photo devant son logo, « VS » au milieu ; la photo absente (image partagée) : le logo reste
+    const nf = P_.map(x => x.n.split(" ").slice(-1)[0]);
+    const vs = `<div class="rb-vs" style="--n:${P_.length}">${P_.map((x, i) => `<div class="rb-vs-j" style="${eqV(x.eq)}">
+        <img class="rb-vs-l" src="${LOGO_URL(x.eq, false)}" alt="" onerror="this.remove()">
+        <img class="rb-vs-f" src="https://assets.nhle.com/mugs/nhl/${saisonCour()}/${x.eq}/${x.id}.png" alt="" onerror="this.remove()">
+        <b>${ech(x.n.split(" ").slice(0, -1).join(" "))}<span>${ech(nf[i])}</span></b><i>${x.pts} pts · ${f2(x.ppj)}/${L("match", "game")}</i></div>`).join("")}
+      ${P_.length === 2 ? `<em class="rb-vs-x">VS</em>` : ""}</div>`;
+    cote = `<div class="wi-carte fen fen-eq rb-fiche rb-fvs">${vs}
+      <div class="rb-vs-t"><small>PB Stretch Report</small><span>${dmin ? dCourt(dmin) : ""} → ${dmax ? dCourt(dmax) : ""}</span>
+      <span>${L("Le meilleur rythme : ", "Best pace: ")}<b>${ech(meilleur.n)}</b>, ${f2(meilleur.ppj)} pts/${L("match", "game")}</span></div>
       ${sec(L("Côte à côte", "Side by side"), `<div class="rb-cmp" style="--n:${P_.length}"><span></span>${P_.map(x => `<b>${ech(x.n)}<small>${x.eq}</small></b>`).join("")}${lignes.map(([lb, f]) => `<span>${lb}</span>${P_.map(x => `<i>${f(x)}</i>`).join("")}`).join("")}</div>`)}</div>`;
   }
   const solo = SQ.solo ? `<button type="button" class="rb-tout" data-rbtout>${L("Voir tout le Stretch Report (filtres, autres joueurs)", "See the full Stretch Report (filters, other players)")} ›</button>` : "";
@@ -1498,11 +1511,8 @@ function sqRapport(t, s0, s1){
     return lj(c_, a.eq, `${g.n} ${L(`départ${g.n > 1 ? "s" : ""}`, `start${g.n !== 1 ? "s" : ""}`)} · ${g.v}-${g.d}-${g.p}${g.nx ? ` · ${sg(g.xc - g.ga, 1)} vs PBxG` : ""}`, g.sv != null ? sv3(g.sv) : "–", L("% arr.", "sv%")); }).join("")}</div>` : "");
   // Ouvert par un lien partagé (« …/r ») : la page montre juste le rapport (Mitch, 11 déc. 2026 : « hide le reste pis
   // montre juste ce qu'il y a dans le pop-up ») ; « Voir tout le Stretch Report » ramène le tableau et les filtres
-  const solo = SQ.solo ? `<button type="button" class="rb-tout" data-rbtout>${L("Voir tout le Stretch Report (filtres, tableau, autres équipes)", "See the full Stretch Report (filters, table, other teams)")} ›</button>` : "";
-  return `<div class="rb-rap${SQ.solo ? " rb-solo" : ""}" id="rb-rap"><div class="rb-ctl cl-menus">
-      <label class="on">${L("Joueurs en vedette", "Featured players")}<select data-cl="sqved"><option value="">${veds.length ? L("Ajouter un joueur…", "Add a player…") : L("Choisir un joueur…", "Pick a player…")}</option>${choixV.filter(x => !SQ.veds.includes(x.id)).map(x => `<option value="${x.id}">${String(x.n).replace(/</g, "&lt;")}</option>`).join("")}</select></label>
-      <label class="on rb-ti">${L("Titre de l'image", "Image title")}<input type="text" class="rb-tin" maxlength="80" placeholder="${titreAuto.replace(/"/g, "&quot;")}" value="${(SQ.titre || "").replace(/"/g, "&quot;")}"></label>
-      ${veds.length ? `<div class="rb-vx">${veds.map(x => `<button type="button" class="ln" data-rbvx="${x.id}">${String(x.n).replace(/</g, "&lt;")} ✕</button>`).join("")}</div>` : ""}</div>
+  const solo = SQ.solo ? `<button type="button" class="rb-tout" data-rbtout>${L("Voir tout le Stretch Report (autres équipes, autres périodes)", "See the full Stretch Report (other teams, other periods)")} ›</button>` : "";
+  return `<div class="rb-rap${SQ.solo ? " rb-solo" : ""}" id="rb-rap">
     <div class="wi-carte fen fen-eq rb-fiche" style="${eqV(eq0)}">${tete}
     ${duo ? A.map(a => `<h4 class="rb-h">${nomEq(a.eq)}</h4>${tuiles(a)}`).join("") : tuiles(A[0])}
     ${veds.length ? `<section class="fen-s">${veds.map(x => sqVedette(x, { t: deA(x).eq })).join("")}</section>` : ""}
@@ -1627,16 +1637,17 @@ CLA.seq = async (o = {}) => {
   listeDe(Pj?.gardiens).forEach(x => { SQ.noms[String(x.id)] = x.n; SQ.jeq[String(x.id)] = x.eq; });
   const club = (() => { try { const c = localStorage.getItem("pp_club") || ""; return /^[A-Z]{3}$/.test(c) ? c : ""; } catch (e){ return ""; } })();
   const E = SQ.idx.equipes;
-  Object.assign(SQ, { mode: o.mode || "eq", eq: o.eq && E[o.eq] ? o.eq : E[club] ? club : E.MTL ? "MTL" : Object.keys(E)[0], eq2: o.eq2 && E[o.eq2] ? o.eq2 : "", jr: "",
-    per: o.per || "10", d0: o.d0 || "", d1: o.d1 || "", sp: o.sp || "", clic: null, rap: !!o.rap, solo: !!o.rap, ids: (o.ids || []).filter(id => SQ.noms[id]), prev: null });
+  Object.assign(SQ, { mode: o.mode || "eq", eq: o.eq && E[o.eq] ? o.eq : E[club] ? club : E.MTL ? "MTL" : Object.keys(E)[0], eq2: "", jr: "",
+    per: o.per || "10", d0: o.d0 || "", d1: o.d1 || "", sp: "", clic: null, rap: true, solo: !!o.rap, ids: (o.ids || []).filter(id => SQ.noms[id]), prev: null, veds: [], titre: "" });
   // Le lien partagé du rapport (« …/r ») : il s'ouvre direct sur le rapport (Mitch, 11 déc. 2026 : la personne de Reddit
   // tombe dessus sans rien toucher)
   if (o.rap) SQ.prev = "#stretch-report";            // en fermant le rapport seul : la section Stretch Report
   if (o.rap) (async () => { if (!sqToutesLa()) await sqToutes(); if (!SQ.rap) return; rendre();
     for (let i = 0; i < 50 && !document.getElementById("rb-rap"); i++) await new Promise(ok => setTimeout(ok, 100));
-    document.getElementById("rb-rap")?.scrollIntoView({ block: "start" }); })();
+    // (page seule : le rapport est tout ce qui reste ; on part du haut, sinon l'entête collante cache le haut du rapport)
+    if (SQ.solo){ const c_ = document.getElementById("cl"); if (c_) c_.scrollTop = 0; } else document.getElementById("rb-rap")?.scrollIntoView({ block: "start" }); })();
   const eqs = Object.keys(E).sort((a, b) => nomEq(a).localeCompare(nomEq(b)));
-  const cfg = { cat: "Tools", titre: "PB Stretch Report", tri: "pts", sansEq: true, videOk: true,
+  const cfg = { cat: "Tools", titre: "PB Stretch Report", tri: "pts", sansEq: true, videOk: true, rapSeul: true,
     note: ["Saison en cours, saison régulière. Un joueur échangé : ses matchs avec cette équipe. « En position de séries » : nos chances de séries de 50 % et plus ce matin.",
       "Current regular season. A traded player: his games with this team. \"Playoff teams\": our playoff chances of 50% or more this morning."],
     ou: () => {
@@ -1653,26 +1664,17 @@ CLA.seq = async (o = {}) => {
       const out = [sel("sqmode", L("Vue", "View"), [["eq", "Une équipe", "One team"], ["ligue", "Toute la ligue", "Whole league"], ["j", "Joueurs comparés", "Players compared"]], SQ.mode, true)];
       if (SQ.mode === "eq") out.push(sel("sqeq", L("Équipe", "Team"), eqs.map(t => [t, nomEq(t), nomEq(t)]), SQ.eq, true));
       out.push(sel("sqper", L("Période", "Period"), [["saison", "Toute la saison", "Whole season"], ["5", "5 derniers matchs", "Last 5 games"], ["10", "10 derniers matchs", "Last 10 games"], ["20", "20 derniers matchs", "Last 20 games"],
-        ["dates", "Des dates", "Dates"], ...(SQ.mode === "eq" ? [["ruban", "Choisie sur le ruban", "Picked on the ribbon"]] : [])], SQ.per, SQ.per !== "saison"));
+        ["dates", "Des dates", "Dates"]], SQ.per === "ruban" ? "dates" : SQ.per, SQ.per !== "saison"));
       if (SQ.per === "dates" || SQ.per === "ruban"){
         out.push(sel("sqd0", L("Du", "From"), [["", "Le début", "The start"], ...jours.map(j => [j, dCourt(j), dCourt(j)])], SQ.d0, !!SQ.d0));
         out.push(sel("sqd1", L("Au", "To"), [["", "Aujourd'hui", "Today"], ...jours.map(j => [j, dCourt(j), dCourt(j)])], SQ.d1, !!SQ.d1));
-      }
-      const advs = [...new Set(M.map(m => m[2]))].sort((a, b) => nomEq(a).localeCompare(nomEq(b)));
-      out.push(sel("sqsp", L("Matchs", "Games"), [["", "Tous", "All"], ["dom", "À domicile", "At home"], ["ext", "À l'étranger", "On the road"], ["series", "Contre des équipes de séries", "Vs playoff teams"],
-        ["hors", "Contre des équipes hors séries", "Vs non-playoff teams"], ["b2b", "2e soir d'un back-to-back", "2nd night of a back-to-back"],
-        ...(SQ.mode === "eq" ? advs.map(t => ["adv:" + t, `Contre ${nomEq(t)}`, `Vs ${nomEq(t)}`]) : []),
-        ...(SQ.mode === "eq" ? Object.entries(d?.g || {}).map(([id, g]) => ["gard:" + id, `Avec ${g[0]} devant le filet`, `With ${g[0]} in net`]) : [])], SQ.sp, !!SQ.sp));
-      if (SQ.mode === "eq"){
-        out.push(sel("sqeq2", L("Comparer à", "Compare with"), [["", "Personne", "Nobody"], ...eqs.filter(t => t !== SQ.eq).map(t => [t, nomEq(t), nomEq(t)])], SQ.eq2, !!SQ.eq2));
-        out.push(sel("sqjr", L("Ruban de", "Ribbon of"), [["", "L'équipe", "The team"], ...Object.entries(d?.j || {}).sort((a, b) => a[1][0].localeCompare(b[1][0])).map(([id, x]) => [id, x[0], x[0]])], SQ.jr, !!SQ.jr));
       }
       return out.join("");
     },
     avant: sqRuban,
     surMenu: async (k, v) => {
-      if (k === "sqmode"){ SQ.mode = v; SQ.rap = false; if (v !== "eq" && SQ.per === "ruban") SQ.per = "dates"; return sqRafraichir(cfg, true); }
-      if (k === "sqeq"){ SQ.eq = v; SQ.jr = ""; SQ.rap = false; if (SQ.sp.startsWith("adv:") || SQ.sp.startsWith("gard:")) SQ.sp = ""; return sqRafraichir(cfg); }
+      if (k === "sqmode"){ SQ.mode = v; if (v !== "eq" && SQ.per === "ruban") SQ.per = "dates"; return sqRafraichir(cfg, true); }
+      if (k === "sqeq"){ SQ.eq = v; SQ.jr = ""; if (SQ.sp.startsWith("adv:") || SQ.sp.startsWith("gard:")) SQ.sp = ""; return sqRafraichir(cfg); }
       if (k === "sqeq2"){ SQ.eq2 = v; return sqRafraichir(cfg); }
       if (k === "sqjr"){ SQ.jr = v; return sqRafraichir(cfg); }
       if (k === "sqper"){ SQ.per = v; SQ.clic = null; if (v !== "dates" && v !== "ruban"){ SQ.d0 = SQ.d1 = ""; } return sqRafraichir(cfg); }
@@ -1680,7 +1682,7 @@ CLA.seq = async (o = {}) => {
       if (k === "sqd1"){ SQ.d1 = v; return sqRafraichir(cfg); }
       if (k === "sqsp"){ SQ.sp = v; return sqRafraichir(cfg); }
       if (k === "sqjadd" && v){ SQ.ids = [...SQ.ids, v].slice(0, 4); SQ.trxd = ""; return sqRafraichir(cfg); }
-      if (k === "sqtrx" && v !== ""){ const x = sqTrades()[+v]; if (x){ SQ.ids = x.ids.slice(0, 4); SQ.per = "dates"; SQ.d0 = x.d; SQ.d1 = ""; SQ.clic = null; SQ.rap = false; SQ.trxd = x.d; CL.pos = ""; } return sqRafraichir(cfg); }   // (les gardiens de l'échange aussi)
+      if (k === "sqtrx" && v !== ""){ const x = sqTrades()[+v]; if (x){ SQ.ids = x.ids.slice(0, 4); SQ.per = "dates"; SQ.d0 = x.d; SQ.d1 = ""; SQ.clic = null; SQ.trxd = x.d; CL.pos = ""; } return sqRafraichir(cfg); }   // (les gardiens de l'échange aussi)
     } };
   sqConfig(cfg);
   if (SQ.mode === "eq"){ await sqEquipe(SQ.eq); if (SQ.eq2) await sqEquipe(SQ.eq2); }
@@ -1716,6 +1718,7 @@ document.addEventListener("click", async (e) => {
     await window.clPartager(e.target.closest("#cl [data-rbpt]"));       // la séquence + le rapport, en deux images qu'on lit
     return;
   }
+  const q_ = e.target.closest?.("#cl [data-rbeq]"); if (q_){ SQ.mode = "eq"; SQ.eq = q_.dataset.rbeq; SQ.solo = false; const c_ = document.getElementById("cl"); if (c_) c_.scrollTop = 0; return sqRafraichir(CL.cfg); }
   const x = e.target.closest?.("#cl [data-rbjx]"); if (x){ SQ.ids = SQ.ids.filter(id => id !== x.dataset.rbjx); if (!SQ.ids.length) SQ.trxd = ""; return sqRafraichir(CL.cfg); }
   const j = e.target.closest?.("#cl [data-rbj]"); if (j){ fermer(); ouvrirJoueur(j.dataset.rbj); }
 });
