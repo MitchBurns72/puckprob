@@ -6248,6 +6248,13 @@ function hashDe(path, search){                        // vraie adresse -> « #�
   const b = rtBase(); if (!path.startsWith(b)) return null;
   const rel = path.slice(b.length).replace(/index\.html$/, "");
   if (rel === L_.home) return "";
+  // L'adresse propre d'un rapport du Stretch Report (sqLienPartage) : la séquence, ouverte sur le rapport seul
+  if (rel === "stretch-report/" && search){
+    const q = new URLSearchParams(search), eq = q.get("team") || q.get("equipe"), d0 = q.get("from") || q.get("du"), d1 = q.get("to") || q.get("au");
+    const vs = q.get("vs"), sp = q.get("sp");
+    if (eq && /^[A-Za-z]{3}$/.test(eq) && /^\d{4}-\d\d-\d\d$/.test(d0 || "") && /^\d{4}-\d\d-\d\d$/.test(d1 || ""))
+      return `#sequence/eq/${eq.toUpperCase()}/${d0}_${d1}/${sp ? sp.replace(":", "-") : "-"}${vs && /^[A-Za-z]{3}$/.test(vs) ? "/" + vs.toUpperCase() : ""}/r`;
+  }
   if (L_.s[rel] != null) return L_.s[rel];
   const o = new URLSearchParams(search || "").get("o"), sfx = o && /^\w+$/.test(o) ? "/" + o : "";
   let m = rel.startsWith(L_.j) && /^([a-z0-9-]+)\/$/.exec(rel.slice(L_.j.length));
@@ -6664,7 +6671,10 @@ async function ptCapture(c){
   // Le fond : celui de l'élément lui-même s'il en a un (le rapport est pâle : sur le bleu de la page, son texte foncé
   // disparaissait), sinon celui de la page
   const fe = getComputedStyle(el).backgroundColor, fond = fe && !/rgba\(.*,\s*0\)|transparent/.test(fe) ? fe : getComputedStyle(document.body).backgroundColor || "#061a33";
-  const opts = { pixelRatio: 2, width: W, height: H, backgroundColor: fond, imagePlaceholder: PT_VIDE, cacheBust: false, fontEmbedCSS: PT_FONTS || undefined,
+  // c.sys : les polices du téléphone, pas celles du site (aucune police intégrée à l'image) ; la copie dessinée les
+  // utilise aussi (classe pt-sys) : la mise en page et le dessin ont les mêmes lettres, rien ne déborde (le Stretch
+  // Report sur le cell de Mitch, 11 déc. 2026 : polices intégrées = image vide ; sans elles = texte qui débordait)
+  const opts = { pixelRatio: 2, width: W, height: H, backgroundColor: fond, imagePlaceholder: PT_VIDE, cacheBust: false, fontEmbedCSS: c.sys ? undefined : (PT_FONTS || undefined), skipFonts: !!c.sys,
     style: Object.assign({ maxHeight: "none", overflow: "hidden", margin: "0" }, c.style || {}),
     filter: (n) => !(n.classList && (n.classList.contains("fen-bar") || n.classList.contains("pt-sec") || n.classList.contains("pt-btn") || n.id === "pt-menu" || n.classList.contains("chf"))) };
   let cv = await h2i.toCanvas(el, opts);

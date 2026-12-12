@@ -100,14 +100,14 @@ function fermer(){
 //   - un tableau : le titre, la phrase « Tu regardes », les 15 premières lignes (sans les menus ni l'aide) ;
 //   - les séquences de matchs : 1) la séquence (titre, ruban, tuiles, courbe) ; 2) le rapport, s'il est sorti.
 // On capture une COPIE posée hors de l'écran dans le tableau (les mêmes styles), pour ne rien faire bouger à l'écran.
-async function clCopieCapture(src, enlever, titre, largeur, lien){
+async function clCopieCapture(src, enlever, titre, largeur, lien, sys){
   const k = src.cloneNode(true), W = Math.max(src.getBoundingClientRect().width, largeur || 0);
   k.querySelectorAll(enlever).forEach(n => n.remove());
   k.removeAttribute("id"); k.querySelectorAll("[id]").forEach(n => n.removeAttribute("id"));
   k.style.cssText += `;position:absolute;left:-12000px;top:0;width:${W}px;max-width:none;margin:0`;
   k.querySelectorAll(".sg-tab").forEach(t => { t.style.overflow = "visible"; });
   src.parentNode.appendChild(k);
-  try { return await ptCapture({ el: k, titre, lien, jpeg: true, style: { position: "static", left: "auto", top: "auto" } }); }
+  try { return await ptCapture({ el: k, titre, lien, sys, jpeg: true, style: { position: "static", left: "auto", top: "auto" } }); }
   finally { k.remove(); }
 }
 // Le téléphone refuse le partage si l'image a pris plus de ~5 s à se faire (le « toucher » est expiré) : le bouton
@@ -121,17 +121,52 @@ async function clPartager(btn){
     return;
   }
   const titre = CL.cfg?.titre || "PuckProb", seq = !CL.cle && CL.dern?.cle === "seq";
-  // Le Stretch Report se partage en LIEN (Mitch, 11 déc. 2026 : « juste le link avec le report à show… montre juste ce
-  // qu'il y a dans le pop-up ») : rapport ouvert, le lien ouvre une page avec le rapport seul (« /r », dates exactes,
-  // sqLienPartage). L'image a été essayée le même soir : sur son téléphone, elle sortait vide ou le texte débordait.
+  // Le Stretch Report (Mitch, 11 déc. 2026 : « 3 ou 4 images pour qu'on voie tout » + « le lien, c'est le rapport en
+  // plein écran avec une adresse ») : rapport ouvert, jusqu'à 4 images (le rapport coupé entre ses sections, ~1250 px
+  // chacune) + le lien qui ouvre ce rapport-là seul (sqLienPartage). Rapport fermé : juste le lien du tableau.
   if (seq){
-    const rap = !!(SQ.rap && document.querySelector("#rb-rap .rb-fiche"));
-    const u = sqLienPartage(rap), deE = SQ.mode === "eq" ? nomEq(SQ.eq) + (SQ.eq2 ? " vs " + nomEq(SQ.eq2) : "") : "";
-    const quand = rap && SQ.dd?.[0] ? `${dCourt(SQ.dd[0])} → ${dCourt(SQ.dd[1])}` : "";
+    const fiche = SQ.rap && document.querySelector("#rb-rap .rb-fiche");
+    const u = sqLienPartage(!!fiche), deE = SQ.mode === "eq" ? nomEq(SQ.eq) + (SQ.eq2 ? " vs " + nomEq(SQ.eq2) : "") : "";
+    const quand = fiche && SQ.dd?.[0] ? `${dCourt(SQ.dd[0])} → ${dCourt(SQ.dd[1])}` : "";
     const t = ["PB Stretch Report", deE, quand].filter(Boolean).join(" · ");
     sqLien();
-    if (navigator.share) navigator.share({ title: t, text: t, url: u }).catch(() => {});
-    else navigator.clipboard?.writeText(u).then(() => toastPt(L("Lien copié", "Link copied"))).catch(() => {});
+    if (!fiche){
+      if (navigator.share) navigator.share({ title: t, text: t, url: u }).catch(() => {});
+      else navigator.clipboard?.writeText(u).then(() => toastPt(L("Lien copié", "Link copied"))).catch(() => {});
+      return;
+    }
+    const b = btn || el.querySelector("[data-clpt]"), t0 = b?.textContent; let pret = false;
+    if (b){ b.disabled = true; b.textContent = L("Images…", "Images…"); }
+    const box = document.createElement("div"); box.className = "rb-rap pt-sys"; box.style.cssText = "padding:0;border:0;background:#0B1220;box-shadow:none";
+    try {
+      // les morceaux : on remplit jusqu'à ~1250 px, on coupe entre deux sections ; 4 images au plus
+      const MAX = 1250, morceaux = []; let cur = [], h = 0, fini = false;
+      [...fiche.children].forEach(c => {
+        if (fini || c.matches(".rb-tout")) return;
+        const hh = c.getBoundingClientRect().height;
+        if (cur.length && h + hh > MAX){ if (morceaux.length === 3){ fini = true; return; } morceaux.push(cur); cur = []; h = 0; }
+        cur.push(c); h += hh;
+      });
+      if (cur.length) morceaux.push(cur);
+      const n = morceaux.length, fs = [], parent = fiche.closest(".cl-in, #cl");
+      for (let i = 0; i < n; i++){
+        const k = fiche.cloneNode(false);
+        if (i) k.insertAdjacentHTML("beforeend", `<div class="pt-suite">${deE ? deE + " · " : ""}PB Stretch Report · ${i + 1}/${n}</div>`);
+        morceaux[i].forEach(c => k.appendChild(c.cloneNode(true)));
+        // les tableaux qui défilent de côté (matchs, gardiens) : coupés dans une image ; ils restent dans le lien
+        k.querySelectorAll("table").forEach(tb => { const w = tb.parentElement; (w && w.children.length === 1 && w !== k ? w : tb).remove(); });
+        // les logos de la LNH (autre site, illisibles pour l'image) -> la copie du site (/logos/)
+        if (PUBLIC) k.querySelectorAll('img[src*="assets.nhle.com/logos/nhl/svg/"]').forEach(im => { const m = /\/([A-Z]{2,3})_(light|dark)\.svg/.exec(im.src); if (m) im.src = `/logos/${m[1]}_${m[2]}.svg`; });
+        box.replaceChildren(k); parent?.appendChild(box);
+        const f = await clCopieCapture(box, ".rb-ctl, .rb-tout", n > 1 ? `${t} (${i + 1}-${n})` : t, 0, u, true);
+        if (f) fs.push(f);
+      }
+      pret = (await ptEnvoyerFichier(fs, t, u)) === "encore";
+    } catch (ex) {}
+    finally {
+      box.remove();
+      if (b){ b.disabled = false; if (pret){ b.dataset.pret = "1"; b.dataset.t0 = t0; b.textContent = L("Images prêtes : touche ici pour les envoyer", "Images ready: tap here to send them"); } else b.textContent = t0; }
+    }
     return;
   }
   const b = btn || el.querySelector("[data-clpt]"), t0 = b?.textContent; let pret = false;
@@ -1431,6 +1466,7 @@ const sqSpNom = (sp) => sp === "dom" ? L("à domicile", "at home") : sp === "ext
 // Le lien exact (#sequence/...) : la même séquence quand on le partage. replaceState : pas de « hashchange » (le
 // routeur de l'app ne bouge pas) ; l'ancien hash revient à la fermeture.
 function sqLien(){
+  if (SQ.solo) return;                                 // le rapport seul garde son adresse propre
   const p = SQ.mode === "j" ? ["j", SQ.ids.join(",") || "-"] : SQ.mode === "ligue" ? ["ligue", "-"] : ["eq", SQ.eq];
   const per = SQ.per === "ruban" || SQ.per === "dates" ? `${SQ.d0 || "-"}_${SQ.d1 || "-"}` : SQ.per;
   const h = `#sequence/${p[0]}/${p[1]}/${per}${SQ.sp ? "/" + SQ.sp.replace(":", "-") : "/-"}${SQ.eq2 ? "/" + SQ.eq2 : ""}${SQ.rap ? "/r" : ""}`;
@@ -1443,6 +1479,13 @@ function sqLien(){
 // derniers », qui bougent à chaque match : la personne voit exactement le rapport de l'image, même dans un mois) et
 // « /r » : il s'ouvre direct sur le rapport. L'adresse de la page ne change pas (pas de replaceState ici).
 function sqLienPartage(rap){
+  // Sur le site public, le rapport d'une équipe a une adresse propre (Mitch, 11 déc. 2026 : « le rapport en plein écran
+  // avec une adresse ») : /stretch-report/?team=MTL&from=2026-11-21&to=2026-12-10 (FR : equipe / du / au)
+  if (rap && rtT() && SQ.mode === "eq" && SQ.dd?.[0] && SQ.dd?.[1]){
+    const base_ = /puckprob\.ca$/.test(location.host) ? location.origin : PT_PROD;
+    return `${base_}${rtBase()}stretch-report/?${EN ? "team" : "equipe"}=${SQ.eq}&${EN ? "from" : "du"}=${SQ.dd[0]}&${EN ? "to" : "au"}=${SQ.dd[1]}`
+      + (SQ.eq2 ? `&vs=${SQ.eq2}` : "") + (SQ.sp ? `&sp=${encodeURIComponent(SQ.sp)}` : "");
+  }
   const p = SQ.mode === "j" ? ["j", SQ.ids.join(",") || "-"] : SQ.mode === "ligue" ? ["ligue", "-"] : ["eq", SQ.eq];
   const per = rap && SQ.dd?.[0] && SQ.dd?.[1] ? `${SQ.dd[0]}_${SQ.dd[1]}` : SQ.per === "ruban" || SQ.per === "dates" ? `${SQ.d0 || "-"}_${SQ.d1 || "-"}` : SQ.per;
   const h = `#sequence/${p[0]}/${p[1]}/${per}${SQ.sp ? "/" + SQ.sp.replace(":", "-") : "/-"}${SQ.eq2 ? "/" + SQ.eq2 : ""}${rap ? "/r" : ""}`;
@@ -1515,6 +1558,7 @@ CLA.seq = async (o = {}) => {
     per: o.per || "10", d0: o.d0 || "", d1: o.d1 || "", sp: o.sp || "", clic: null, rap: !!o.rap, solo: !!o.rap, ids: (o.ids || []).filter(id => SQ.noms[id]), prev: null });
   // Le lien partagé du rapport (« …/r ») : il s'ouvre direct sur le rapport (Mitch, 11 déc. 2026 : la personne de Reddit
   // tombe dessus sans rien toucher)
+  if (o.rap) SQ.prev = "#stretch-report";            // en fermant le rapport seul : la section Stretch Report
   if (o.rap) (async () => { if (!sqToutesLa()) await sqToutes(); if (!SQ.rap) return; rendre();
     for (let i = 0; i < 50 && !document.getElementById("rb-rap"); i++) await new Promise(ok => setTimeout(ok, 100));
     document.getElementById("rb-rap")?.scrollIntoView({ block: "start" }); })();
