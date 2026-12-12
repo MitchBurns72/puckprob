@@ -95,6 +95,10 @@ html .rb-rap .rb-fiche header .wi-hd > div > b small{white-space:nowrap;overflow
 html .rb-rap .rb-fiche header .wi-hd > div > span{display:block;line-height:1.35}
 html .rb-rap .rb-fiche .fen-chips{display:flex;flex-wrap:wrap;gap:6px}
 html .rb-rap .rb-fiche .fen-chips i,html .rb-rap .rb-fiche .fen-s > h3 em{white-space:nowrap}
+/* Le rapport seul, ouvert par un lien partagé (11 déc. 2026) : rien d'autre dans la fenêtre que la barre du haut */
+.cl-zone:has(> .rb-solo) > :not(.rb-rap){display:none}
+.rb-solo > .rb-ctl{display:none}
+.rb-tout{display:block;width:100%;margin:12px 0 4px;padding:11px 14px;border-radius:12px;border:2px solid #F5B91E;background:transparent;color:inherit;font:800 15px/1.2 var(--f-display);text-transform:uppercase;letter-spacing:.03em;text-align:left;cursor:pointer}
 .rb-li{display:block;position:relative;padding-left:14px;margin-top:3px} .rb-li::before{content:"";position:absolute;left:3px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--muted)}
 .rb-dna td.rb-c{text-align:center;padding:4px 3px} .rb-dna td.rb-c span{display:inline-block;min-width:28px;padding:2px 4px;border-radius:6px;background:var(--c);color:#fff;font:800 12px/1.2 var(--f-display)} .rb-dna th{text-align:center} .rb-dna th:first-child,.rb-dna td:first-child{text-align:left} .rb-dna td small{color:var(--muted);font-size:10px}
 .rb-m{display:flex;flex-direction:column;align-items:center;min-width:52px;padding:4px 6px;border-radius:8px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--muted)}

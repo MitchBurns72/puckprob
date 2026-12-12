@@ -121,40 +121,17 @@ async function clPartager(btn){
     return;
   }
   const titre = CL.cfg?.titre || "PuckProb", seq = !CL.cle && CL.dern?.cle === "seq";
-  // Le Stretch Report (Mitch, 11 déc. 2026 : « ça prendrait un bouton share qui share l'image aussi ») : rapport
-  // ouvert, UNE image (le haut du rapport : l'entête, les tuiles, En bref, les matchs, Pourquoi) + le lien qui ouvre ce
-  // rapport-là, aux dates exactes (sqLienPartage). Rapport fermé : juste le lien du tableau. (Avant, le 6 déc. :
-  // « 8 pics c'est gossant » ; le rapport tient maintenant sur une page, le haut fait une seule image lisible.)
+  // Le Stretch Report se partage en LIEN (Mitch, 11 déc. 2026 : « juste le link avec le report à show… montre juste ce
+  // qu'il y a dans le pop-up ») : rapport ouvert, le lien ouvre une page avec le rapport seul (« /r », dates exactes,
+  // sqLienPartage). L'image a été essayée le même soir : sur son téléphone, elle sortait vide ou le texte débordait.
   if (seq){
-    const fiche = SQ.rap && document.querySelector("#rb-rap .rb-fiche");
-    const u = sqLienPartage(!!fiche), deE = SQ.mode === "eq" ? nomEq(SQ.eq) + (SQ.eq2 ? " vs " + nomEq(SQ.eq2) : "") : "";
-    const quand = SQ.dd?.[0] ? `${dCourt(SQ.dd[0])} → ${dCourt(SQ.dd[1])}` : "";
+    const rap = !!(SQ.rap && document.querySelector("#rb-rap .rb-fiche"));
+    const u = sqLienPartage(rap), deE = SQ.mode === "eq" ? nomEq(SQ.eq) + (SQ.eq2 ? " vs " + nomEq(SQ.eq2) : "") : "";
+    const quand = rap && SQ.dd?.[0] ? `${dCourt(SQ.dd[0])} → ${dCourt(SQ.dd[1])}` : "";
     const t = ["PB Stretch Report", deE, quand].filter(Boolean).join(" · ");
-    if (!fiche){
-      sqLien();
-      if (navigator.share) navigator.share({ title: t, text: t, url: u }).catch(() => {});
-      else navigator.clipboard?.writeText(u).then(() => toastPt(L("Lien copié", "Link copied"))).catch(() => {});
-      return;
-    }
-    const b = btn || el.querySelector("[data-clpt]"), t0 = b?.textContent; let pret = false;
-    if (b){ b.disabled = true; b.textContent = L("Image…", "Image…"); }
-    const box = document.createElement("div"); box.className = "rb-rap"; box.style.cssText = "padding:0;border:0;background:#0B1220;box-shadow:none";
-    try {
-      const k = fiche.cloneNode(true); let n = 0;
-      // on garde l'entête, les tuiles, les joueurs en vedette et les 3 premières sections ; tout ce qui suit part
-      let fin = false;
-      [...k.children].forEach(c => { if (fin) { c.remove(); return; } if (c.matches("section.fen-s") && c.querySelector(":scope > h3") && ++n === 3) fin = true; });
-      // Les logos viennent du site de la LNH : la capture ne peut pas les lire (le rond restait blanc sur le cell de
-      // Mitch, 11 déc. 2026) ; le site en garde une copie (/logos/, src/site_public.py) que la capture, elle, peut lire
-      if (PUBLIC) k.querySelectorAll('img[src*="assets.nhle.com/logos/nhl/svg/"]').forEach(im => { const m = /\/([A-Z]{2,3})_(light|dark)\.svg/.exec(im.src); if (m) im.src = `/logos/${m[1]}_${m[2]}.svg`; });
-      box.appendChild(k); fiche.closest(".cl-in, #cl")?.appendChild(box);
-      const f = await clCopieCapture(box, ".rb-ctl", t, 0, u);
-      pret = (await ptEnvoyerFichier(f, t, u)) === "encore";
-    } catch (ex) {}
-    finally {
-      box.remove();
-      if (b){ b.disabled = false; if (pret){ b.dataset.pret = "1"; b.dataset.t0 = t0; b.textContent = L("Image prête : touche ici pour l'envoyer", "Image ready: tap here to send it"); } else b.textContent = t0; }
-    }
+    sqLien();
+    if (navigator.share) navigator.share({ title: t, text: t, url: u }).catch(() => {});
+    else navigator.clipboard?.writeText(u).then(() => toastPt(L("Lien copié", "Link copied"))).catch(() => {});
     return;
   }
   const b = btn || el.querySelector("[data-clpt]"), t0 = b?.textContent; let pret = false;
@@ -1416,7 +1393,10 @@ function sqRapport(t, s0, s1){
   const enBref = parEq((a, k) => bref([pa[k][K.fil], pa[k][K.fac]].filter(Boolean).join(" ")));
   const gardiens = parEq((a) => a.GL.length ? `<div class="fen-ljs">${a.GL.map(g => { const c_ = a.Gd.find(z => String(z.id) === String(g.id)) || { id: g.id, n: g.nom, pos: "G" };
     return lj(c_, a.eq, `${g.n} ${L(`départ${g.n > 1 ? "s" : ""}`, `start${g.n !== 1 ? "s" : ""}`)} · ${g.v}-${g.d}-${g.p}${g.nx ? ` · ${sg(g.xc - g.ga, 1)} vs PBxG` : ""}`, g.sv != null ? sv3(g.sv) : "–", L("% arr.", "sv%")); }).join("")}</div>` : "");
-  return `<div class="rb-rap" id="rb-rap"><div class="rb-ctl cl-menus">
+  // Ouvert par un lien partagé (« …/r ») : la page montre juste le rapport (Mitch, 11 déc. 2026 : « hide le reste pis
+  // montre juste ce qu'il y a dans le pop-up ») ; « Voir tout le Stretch Report » ramène le tableau et les filtres
+  const solo = SQ.solo ? `<button type="button" class="rb-tout" data-rbtout>${L("Voir tout le Stretch Report (filtres, tableau, autres équipes)", "See the full Stretch Report (filters, table, other teams)")} ›</button>` : "";
+  return `<div class="rb-rap${SQ.solo ? " rb-solo" : ""}" id="rb-rap"><div class="rb-ctl cl-menus">
       <label class="on">${L("Joueurs en vedette", "Featured players")}<select data-cl="sqved"><option value="">${veds.length ? L("Ajouter un joueur…", "Add a player…") : L("Choisir un joueur…", "Pick a player…")}</option>${choixV.filter(x => !SQ.veds.includes(x.id)).map(x => `<option value="${x.id}">${String(x.n).replace(/</g, "&lt;")}</option>`).join("")}</select></label>
       <label class="on rb-ti">${L("Titre de l'image", "Image title")}<input type="text" class="rb-tin" maxlength="80" placeholder="${titreAuto.replace(/"/g, "&quot;")}" value="${(SQ.titre || "").replace(/"/g, "&quot;")}"></label>
       ${veds.length ? `<div class="rb-vx">${veds.map(x => `<button type="button" class="ln" data-rbvx="${x.id}">${String(x.n).replace(/</g, "&lt;")} ✕</button>`).join("")}</div>` : ""}</div>
@@ -1442,7 +1422,7 @@ function sqRapport(t, s0, s1){
     <div class="rb-2"><div><h4 style="color:var(--good)">PB Heat % ▲</h4>${hU}</div><div><h4 style="color:var(--bad)">PB Heat % ▼</h4>${hD}</div>
       <div><h4 style="color:var(--good)">PB Dominance ▲</h4>${dU}</div><div><h4 style="color:var(--bad)">PB Dominance ▼</h4>${dD}</div>
       <div><h4 style="color:var(--good)">PB Intimidation ▲</h4>${iU}</div><div><h4 style="color:var(--bad)">PB Intimidation ▼</h4>${iD}</div></div>`)}
-    <section class="fen-s">${sqGrille(P, Gd, EL)}</section></div></div>`;
+    <section class="fen-s">${sqGrille(P, Gd, EL)}</section></div>${solo}</div>`;
 }
 const sqSpNom = (sp) => sp === "dom" ? L("à domicile", "at home") : sp === "ext" ? L("à l'étranger", "on the road") : sp === "series" ? L("contre des équipes de séries", "vs playoff teams")
   : sp === "hors" ? L("contre des équipes hors séries", "vs non-playoff teams") : sp === "b2b" ? L("2e soir d'un back-to-back", "2nd night of a back-to-back")
@@ -1532,7 +1512,7 @@ CLA.seq = async (o = {}) => {
   const club = (() => { try { const c = localStorage.getItem("pp_club") || ""; return /^[A-Z]{3}$/.test(c) ? c : ""; } catch (e){ return ""; } })();
   const E = SQ.idx.equipes;
   Object.assign(SQ, { mode: o.mode || "eq", eq: o.eq && E[o.eq] ? o.eq : E[club] ? club : E.MTL ? "MTL" : Object.keys(E)[0], eq2: o.eq2 && E[o.eq2] ? o.eq2 : "", jr: "",
-    per: o.per || "10", d0: o.d0 || "", d1: o.d1 || "", sp: o.sp || "", clic: null, rap: !!o.rap, ids: (o.ids || []).filter(id => SQ.noms[id]), prev: null });
+    per: o.per || "10", d0: o.d0 || "", d1: o.d1 || "", sp: o.sp || "", clic: null, rap: !!o.rap, solo: !!o.rap, ids: (o.ids || []).filter(id => SQ.noms[id]), prev: null });
   // Le lien partagé du rapport (« …/r ») : il s'ouvre direct sur le rapport (Mitch, 11 déc. 2026 : la personne de Reddit
   // tombe dessus sans rien toucher)
   if (o.rap) (async () => { if (!sqToutesLa()) await sqToutes(); if (!SQ.rap) return; rendre();
@@ -1610,6 +1590,7 @@ document.addEventListener("click", async (e) => {
   const sg = e.target.closest?.("#cl [data-sqg]");
   if (sg){ const [k, c] = sg.dataset.sqg.split(":"); if (SQ["gt" + k] === c) SQ["ga" + k] = !SQ["ga" + k]; else { SQ["gt" + k] = c; SQ["ga" + k] = false; }
     const y = document.getElementById("cl")?.scrollTop; rendre(); const el_ = document.getElementById("cl"); if (el_ && y != null) el_.scrollTop = y; return; }
+  if (e.target.closest?.("#cl [data-rbtout]")){ SQ.solo = false; rendre(); const c_ = document.getElementById("cl"); if (c_) c_.scrollTop = 0; return; }
   if (e.target.closest?.("#cl [data-rbrap]")){ SQ.rap = !SQ.rap; rendre(); if (SQ.rap) document.getElementById("rb-rap")?.scrollIntoView({ block: "start", behavior: "smooth" });
     // les 32 équipes pour les centiles de la séquence (~180 ko en tout), puis on redessine
     if (SQ.rap && !sqToutesLa()) sqToutes().then(() => { if (SQ.rap) rendre(); });
