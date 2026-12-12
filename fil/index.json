@@ -1,6 +1,50 @@
 {
- "maj": "2026-12-12T06:35-05:00",
+ "maj": "2026-12-12T16:06-05:00",
  "articles": [
+  {
+   "jour": "2026-12-12",
+   "cle": "2026-12-12-habs",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Soir de match à Columbus : faut que ça casse",
+    "en": "Game night in Columbus: something has to give"
+   },
+   "jusqu": "2026-12-12T12:18",
+   "chapeau": {
+    "fr": "Trois défaites de suite pour le CH, cinq victoires de suite pour les Blue Jackets. Ce soir à Columbus, une des deux séquences s'arrête.",
+    "en": "Three straight losses for the Habs, five straight wins for the Blue Jackets. Tonight in Columbus, one of those streaks ends."
+   },
+   "vedette": "Cole Caufield",
+   "vid": "8481540",
+   "veq": "MTL",
+   "par": "claude",
+   "img": true,
+   "auteur": "Gerry Mitchell",
+   "section": "habs"
+  },
+  {
+   "jour": "2026-12-12",
+   "cle": "2026-12-12",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Thomas au jour le jour, les Devils frappent à la porte",
+    "en": "Thomas day-to-day, the Devils knock on the door"
+   },
+   "jusqu": "2026-12-12T12:18",
+   "chapeau": {
+    "fr": "St. Louis perd son meilleur passeur pour un temps, le New Jersey grimpe au 3e rang de nos Power rankings et Edmonton aligne six victoires. Vendredi tranquille sur le marché, pas dans nos chiffres.",
+    "en": "St. Louis loses its top playmaker for now, New Jersey climbs to third in our Power rankings and Edmonton strings together six wins. A quiet Friday on the market, not in our numbers."
+   },
+   "vedette": "Robert Thomas",
+   "vid": "8480023",
+   "veq": "STL",
+   "par": "claude",
+   "img": true,
+   "auteur": "Artii Fishälsen",
+   "section": ""
+  },
   {
    "jour": "2026-12-11",
    "cle": "2026-12-11-habs",

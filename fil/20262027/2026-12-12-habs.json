@@ -1,0 +1,104 @@
+{
+ "cle": "2026-12-12-habs",
+ "section": "habs",
+ "jour": "2026-12-12",
+ "par": "claude",
+ "auteur": "Gerry Mitchell",
+ "depuis": "2026-12-11T12:24",
+ "jusqu": "2026-12-12T12:18",
+ "titre": {
+  "fr": "Soir de match à Columbus : faut que ça casse",
+  "en": "Game night in Columbus: something has to give"
+ },
+ "titre_court": {
+  "fr": "Faut que ça casse",
+  "en": "Something has to give"
+ },
+ "chapeau": {
+  "fr": "Trois défaites de suite pour le CH, cinq victoires de suite pour les Blue Jackets. Ce soir à Columbus, une des deux séquences s'arrête.",
+  "en": "Three straight losses for the Habs, five straight wins for the Blue Jackets. Tonight in Columbus, one of those streaks ends."
+ },
+ "corps": {
+  "fr": [
+   {
+    "p": "Le pouls du CH : 16e de nos **Power rankings** (-4 cette semaine), 48,5 % de chances de séries. Il y a sept jours, on était à 61,7 %. Le 20 novembre, à 84,1 %. Trois défaites de suite : 1-2 contre Ottawa, 3-5 contre Vegas, 3-4 en prolongation contre Anaheim."
+   },
+   {
+    "p": "En face ce soir, les Blue Jackets ont gagné cinq de suite et ont grimpé de six places, jusqu'au 21e rang (29,9 % pour les séries). Une équipe qui a le vent dans les voiles contre une équipe qui cherche son souffle."
+   },
+   {
+    "p": "Le problème, on le connaît par cœur. Au **PB Heat %**, [[8481540|Cole Caufield]] est 712e sur 716, [[8480018|Nick Suzuki]] 688e, [[8476479|Phillip Danault]] 689e. Pendant ce temps, [[8482964|Arber Xhekaj]] (64e) et [[8482775|Oliver Kapanen]] (90e) poussent encore. Et j'avoue une affaire : [[8478851|Alexandre Carrier]], que je trouvais trop cher, est 154e, le 3e plus chaud du club. Il mérite que je le dise."
+   },
+   {
+    "p": "Ma prédiction tient : le CH gagne à Columbus ce soir et la séquence s'arrête à trois. Pas une question de feeling : à 48,5 %, on n'a plus le luxe d'en échapper une autre."
+   },
+   {
+    "p": "La courbe de nos chances de séries se suit match après match dans la section **Séries** de PuckProb."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, pour PuckProb.ca"
+   }
+  ],
+  "en": [
+   {
+    "p": "The Habs' pulse: 16th in our **Power rankings** (-4 this week), a 48.5% playoff prob. Seven days ago, we were at 61.7%. On November 20, at 84.1%. Three straight losses: 1-2 vs Ottawa, 3-5 vs Vegas, 3-4 in overtime vs Anaheim."
+   },
+   {
+    "p": "Across the ice tonight, the Blue Jackets have won five straight and climbed six spots to 21st (29.9% playoff chances). A team with the wind at its back against a team trying to catch its breath."
+   },
+   {
+    "p": "We know the problem by heart. In **PB Heat %**, [[8481540|Cole Caufield]] is 712th out of 716, [[8480018|Nick Suzuki]] 688th, [[8476479|Phillip Danault]] 689th. Meanwhile, [[8482964|Arber Xhekaj]] (64th) and [[8482775|Oliver Kapanen]] (90th) keep pushing. And I'll admit something: [[8478851|Alexandre Carrier]], who I thought was overpaid, is 154th, the third-hottest player on the team. He deserves the credit."
+   },
+   {
+    "p": "My call stands: the Habs win in Columbus tonight and the streak stops at three. Not a gut thing: at 48.5%, we can't afford to drop another one."
+   },
+   {
+    "p": "Follow our playoff chances game by game in the **Playoffs** section of PuckProb."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, for PuckProb.ca"
+   }
+  ]
+ },
+ "vedette": {
+  "id": "8481540",
+  "n": "Cole Caufield",
+  "eq": "MTL",
+  "no": 13,
+  "etiquette": {
+   "fr": "Trois de suite",
+   "en": "Three straight"
+  },
+  "sous": {
+   "fr": "Canadien de Montréal · 712e sur 716 au PB Heat %",
+   "en": "Montreal Canadiens · 712th of 716 in PB Heat %"
+  },
+  "cases": [
+   {
+    "v": "22",
+    "fr": "points en 33 matchs",
+    "en": "points in 33 games"
+   },
+   {
+    "v": "48,5 %",
+    "v_en": "48.5%",
+    "fr": "chances de séries du CH",
+    "en": "Habs playoff chances"
+   }
+  ]
+ },
+ "points": {
+  "fr": [
+   "CBJ : 5 de suite, 21es",
+   "Carrier : 3e plus chaud du CH",
+   "Ce soir : à Columbus"
+  ],
+  "en": [
+   "CBJ: 5 straight, 21st",
+   "Carrier: Habs' 3rd-hottest",
+   "Tonight: at Columbus"
+  ]
+ },
+ "ids": [],
+ "saison": "20262027"
+}
