@@ -6664,9 +6664,23 @@ async function ptCapture(c){
   // Le fond : celui de l'élément lui-même s'il en a un (le rapport est pâle : sur le bleu de la page, son texte foncé
   // disparaissait), sinon celui de la page
   const fe = getComputedStyle(el).backgroundColor, fond = fe && !/rgba\(.*,\s*0\)|transparent/.test(fe) ? fe : getComputedStyle(document.body).backgroundColor || "#061a33";
-  const cv = await h2i.toCanvas(el, { pixelRatio: 2, width: W, height: H, backgroundColor: fond, imagePlaceholder: PT_VIDE, cacheBust: false, fontEmbedCSS: PT_FONTS || undefined,
+  const opts = { pixelRatio: 2, width: W, height: H, backgroundColor: fond, imagePlaceholder: PT_VIDE, cacheBust: false, fontEmbedCSS: PT_FONTS || undefined,
     style: Object.assign({ maxHeight: "none", overflow: "hidden", margin: "0" }, c.style || {}),
-    filter: (n) => !(n.classList && (n.classList.contains("fen-bar") || n.classList.contains("pt-sec") || n.classList.contains("pt-btn") || n.id === "pt-menu" || n.classList.contains("chf"))) });
+    filter: (n) => !(n.classList && (n.classList.contains("fen-bar") || n.classList.contains("pt-sec") || n.classList.contains("pt-btn") || n.id === "pt-menu" || n.classList.contains("chf"))) };
+  let cv = await h2i.toCanvas(el, opts);
+  // La première image sort parfois vide sur un téléphone (Mitch, 11 déc. 2026 : rien que la bande PuckProb ; un défaut
+  // connu de la bibliothèque : le navigateur n'a pas fini de lire l'image intermédiaire). Une image d'une seule couleur :
+  // on la refait (2 essais de plus au plus).
+  const vide = (k) => { try { const g_ = k.getContext("2d"), w_ = k.width, h_ = k.height, px = (x, y) => g_.getImageData(x, y, 1, 1).data.join(",");
+    const ref = px(2, 2); for (let i = 1; i < 30; i++){ if (px(Math.floor(w_ * ((i * 37) % 97) / 97), Math.floor(h_ * ((i * 53) % 89) / 89)) !== ref) return false; } return true; } catch (e) { return false; } };
+  // 2e essai sans les polices intégrées, 3e sans les images (logos) : sur le cell de Mitch, l'image sortait vide deux
+  // fois de suite (11 déc. 2026) ; une de ces deux pièces fait échouer le dessin au complet sur certains téléphones
+  for (let essai = 0; essai < 2 && vide(cv); essai++){
+    await new Promise(ok => setTimeout(ok, 250));
+    const o2 = Object.assign({}, opts, { fontEmbedCSS: undefined, skipFonts: true });
+    if (essai === 1){ const f0 = opts.filter; o2.filter = (n) => f0(n) && !(n.tagName === "IMG"); }
+    try { cv = await h2i.toCanvas(el, o2); } catch (e) {}
+  }
   // La bande PuckProb, avec le lien
   const B = 150, c2 = document.createElement("canvas"); c2.width = cv.width; c2.height = cv.height + B;
   const g = c2.getContext("2d"); g.fillStyle = "#0A2342"; g.fillRect(0, 0, c2.width, c2.height); g.drawImage(cv, 0, 0);
