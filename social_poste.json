@@ -1,18 +1,4 @@
 {
- "2026-11-20-matin-fil": {
-  "fb": "1508565075663838_122113749621537152",
-  "fb_com": "122113749621537152_1085966814489163",
-  "ig": "erreur : Meta 403 : {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"Nous restreignons certaines activités",
-  "type": "fil",
-  "opt": {
-   "jour": "2026-11-20"
-  },
-  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-11-20/",
-  "lien_en": "https://puckprob.ca/on-the-wire/2026-11-20/",
-  "titre": "PB On The Wire · Hagel et Makar sur la touche : mauvaise journée pour les poursuivants",
-  "publie": true,
-  "quand": "2026-11-20T18:20-05:00"
- },
  "2026-11-21-recap-story-1": {
   "fb": "1869586574063521",
   "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
@@ -3553,6 +3539,14 @@
   "titre": "Story · Gainers",
   "publie": true,
   "quand": "2026-12-12T01:30-05:00"
+ },
+ "2026-12-12-nuit-story-down": {
+  "fb": "1056221724173541",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Fallers",
+  "publie": true,
+  "quand": "2026-12-12T01:35-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
