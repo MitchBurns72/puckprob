@@ -1,12 +1,4 @@
 {
- "2026-11-21-story-2026020361": {
-  "fb": "1015159260915989",
-  "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
-  "type": "story",
-  "titre": "Story · BUF @ FLA",
-  "publie": true,
-  "quand": "2026-11-21T17:50-05:00"
- },
  "2026-11-21-story-2026020362": {
   "fb": "1181802347703677",
   "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
@@ -3532,6 +3524,20 @@
   "titre": "Story · MTL @ CBJ",
   "publie": true,
   "quand": "2026-12-12T12:50-05:00"
+ },
+ "2026-12-12-habs-matin-fil": {
+  "fb": "1508565075663838_122120572143537152",
+  "fb_com": "122120572143537152_1899991627663301",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "fil",
+  "opt": {
+   "jour": "2026-12-12"
+  },
+  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-12-habs/",
+  "lien_en": "https://puckprob.ca/on-the-wire/2026-12-12-habs/",
+  "titre": "Habs On The Wire · Soir de match à Columbus : faut que ça casse",
+  "publie": true,
+  "quand": "2026-12-12T16:15-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
