@@ -125,8 +125,10 @@ async function clPartager(btn){
   // plein écran avec une adresse ») : rapport ouvert, jusqu'à 4 images (le rapport coupé entre ses sections, ~1250 px
   // chacune) + le lien qui ouvre ce rapport-là seul (sqLienPartage). Rapport fermé : juste le lien du tableau.
   if (seq){
-    const fiche = SQ.rap && document.querySelector("#rb-rap .rb-fiche");
-    const u = sqLienPartage(!!fiche), deE = SQ.mode === "eq" ? nomEq(SQ.eq) + (SQ.eq2 ? " vs " + nomEq(SQ.eq2) : "") : "";
+    // (les joueurs comparés : une fiche par joueur + la fiche côte à côte, toujours affichées ; Mitch, 12 déc. 2026)
+    const fiches = (SQ.rap || SQ.mode === "j") ? [...document.querySelectorAll("#rb-rap > .rb-fiche")] : [], fiche = fiches[0];
+    const nomsJ = SQ.mode === "j" ? SQ.ids.map(id => (SQ.noms?.[id] || "").split(" ").slice(-1)[0]).filter(Boolean).join(" vs ") : "";
+    const u = sqLienPartage(!!fiche), deE = SQ.mode === "eq" ? nomEq(SQ.eq) + (SQ.eq2 ? " vs " + nomEq(SQ.eq2) : "") : nomsJ;
     const quand = fiche && SQ.dd?.[0] ? `${dCourt(SQ.dd[0])} → ${dCourt(SQ.dd[1])}` : "";
     const t = ["PB Stretch Report", deE, quand].filter(Boolean).join(" · ");
     sqLien();
@@ -139,20 +141,25 @@ async function clPartager(btn){
     if (b){ b.disabled = true; b.textContent = L("Images…", "Images…"); }
     const box = document.createElement("div"); box.className = "rb-rap pt-sys"; box.style.cssText = "padding:0;border:0;background:#0B1220;box-shadow:none";
     try {
-      // les morceaux : on remplit jusqu'à ~1250 px, on coupe entre deux sections ; 4 images au plus
-      const MAX = 1250, morceaux = []; let cur = [], h = 0, fini = false;
-      [...fiche.children].forEach(c => {
-        if (fini || c.matches(".rb-tout")) return;
-        const hh = c.getBoundingClientRect().height;
-        if (cur.length && h + hh > MAX){ if (morceaux.length === 3){ fini = true; return; } morceaux.push(cur); cur = []; h = 0; }
-        cur.push(c); h += hh;
+      // les morceaux : on remplit jusqu'à ~1250 px, on coupe entre deux sections ; 4 images au plus par fiche, 8 en tout
+      // (le partage des téléphones refuse au-delà de 10 fichiers)
+      const MAX = 1250, morceaux = [];
+      fiches.forEach(fi => {
+        let cur = [], h = 0, fini = false, nb = 0;
+        [...fi.children].forEach(c => {
+          if (fini || c.matches(".rb-tout")) return;
+          const hh = c.getBoundingClientRect().height;
+          if (cur.length && h + hh > MAX){ if (nb === 3){ fini = true; return; } morceaux.push([fi, cur]); nb++; cur = []; h = 0; }
+          cur.push(c); h += hh;
+        });
+        if (cur.length) morceaux.push([fi, cur]);
       });
-      if (cur.length) morceaux.push(cur);
+      morceaux.splice(8);
       const n = morceaux.length, fs = [], parent = fiche.closest(".cl-in, #cl");
       for (let i = 0; i < n; i++){
-        const k = fiche.cloneNode(false);
-        if (i) k.insertAdjacentHTML("beforeend", `<div class="pt-suite">${deE ? deE + " · " : ""}PB Stretch Report · ${i + 1}/${n}</div>`);
-        morceaux[i].forEach(c => k.appendChild(c.cloneNode(true)));
+        const [fi, mc] = morceaux[i], k = fi.cloneNode(false);
+        if (i && !mc[0].matches("header")) k.insertAdjacentHTML("beforeend", `<div class="pt-suite">${deE ? deE + " · " : ""}PB Stretch Report · ${i + 1}/${n}</div>`);
+        mc.forEach(c => k.appendChild(c.cloneNode(true)));
         // les tableaux qui défilent de côté (matchs, gardiens) : coupés dans une image ; ils restent dans le lien
         k.querySelectorAll("table").forEach(tb => { const w = tb.parentElement; (w && w.children.length === 1 && w !== k ? w : tb).remove(); });
         // les logos de la LNH (autre site, illisibles pour l'image) -> la copie du site (/logos/)
@@ -969,17 +976,78 @@ function sqJHaut(){
 // L'histoire d'un joueur (ou de 2 à 4 côte à côte) sur la séquence (Mitch, 6 déc. 2026 : « fais joueur et équipe ») :
 // une phrase qui compare, puis le graphique qui parle de chacun (points match par match, séquences, buts vs PBxG,
 // temps de glace, échange marqué), le même que dans la vue Équipe.
+// Les joueurs comparés au style de la fiche, comme le rapport d'une équipe (Mitch, 12 déc. 2026 : « le report de
+// joueurs, c'est pas la même affaire pantoute… fais-moi ça drette là ») : une fiche par joueur (l'entête aux couleurs
+// de son club, ses tuiles, En bref, ses matchs un par un, sa courbe) et, à 2 joueurs et plus, une fiche « côte à côte ».
+// Même partage (images + lien propre) et même page seule par lien que le rapport d'une équipe.
 function sqJHistoire(){
   if (!SQ.ids.length) return "";
-  const R = sqLignes().filter(x => x.pj), f2 = (v) => nF(v, 2);
-  const tete = R.length > 1 ? `<p class="rb-ct" style="margin:10px 2px 4px;color:#C9D6E6"><b style="color:#fff">${L("Sur la même période", "Over the same period")}</b>${R.slice().sort((a, b) => b.pts / b.pj - a.pts / a.pj)
-    .map(x => L(`${ech(x.n)} : ${x.pts} pts en ${x.pj} matchs (${f2(x.pts / x.pj)}/match)${x.toipj ? `, ${sqMin(x.toipj)} de glace` : ""}`,
-                `${ech(x.n)}: ${x.pts} pts in ${x.pj} games (${f2(x.pts / x.pj)}/game)${x.toipj ? `, ${sqMin(x.toipj)} TOI` : ""}`)).join(" · ")}</p>` : "";
-  return tete + SQ.ids.map(id => {
+  const R = sqLignes().filter(x => x.pj), f2 = (v) => v == null ? "–" : nF(v, 2), pc_ = (v) => v == null ? "–" : `${v < 0 ? "−" : ""}${Math.abs(Math.round(v))}${EN ? "%" : " %"}`;
+  const sec = (t_, c_, em) => c_ ? `<section class="fen-s"><h3>${t_}${em ? ` <em>${em}</em>` : ""}</h3>${c_}</section>` : "";
+  let dmin = null, dmax = null;
+  const fiches = SQ.ids.map(id => {
     const t = SQ.pw?.[id]?.eq || SQ.fo?.[id]?.eq || SQ.jeq?.[id], d = SQ.T[t]; if (!d?.j?.[id]) return "";
-    const e0 = SQ.eq; SQ.eq = t;
-    try { return `<h4 class="rb-h" style="margin:14px 2px 6px;color:#FFB81C;font:800 16px var(--f-body)">${ech((SQ.noms || {})[id] || "")} · ${nomEq(t)}</h4>${sqCourbe(d, sqSel(d), id)}`; } finally { SQ.eq = e0; }
-  }).join("");
+    const x = R.find(r => String(r.id) === String(id)); if (!x) return "";
+    const sel = sqSel(d), M = d.m || [], G = d.j[id][3] || [];
+    const jeux = G.filter(g => sel.has(g[0])).map(g => ({ m: M[g[0]], g }));
+    const d0 = jeux[0]?.m?.[1], d1 = jeux[jeux.length - 1]?.m?.[1];
+    if (d0 && (!dmin || d0 < dmin)) dmin = d0; if (d1 && (!dmax || d1 > dmax)) dmax = d1;
+    const nom = ech(x.n), g_ = x.pos === "G";
+    const puces = [];
+    if (x.hav != null && x.hap != null) puces.push(`<i style="background:${x.hap >= x.hav ? "#D9462F" : "#3F7FD6"}">${x.hap >= x.hav ? "▲" : "▼"} PB Heat ${pc_(x.hav)} → ${pc_(x.hap)}</i>`);
+    if (!g_ && x.sppj != null) puces.push(`<i>${f2(x.ppj)} pts/${L("match", "game")} · ${L("saison", "season")} ${f2(x.sppj)}</i>`);
+    const tete = `<header class="a-logo"><div class="wi-hd"><div><b><small>PB Stretch Report</small><span class="rb-titre">${nom}</span></b>
+      <span>${d0 ? dCourt(d0) : ""} → ${d1 ? dCourt(d1) : ""} · <b>${x.pj} ${L("matchs", "games")}</b></span>
+      ${g_ ? `<span><b>${x.v} ${L(x.v > 1 ? "victoires" : "victoire", x.v === 1 ? "win" : "wins")}</b> · ${x.sv != null ? sv3(x.sv) : "–"} ${L("d'arrêts", "save %")}</span>`
+           : `<span><b>${x.pts} pts</b> · ${x.b} ${L("B", "G")}, ${x.a} A · ${x.tirs} ${L("tirs", "shots")}</span>`}
+      ${puces.length ? `<span class="fen-chips">${puces.join("")}</span>` : ""}</div></div>
+      <img class="fen-logo" src="${LOGO_URL(t, false)}" alt="" onerror="this.remove()"></header>`;
+    const tu = g_
+      ? `<div class="wi-bio eq4"><div><small>${L("Départs", "Starts")}</small><b>${x.pj}</b></div><div><small>${L("Victoires", "Wins")}</small><b>${x.v}</b></div><div><small>${L("% arr.", "Sv%")}</small><b>${x.sv != null ? sv3(x.sv) : "–"}</b></div><div><small>${L("vs PBxG", "vs PBxG")}</small><b>${x.gsax != null ? sg(x.gsax, 1) : "–"}</b></div></div>`
+      : `<div class="wi-bio eq4"><div><small>Points</small><b>${x.pts}</b></div><div><small>${L("Pts/match", "Pts/game")}</small><b>${f2(x.ppj)}</b></div><div><small>${L("Tirs", "Shots")}</small><b>${x.tirs}</b></div><div><small>${L("Glace/match", "TOI/game")}</small><b>${x.toipj ? sqMin(x.toipj) : "–"}</b></div></div>`;
+    // En bref : la séquence contre sa propre saison
+    const b_ = [];
+    if (g_) b_.push(L(`${nom} : ${x.pj} départ${x.pj > 1 ? "s" : ""}, ${x.v} victoire${x.v > 1 ? "s" : ""}, ${x.sv != null ? sv3(x.sv) : "–"} d'arrêts`, `${nom}: ${x.pj} start${x.pj !== 1 ? "s" : ""}, ${x.v} win${x.v !== 1 ? "s" : ""}, ${x.sv != null ? sv3(x.sv) : "–"} save %`)
+      + (x.gsax != null ? L(`, ${sg(x.gsax, 1)} buts vs PBxG.`, `, ${sg(x.gsax, 1)} goals vs PBxG.`) : "."));
+    else {
+      b_.push(L(`${nom} : <b>${x.pts} pts en ${x.pj} matchs</b> (${f2(x.ppj)} par match)`, `${nom}: <b>${x.pts} pts in ${x.pj} games</b> (${f2(x.ppj)} a game)`)
+        + (x.sppj != null ? L(`, contre ${f2(x.sppj)} sur la saison.`, `, vs ${f2(x.sppj)} over the season.`) : "."));
+      b_.push(L(`${x.b} but${x.b > 1 ? "s" : ""} sur ${x.tirs} tirs${x.tirsp != null ? ` (${pc_(x.tirsp * 100)})` : ""}`, `${x.b} goal${x.b !== 1 ? "s" : ""} on ${x.tirs} shots${x.tirsp != null ? ` (${pc_(x.tirsp * 100)})` : ""}`)
+        + (x.toipj && x.stoipj ? L(`, ${sqMin(x.toipj)} de glace par match (saison ${sqMin(x.stoipj)}).`, `, ${sqMin(x.toipj)} of ice time a game (season ${sqMin(x.stoipj)}).`) : "."));
+    }
+    if (x.hav != null && x.hap != null) b_.push(L(`Son PB Heat est passé de ${pc_(x.hav)} à ${pc_(x.hap)}.`, `His PB Heat went from ${pc_(x.hav)} to ${pc_(x.hap)}.`));
+    // ses matchs un par un : ses points (vert = au moins 1 point), le score de son équipe, l'adversaire
+    const forme = `<div class="fen-forme">${jeux.map(({ m, g }) => { if (!m) return "";
+      const pts = g[1] + g[2], cl = g_ ? (m[6] === "V" ? "v" : m[6] === "P" ? "dp" : "d") : pts ? "v" : "dp";
+      const haut = g_ ? (m[6] === "V" ? L("V", "W") : m[6] === "P" ? L("DP", "OTL") : L("D", "L")) : String(pts);
+      const bas = g_ ? `${m[4]}-${m[5]}` : pts ? `${g[1]}${L("B", "G")} ${g[2]}A` : "·";
+      return `<i class="${cl}" title="${dCourt(m[1])} · ${m[3] ? "vs" : "@"} ${m[2]} · ${m[4]}-${m[5]}">${haut}<small>${bas}</small><small>${m[2]}</small></i>`; }).join("")}</div>`;
+    const e0 = SQ.eq; SQ.eq = t; let courbe = "";
+    try { courbe = sqCourbe(d, sel, id); } finally { SQ.eq = e0; }
+    return `<div class="wi-carte fen fen-eq rb-fiche" style="${eqV(t)}">${tete}${tu}
+      ${sec(L("En bref", "At a glance"), `<div class="fen-bref">${b_.join(" ")}</div>`)}
+      ${sec(L(`Ses ${jeux.length} matchs`, `His ${jeux.length} games`), forme, g_ ? "" : L("points par match", "points per game"))}
+      ${sec(L("Match par match", "Game by game"), courbe)}</div>`;
+  }).filter(Boolean);
+  SQ.dd = dmin && dmax ? [dmin, dmax] : null;              // les dates exactes, pour le lien partagé
+  // à 2 joueurs et plus : la fiche « côte à côte » en premier
+  let cote = "";
+  const P_ = R.filter(x => x.pos !== "G" && SQ.ids.map(String).includes(String(x.id)));
+  if (P_.length > 1){
+    const lignes = [[L("Matchs", "Games"), x => x.pj], [L("Buts", "Goals"), x => x.b], [L("Passes", "Assists"), x => x.a], ["Points", x => x.pts],
+      [L("Pts/match", "Pts/game"), x => f2(x.ppj)], [L("Saison, pts/match", "Season, pts/game"), x => f2(x.sppj)], [L("Tirs", "Shots"), x => x.tirs],
+      [L("% tirs", "Sh%"), x => x.tirsp != null ? pc_(x.tirsp * 100) : "–"], [L("Glace/match", "TOI/game"), x => x.toipj ? sqMin(x.toipj) : "–"],
+      ["PB Heat", x => x.hap != null ? pc_(x.hap) : "–"]];
+    const meilleur = P_.slice().sort((a, b) => b.ppj - a.ppj)[0];
+    cote = `<div class="wi-carte fen fen-eq rb-fiche" style="${eqV(meilleur.eq)}"><header class="a-logo"><div class="wi-hd"><div><b><small>PB Stretch Report</small><span class="rb-titre">${(() => { const nf = P_.map(x => x.n.split(" ").slice(-1)[0]);
+        // (deux Hutson : l'initiale du prénom en plus)
+        return P_.map((x, i) => ech(nf.filter(v => v === nf[i]).length > 1 ? x.n.split(" ")[0][0] + ". " + nf[i] : nf[i])).join(" vs "); })()}</span></b>
+      <span>${dmin ? dCourt(dmin) : ""} → ${dmax ? dCourt(dmax) : ""}</span>
+      <span>${L("Le meilleur rythme : ", "Best pace: ")}<b>${ech(meilleur.n)}</b>, ${f2(meilleur.ppj)} pts/${L("match", "game")}</span></div></div></header>
+      ${sec(L("Côte à côte", "Side by side"), `<div class="rb-cmp" style="--n:${P_.length}"><span></span>${P_.map(x => `<b>${ech(x.n)}<small>${x.eq}</small></b>`).join("")}${lignes.map(([lb, f]) => `<span>${lb}</span>${P_.map(x => `<i>${f(x)}</i>`).join("")}`).join("")}</div>`)}</div>`;
+  }
+  const solo = SQ.solo ? `<button type="button" class="rb-tout" data-rbtout>${L("Voir tout le Stretch Report (filtres, autres joueurs)", "See the full Stretch Report (filters, other players)")} ›</button>` : "";
+  return `<div class="rb-rap${SQ.solo ? " rb-solo" : ""}" id="rb-rap">${cote}${fiches.join("")}${solo}</div>`;
 }
 // Les chances de séries d'un matin donné (la courbe de la saison : une valeur par jour, la dernière = aujourd'hui)
 function sqSeries(t, jour){
@@ -1485,6 +1553,11 @@ function sqLienPartage(rap){
     const base_ = /puckprob\.ca$/.test(location.host) ? location.origin : PT_PROD;
     return `${base_}${rtBase()}stretch-report/?${EN ? "team" : "equipe"}=${SQ.eq}&${EN ? "from" : "du"}=${SQ.dd[0]}&${EN ? "to" : "au"}=${SQ.dd[1]}`
       + (SQ.eq2 ? `&vs=${SQ.eq2}` : "") + (SQ.sp ? `&sp=${encodeURIComponent(SQ.sp)}` : "");
+  }
+  // les joueurs comparés : /stretch-report/?players=8484166,8485443&from=…&to=… (FR : joueurs / du / au)
+  if (rap && rtT() && SQ.mode === "j" && SQ.ids.length && SQ.dd?.[0] && SQ.dd?.[1]){
+    const base_ = /puckprob\.ca$/.test(location.host) ? location.origin : PT_PROD;
+    return `${base_}${rtBase()}stretch-report/?${EN ? "players" : "joueurs"}=${SQ.ids.join(",")}&${EN ? "from" : "du"}=${SQ.dd[0]}&${EN ? "to" : "au"}=${SQ.dd[1]}`;
   }
   const p = SQ.mode === "j" ? ["j", SQ.ids.join(",") || "-"] : SQ.mode === "ligue" ? ["ligue", "-"] : ["eq", SQ.eq];
   const per = rap && SQ.dd?.[0] && SQ.dd?.[1] ? `${SQ.dd[0]}_${SQ.dd[1]}` : SQ.per === "ruban" || SQ.per === "dates" ? `${SQ.d0 || "-"}_${SQ.d1 || "-"}` : SQ.per;

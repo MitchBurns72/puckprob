@@ -6254,6 +6254,9 @@ function hashDe(path, search){                        // vraie adresse -> Â« #â€
     const vs = q.get("vs"), sp = q.get("sp");
     if (eq && /^[A-Za-z]{3}$/.test(eq) && /^\d{4}-\d\d-\d\d$/.test(d0 || "") && /^\d{4}-\d\d-\d\d$/.test(d1 || ""))
       return `#sequence/eq/${eq.toUpperCase()}/${d0}_${d1}/${sp ? sp.replace(":", "-") : "-"}${vs && /^[A-Za-z]{3}$/.test(vs) ? "/" + vs.toUpperCase() : ""}/r`;
+    const js = q.get("players") || q.get("joueurs");
+    if (js && /^\d+(,\d+){0,3}$/.test(js) && /^\d{4}-\d\d-\d\d$/.test(d0 || "") && /^\d{4}-\d\d-\d\d$/.test(d1 || ""))
+      return `#sequence/j/${js}/${d0}_${d1}/-/r`;
   }
   if (L_.s[rel] != null) return L_.s[rel];
   const o = new URLSearchParams(search || "").get("o"), sfx = o && /^\w+$/.test(o) ? "/" + o : "";
