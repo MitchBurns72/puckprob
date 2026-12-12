@@ -254,6 +254,7 @@ html #fenetre .wi-carte.fen{width:auto;max-height:none;overflow:visible;border-r
 /* Les onglets : collés sous la barre quand on défile */
 .fen-ongl{position:sticky;top:59px;z-index:4;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 12px;background:var(--bg,#0A2342);border-bottom:1px solid #ffffff1f}
 .fen-ongl::-webkit-scrollbar{display:none}
+.fen-10{display:inline-block;margin:8px 12px 4px;text-decoration:none}
 .fen-ongl button{flex:none;border:0;background:none;border-radius:6px;padding:7px 11px;font:800 italic 16px/1 "Barlow Condensed",var(--f-body);text-transform:uppercase;color:#9FB3CB;cursor:pointer}
 .fen-ongl button[aria-selected="true"]{background:var(--or,#FFB81C);color:var(--sur-or,#0A2342)}
 .fen-pane{padding:4px 0 28px}
