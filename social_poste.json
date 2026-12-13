@@ -1,12 +1,4 @@
 {
- "2026-11-22-recap-story-3": {
-  "fb": "1141559058729098",
-  "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
-  "type": "story",
-  "titre": "Story · les marqueurs d'hier",
-  "publie": true,
-  "quand": "2026-11-22T08:05-05:00"
- },
  "2026-11-22-recap-story-4": {
   "fb": "1094304456919271",
   "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
@@ -3544,6 +3536,20 @@
   "titre": "Story · Fallers",
   "publie": true,
   "quand": "2026-12-13T01:46-05:00"
+ },
+ "2026-12-13-habs-matin-fil": {
+  "fb": "1508565075663838_122120821635537152",
+  "fb_com": "122120821635537152_1191061483457539",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "fil",
+  "opt": {
+   "jour": "2026-12-13"
+  },
+  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-13-habs/",
+  "lien_en": "https://puckprob.ca/on-the-wire/2026-12-13-habs/",
+  "titre": "Habs On The Wire · Caufield se réveille, le CH respire",
+  "publie": true,
+  "quand": "2026-12-13T15:50-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
