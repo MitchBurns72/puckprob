@@ -1,26 +1,4 @@
 {
- "2026-11-22-recap-story-4": {
-  "fb": "1094304456919271",
-  "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
-  "type": "story",
-  "titre": "Story · les gardiens d'hier",
-  "publie": true,
-  "quand": "2026-11-22T08:05-05:00"
- },
- "2026-11-22-matin-fil": {
-  "fb": "1508565075663838_122114321799537152",
-  "fb_com": "122114321799537152_1717224993342691",
-  "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
-  "type": "fil",
-  "opt": {
-   "jour": "2026-11-22"
-  },
-  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-11-22/",
-  "lien_en": "https://puckprob.ca/on-the-wire/2026-11-22/",
-  "titre": "PB On The Wire · MacKinnon out trois mois, le Larkin gate s'éternise à Detroit",
-  "publie": true,
-  "quand": "2026-11-22T08:10-05:00"
- },
  "2026-11-22-matin-fil-story": {
   "fb": "2287300635461939",
   "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
@@ -3550,6 +3528,28 @@
   "titre": "Habs On The Wire · Caufield se réveille, le CH respire",
   "publie": true,
   "quand": "2026-12-13T15:50-05:00"
+ },
+ "2026-12-13-habs-matin-fil-story": {
+  "fb": "1637831668381227",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Habs On The Wire · Caufield se réveille, le CH respire",
+  "publie": true,
+  "quand": "2026-12-13T15:55-05:00"
+ },
+ "2026-12-13-matin-fil": {
+  "fb": "1508565075663838_122120822403537152",
+  "fb_com": "122120822403537152_1757166202667076",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "fil",
+  "opt": {
+   "jour": "2026-12-13"
+  },
+  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-13/",
+  "lien_en": "https://puckprob.ca/on-the-wire/2026-12-13/",
+  "titre": "PB On The Wire · Un an plus tard, l'échange Hughes a un gagnant",
+  "publie": true,
+  "quand": "2026-12-13T15:55-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
