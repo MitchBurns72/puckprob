@@ -1,0 +1,100 @@
+{
+ "jour": "2026-12-13",
+ "cle": "2026-12-13-habs",
+ "section": "habs",
+ "par": "claude",
+ "auteur": "Gerry Mitchell",
+ "titre": {
+  "fr": "Caufield se réveille, le CH respire",
+  "en": "Caufield wakes up, the Habs breathe"
+ },
+ "titre_court": {
+  "fr": "Caufield se réveille",
+  "en": "Caufield wakes up"
+ },
+ "chapeau": {
+  "fr": "Victoire de 5 à 2 à Columbus, la séquence de trois défaites est finie, et notre 13 a enfin trouvé le fond du filet. Les chances de séries remontent à 54,4 %.",
+  "en": "A 5-2 win in Columbus, the three-game skid is over, and our number 13 finally found the back of the net. Playoff chances climb back to 54.4%."
+ },
+ "corps": {
+  "fr": [
+   {
+    "p": "Le pouls du CH : 15e de nos **Power rankings**, et 54,4 % de chances de faire les séries ce matin, contre 48,9 % vendredi. Ça respire mieux, mes amis."
+   },
+   {
+    "p": "[[8481540|Cole Caufield]] a mis fin à sa disette samedi ([RDS](https://www.rds.ca/hockey/canadiens/article/soulagement-avec-le-reveil-dun-gros-canon-a-columbus/)) : un premier but depuis le 12 novembre, après 14 matchs à sec. [[8483515|Juraj Slafkovský]], [[8476479|Phillip Danault]], [[8482737|Zachary Bolduc]] et [[8477946|Dylan Larkin]] ont complété le 5 à 2, [[8483457|Lane Hutson]] a ajouté trois passes et [[8482487|Jakub Dobes]] a fait 25 arrêts. Je l'avais dit vendredi : victoire à Columbus, séquence arrêtée à trois. Pour une fois, je prends le crédit."
+   },
+   {
+    "p": "Mais un but, ça ne fait pas un printemps. Au **PB Heat %**, Caufield est encore 713e sur 718. Les gars chauds du club, ce sont [[8482775|Oliver Kapanen]] (60e), Alexandre Carrier (85e) et Arber Xhekaj (115e). Avec une PB Market Value de 10,3 M$ pour un contrat de 7,8 M$, le 13 doit en mettre d'autres. Ma prédiction : le CH est au-dessus de 55 % dimanche prochain."
+   },
+   {
+    "p": "Toutes les chances de séries, jour par jour, sont dans la section **Coupe Stanley** de PuckProb."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, pour PuckProb.ca"
+   }
+  ],
+  "en": [
+   {
+    "p": "Habs pulse: 15th in our **Power rankings**, and a 54.4% playoff chance this morning, up from 48.9% on Friday. Breathing a little easier, folks."
+   },
+   {
+    "p": "[[8481540|Cole Caufield]] ended his drought Saturday ([RDS](https://www.rds.ca/hockey/canadiens/article/soulagement-avec-le-reveil-dun-gros-canon-a-columbus/)): his first goal since November 12, after 14 games without one. [[8483515|Juraj Slafkovský]], [[8476479|Phillip Danault]], [[8482737|Zachary Bolduc]] and [[8477946|Dylan Larkin]] rounded out the 5-2, [[8483457|Lane Hutson]] added three assists and [[8482487|Jakub Dobes]] made 25 saves. I called it Friday: a win in Columbus, skid stopped at three. For once, I'm taking the credit."
+   },
+   {
+    "p": "But one goal doesn't make a spring. In **PB Heat %**, Caufield is still 713th out of 718. The hot hands on this team are [[8482775|Oliver Kapanen]] (60th), Alexandre Carrier (85th) and Arber Xhekaj (115th). With a PB Market Value of $10.3M on a $7.8M contract, number 13 needs more. My prediction: the Habs are above 55% next Sunday."
+   },
+   {
+    "p": "Every playoff chance, day by day, is in PuckProb's **Stanley Cup** section."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, for PuckProb.ca"
+   }
+  ]
+ },
+ "vedette": {
+  "id": "8481540",
+  "n": "Cole Caufield",
+  "eq": "MTL",
+  "no": 13,
+  "etiquette": {
+   "fr": "Fin de la disette",
+   "en": "Drought over"
+  },
+  "sous": {
+   "fr": "Montréal · 13 buts en 34 PJ",
+   "en": "Montreal · 13 goals in 34 GP"
+  },
+  "cases": [
+   {
+    "v": "23",
+    "fr": "pts en 34 PJ",
+    "en": "pts in 34 GP"
+   },
+   {
+    "v": "10,3 M$",
+    "v_en": "$10.3M",
+    "fr": "PB Market Value",
+    "en": "PB Market Value"
+   }
+  ]
+ },
+ "points": {
+  "fr": [
+   "Victoire de 5 à 2 à Columbus",
+   "Séries : 54,4 %, contre 48,9 % vendredi",
+   "Hutson : trois passes, Dobes : 25 arrêts"
+  ],
+  "en": [
+   "A 5-2 win in Columbus",
+   "Playoffs: 54.4%, up from 48.9% Friday",
+   "Hutson: three assists, Dobes: 25 saves"
+  ]
+ },
+ "ids": [
+  "n:ff307e27884e"
+ ],
+ "depuis": "2026-12-12T12:19",
+ "jusqu": "2026-12-13T12:19",
+ "saison": "20262027"
+}

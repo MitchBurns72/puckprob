@@ -1,10 +1,50 @@
 {
-<<<<<<< HEAD
- "maj": "2026-12-13T04:46-05:00",
-=======
- "maj": "2026-12-13T04:57-05:00",
->>>>>>> 694fdf8d537 (Calcul 2026-12-13T09:58Z)
+ "maj": "2026-12-13T15:37-05:00",
  "articles": [
+  {
+   "jour": "2026-12-13",
+   "cle": "2026-12-13-habs",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Caufield se réveille, le CH respire",
+    "en": "Caufield wakes up, the Habs breathe"
+   },
+   "jusqu": "2026-12-13T12:19",
+   "chapeau": {
+    "fr": "Victoire de 5 à 2 à Columbus, la séquence de trois défaites est finie, et notre 13 a enfin trouvé le fond du filet. Les chances de séries remontent à 54,4 %.",
+    "en": "A 5-2 win in Columbus, the three-game skid is over, and our number 13 finally found the back of the net. Playoff chances climb back to 54.4%."
+   },
+   "vedette": "Cole Caufield",
+   "vid": "8481540",
+   "veq": "MTL",
+   "par": "claude",
+   "img": true,
+   "auteur": "Gerry Mitchell",
+   "section": "habs"
+  },
+  {
+   "jour": "2026-12-13",
+   "cle": "2026-12-13",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Un an plus tard, l'échange Hughes a un gagnant",
+    "en": "One year later, the Hughes trade has a winner"
+   },
+   "jusqu": "2026-12-13T12:19",
+   "chapeau": {
+    "fr": "Il y a un an jour pour jour, Vancouver envoyait Quinn Hughes au Minnesota. Le bilan est cruel. Pendant ce temps, les Flyers magasinent devant le filet, une rumeur Kraken-Flyers circule, et les Devils en sont à dix de suite.",
+    "en": "One year ago to the day, Vancouver sent Quinn Hughes to Minnesota. The verdict is brutal. Meanwhile, the Flyers shop for a goalie, a Kraken-Flyers rumour is making the rounds, and the Devils have won ten straight."
+   },
+   "vedette": "Quinn Hughes",
+   "vid": "8480800",
+   "veq": "MIN",
+   "par": "claude",
+   "img": true,
+   "auteur": "Cloud Talbot",
+   "section": ""
+  },
   {
    "jour": "2026-12-12",
    "cle": "2026-12-12-habs",
