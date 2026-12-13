@@ -6257,12 +6257,13 @@ function hashDe(path, search){                        // vraie adresse -> Â« #â€
       return `#sequence/eqs/${eq.toUpperCase()},${vs.toUpperCase()}/${d0}_${d1}/-/r`;
     if (eq && /^[A-Za-z]{3}$/.test(eq) && /^\d{4}-\d\d-\d\d$/.test(d0 || "") && /^\d{4}-\d\d-\d\d$/.test(d1 || ""))
       return `#sequence/eq/${eq.toUpperCase()}/${d0}_${d1}/${sp ? sp.replace(":", "-") : "-"}${vs && /^[A-Za-z]{3}$/.test(vs) ? "/" + vs.toUpperCase() : ""}/r`;
-    const es = q.get("teams") || q.get("equipes");
-    if (es && /^[A-Za-z]{3}(,[A-Za-z]{3}){0,3}$/.test(es) && /^\d{4}-\d\d-\d\d$/.test(d0 || "") && /^\d{4}-\d\d-\d\d$/.test(d1 || ""))
-      return `#sequence/eqs/${es.toUpperCase()}/${d0}_${d1}/-/r`;
-    const js = q.get("players") || q.get("joueurs");
-    if (js && /^\d+(,\d+){0,3}$/.test(js) && /^\d{4}-\d\d-\d\d$/.test(d0 || "") && /^\d{4}-\d\d-\d\d$/.test(d1 || ""))
-      return `#sequence/j/${js}/${d0}_${d1}/-/r`;
+    const ang = (q.get("angles") || "").split(",").filter(x => /^[a-z]+$/.test(x)), seg = ang.length ? `a.${ang.join(".")}${q.get("vue") === "pct" ? ".P" : ""}` : "-";
+    const dok = /^\d{4}-\d\d-\d\d$/.test(d0 || "") && /^\d{4}-\d\d-\d\d$/.test(d1 || "");
+    for (const [mo, a, b, re] of [["eqs", "teams", "equipes", /^[A-Za-z]{3}(,[A-Za-z]{3}){0,7}$/], ["j", "players", "joueurs", /^\d+(,\d+){0,7}$/],
+      ["g", "goalies", "gardiens", /^\d+(,\d+){0,7}$/], ["co", "coaches", "coachs", /^[a-z0-9-]+(,[a-z0-9-]+){0,7}$/]]){
+      const v = q.get(a) || q.get(b);
+      if (v && re.test(v) && dok) return `#sequence/${mo}/${mo === "eqs" ? v.toUpperCase() : v}/${d0}_${d1}/${seg}/r`;
+    }
   }
   if (L_.s[rel] != null) return L_.s[rel];
   const o = new URLSearchParams(search || "").get("o"), sfx = o && /^\w+$/.test(o) ? "/" + o : "";
