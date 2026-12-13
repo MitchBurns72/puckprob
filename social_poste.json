@@ -1,12 +1,4 @@
 {
- "2026-11-22-story-2026020374": {
-  "fb": "1314685217469885",
-  "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
-  "type": "story",
-  "titre": "Story · BUF @ TBL",
-  "publie": true,
-  "quand": "2026-11-22T16:50-05:00"
- },
  "2026-11-22-story-2026020375": {
   "fb": "2178298253037478",
   "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
@@ -3548,6 +3540,14 @@
   "titre": "Story · CBJ @ NYR",
   "publie": true,
   "quand": "2026-12-13T17:50-05:00"
+ },
+ "2026-12-13-story-2026020529": {
+  "fb": "1670966504781313",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · ANA @ TOR",
+  "publie": true,
+  "quand": "2026-12-13T18:50-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
