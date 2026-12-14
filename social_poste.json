@@ -1,12 +1,4 @@
 {
- "2026-11-23-nuit-story-up": {
-  "fb": "1498519575553200",
-  "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
-  "type": "story",
-  "titre": "Story · Gainers",
-  "publie": true,
-  "quand": "2026-11-23T01:05-05:00"
- },
  "2026-11-23-nuit-story-down": {
   "fb": "1689650639340185",
   "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
@@ -3542,6 +3534,14 @@
   "titre": "Story · les marqueurs d'hier",
   "publie": true,
   "quand": "2026-12-14T12:21-05:00"
+ },
+ "2026-12-14-recap-story-5": {
+  "fb": "2120871585299658",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · les gardiens d'hier",
+  "publie": true,
+  "quand": "2026-12-14T12:25-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
