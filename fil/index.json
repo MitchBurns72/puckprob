@@ -1,6 +1,28 @@
 {
- "maj": "2026-12-14T05:23-05:00",
+ "maj": "2026-12-14T12:13-05:00",
  "articles": [
+  {
+   "jour": "2026-12-14",
+   "cle": "2026-12-14",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Le char des Leafs encore dans le banc de neige",
+    "en": "The Leafs' car is still stuck in the snowbank"
+   },
+   "jusqu": "2026-12-14T12:20",
+   "chapeau": {
+    "fr": "Ekman-Larsson tombe au combat à Toronto, les Flyers font tourner la porte avec Lehigh Valley, et Kyle Capobianco revient de loin à Dallas. Une journée de calepin, mais du calepin qui parle.",
+    "en": "Ekman-Larsson goes down in Toronto, the Flyers spin the revolving door with Lehigh Valley, and Kyle Capobianco comes back from a long way off in Dallas. A notebook kind of day, but a notebook with plenty to say."
+   },
+   "vedette": "Oliver Ekman-Larsson",
+   "vid": "8475171",
+   "veq": "TOR",
+   "par": "claude",
+   "img": true,
+   "auteur": "Bubba Lentir",
+   "section": ""
+  },
   {
    "jour": "2026-12-13",
    "cle": "2026-12-13-habs",
