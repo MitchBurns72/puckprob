@@ -1,12 +1,4 @@
 {
- "2026-11-23-recap-story-1": {
-  "fb": "1630388854710230",
-  "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
-  "type": "story",
-  "titre": "Story · chances de séries, l'Est",
-  "publie": true,
-  "quand": "2026-11-23T08:00-05:00"
- },
  "2026-11-23-matin-fil": {
   "fb": "1508565075663838_122114663319537152",
   "fb_com": "122114663319537152_1714535853597099",
@@ -3542,6 +3534,20 @@
   "titre": "Story · PB On The Wire · Le char des Leafs encore dans le banc de neige",
   "publie": true,
   "quand": "2026-12-14T12:35-05:00"
+ },
+ "2026-12-14-matin-121432-8": {
+  "fb": "1508565075663838_122121029205537152",
+  "fb_com": "122121029205537152_1211613401535424",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "power",
+  "opt": {
+   "mode": "eq"
+  },
+  "lien": "https://puckprob.ca/fr/ce-soir/#power",
+  "lien_en": "https://puckprob.ca/tonight/#power",
+  "titre": "PB Dominance Rating",
+  "publie": true,
+  "quand": "2026-12-14T12:40-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
