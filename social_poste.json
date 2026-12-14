@@ -1,18 +1,4 @@
 {
- "2026-11-23-matin-fil": {
-  "fb": "1508565075663838_122114663319537152",
-  "fb_com": "122114663319537152_1714535853597099",
-  "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
-  "type": "fil",
-  "opt": {
-   "jour": "2026-11-23"
-  },
-  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-11-23/",
-  "lien_en": "https://puckprob.ca/on-the-wire/2026-11-23/",
-  "titre": "PB On The Wire · Larkin au Habs : ce que ça change vraiment au centre",
-  "publie": true,
-  "quand": "2026-11-23T08:00-05:00"
- },
  "2026-11-23-matin-fil-story": {
   "fb": "4113373782305393",
   "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
@@ -3548,6 +3534,14 @@
   "titre": "PB Dominance Rating",
   "publie": true,
   "quand": "2026-12-14T12:40-05:00"
+ },
+ "2026-12-14-cesoir-story": {
+  "fb": "1169440229014546",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Ce soir, 4 matchs",
+  "publie": true,
+  "quand": "2026-12-14T17:35-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
