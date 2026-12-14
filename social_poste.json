@@ -1,12 +1,4 @@
 {
- "2026-11-22-story-2026020375": {
-  "fb": "2178298253037478",
-  "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
-  "type": "story",
-  "titre": "Story · EDM @ STL",
-  "publie": true,
-  "quand": "2026-11-22T18:50-05:00"
- },
  "2026-11-22-story-2026020376": {
   "fb": "2077220672996153",
   "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
@@ -3548,6 +3540,14 @@
   "titre": "Story · ANA @ TOR",
   "publie": true,
   "quand": "2026-12-13T18:50-05:00"
+ },
+ "2026-12-13-story-2026020530": {
+  "fb": "1830006548233182",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · TBL @ STL",
+  "publie": true,
+  "quand": "2026-12-13T19:50-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
