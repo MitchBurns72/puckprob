@@ -1,54 +1,4 @@
 {
- "2026-11-23-matin-075107-9": {
-  "fb": "1508565075663838_122114728125537152",
-  "fb_com": "122114728125537152_1821191885596038",
-  "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
-  "type": "power",
-  "opt": {
-   "mode": "j"
-  },
-  "lien": "https://puckprob.ca/fr/ce-soir/#power",
-  "lien_en": "https://puckprob.ca/tonight/#power",
-  "titre": "PB Dominance Rating",
-  "publie": true,
-  "quand": "2026-11-23T12:10-05:00"
- },
- "2026-11-23-tous": {
-  "fb": "1508565075663838_122114766051537152",
-  "fb_com": "122114766051537152_2278225349765260",
-  "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
-  "type": "tous",
-  "opt": {
-   "n": 7
-  },
-  "lien": "https://puckprob.ca/fr/ce-soir/",
-  "lien_en": "https://puckprob.ca/tonight/",
-  "titre": "Les 7 matchs du soir · Tonight's 7 games",
-  "publie": true,
-  "quand": "2026-11-23T14:20-05:00"
- },
- "2026-11-23-diaz-matin-fil": {
-  "fb": "1508565075663838_122114798703537152",
-  "fb_com": "122114798703537152_1144290614977217",
-  "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
-  "type": "fil",
-  "opt": {
-   "jour": "2026-11-23"
-  },
-  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-11-23-diaz/",
-  "lien_en": "https://puckprob.ca/on-the-wire/2026-11-23-diaz/",
-  "titre": "PB On The Wire · Merci Raphael Diaz : comment un défenseur suisse s'est changé en Dylan Larkin",
-  "publie": true,
-  "quand": "2026-11-23T16:40-05:00"
- },
- "2026-11-23-diaz-matin-fil-story": {
-  "fb": "2365127940967955",
-  "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
-  "type": "story",
-  "titre": "Story · PB On The Wire · Merci Raphael Diaz : comment un défenseur suisse s'est changé en Dylan Larkin",
-  "publie": true,
-  "quand": "2026-11-23T16:45-05:00"
- },
  "2026-11-23-story-2026020378": {
   "fb": "1405950784708707",
   "ig": "18163332367511508",
@@ -3528,6 +3478,38 @@
   "titre": "Story · le bilan d'hier",
   "publie": true,
   "quand": "2026-12-15T08:01-05:00"
+ },
+ "2026-12-15-recap-story-2": {
+  "fb": "1914017303120057",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · chances de séries, l'Est",
+  "publie": true,
+  "quand": "2026-12-15T08:05-05:00"
+ },
+ "2026-12-15-recap-story-3": {
+  "fb": "2228921218056991",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · chances de séries, l'Ouest",
+  "publie": true,
+  "quand": "2026-12-15T08:05-05:00"
+ },
+ "2026-12-15-recap-story-4": {
+  "fb": "1446576500566400",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · les marqueurs d'hier",
+  "publie": true,
+  "quand": "2026-12-15T08:05-05:00"
+ },
+ "2026-12-15-recap-story-5": {
+  "fb": "953020431113040",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · les gardiens d'hier",
+  "publie": true,
+  "quand": "2026-12-15T08:06-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
