@@ -1,12 +1,4 @@
 {
- "2026-11-23-story-2026020378": {
-  "fb": "1405950784708707",
-  "ig": "18163332367511508",
-  "type": "story",
-  "titre": "Story · CBJ @ NJD",
-  "publie": true,
-  "quand": "2026-11-23T18:50-05:00"
- },
  "2026-11-23-story-2026020379": {
   "fb": "2342395816581662",
   "ig": "18033272864917637",
@@ -3510,6 +3502,20 @@
   "titre": "Story · les gardiens d'hier",
   "publie": true,
   "quand": "2026-12-15T08:06-05:00"
+ },
+ "2026-12-15-matin-fil": {
+  "fb": "1508565075663838_122121276255537152",
+  "fb_com": "122121276255537152_1954833995890992",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "fil",
+  "opt": {
+   "jour": "2026-12-15"
+  },
+  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-15/",
+  "lien_en": "https://puckprob.ca/on-the-wire/2026-12-15/",
+  "titre": "PB On The Wire · Hughes ne promet rien, et le Wild devrait le garder quand même",
+  "publie": true,
+  "quand": "2026-12-15T11:25-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
