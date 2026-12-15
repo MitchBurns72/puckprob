@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-15",
- "maj": "2026-12-15T06:34-05:00",
+ "maj": "2026-12-15T11:10-05:00",
  "publier": true,
  "items": [
   {
@@ -82,6 +82,37 @@
    "avant": null,
    "type": "story",
    "titre": "Story · les gardiens d'hier"
+  },
+  {
+   "id": "2026-12-15-matin-fil",
+   "quand": "2026-12-15T11:22-05:00",
+   "image": "social/fil/2026-12-15/2026-12-15-matin-fil.jpg",
+   "images": null,
+   "avant": null,
+   "retard": null,
+   "texte": "PB ON THE WIRE · Hughes ne promet rien, et le Wild devrait le garder quand même\n\nQuinn Hughes reste vague sur son avenir au Minnesota, Pittsburgh cherche preneur pour Justin Brazeau, et Buffalo magasine encore. Pendant ce temps, l'Avalanche en échappe un troisième de suite.\n\nL'article complet : 1er commentaire.\n\nPB ON THE WIRE · Hughes promises nothing, and the Wild should keep him anyway\n\nQuinn Hughes stays vague about his future in Minnesota, Pittsburgh looks for a taker for Justin Brazeau, and Buffalo is still shopping. Meanwhile, the Avalanche drop a third straight.\n\nFull article: first comment.",
+   "texte_ig": "PB ON THE WIRE · Hughes ne promet rien, et le Wild devrait le garder quand même\n\nQuinn Hughes reste vague sur son avenir au Minnesota, Pittsburgh cherche preneur pour Justin Brazeau, et Buffalo magasine encore. Pendant ce temps, l'Avalanche en échappe un troisième de suite.\n\nL'article complet : lien dans la bio.\n\nPB ON THE WIRE · Hughes promises nothing, and the Wild should keep him anyway\n\nQuinn Hughes stays vague about his future in Minnesota, Pittsburgh looks for a taker for Justin Brazeau, and Buffalo is still shopping. Meanwhile, the Avalanche drop a third straight.\n\nFull article: link in bio.",
+   "com": "Hughes ne promet rien, et le Wild devrait le garder quand même\nhttps://puckprob.ca/fr/sur-le-fil/2026-12-15/\n\nHughes promises nothing, and the Wild should keep him anyway\nhttps://puckprob.ca/on-the-wire/2026-12-15/",
+   "com_ig": "Hughes ne promet rien, et le Wild devrait le garder quand même\nLien dans la bio · Link in bio : puckprob.ca/liens\n\nHughes promises nothing, and the Wild should keep him anyway",
+   "type": "fil",
+   "opt": {
+    "jour": "2026-12-15"
+   },
+   "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-15/",
+   "lien_en": "https://puckprob.ca/on-the-wire/2026-12-15/",
+   "titre": "PB On The Wire · Hughes ne promet rien, et le Wild devrait le garder quand même"
+  },
+  {
+   "id": "2026-12-15-matin-fil-story",
+   "quand": "2026-12-15T11:24-05:00",
+   "story": true,
+   "courte": "fil",
+   "sans_fin": true,
+   "suit": "2026-12-15-matin-fil",
+   "cadre": "social/fil/2026-12-15/2026-12-15-matin-fil-story.jpg",
+   "avant": null,
+   "type": "story",
+   "titre": "Story · PB On The Wire · Hughes ne promet rien, et le Wild devrait le garder quand même"
   }
  ],
  "ig_pause_jusqu": "2026-11-27T01:08-05:00",

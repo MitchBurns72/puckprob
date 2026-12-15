@@ -1,6 +1,28 @@
 {
- "maj": "2026-12-15T06:30-05:00",
+ "maj": "2026-12-15T11:10-05:00",
  "articles": [
+  {
+   "jour": "2026-12-15",
+   "cle": "2026-12-15",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Hughes ne promet rien, et le Wild devrait le garder quand même",
+    "en": "Hughes promises nothing, and the Wild should keep him anyway"
+   },
+   "jusqu": "2026-12-15T12:25",
+   "chapeau": {
+    "fr": "Quinn Hughes reste vague sur son avenir au Minnesota, Pittsburgh cherche preneur pour Justin Brazeau, et Buffalo magasine encore. Pendant ce temps, l'Avalanche en échappe un troisième de suite.",
+    "en": "Quinn Hughes stays vague about his future in Minnesota, Pittsburgh looks for a taker for Justin Brazeau, and Buffalo is still shopping. Meanwhile, the Avalanche drop a third straight."
+   },
+   "vedette": "Quinn Hughes",
+   "vid": "8480800",
+   "veq": "MIN",
+   "par": "claude",
+   "img": true,
+   "auteur": "Cloud Talbot",
+   "section": ""
+  },
   {
    "jour": "2026-12-14",
    "cle": "2026-12-14",
