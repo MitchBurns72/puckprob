@@ -1,12 +1,4 @@
 {
- "2026-11-23-recap-story-3": {
-  "fb": "1112809941587071",
-  "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
-  "type": "story",
-  "titre": "Story · les marqueurs d'hier",
-  "publie": true,
-  "quand": "2026-11-23T08:05-05:00"
- },
  "2026-11-23-recap-story-4": {
   "fb": "1462865855377141",
   "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
@@ -3542,6 +3534,14 @@
   "titre": "Story · EDM @ MTL",
   "publie": true,
   "quand": "2026-12-14T19:20-05:00"
+ },
+ "2026-12-14-story-2026020534": {
+  "fb": "1095094933551530",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · UTA @ COL",
+  "publie": true,
+  "quand": "2026-12-14T20:50-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
