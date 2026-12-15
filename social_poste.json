@@ -1,42 +1,4 @@
 {
- "2026-11-23-matin-075048-1": {
-  "fb": "1508565075663838_122114677053537152",
-  "fb_com": "122114677053537152_1872977717394333",
-  "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
-  "type": "movers",
-  "opt": {},
-  "lien": "https://puckprob.ca/fr/",
-  "lien_en": "https://puckprob.ca/",
-  "titre": "Last Night's Biggest Movers",
-  "publie": true,
-  "quand": "2026-11-23T08:50-05:00"
- },
- "2026-11-23-recap": {
-  "fb": "1508565075663838_122114694873537152",
-  "fb_com": "122114694873537152_1824617832112003",
-  "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
-  "type": "recap",
-  "opt": {},
-  "lien": "https://puckprob.ca/fr/coupe-stanley/",
-  "lien_en": "https://puckprob.ca/stanley-cup/",
-  "titre": "Récap · séries, marqueurs, gardiens",
-  "publie": true,
-  "quand": "2026-11-23T09:55-05:00"
- },
- "2026-11-23-matin-075059-8": {
-  "fb": "1508565075663838_122114711805537152",
-  "fb_com": "122114711805537152_2599633407115217",
-  "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
-  "type": "power",
-  "opt": {
-   "mode": "eq"
-  },
-  "lien": "https://puckprob.ca/fr/ce-soir/#power",
-  "lien_en": "https://puckprob.ca/tonight/#power",
-  "titre": "PB Dominance Rating",
-  "publie": true,
-  "quand": "2026-11-23T11:05-05:00"
- },
  "2026-11-23-matin-075107-9": {
   "fb": "1508565075663838_122114728125537152",
   "fb_com": "122114728125537152_1821191885596038",
@@ -3542,6 +3504,30 @@
   "titre": "Story · VAN @ SJS",
   "publie": true,
   "quand": "2026-12-14T21:50-05:00"
+ },
+ "2026-12-15-nuit-story-up": {
+  "fb": "1471036018512029",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Gainers",
+  "publie": true,
+  "quand": "2026-12-15T08:00-05:00"
+ },
+ "2026-12-15-nuit-story-down": {
+  "fb": "2363664734457800",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Fallers",
+  "publie": true,
+  "quand": "2026-12-15T08:00-05:00"
+ },
+ "2026-12-15-recap-story-1": {
+  "fb": "2452348128838917",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · le bilan d'hier",
+  "publie": true,
+  "quand": "2026-12-15T08:01-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
