@@ -1,12 +1,4 @@
 {
- "2026-11-23-recap-story-4": {
-  "fb": "1462865855377141",
-  "ig": "sauté : Instagram en pause jusqu'à 23/11 18:20 (blocage)",
-  "type": "story",
-  "titre": "Story · les gardiens d'hier",
-  "publie": true,
-  "quand": "2026-11-23T08:06-05:00"
- },
  "2026-11-23-matin-075048-1": {
   "fb": "1508565075663838_122114677053537152",
   "fb_com": "122114677053537152_1872977717394333",
@@ -3542,6 +3534,14 @@
   "titre": "Story · UTA @ COL",
   "publie": true,
   "quand": "2026-12-14T20:50-05:00"
+ },
+ "2026-12-14-story-2026020535": {
+  "fb": "2342545239873191",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · VAN @ SJS",
+  "publie": true,
+  "quand": "2026-12-14T21:50-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
