@@ -1,12 +1,4 @@
 {
- "2026-11-23-story-2026020379": {
-  "fb": "2342395816581662",
-  "ig": "18033272864917637",
-  "type": "story",
-  "titre": "Story · LAK @ MTL",
-  "publie": true,
-  "quand": "2026-11-23T19:20-05:00"
- },
  "2026-11-23-story-2026020380": {
   "fb": "2582532042157331",
   "ig": "sauté : rodage après un blocage : déjà 2 stories Instagram aujourd'hui",
@@ -3516,6 +3508,14 @@
   "titre": "PB On The Wire · Hughes ne promet rien, et le Wild devrait le garder quand même",
   "publie": true,
   "quand": "2026-12-15T11:25-05:00"
+ },
+ "2026-12-15-matin-fil-story": {
+  "fb": "1966245697681328",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · PB On The Wire · Hughes ne promet rien, et le Wild devrait le garder quand même",
+  "publie": true,
+  "quand": "2026-12-15T11:30-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
