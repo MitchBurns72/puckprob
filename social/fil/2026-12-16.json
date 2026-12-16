@@ -1,116 +1,81 @@
 {
  "jour": "2026-12-16",
- "maj": "2026-12-16T11:22-05:00",
+ "maj": "2026-12-16T17:14-05:00",
  "publier": true,
  "items": [
   {
-   "id": "2026-12-16-nuit-story-up",
-   "quand": "2026-12-16T02:28-05:00",
-   "story": true,
-   "courte": "matin",
-   "cadre": "social/fil/2026-12-16/nuit-up.jpg",
-   "avant": null,
-   "type": "story",
-   "titre": "Story · Gainers"
-  },
-  {
-   "id": "2026-12-16-nuit-story-down",
-   "quand": "2026-12-16T02:30-05:00",
-   "story": true,
-   "courte": "matin",
-   "cadre": "social/fil/2026-12-16/nuit-down.jpg",
-   "avant": null,
-   "type": "story",
-   "titre": "Story · Fallers"
-  },
-  {
-   "id": "2026-12-16-recap-story-1",
-   "quand": "2026-12-16T11:25-05:00",
-   "story": true,
-   "courte": "matin",
-   "a_8h": true,
-   "decal": 0,
-   "cadre": "social/fil/2026-12-16/recap-story-bilan.jpg",
-   "avant": null,
-   "type": "story",
-   "titre": "Story · le bilan d'hier"
-  },
-  {
-   "id": "2026-12-16-recap-story-2",
-   "quand": "2026-12-16T11:26-05:00",
-   "story": true,
-   "courte": "matin",
-   "a_8h": true,
-   "decal": 1,
-   "cadre": "social/fil/2026-12-16/recap-story-series-e.jpg",
-   "avant": null,
-   "type": "story",
-   "titre": "Story · chances de séries, l'Est"
-  },
-  {
-   "id": "2026-12-16-recap-story-3",
-   "quand": "2026-12-16T11:27-05:00",
-   "story": true,
-   "courte": "matin",
-   "a_8h": true,
-   "decal": 2,
-   "cadre": "social/fil/2026-12-16/recap-story-series-w.jpg",
-   "avant": null,
-   "type": "story",
-   "titre": "Story · chances de séries, l'Ouest"
-  },
-  {
-   "id": "2026-12-16-recap-story-4",
-   "quand": "2026-12-16T11:28-05:00",
-   "story": true,
-   "courte": "matin",
-   "a_8h": true,
-   "decal": 3,
-   "cadre": "social/fil/2026-12-16/recap-story-buteurs.jpg",
-   "avant": null,
-   "type": "story",
-   "titre": "Story · les marqueurs d'hier"
-  },
-  {
-   "id": "2026-12-16-matin-fil-story",
-   "quand": "2026-12-16T11:28-05:00",
-   "story": true,
-   "courte": "fil",
-   "sans_fin": true,
-   "cadre": "social/fil/2026-12-16/2026-12-16-matin-fil-story.jpg",
-   "avant": null,
-   "type": "story",
-   "titre": "Story · PB On The Wire · Ottawa magasine à Pittsburgh : Rakell d'abord, Karlsson au dessert"
-  },
-  {
-   "id": "2026-12-16-recap-story-5",
-   "quand": "2026-12-16T11:29-05:00",
-   "story": true,
-   "courte": "matin",
-   "a_8h": true,
-   "decal": 4,
-   "cadre": "social/fil/2026-12-16/recap-story-gardiens.jpg",
-   "avant": null,
-   "type": "story",
-   "titre": "Story · les gardiens d'hier"
-  },
-  {
-   "id": "2026-12-16-recap-reel",
-   "quand": "2026-12-16T12:14-05:00",
-   "video": "social/fil/2026-12-16/recap-reel.mp4",
-   "image": "social/fil/2026-12-16/recap-reel.jpg",
-   "images": null,
+   "id": "2026-12-16-tous",
+   "quand": "2026-12-16T17:47-05:00",
+   "image": "social/fil/2026-12-16/tous-1.jpg",
+   "images": [
+    "social/fil/2026-12-16/tous-1.jpg",
+    "social/fil/2026-12-16/tous-2.jpg",
+    "social/fil/2026-12-16/tous-3.jpg",
+    "social/fil/2026-12-16/tous-4.jpg"
+   ],
    "avant": null,
    "retard": null,
-   "texte": "Hier soir : les marqueurs, les gardiens, les plus grosses montées PB et les chances de séries.\nJ. Blake : 4 points, et M. Postava à 30 arrêts.\n\nLast night: the scorers, the goalies, the biggest PB risers and the playoff chances.\nJ. Blake: 4 points, and M. Postava with 30 saves.\n\nTous les % : 1er commentaire · All the %: first comment\n#LNH #NHL #hockey #PuckProb",
-   "texte_ig": "Hier soir : les marqueurs, les gardiens, les plus grosses montées PB et les chances de séries.\nJ. Blake : 4 points, et M. Postava à 30 arrêts.\n\nLast night: the scorers, the goalies, the biggest PB risers and the playoff chances.\nJ. Blake: 4 points, and M. Postava with 30 saves.\n\nTous les % : 1er commentaire · All the %: first comment\n#LNH #NHL #hockey #PuckProb",
-   "com": "Tous les % · All the %\nhttps://puckprob.ca/fr/coupe-stanley/\nhttps://puckprob.ca/stanley-cup/",
-   "com_ig": "Tous les % · All the %\nLien dans la bio · Link in bio : puckprob.ca/liens",
-   "type": "recap",
-   "opt": {},
-   "lien": "https://puckprob.ca/fr/coupe-stanley/",
-   "lien_en": "https://puckprob.ca/stanley-cup/",
-   "titre": "Reel · hier soir"
+   "texte": "Les 4 matchs de ce soir : qui gagne, combien de buts, qui marque. Glisse pour tout voir.\nTous les % de chaque joueur : https://puckprob.ca/fr/ce-soir/\n\nTonight's 4 games: who wins, how many goals, who scores. Swipe through them all.\nEvery player's %: https://puckprob.ca/tonight/\n#LNH #NHL #hockey #PuckProb\nPour le divertissement seulement. Pas un conseil de pari. 18+",
+   "texte_ig": "Les 4 matchs de ce soir : qui gagne, combien de buts, qui marque. Glisse pour tout voir.\nLien dans la bio · Link in bio : puckprob.ca/liens\n\nTonight's 4 games: who wins, how many goals, who scores. Swipe through them all.\n#LNH #NHL #hockey #PuckProb\nPour le divertissement seulement. Pas un conseil de pari. 18+",
+   "com": "Tous les % du soir · Tonight's %\nhttps://puckprob.ca/fr/ce-soir/",
+   "com_ig": "Tous les % du soir · Tonight's %\nLien dans la bio · Link in bio : puckprob.ca/liens",
+   "type": "tous",
+   "opt": {
+    "n": 4
+   },
+   "lien": "https://puckprob.ca/fr/ce-soir/",
+   "lien_en": "https://puckprob.ca/tonight/",
+   "titre": "Les 4 matchs du soir · Tonight's 4 games"
+  },
+  {
+   "id": "2026-12-16-story-2026020547",
+   "quand": "2026-12-16T19:20-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-16/story-2026020547.jpg",
+   "avant": "2026-12-16T19:30-05:00",
+   "type": "story",
+   "titre": "Story · NYR @ PHI"
+  },
+  {
+   "id": "2026-12-16-story-2026020548",
+   "quand": "2026-12-16T20:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-16/story-2026020548.jpg",
+   "avant": "2026-12-16T21:00-05:00",
+   "type": "story",
+   "titre": "Story · NYI @ COL"
+  },
+  {
+   "id": "2026-12-16-story-2026020549",
+   "quand": "2026-12-16T20:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-16/story-2026020549.jpg",
+   "avant": "2026-12-16T21:00-05:00",
+   "type": "story",
+   "titre": "Story · VAN @ ANA"
+  },
+  {
+   "id": "2026-12-16-story-2026020550",
+   "quand": "2026-12-16T21:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-16/story-2026020550.jpg",
+   "avant": "2026-12-16T22:00-05:00",
+   "type": "story",
+   "titre": "Story · SJS @ VGK"
+  },
+  {
+   "id": "2026-12-16-cesoir-story",
+   "quand": "2026-12-16T17:17-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-16/cesoir-story.jpg",
+   "avant": "2026-12-16T19:30-05:00",
+   "type": "story",
+   "titre": "Story · Ce soir, 4 matchs"
   }
  ],
  "ig_pause_jusqu": "2026-11-27T01:08-05:00",
