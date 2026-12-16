@@ -1,12 +1,4 @@
 {
- "2026-11-24-recap-story-4": {
-  "fb": "1151016730856633",
-  "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
-  "type": "story",
-  "titre": "Story · les gardiens d'hier",
-  "publie": true,
-  "quand": "2026-11-24T08:05-05:00"
- },
  "2026-11-24-matin-074716-1": {
   "fb": "1508565075663838_122115025737537152",
   "fb_com": "122115025737537152_1589181806576496",
@@ -3521,6 +3513,20 @@
   "titre": "Story · Ce soir, 4 matchs",
   "publie": true,
   "quand": "2026-12-16T17:20-05:00"
+ },
+ "2026-12-16-tous": {
+  "fb": "1508565075663838_122121609585537152",
+  "fb_com": "122121609585537152_1757946799280268",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "tous",
+  "opt": {
+   "n": 4
+  },
+  "lien": "https://puckprob.ca/fr/ce-soir/",
+  "lien_en": "https://puckprob.ca/tonight/",
+  "titre": "Les 4 matchs du soir · Tonight's 4 games",
+  "publie": true,
+  "quand": "2026-12-16T17:50-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
