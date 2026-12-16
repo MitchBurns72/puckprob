@@ -1,20 +1,4 @@
 {
- "2026-11-23-story-2026020380": {
-  "fb": "2582532042157331",
-  "ig": "sauté : rodage après un blocage : déjà 2 stories Instagram aujourd'hui",
-  "type": "story",
-  "titre": "Story · CGY @ OTT",
-  "publie": true,
-  "quand": "2026-11-23T19:21-05:00"
- },
- "2026-11-23-story-2026020381": {
-  "fb": "4347769718689435",
-  "ig": "sauté : rodage après un blocage : déjà 2 stories Instagram aujourd'hui",
-  "type": "story",
-  "titre": "Story · TOR @ NYI",
-  "publie": true,
-  "quand": "2026-11-23T19:21-05:00"
- },
  "2026-11-23-story-2026020382": {
   "fb": "1789240459011578",
   "ig": "sauté : rodage après un blocage : déjà 2 stories Instagram aujourd'hui",
@@ -3516,6 +3500,22 @@
   "titre": "Story · PB On The Wire · Hughes ne promet rien, et le Wild devrait le garder quand même",
   "publie": true,
   "quand": "2026-12-15T11:30-05:00"
+ },
+ "2026-12-16-nuit-story-up": {
+  "fb": "1173963451693669",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Gainers",
+  "publie": true,
+  "quand": "2026-12-16T08:00-05:00"
+ },
+ "2026-12-16-nuit-story-down": {
+  "fb": "1831912698041028",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Fallers",
+  "publie": true,
+  "quand": "2026-12-16T08:00-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
