@@ -1,6 +1,28 @@
 {
- "maj": "2026-12-17T07:02-05:00",
+ "maj": "2026-12-17T14:08-05:00",
  "articles": [
+  {
+   "jour": "2026-12-17",
+   "cle": "2026-12-17",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Varlamov sort le bâton, Roy sort le chapeau",
+    "en": "Varlamov swings the stick, Roy gets the hats"
+   },
+   "jusqu": "2026-12-17T12:17",
+   "chapeau": {
+    "fr": "Le gardien des Islanders est expulsé pour un coup de bâton au visage de Nazem Kadri, et Nicolas Roy fait payer la facture avec son premier tour du chapeau. DeAngelo, lui, a tout vu de la passerelle. Et à St. Louis, y a-t-il preneur pour Binnington?",
+    "en": "The Islanders goalie gets tossed for a slash to Nazem Kadri's face, and Nicolas Roy collects on the bill with his first hat trick. DeAngelo saw it all from the press box. And in St. Louis, is there a taker for Binnington?"
+   },
+   "vedette": "Semyon Varlamov",
+   "vid": "8473575",
+   "veq": "NYI",
+   "par": "claude",
+   "img": true,
+   "auteur": "Bubba Lentir",
+   "section": ""
+  },
   {
    "jour": "2026-12-16",
    "cle": "2026-12-16",
