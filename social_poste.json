@@ -1,44 +1,4 @@
 {
- "2026-11-25-story-2026020387": {
-  "fb": "1884679589640835",
-  "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
-  "type": "story",
-  "titre": "Story · NYR @ BUF",
-  "publie": true,
-  "quand": "2026-11-25T18:50-05:00"
- },
- "2026-11-25-story-2026020388": {
-  "fb": "1702701665199506",
-  "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
-  "type": "story",
-  "titre": "Story · CAR @ TBL",
-  "publie": true,
-  "quand": "2026-11-25T18:50-05:00"
- },
- "2026-11-25-story-2026020389": {
-  "fb": "2150850802460999",
-  "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
-  "type": "story",
-  "titre": "Story · OTT @ FLA",
-  "publie": true,
-  "quand": "2026-11-25T18:51-05:00"
- },
- "2026-11-25-story-2026020390": {
-  "fb": "29478104401846487",
-  "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
-  "type": "story",
-  "titre": "Story · STL @ NYI",
-  "publie": true,
-  "quand": "2026-11-25T18:51-05:00"
- },
- "2026-11-25-story-2026020391": {
-  "fb": "2417440042330534",
-  "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
-  "type": "story",
-  "titre": "Story · CGY @ PIT",
-  "publie": true,
-  "quand": "2026-11-25T18:51-05:00"
- },
  "2026-11-25-story-2026020392": {
   "fb": "2973790596319218",
   "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
@@ -3512,6 +3472,46 @@
   "titre": "Échange · New York 81 % ⇄ Vancouver 19 %",
   "publie": true,
   "quand": "2026-12-17T17:10-05:00"
+ },
+ "2026-12-17-story-2026020551": {
+  "fb": "1876537393656976",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · STL @ BOS",
+  "publie": true,
+  "quand": "2026-12-17T18:50-05:00"
+ },
+ "2026-12-17-story-2026020552": {
+  "fb": "2522831611889934",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · CGY @ TBL",
+  "publie": true,
+  "quand": "2026-12-17T18:50-05:00"
+ },
+ "2026-12-17-story-2026020554": {
+  "fb": "1854087702448566",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · LAK @ PIT",
+  "publie": true,
+  "quand": "2026-12-17T18:51-05:00"
+ },
+ "2026-12-17-story-2026020555": {
+  "fb": "1842761740338878",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · DET @ WSH",
+  "publie": true,
+  "quand": "2026-12-17T18:51-05:00"
+ },
+ "2026-12-17-story-2026020556": {
+  "fb": "1428391849119560",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · SEA @ CBJ",
+  "publie": true,
+  "quand": "2026-12-17T18:51-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
