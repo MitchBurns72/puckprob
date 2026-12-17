@@ -1,18 +1,4 @@
 {
- "2026-11-25-matin-fil": {
-  "fb": "1508565075663838_122115351873537152",
-  "fb_com": "122115351873537152_2164472164186093",
-  "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
-  "type": "fil",
-  "opt": {
-   "jour": "2026-11-25"
-  },
-  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-11-25/",
-  "lien_en": "https://puckprob.ca/on-the-wire/2026-11-25/",
-  "titre": "PB On The Wire · Où ira le Kuch? Le dossier Kucherov, le retour de RNH et Binnington au banc",
-  "publie": true,
-  "quand": "2026-11-25T08:05-05:00"
- },
  "2026-11-25-matin-fil-story": {
   "fb": "1849671682735150",
   "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
@@ -3507,6 +3493,21 @@
   "titre": "Story · les gardiens d'hier",
   "publie": true,
   "quand": "2026-12-17T08:06-05:00"
+ },
+ "2026-12-17-matin-070712-1": {
+  "fb": "1508565075663838_122121794967537152",
+  "fb_com": "122121794967537152_1537431551535897",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "salaires",
+  "opt": {
+   "jaser": true,
+   "hasard": 0.027379555500925412
+  },
+  "lien": "https://puckprob.ca/fr/ce-soir/#salaires",
+  "lien_en": "https://puckprob.ca/tonight/#salaries",
+  "titre": "Leon Draisaitl",
+  "publie": true,
+  "quand": "2026-12-17T10:10-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
