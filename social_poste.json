@@ -1,16 +1,4 @@
 {
- "2026-11-25-recap": {
-  "fb": "1508565075663838_122115405303537152",
-  "fb_com": "122115405303537152_4670642139837480",
-  "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
-  "type": "recap",
-  "opt": {},
-  "lien": "https://puckprob.ca/fr/coupe-stanley/",
-  "lien_en": "https://puckprob.ca/stanley-cup/",
-  "titre": "Récap · séries, marqueurs, gardiens",
-  "publie": true,
-  "quand": "2026-11-25T11:35-05:00"
- },
  "2026-11-25-tous": {
   "fb": "1508565075663838_122115444705537152",
   "fb_com": "122115444705537152_1687827069733361",
@@ -3510,6 +3498,20 @@
   "titre": "Les 8 matchs du soir · Tonight's 8 games",
   "publie": true,
   "quand": "2026-12-17T14:30-05:00"
+ },
+ "trx-ac55713ae568-aed32bfc90a": {
+  "fb": "1508565075663838_122121863775537152",
+  "fb_com": "122121863775537152_1483358649833895",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "trx",
+  "opt": {
+   "id": "ac55713ae568-aed32bfc90a"
+  },
+  "lien": "https://puckprob.ca/fr/ce-soir/#transactions",
+  "lien_en": "https://puckprob.ca/tonight/#transactions",
+  "titre": "Échange · Edmonton 85 % ⇄ Pittsburgh 15 %",
+  "publie": true,
+  "quand": "2026-12-17T15:35-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
