@@ -1,36 +1,4 @@
 {
- "2026-11-25-nuit-story-down": {
-  "fb": "2458671564958468",
-  "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
-  "type": "story",
-  "titre": "Story · Fallers",
-  "publie": true,
-  "quand": "2026-11-25T08:00-05:00"
- },
- "2026-11-25-recap-story-1": {
-  "fb": "1128567129916288",
-  "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
-  "type": "story",
-  "titre": "Story · chances de séries, l'Est",
-  "publie": true,
-  "quand": "2026-11-25T08:01-05:00"
- },
- "2026-11-25-recap-story-2": {
-  "fb": "1013610061146021",
-  "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
-  "type": "story",
-  "titre": "Story · chances de séries, l'Ouest",
-  "publie": true,
-  "quand": "2026-11-25T08:05-05:00"
- },
- "2026-11-25-recap-story-3": {
-  "fb": "4674222292904480",
-  "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
-  "type": "story",
-  "titre": "Story · les marqueurs d'hier",
-  "publie": true,
-  "quand": "2026-11-25T08:05-05:00"
- },
  "2026-11-25-matin-fil": {
   "fb": "1508565075663838_122115351873537152",
   "fb_com": "122115351873537152_2164472164186093",
@@ -3507,6 +3475,38 @@
   "titre": "Story · le bilan d'hier",
   "publie": true,
   "quand": "2026-12-17T08:01-05:00"
+ },
+ "2026-12-17-recap-story-2": {
+  "fb": "1638532194133353",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · chances de séries, l'Est",
+  "publie": true,
+  "quand": "2026-12-17T08:05-05:00"
+ },
+ "2026-12-17-recap-story-3": {
+  "fb": "1486905839498198",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · chances de séries, l'Ouest",
+  "publie": true,
+  "quand": "2026-12-17T08:05-05:00"
+ },
+ "2026-12-17-recap-story-4": {
+  "fb": "994670820391817",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · les marqueurs d'hier",
+  "publie": true,
+  "quand": "2026-12-17T08:05-05:00"
+ },
+ "2026-12-17-recap-story-5": {
+  "fb": "1194921283056286",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · les gardiens d'hier",
+  "publie": true,
+  "quand": "2026-12-17T08:06-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
