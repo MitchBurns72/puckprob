@@ -1,12 +1,4 @@
 {
- "2026-11-25-story-2026020386": {
-  "fb": "1841683833538294",
-  "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
-  "type": "story",
-  "titre": "Story · WPG @ BOS",
-  "publie": true,
-  "quand": "2026-11-25T18:50-05:00"
- },
  "2026-11-25-story-2026020387": {
   "fb": "1884679589640835",
   "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
@@ -3506,6 +3498,20 @@
   "titre": "Story · Ce soir, 8 matchs",
   "publie": true,
   "quand": "2026-12-17T17:00-05:00"
+ },
+ "trx-2b56f3e500e4-a9219fc4558": {
+  "fb": "1508565075663838_122121882909537152",
+  "fb_com": "122121882909537152_2372374456860000",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "trx",
+  "opt": {
+   "id": "2b56f3e500e4-a9219fc4558"
+  },
+  "lien": "https://puckprob.ca/fr/ce-soir/#transactions",
+  "lien_en": "https://puckprob.ca/tonight/#transactions",
+  "titre": "Échange · New York 81 % ⇄ Vancouver 19 %",
+  "publie": true,
+  "quand": "2026-12-17T17:10-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
