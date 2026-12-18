@@ -1,12 +1,4 @@
 {
- "2026-11-25-story-2026020394": {
-  "fb": "1984808393127266",
-  "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
-  "type": "story",
-  "titre": "Story · VAN @ DET",
-  "publie": true,
-  "quand": "2026-11-25T19:20-05:00"
- },
  "2026-11-25-story-2026020395": {
   "fb": "1609911937843424",
   "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
@@ -3512,6 +3504,14 @@
   "titre": "Story · DAL @ EDM",
   "publie": true,
   "quand": "2026-12-17T19:50-05:00"
+ },
+ "2026-12-17-story-2026020558": {
+  "fb": "2625225297976183",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · CAR @ UTA",
+  "publie": true,
+  "quand": "2026-12-17T20:50-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
