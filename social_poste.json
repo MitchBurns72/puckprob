@@ -1,12 +1,4 @@
 {
- "2026-11-25-story-2026020393": {
-  "fb": "1704681291367495",
-  "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
-  "type": "story",
-  "titre": "Story · NJD @ CBJ",
-  "publie": true,
-  "quand": "2026-11-25T18:52-05:00"
- },
  "2026-11-25-story-2026020394": {
   "fb": "1984808393127266",
   "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
@@ -3512,6 +3504,14 @@
   "titre": "Story · TOR @ NJD",
   "publie": true,
   "quand": "2026-12-17T19:20-05:00"
+ },
+ "2026-12-17-story-2026020557": {
+  "fb": "1103410119377997",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · DAL @ EDM",
+  "publie": true,
+  "quand": "2026-12-17T19:50-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
