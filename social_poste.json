@@ -1,12 +1,4 @@
 {
- "2026-11-26-recap-story-1": {
-  "fb": "1619877409389562",
-  "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
-  "type": "story",
-  "titre": "Story · chances de séries, l'Est",
-  "publie": true,
-  "quand": "2026-11-26T08:00-05:00"
- },
  "2026-11-26-matin-fil": {
   "fb": "1508565075663838_122115697095537152",
   "fb_com": "122115697095537152_1178746138437757",
@@ -3512,6 +3504,19 @@
   "titre": "Story · les gardiens d'hier",
   "publie": true,
   "quand": "2026-12-18T08:06-05:00"
+ },
+ "2026-12-18-recap-reel": {
+  "fb": "1874136830397110",
+  "video": true,
+  "fb_com": "1874136830397110_1826401905334478",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "recap",
+  "opt": {},
+  "lien": "https://puckprob.ca/fr/coupe-stanley/",
+  "lien_en": "https://puckprob.ca/stanley-cup/",
+  "titre": "Reel · hier soir",
+  "publie": true,
+  "quand": "2026-12-18T09:45-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
