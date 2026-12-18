@@ -1,12 +1,4 @@
 {
- "2026-11-26-recap-story-3": {
-  "fb": "1660316742211748",
-  "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
-  "type": "story",
-  "titre": "Story · les marqueurs d'hier",
-  "publie": true,
-  "quand": "2026-11-26T08:05-05:00"
- },
  "2026-11-26-recap-story-4": {
   "fb": "4555155568056938",
   "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
@@ -3517,6 +3509,14 @@
   "titre": "Les 7 matchs du soir · Tonight's 7 games",
   "publie": true,
   "quand": "2026-12-18T14:15-05:00"
+ },
+ "2026-12-18-cesoir-story": {
+  "fb": "1831291338100589",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Ce soir, 7 matchs",
+  "publie": true,
+  "quand": "2026-12-18T17:00-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
