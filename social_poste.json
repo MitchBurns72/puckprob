@@ -1,28 +1,4 @@
 {
- "2026-11-25-story-2026020395": {
-  "fb": "1609911937843424",
-  "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
-  "type": "story",
-  "titre": "Story · NSH @ DAL",
-  "publie": true,
-  "quand": "2026-11-25T19:50-05:00"
- },
- "2026-11-25-story-2026020396": {
-  "fb": "1798093861300012",
-  "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
-  "type": "story",
-  "titre": "Story · UTA @ MIN",
-  "publie": true,
-  "quand": "2026-11-25T19:50-05:00"
- },
- "2026-11-25-story-2026020397": {
-  "fb": "1561704699116386",
-  "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
-  "type": "story",
-  "titre": "Story · MTL @ COL",
-  "publie": true,
-  "quand": "2026-11-25T21:20-05:00"
- },
  "2026-11-25-story-2026020399": {
   "fb": "1138984068874294",
   "ig": "sauté : Instagram en pause jusqu'à 27/11 01:08 (blocage)",
@@ -3512,6 +3488,30 @@
   "titre": "Story · CAR @ UTA",
   "publie": true,
   "quand": "2026-12-17T20:50-05:00"
+ },
+ "2026-12-18-nuit-story-up": {
+  "fb": "1923851352123321",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Gainers",
+  "publie": true,
+  "quand": "2026-12-18T08:00-05:00"
+ },
+ "2026-12-18-nuit-story-down": {
+  "fb": "1913767829805449",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Fallers",
+  "publie": true,
+  "quand": "2026-12-18T08:00-05:00"
+ },
+ "2026-12-18-recap-story-1": {
+  "fb": "1208235861655257",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · le bilan d'hier",
+  "publie": true,
+  "quand": "2026-12-18T08:01-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
