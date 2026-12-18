@@ -1,6 +1,28 @@
 {
- "maj": "2026-12-18T06:44-05:00",
+ "maj": "2026-12-18T13:53-05:00",
  "articles": [
+  {
+   "jour": "2026-12-18",
+   "cle": "2026-12-18",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Brazeau déménage à Edmonton, et le premier domino tombe à Pittsburgh",
+    "en": "Brazeau moves to Edmonton, and the first domino falls in Pittsburgh"
+   },
+   "jusqu": "2026-12-18T12:23",
+   "chapeau": {
+    "fr": "Pittsburgh envoie Justin Brazeau aux Oilers, la vitrine des Penguins est officiellement ouverte. Au Minnesota, on jase encore de la durée du prochain contrat de Quinn Hughes, et à Tampa, Andrei Vasilevskiy est sorti après une période.",
+    "en": "Pittsburgh sends Justin Brazeau to the Oilers, and the Penguins' storefront is officially open. In Minnesota, the talk is still about the term on Quinn Hughes' next deal, and in Tampa, Andrei Vasilevskiy left after one period."
+   },
+   "vedette": "Justin Brazeau",
+   "vid": "8479638",
+   "veq": "EDM",
+   "par": "claude",
+   "img": true,
+   "auteur": "Cloud Talbot",
+   "section": ""
+  },
   {
    "jour": "2026-12-17",
    "cle": "2026-12-17",
