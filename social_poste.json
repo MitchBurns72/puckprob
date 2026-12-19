@@ -1,45 +1,4 @@
 {
- "2026-11-27-recap": {
-  "fb": "1508565075663838_122116072101537152",
-  "fb_com": "122116072101537152_1122137804149691",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "recap",
-  "opt": {},
-  "lien": "https://puckprob.ca/fr/coupe-stanley/",
-  "lien_en": "https://puckprob.ca/stanley-cup/",
-  "titre": "Récap · séries, marqueurs, gardiens",
-  "publie": true,
-  "quand": "2026-11-27T11:25-05:00"
- },
- "2026-11-27-vitrine-reel-en": {
-  "fb": "1911950833295505",
-  "video": true,
-  "fb_com": null,
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "vitrine",
-  "opt": null,
-  "lien": "https://puckprob.ca",
-  "lien_en": "https://puckprob.ca",
-  "titre": "PuckProb · Reel vitrine EN",
-  "publie": true,
-  "quand": "2026-11-27T11:25-05:00"
- },
- "2026-11-27-story-2026020400": {
-  "fb": "1681557406951495",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · TOR @ BOS",
-  "publie": true,
-  "quand": "2026-11-27T12:50-05:00"
- },
- "2026-11-27-story-2026020401": {
-  "fb": "2031130524226902",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · CGY @ NJD",
-  "publie": true,
-  "quand": "2026-11-27T12:50-05:00"
- },
  "2026-11-27-story-2026020402": {
   "fb": "1476979857859002",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3494,6 +3453,38 @@
   "titre": "Story · le bilan d'hier",
   "publie": true,
   "quand": "2026-12-19T08:01-05:00"
+ },
+ "2026-12-19-recap-story-2": {
+  "fb": "1045692874495370",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · chances de séries, l'Est",
+  "publie": true,
+  "quand": "2026-12-19T08:05-05:00"
+ },
+ "2026-12-19-recap-story-3": {
+  "fb": "2380028009398497",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · chances de séries, l'Ouest",
+  "publie": true,
+  "quand": "2026-12-19T08:05-05:00"
+ },
+ "2026-12-19-recap-story-4": {
+  "fb": "1162280880117411",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · les marqueurs d'hier",
+  "publie": true,
+  "quand": "2026-12-19T08:05-05:00"
+ },
+ "2026-12-19-recap-story-5": {
+  "fb": "1190360196692809",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · les gardiens d'hier",
+  "publie": true,
+  "quand": "2026-12-19T08:06-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
