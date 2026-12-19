@@ -1,12 +1,4 @@
 {
- "2026-11-27-nuit-story-up": {
-  "fb": "1963422117971145",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · Gainers",
-  "publie": true,
-  "quand": "2026-11-27T01:05-05:00"
- },
  "2026-11-27-recap-story-1": {
   "fb": "2589523098183962",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3504,6 +3496,14 @@
   "titre": "Story · MTL @ BUF",
   "publie": true,
   "quand": "2026-12-18T19:20-05:00"
+ },
+ "2026-12-18-story-2026020564": {
+  "fb": "1746169520454058",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · ANA @ MIN",
+  "publie": true,
+  "quand": "2026-12-18T19:50-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
