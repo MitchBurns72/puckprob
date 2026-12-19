@@ -1,12 +1,4 @@
 {
- "2026-11-27-story-2026020408": {
-  "fb": "2252178775655619",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · COL @ MIN",
-  "publie": true,
-  "quand": "2026-11-27T15:50-05:00"
- },
  "2026-11-27-story-2026020409": {
   "fb": "29598112066474591",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3497,6 +3489,20 @@
   "titre": "Story · Habs On The Wire · Xhekaj descend, Kaprizov remonte peut-être",
   "publie": true,
   "quand": "2026-12-19T13:45-05:00"
+ },
+ "2026-12-19-tous": {
+  "fb": "1508565075663838_122122359327537152",
+  "fb_com": "122122359327537152_1193662116344447",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "tous",
+  "opt": {
+   "n": 7
+  },
+  "lien": "https://puckprob.ca/fr/ce-soir/",
+  "lien_en": "https://puckprob.ca/tonight/",
+  "titre": "Les 7 matchs du soir · Tonight's 7 games",
+  "publie": true,
+  "quand": "2026-12-19T14:15-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
