@@ -1,17 +1,4 @@
 {
- "2026-11-27-vitrine-reel": {
-  "fb": "948565074860112",
-  "video": true,
-  "fb_com": "948565074860112_1884974892525151",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "vitrine",
-  "opt": null,
-  "lien": "https://puckprob.ca",
-  "lien_en": "https://puckprob.ca",
-  "titre": "PuckProb · Reel vitrine (à épingler)",
-  "publie": true,
-  "quand": "2026-11-27T00:55-05:00"
- },
  "2026-11-27-nuit-story-up": {
   "fb": "1963422117971145",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3509,6 +3496,14 @@
   "titre": "Story · SEA @ PIT",
   "publie": true,
   "quand": "2026-12-18T18:51-05:00"
+ },
+ "2026-12-18-story-2026020559": {
+  "fb": "1526040269392516",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · MTL @ BUF",
+  "publie": true,
+  "quand": "2026-12-18T19:20-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
