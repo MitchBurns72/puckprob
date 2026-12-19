@@ -1,44 +1,4 @@
 {
- "2026-11-27-story-2026020411": {
-  "fb": "1065871513184206",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · NYR @ CHI",
-  "publie": true,
-  "quand": "2026-11-27T17:20-05:00"
- },
- "2026-11-27-story-2026020412": {
-  "fb": "1822124238844031",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · WPG @ NYI",
-  "publie": true,
-  "quand": "2026-11-27T19:20-05:00"
- },
- "2026-11-27-story-2026020413": {
-  "fb": "1147641444377104",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · PIT @ BUF",
-  "publie": true,
-  "quand": "2026-11-27T19:50-05:00"
- },
- "2026-11-27-story-2026020414": {
-  "fb": "1766572194402221",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · SEA @ EDM",
-  "publie": true,
-  "quand": "2026-11-27T19:50-05:00"
- },
- "2026-11-28-nuit-story-up": {
-  "fb": "2008090983765057",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · Gainers",
-  "publie": true,
-  "quand": "2026-11-28T01:15-05:00"
- },
  "2026-11-28-nuit-story-down": {
   "fb": "1467621402151873",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3503,6 +3463,46 @@
   "titre": "Story · UTA @ EDM",
   "publie": true,
   "quand": "2026-12-19T15:20-05:00"
+ },
+ "2026-12-19-story-2026020570": {
+  "fb": "1183547391047636",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · TBL @ TOR",
+  "publie": true,
+  "quand": "2026-12-19T18:50-05:00"
+ },
+ "2026-12-19-story-2026020571": {
+  "fb": "2396670054420168",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · STL @ WSH",
+  "publie": true,
+  "quand": "2026-12-19T18:50-05:00"
+ },
+ "2026-12-19-story-2026020572": {
+  "fb": "1018080940896925",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · LAK @ CBJ",
+  "publie": true,
+  "quand": "2026-12-19T18:50-05:00"
+ },
+ "2026-12-19-story-2026020573": {
+  "fb": "2419493952130097",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · MTL @ MIN",
+  "publie": true,
+  "quand": "2026-12-19T18:51-05:00"
+ },
+ "2026-12-19-story-2026020574": {
+  "fb": "2173823480169186",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · DAL @ WPG",
+  "publie": true,
+  "quand": "2026-12-19T18:51-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
