@@ -1,6 +1,50 @@
 {
- "maj": "2026-12-19T06:08-05:00",
+ "maj": "2026-12-19T13:21-05:00",
  "articles": [
+  {
+   "jour": "2026-12-19",
+   "cle": "2026-12-19-habs",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Xhekaj descend, Kaprizov remonte peut-être",
+    "en": "Xhekaj goes down, Kaprizov may come back"
+   },
+   "jusqu": "2026-12-19T12:24",
+   "chapeau": {
+    "fr": "Florian Xhekaj retourne au Rocket, et le CH débarque ce soir au Minnesota, où Kirill Kaprizov pourrait justement faire son retour. Le pouls est meilleur, mais le test est gros.",
+    "en": "Florian Xhekaj heads back to Laval, and the Habs visit Minnesota tonight, where Kirill Kaprizov could make his return. The pulse is better, but the test is a big one."
+   },
+   "vedette": "Florian Xhekaj",
+   "vid": "8484403",
+   "veq": "MTL",
+   "par": "claude",
+   "img": true,
+   "auteur": "Gerry Mitchell",
+   "section": "habs"
+  },
+  {
+   "jour": "2026-12-19",
+   "cle": "2026-12-19",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Kaprizov en vue, Zacha en vitrine",
+    "en": "Kaprizov in sight, Zacha in the window"
+   },
+   "jusqu": "2026-12-19T12:24",
+   "chapeau": {
+    "fr": "Kirill Kaprizov pourrait effectuer son retour ce soir, contre le Canadien. Avant le gel des Fêtes, le comptoir s'anime : Boston se fait poser la question, et les Blues veulent vendre. Et à Toronto, le capitaine hausse le ton.",
+    "en": "Kirill Kaprizov could return tonight, against the Canadiens. Ahead of the holiday freeze, the market is waking up: Boston faces the question, and the Blues want to sell. And in Toronto, the captain is raising his voice."
+   },
+   "vedette": "Kirill Kaprizov",
+   "vid": "8478864",
+   "veq": "MIN",
+   "par": "claude",
+   "img": true,
+   "auteur": "Cloud Talbot",
+   "section": ""
+  },
   {
    "jour": "2026-12-18",
    "cle": "2026-12-18",

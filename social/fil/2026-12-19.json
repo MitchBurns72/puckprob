@@ -1,107 +1,176 @@
 {
  "jour": "2026-12-19",
- "maj": "2026-12-19T06:12-05:00",
+ "maj": "2026-12-19T13:22-05:00",
  "publier": true,
  "items": [
   {
-   "id": "2026-12-19-nuit-story-up",
-   "quand": "2026-12-19T06:16-05:00",
-   "story": true,
-   "courte": "matin",
-   "cadre": "social/fil/2026-12-19/nuit-up.jpg",
+   "id": "2026-12-19-matin-fil",
+   "quand": "2026-12-19T13:31-05:00",
+   "image": "social/fil/2026-12-19/2026-12-19-matin-fil.jpg",
+   "images": null,
    "avant": null,
-   "type": "story",
-   "titre": "Story · Gainers"
+   "retard": null,
+   "texte": "PB ON THE WIRE · Kaprizov en vue, Zacha en vitrine\n\nKirill Kaprizov pourrait effectuer son retour ce soir, contre le Canadien. Avant le gel des Fêtes, le comptoir s'anime : Boston se fait poser la question, et les Blues veulent vendre. Et à Toronto, le capitaine hausse le ton.\n\nL'article complet : 1er commentaire.\n\nPB ON THE WIRE · Kaprizov in sight, Zacha in the window\n\nKirill Kaprizov could return tonight, against the Canadiens. Ahead of the holiday freeze, the market is waking up: Boston faces the question, and the Blues want to sell. And in Toronto, the captain is raising his voice.\n\nFull article: first comment.",
+   "texte_ig": "PB ON THE WIRE · Kaprizov en vue, Zacha en vitrine\n\nKirill Kaprizov pourrait effectuer son retour ce soir, contre le Canadien. Avant le gel des Fêtes, le comptoir s'anime : Boston se fait poser la question, et les Blues veulent vendre. Et à Toronto, le capitaine hausse le ton.\n\nL'article complet : lien dans la bio.\n\nPB ON THE WIRE · Kaprizov in sight, Zacha in the window\n\nKirill Kaprizov could return tonight, against the Canadiens. Ahead of the holiday freeze, the market is waking up: Boston faces the question, and the Blues want to sell. And in Toronto, the captain is raising his voice.\n\nFull article: link in bio.",
+   "com": "Kaprizov en vue, Zacha en vitrine\nhttps://puckprob.ca/fr/sur-le-fil/2026-12-19/\n\nKaprizov in sight, Zacha in the window\nhttps://puckprob.ca/on-the-wire/2026-12-19/",
+   "com_ig": "Kaprizov en vue, Zacha en vitrine\nLien dans la bio · Link in bio : puckprob.ca/liens\n\nKaprizov in sight, Zacha in the window",
+   "type": "fil",
+   "opt": {
+    "jour": "2026-12-19"
+   },
+   "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-19/",
+   "lien_en": "https://puckprob.ca/on-the-wire/2026-12-19/",
+   "titre": "PB On The Wire · Kaprizov en vue, Zacha en vitrine"
   },
   {
-   "id": "2026-12-19-nuit-story-down",
-   "quand": "2026-12-19T06:18-05:00",
+   "id": "2026-12-19-matin-fil-story",
+   "quand": "2026-12-19T13:33-05:00",
    "story": true,
-   "courte": "matin",
-   "cadre": "social/fil/2026-12-19/nuit-down.jpg",
+   "courte": "fil",
+   "sans_fin": true,
+   "suit": "2026-12-19-matin-fil",
+   "cadre": "social/fil/2026-12-19/2026-12-19-matin-fil-story.jpg",
    "avant": null,
    "type": "story",
-   "titre": "Story · Fallers"
+   "titre": "Story · PB On The Wire · Kaprizov en vue, Zacha en vitrine"
   },
   {
-   "id": "2026-12-19-recap-story-1",
-   "quand": "2026-12-19T08:00-05:00",
+   "id": "2026-12-19-habs-matin-fil",
+   "quand": "2026-12-19T13:39-05:00",
+   "image": "social/fil/2026-12-19/2026-12-19-habs-matin-fil.jpg",
+   "images": null,
+   "avant": null,
+   "retard": null,
+   "texte": "HABS ON THE WIRE · Xhekaj descend, Kaprizov remonte peut-être\n\nFlorian Xhekaj retourne au Rocket, et le CH débarque ce soir au Minnesota, où Kirill Kaprizov pourrait justement faire son retour. Le pouls est meilleur, mais le test est gros.\n\nL'article complet : 1er commentaire.\n\nHABS ON THE WIRE · Xhekaj goes down, Kaprizov may come back\n\nFlorian Xhekaj heads back to Laval, and the Habs visit Minnesota tonight, where Kirill Kaprizov could make his return. The pulse is better, but the test is a big one.\n\nFull article: first comment.",
+   "texte_ig": "HABS ON THE WIRE · Xhekaj descend, Kaprizov remonte peut-être\n\nFlorian Xhekaj retourne au Rocket, et le CH débarque ce soir au Minnesota, où Kirill Kaprizov pourrait justement faire son retour. Le pouls est meilleur, mais le test est gros.\n\nL'article complet : lien dans la bio.\n\nHABS ON THE WIRE · Xhekaj goes down, Kaprizov may come back\n\nFlorian Xhekaj heads back to Laval, and the Habs visit Minnesota tonight, where Kirill Kaprizov could make his return. The pulse is better, but the test is a big one.\n\nFull article: link in bio.",
+   "com": "Xhekaj descend, Kaprizov remonte peut-être\nhttps://puckprob.ca/fr/sur-le-fil/2026-12-19-habs/\n\nXhekaj goes down, Kaprizov may come back\nhttps://puckprob.ca/on-the-wire/2026-12-19-habs/",
+   "com_ig": "Xhekaj descend, Kaprizov remonte peut-être\nLien dans la bio · Link in bio : puckprob.ca/liens\n\nXhekaj goes down, Kaprizov may come back",
+   "type": "fil",
+   "opt": {
+    "jour": "2026-12-19"
+   },
+   "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-19-habs/",
+   "lien_en": "https://puckprob.ca/on-the-wire/2026-12-19-habs/",
+   "titre": "Habs On The Wire · Xhekaj descend, Kaprizov remonte peut-être"
+  },
+  {
+   "id": "2026-12-19-habs-matin-fil-story",
+   "quand": "2026-12-19T13:41-05:00",
    "story": true,
-   "courte": "matin",
-   "a_8h": true,
-   "decal": 0,
-   "cadre": "social/fil/2026-12-19/recap-story-bilan.jpg",
+   "courte": "fil",
+   "sans_fin": true,
+   "suit": "2026-12-19-habs-matin-fil",
+   "cadre": "social/fil/2026-12-19/2026-12-19-habs-matin-fil-story.jpg",
    "avant": null,
    "type": "story",
-   "titre": "Story · le bilan d'hier"
+   "titre": "Story · Habs On The Wire · Xhekaj descend, Kaprizov remonte peut-être"
   },
   {
-   "id": "2026-12-19-recap-story-2",
-   "quand": "2026-12-19T08:01-05:00",
-   "story": true,
-   "courte": "matin",
-   "a_8h": true,
-   "decal": 1,
-   "cadre": "social/fil/2026-12-19/recap-story-series-e.jpg",
+   "id": "2026-12-19-tous",
+   "quand": "2026-12-19T14:12-05:00",
+   "image": "social/fil/2026-12-19/tous-1.jpg",
+   "images": [
+    "social/fil/2026-12-19/tous-1.jpg",
+    "social/fil/2026-12-19/tous-2.jpg",
+    "social/fil/2026-12-19/tous-3.jpg",
+    "social/fil/2026-12-19/tous-4.jpg",
+    "social/fil/2026-12-19/tous-5.jpg",
+    "social/fil/2026-12-19/tous-6.jpg",
+    "social/fil/2026-12-19/tous-7.jpg"
+   ],
    "avant": null,
-   "type": "story",
-   "titre": "Story · chances de séries, l'Est"
+   "retard": null,
+   "texte": "Les 7 matchs de ce soir : qui gagne, combien de buts, qui marque. Glisse pour tout voir.\nTous les % de chaque joueur : https://puckprob.ca/fr/ce-soir/\n\nTonight's 7 games: who wins, how many goals, who scores. Swipe through them all.\nEvery player's %: https://puckprob.ca/tonight/\n#LNH #NHL #hockey #PuckProb\nPour le divertissement seulement. Pas un conseil de pari. 18+",
+   "texte_ig": "Les 7 matchs de ce soir : qui gagne, combien de buts, qui marque. Glisse pour tout voir.\nLien dans la bio · Link in bio : puckprob.ca/liens\n\nTonight's 7 games: who wins, how many goals, who scores. Swipe through them all.\n#LNH #NHL #hockey #PuckProb\nPour le divertissement seulement. Pas un conseil de pari. 18+",
+   "com": "Tous les % du soir · Tonight's %\nhttps://puckprob.ca/fr/ce-soir/",
+   "com_ig": "Tous les % du soir · Tonight's %\nLien dans la bio · Link in bio : puckprob.ca/liens",
+   "type": "tous",
+   "opt": {
+    "n": 7
+   },
+   "lien": "https://puckprob.ca/fr/ce-soir/",
+   "lien_en": "https://puckprob.ca/tonight/",
+   "titre": "Les 7 matchs du soir · Tonight's 7 games"
   },
   {
-   "id": "2026-12-19-recap-story-3",
-   "quand": "2026-12-19T08:02-05:00",
-   "story": true,
-   "courte": "matin",
-   "a_8h": true,
-   "decal": 2,
-   "cadre": "social/fil/2026-12-19/recap-story-series-w.jpg",
-   "avant": null,
-   "type": "story",
-   "titre": "Story · chances de séries, l'Ouest"
-  },
-  {
-   "id": "2026-12-19-recap-story-4",
-   "quand": "2026-12-19T08:03-05:00",
-   "story": true,
-   "courte": "matin",
-   "a_8h": true,
-   "decal": 3,
-   "cadre": "social/fil/2026-12-19/recap-story-buteurs.jpg",
-   "avant": null,
-   "type": "story",
-   "titre": "Story · les marqueurs d'hier"
-  },
-  {
-   "id": "2026-12-19-recap-story-5",
-   "quand": "2026-12-19T08:04-05:00",
-   "story": true,
-   "courte": "matin",
-   "a_8h": true,
-   "decal": 4,
-   "cadre": "social/fil/2026-12-19/recap-story-gardiens.jpg",
-   "avant": null,
-   "type": "story",
-   "titre": "Story · les gardiens d'hier"
-  },
-  {
-   "id": "2026-12-19-story-2026020567",
-   "quand": "2026-12-19T11:50-05:00",
+   "id": "2026-12-19-cesoir-story",
+   "quand": "2026-12-19T15:10-05:00",
    "story": true,
    "courte": "match",
-   "cadre": "social/fil/2026-12-19/story-2026020567.jpg",
-   "avant": "2026-12-19T12:00-05:00",
+   "cadre": "social/fil/2026-12-19/cesoir-story.jpg",
+   "avant": "2026-12-19T15:30-05:00",
    "type": "story",
-   "titre": "Story · BOS @ NJD"
+   "titre": "Story · Ce soir, 7 matchs"
   },
   {
-   "id": "2026-12-19-story-2026020568",
-   "quand": "2026-12-19T12:50-05:00",
+   "id": "2026-12-19-story-2026020569",
+   "quand": "2026-12-19T15:20-05:00",
    "story": true,
    "courte": "match",
-   "cadre": "social/fil/2026-12-19/story-2026020568.jpg",
-   "avant": "2026-12-19T13:00-05:00",
+   "cadre": "social/fil/2026-12-19/story-2026020569.jpg",
+   "avant": "2026-12-19T15:30-05:00",
    "type": "story",
-   "titre": "Story · CGY @ FLA"
+   "titre": "Story · UTA @ EDM"
+  },
+  {
+   "id": "2026-12-19-story-2026020570",
+   "quand": "2026-12-19T18:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-19/story-2026020570.jpg",
+   "avant": "2026-12-19T19:00-05:00",
+   "type": "story",
+   "titre": "Story · TBL @ TOR"
+  },
+  {
+   "id": "2026-12-19-story-2026020571",
+   "quand": "2026-12-19T18:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-19/story-2026020571.jpg",
+   "avant": "2026-12-19T19:00-05:00",
+   "type": "story",
+   "titre": "Story · STL @ WSH"
+  },
+  {
+   "id": "2026-12-19-story-2026020572",
+   "quand": "2026-12-19T18:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-19/story-2026020572.jpg",
+   "avant": "2026-12-19T19:00-05:00",
+   "type": "story",
+   "titre": "Story · LAK @ CBJ"
+  },
+  {
+   "id": "2026-12-19-story-2026020573",
+   "quand": "2026-12-19T18:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-19/story-2026020573.jpg",
+   "avant": "2026-12-19T19:00-05:00",
+   "type": "story",
+   "titre": "Story · MTL @ MIN"
+  },
+  {
+   "id": "2026-12-19-story-2026020574",
+   "quand": "2026-12-19T18:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-19/story-2026020574.jpg",
+   "avant": "2026-12-19T19:00-05:00",
+   "type": "story",
+   "titre": "Story · DAL @ WPG"
+  },
+  {
+   "id": "2026-12-19-story-2026020575",
+   "quand": "2026-12-19T21:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-19/story-2026020575.jpg",
+   "avant": "2026-12-19T22:00-05:00",
+   "type": "story",
+   "titre": "Story · SJS @ VAN"
   }
  ],
  "ig_pause_jusqu": "2026-11-27T01:08-05:00",

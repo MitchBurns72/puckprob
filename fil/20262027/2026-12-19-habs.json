@@ -1,0 +1,101 @@
+{
+ "jour": "2026-12-19",
+ "cle": "2026-12-19-habs",
+ "section": "habs",
+ "par": "claude",
+ "auteur": "Gerry Mitchell",
+ "titre": {
+  "fr": "Xhekaj descend, Kaprizov remonte peut-être",
+  "en": "Xhekaj goes down, Kaprizov may come back"
+ },
+ "titre_court": {
+  "fr": "Xhekaj retourne à Laval",
+  "en": "Xhekaj back to Laval"
+ },
+ "chapeau": {
+  "fr": "Florian Xhekaj retourne au Rocket, et le CH débarque ce soir au Minnesota, où Kirill Kaprizov pourrait justement faire son retour. Le pouls est meilleur, mais le test est gros.",
+  "en": "Florian Xhekaj heads back to Laval, and the Habs visit Minnesota tonight, where Kirill Kaprizov could make his return. The pulse is better, but the test is a big one."
+ },
+ "corps": {
+  "fr": [
+   {
+    "p": "**Le pouls du CH** : 14e de nos Power rankings (+1 cette semaine), 59,6 % de chances de séries. Il y a une semaine, on était à 52,2 %. Deux victoires sur les trois derniers matchs (5-2 à Columbus, 4-1 contre Edmonton) avant un revers de 4-3 en prolongation à Buffalo."
+   },
+   {
+    "p": "Côté Rocket, [[8484403|Florian Xhekaj]] redescend à Laval ([RDS](https://www.rds.ca/hockey/canadiens/article/signe-quun-renfort-arrive-florian-xhekaj-cede-au-rocket/) se demande si un renfort s'en vient). 4 points en 18 matchs, 427e sur 728 au **PB Heat %**. Il a fait sa job, sans plus. Pendant ce temps, son frère [[8482964|Arber Xhekaj]] (44e) et [[8482775|Oliver Kapanen]] (43e) sont parmi les plus chauds du club."
+   },
+   {
+    "p": "Le hic, c'est encore en haut de l'alignement : [[8481540|Cole Caufield]] est 721e sur 728, [[8480018|Nick Suzuki]] 636e. Et ce soir, c'est le Minnesota, 3e de nos Power rankings, trois victoires de suite, avec [[8478864|Kirill Kaprizov]] qui pourrait revenir au jeu selon [RDS](https://www.rds.ca/hockey/lnh/article/atlnh-kaprizov-pourrait-revenir-au-jeu-contre-le-ch/). Ma prédiction du 13 : au-dessus de 55 % dimanche. À 59,6 %, ça tient encore. **Ma prédiction pour ce soir : un point, pas deux.** Faut que le 13 se réveille, pis vite."
+   },
+   {
+    "p": "Les chances de séries du CH bougent chaque matin dans nos Power rankings sur PuckProb.ca."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, pour PuckProb.ca"
+   }
+  ],
+  "en": [
+   {
+    "p": "**The Habs pulse**: 14th in our Power rankings (+1 this week), a 59.6% playoff prob. A week ago, we were at 52.2%. Two wins in the last three (5-2 in Columbus, 4-1 over Edmonton) before a 4-3 overtime loss in Buffalo."
+   },
+   {
+    "p": "On the Laval front, [[8484403|Florian Xhekaj]] goes back down ([RDS](https://www.rds.ca/hockey/canadiens/article/signe-quun-renfort-arrive-florian-xhekaj-cede-au-rocket/) wonders if reinforcements are coming). 4 points in 18 games, 427th of 728 in **PB Heat %**. He did his job, nothing more. Meanwhile, his brother [[8482964|Arber Xhekaj]] (44th) and [[8482775|Oliver Kapanen]] (43rd) are among the hottest on the team."
+   },
+   {
+    "p": "The problem is still at the top of the lineup: [[8481540|Cole Caufield]] is 721st of 728, [[8480018|Nick Suzuki]] 636th. And tonight it's Minnesota, 3rd in our Power rankings, three straight wins, with [[8478864|Kirill Kaprizov]] possibly returning according to [RDS](https://www.rds.ca/hockey/lnh/article/atlnh-kaprizov-pourrait-revenir-au-jeu-contre-le-ch/). My prediction from the 13th: above 55% on Sunday. At 59.6%, it's holding. **My call for tonight: one point, not two.** Number 13 has to wake up, and fast."
+   },
+   {
+    "p": "The Habs' playoff prob moves every morning in our Power rankings at PuckProb.ca."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, for PuckProb.ca"
+   }
+  ]
+ },
+ "vedette": {
+  "id": "8484403",
+  "n": "Florian Xhekaj",
+  "eq": "MTL",
+  "no": 63,
+  "etiquette": {
+   "fr": "Cédé au Rocket",
+   "en": "Sent to Laval"
+  },
+  "sous": {
+   "fr": "Montréal · 59,6 % de chances de séries",
+   "en": "Montreal · 59.6% playoff prob"
+  },
+  "cases": [
+   {
+    "v": "4",
+    "fr": "points en 18 PJ",
+    "en": "points in 18 GP"
+   },
+   {
+    "v": "2,4 M$",
+    "v_en": "$2.4M",
+    "fr": "PB Market Value",
+    "en": "PB Market Value"
+   }
+  ]
+ },
+ "points": {
+  "fr": [
+   "Ce soir au Minnesota",
+   "Kaprizov pourrait revenir",
+   "Caufield 721e au PB Heat %"
+  ],
+  "en": [
+   "Tonight in Minnesota",
+   "Kaprizov could return",
+   "Caufield 721st in PB Heat %"
+  ]
+ },
+ "ids": [
+  "n:f7267da13cbd",
+  "n:ecd7582899ca"
+ ],
+ "depuis": "2026-12-18T12:23",
+ "jusqu": "2026-12-19T12:24",
+ "saison": "20262027"
+}
