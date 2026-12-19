@@ -1,12 +1,4 @@
 {
- "2026-11-27-story-2026020409": {
-  "fb": "29598112066474591",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · LAK @ ANA",
-  "publie": true,
-  "quand": "2026-11-27T15:50-05:00"
- },
  "2026-11-27-story-2026020410": {
   "fb": "3036798133339429",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3503,6 +3495,14 @@
   "titre": "Les 7 matchs du soir · Tonight's 7 games",
   "publie": true,
   "quand": "2026-12-19T14:15-05:00"
+ },
+ "2026-12-19-cesoir-story": {
+  "fb": "1761355125779296",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Ce soir, 7 matchs",
+  "publie": true,
+  "quand": "2026-12-19T15:10-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
