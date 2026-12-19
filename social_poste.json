@@ -1,20 +1,4 @@
 {
- "2026-11-27-story-2026020405": {
-  "fb": "1410805455458352",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · VAN @ PHI",
-  "publie": true,
-  "quand": "2026-11-27T14:50-05:00"
- },
- "2026-11-27-story-2026020406": {
-  "fb": "1814378373184999",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · FLA @ WSH",
-  "publie": true,
-  "quand": "2026-11-27T14:50-05:00"
- },
  "2026-11-27-story-2026020407": {
   "fb": "1965187828193319",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3491,6 +3475,28 @@
   "titre": "PB On The Wire · Kaprizov en vue, Zacha en vitrine",
   "publie": true,
   "quand": "2026-12-19T13:35-05:00"
+ },
+ "2026-12-19-matin-fil-story": {
+  "fb": "1697525755160719",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · PB On The Wire · Kaprizov en vue, Zacha en vitrine",
+  "publie": true,
+  "quand": "2026-12-19T13:40-05:00"
+ },
+ "2026-12-19-habs-matin-fil": {
+  "fb": "1508565075663838_122122353975537152",
+  "fb_com": "122122353975537152_1917448862945084",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "fil",
+  "opt": {
+   "jour": "2026-12-19"
+  },
+  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-19-habs/",
+  "lien_en": "https://puckprob.ca/on-the-wire/2026-12-19-habs/",
+  "titre": "Habs On The Wire · Xhekaj descend, Kaprizov remonte peut-être",
+  "publie": true,
+  "quand": "2026-12-19T13:40-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
