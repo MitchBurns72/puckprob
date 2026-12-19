@@ -1,38 +1,4 @@
 {
- "2026-11-27-matin-071856-1": {
-  "fb": "1508565075663838_122116037361537152",
-  "fb_com": "122116037361537152_1051297040704043",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "movers",
-  "opt": {},
-  "lien": "https://puckprob.ca/fr/",
-  "lien_en": "https://puckprob.ca/",
-  "titre": "Last Night's Biggest Movers",
-  "publie": true,
-  "quand": "2026-11-27T08:55-05:00"
- },
- "2026-11-27-matin-fil": {
-  "fb": "1508565075663838_122116069401537152",
-  "fb_com": "122116069401537152_1175569554940460",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "fil",
-  "opt": {
-   "jour": "2026-11-27"
-  },
-  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-11-27/",
-  "lien_en": "https://puckprob.ca/on-the-wire/2026-11-27/",
-  "titre": "PB On The Wire · Perreault tombe, les Rangers sur la clôture, et Edvinsson regarde vers San Jose",
-  "publie": true,
-  "quand": "2026-11-27T11:10-05:00"
- },
- "2026-11-27-matin-fil-story": {
-  "fb": "1170206612198328",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · PB On The Wire · Perreault tombe, les Rangers sur la clôture, et Edvinsson regarde vers San Jose",
-  "publie": true,
-  "quand": "2026-11-27T11:15-05:00"
- },
  "2026-11-27-recap": {
   "fb": "1508565075663838_122116072101537152",
   "fb_com": "122116072101537152_1122137804149691",
@@ -3504,6 +3470,30 @@
   "titre": "Story · NYI @ VGK",
   "publie": true,
   "quand": "2026-12-18T21:50-05:00"
+ },
+ "2026-12-19-nuit-story-up": {
+  "fb": "1037183172159549",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Gainers",
+  "publie": true,
+  "quand": "2026-12-19T08:00-05:00"
+ },
+ "2026-12-19-nuit-story-down": {
+  "fb": "1183195630772171",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Fallers",
+  "publie": true,
+  "quand": "2026-12-19T08:01-05:00"
+ },
+ "2026-12-19-recap-story-1": {
+  "fb": "1416618867015848",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · le bilan d'hier",
+  "publie": true,
+  "quand": "2026-12-19T08:01-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
