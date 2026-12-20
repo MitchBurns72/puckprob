@@ -1,6 +1,28 @@
 {
- "maj": "2026-12-20T07:30-05:00",
+ "maj": "2026-12-20T13:26-05:00",
  "articles": [
+  {
+   "jour": "2026-12-20",
+   "cle": "2026-12-20",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Rumeurs : Ben Danford, Kirill Marchenko, Nick Blankenburg, Tyler Seguin sur la liste des blessés",
+    "en": "Rumors: Ben Danford, Kirill Marchenko, Nick Blankenburg, Tyler Seguin goes on injured reserve"
+   },
+   "jusqu": "2026-12-20T18:26",
+   "chapeau": {
+    "fr": "Les dernières 24 heures dans la LNH : 1 joueur sur la liste des blessés, 1 réclamation au ballottage, 4 rappels et renvois dans la Ligue américaine et 12 nouvelles qu'on a lues pour vous.",
+    "en": "The last 24 hours in the NHL: 1 player on injured reserve, 1 waiver claim, 4 AHL call-ups and assignments and 12 stories we read for you."
+   },
+   "vedette": "Ben Danford",
+   "vid": "8484805",
+   "veq": "TOR",
+   "par": "regles",
+   "img": true,
+   "auteur": "PuckProb.ca",
+   "section": ""
+  },
   {
    "jour": "2026-12-19",
    "cle": "2026-12-19-habs",
