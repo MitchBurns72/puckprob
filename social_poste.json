@@ -1,18 +1,4 @@
 {
- "2026-11-28-habs-matin-fil": {
-  "fb": "1508565075663838_122116418169537152",
-  "fb_com": "122116418169537152_1207990321649428",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "fil",
-  "opt": {
-   "jour": "2026-11-28"
-  },
-  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-11-28-habs/",
-  "lien_en": "https://puckprob.ca/on-the-wire/2026-11-28-habs/",
-  "titre": "Habs On The Wire · Le dossier Kucherov frappe un os, et le CH glisse au 12e rang",
-  "publie": true,
-  "quand": "2026-11-28T12:15-05:00"
- },
  "2026-11-28-habs-matin-fil-story": {
   "fb": "1856365802224324",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3499,6 +3485,19 @@
   "titre": "Story · les gardiens d'hier",
   "publie": true,
   "quand": "2026-12-20T08:06-05:00"
+ },
+ "2026-12-20-recap-reel": {
+  "fb": "3087929811562074",
+  "video": true,
+  "fb_com": "3087929811562074_1169363035988518",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "recap",
+  "opt": {},
+  "lien": "https://puckprob.ca/fr/coupe-stanley/",
+  "lien_en": "https://puckprob.ca/stanley-cup/",
+  "titre": "Reel · hier soir",
+  "publie": true,
+  "quand": "2026-12-20T10:10-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
