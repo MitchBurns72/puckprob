@@ -1,12 +1,4 @@
 {
- "2026-11-28-story-2026020415": {
-  "fb": "1539096991356679",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · MTL @ VGK",
-  "publie": true,
-  "quand": "2026-11-28T15:50-05:00"
- },
  "2026-11-28-story-2026020416": {
   "fb": "1779783803116590",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3499,6 +3491,14 @@
   "titre": "Les 7 matchs du soir · Tonight's 7 games",
   "publie": true,
   "quand": "2026-12-20T14:20-05:00"
+ },
+ "2026-12-20-cesoir-story": {
+  "fb": "1717382233250303",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Ce soir, 7 matchs",
+  "publie": true,
+  "quand": "2026-12-20T16:40-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
