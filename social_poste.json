@@ -1,28 +1,4 @@
 {
- "2026-11-28-story-2026020419": {
-  "fb": "3088595371493907",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · CGY @ NYR",
-  "publie": true,
-  "quand": "2026-11-28T18:51-05:00"
- },
- "2026-11-28-story-2026020420": {
-  "fb": "2519643721859683",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · TOR @ PIT",
-  "publie": true,
-  "quand": "2026-11-28T18:51-05:00"
- },
- "2026-11-28-story-2026020421": {
-  "fb": "1138809742287679",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · OTT @ CAR",
-  "publie": true,
-  "quand": "2026-11-28T18:51-05:00"
- },
  "2026-11-28-story-2026020422": {
   "fb": "1470339928613113",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3499,6 +3475,30 @@
   "titre": "Story · LAK @ BUF",
   "publie": true,
   "quand": "2026-12-20T17:50-05:00"
+ },
+ "2026-12-20-story-2026020581": {
+  "fb": "2529764627559396",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · NSH @ NJD",
+  "publie": true,
+  "quand": "2026-12-20T18:50-05:00"
+ },
+ "2026-12-20-story-2026020582": {
+  "fb": "1537890124941789",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · NYR @ NYI",
+  "publie": true,
+  "quand": "2026-12-20T18:50-05:00"
+ },
+ "2026-12-20-story-2026020583": {
+  "fb": "1204958141880823",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · ANA @ EDM",
+  "publie": true,
+  "quand": "2026-12-20T18:50-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
