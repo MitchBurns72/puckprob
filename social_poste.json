@@ -1,12 +1,4 @@
 {
- "2026-11-28-story-2026020422": {
-  "fb": "1470339928613113",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · WSH @ STL",
-  "publie": true,
-  "quand": "2026-11-28T18:52-05:00"
- },
  "2026-11-28-story-2026020423": {
   "fb": "1175434838218091",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3499,6 +3491,14 @@
   "titre": "Story · ANA @ EDM",
   "publie": true,
   "quand": "2026-12-20T18:50-05:00"
+ },
+ "2026-12-20-story-2026020584": {
+  "fb": "1170290075708727",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · SEA @ COL",
+  "publie": true,
+  "quand": "2026-12-20T19:50-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
