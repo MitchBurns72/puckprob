@@ -1,20 +1,4 @@
 {
- "2026-11-29-nuit-story-down": {
-  "fb": "2089010655150519",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · Fallers",
-  "publie": true,
-  "quand": "2026-11-29T01:10-05:00"
- },
- "2026-11-29-recap-story-1": {
-  "fb": "1136435322525851",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · le bilan d'hier",
-  "publie": true,
-  "quand": "2026-11-29T08:00-05:00"
- },
  "2026-11-29-recap-story-2": {
   "fb": "2395540451213925",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3495,6 +3479,28 @@
   "titre": "Story · les gardiens d'hier",
   "publie": true,
   "quand": "2026-12-21T08:50-05:00"
+ },
+ "2026-12-21-matin-fil-story": {
+  "fb": "1211225401432421",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · PB On The Wire · Dallas perd Rantanen, le Colorado retrouve MacKinnon",
+  "publie": true,
+  "quand": "2026-12-21T08:55-05:00"
+ },
+ "2026-12-21-habs-matin-fil": {
+  "fb": "1508565075663838_122122756239537152",
+  "fb_com": "122122756239537152_1512160584431382",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "fil",
+  "opt": {
+   "jour": "2026-12-21"
+  },
+  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-21-habs/",
+  "lien_en": "https://puckprob.ca/on-the-wire/2026-12-21-habs/",
+  "titre": "Habs On The Wire · Larkin finit la job, Engstrom prend la route de Laval",
+  "publie": true,
+  "quand": "2026-12-21T08:55-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
