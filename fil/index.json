@@ -1,6 +1,50 @@
 {
- "maj": "2026-12-20T20:41-05:00",
+ "maj": "2026-12-21T08:36-05:00",
  "articles": [
+  {
+   "jour": "2026-12-21",
+   "cle": "2026-12-21-habs",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Larkin finit la job, Engstrom prend la route de Laval",
+    "en": "Larkin finishes the job, Engstrom heads to Laval"
+   },
+   "jusqu": "2026-12-21T12:18",
+   "chapeau": {
+    "fr": "Le CH est allé voler deux points au Minnesota et remonte à 67,3 % de chances de séries. Pendant ce temps, Adam Engstrom redescend au Rocket et David Reinbacher garde sa place.",
+    "en": "The Habs stole two points in Minnesota and climb back to a 67.3% playoff prob. Meanwhile, Adam Engstrom goes down to Laval and David Reinbacher keeps his spot."
+   },
+   "vedette": "Dylan Larkin",
+   "vid": "8477946",
+   "veq": "MTL",
+   "par": "claude",
+   "img": true,
+   "auteur": "Gerry Mitchell",
+   "section": "habs"
+  },
+  {
+   "jour": "2026-12-21",
+   "cle": "2026-12-21",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Dallas perd Rantanen, le Colorado retrouve MacKinnon",
+    "en": "Dallas loses Rantanen, Colorado gets MacKinnon back"
+   },
+   "jusqu": "2026-12-21T12:18",
+   "chapeau": {
+    "fr": "Mikko Rantanen a eu un point sur 41 % des buts de Dallas. Le voilà sur la liste des blessés, touché par le tir d'un coéquipier. Le même jour, Nathan MacKinnon revient au jeu et marque deux fois. Une soirée, deux tableurs à refaire.",
+    "en": "Mikko Rantanen had a point on 41% of Dallas' goals. Now he's on injured reserve, hit by a teammate's shot. The same day, Nathan MacKinnon returns and scores twice. One evening, two spreadsheets to redo."
+   },
+   "vedette": "Mikko Rantanen",
+   "vid": "8478420",
+   "veq": "DAL",
+   "par": "claude",
+   "img": true,
+   "auteur": "Artii Fishälsen",
+   "section": ""
+  },
   {
    "jour": "2026-12-20",
    "cle": "2026-12-20",

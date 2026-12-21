@@ -1,0 +1,106 @@
+{
+ "jour": "2026-12-21",
+ "cle": "2026-12-21-habs",
+ "section": "habs",
+ "par": "claude",
+ "auteur": "Gerry Mitchell",
+ "titre": {
+  "fr": "Larkin finit la job, Engstrom prend la route de Laval",
+  "en": "Larkin finishes the job, Engstrom heads to Laval"
+ },
+ "titre_court": {
+  "fr": "Larkin finit la job",
+  "en": "Larkin finishes the job"
+ },
+ "chapeau": {
+  "fr": "Le CH est allé voler deux points au Minnesota et remonte à 67,3 % de chances de séries. Pendant ce temps, Adam Engstrom redescend au Rocket et David Reinbacher garde sa place.",
+  "en": "The Habs stole two points in Minnesota and climb back to a 67.3% playoff prob. Meanwhile, Adam Engstrom goes down to Laval and David Reinbacher keeps his spot."
+ },
+ "corps": {
+  "fr": [
+   {
+    "p": "**Le pouls du CH** : 14e de nos Power rankings, 67,3 % de chances de séries. Samedi matin, on était à 59,6 %. C'est ça que ça donne, une victoire de 4-3 en prolongation au Minnesota : [[8477946|Dylan Larkin]] a réglé ça après 36 secondes, et [[8484170|Jacob Fowler]] a fait 42 arrêts ([LNH.com](https://www.nhl.com/fr/news/resume-canadiens-wild-19-decembre-2026)). Soyons honnêtes : on s'est fait bombarder, et c'est le p'tit gars dans le filet qui a volé la game. Sa **PB Market Value** est de 5,7 M$. Il en gagne 0,9."
+   },
+   {
+    "p": "J'avais prédit un point, pas deux. Je me suis trompé, pis je suis ben content. Par contre, mon « au-dessus de 55 % le 20 décembre » est réglé : juste, avec de la marge."
+   },
+   {
+    "p": "Côté Rocket, c'est [[8483686|Adam Engstrom]] qui descend (2 points en 25 matchs, 615e sur 733 au **PB Heat %**). Plusieurs attendaient plutôt [[8484220|David Reinbacher]], 3 points en 10 matchs. Le club le garde, avec [[8482087|Kaiden Guhle]] encore incertain, et ça libère une place pour le retour de [[8475184|Chris Kreider]] ([HabsolumentFan](https://www.habsolumentfan.com/canadiens/le-canadien-procede-a-un-dernier-mouvement-de-personnel-avant-le-gel-du-temps-des-fetes), [Dans les coulisses](https://www.danslescoulisses.com/adam-engstrom-cede-au-rocket-de-laval-2/)). Bonne décision : tu gardes celui qui joue le mieux."
+   },
+   {
+    "p": "[[8481540|Cole Caufield]], un but et une passe samedi, sort tranquillement de la cave : 638e, lui qui était 721e. [[8482775|Oliver Kapanen]], lui, est rendu 16e. **Ma prédiction : le CH gagne mardi à Columbus** (23e, 18,2 % pour les séries), qui joue déjà ce soir à Philadelphie."
+   },
+   {
+    "p": "Les chances de séries du CH se suivent chaque matin dans nos **Power rankings** sur PuckProb.ca."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, pour PuckProb.ca"
+   }
+  ],
+  "en": [
+   {
+    "p": "**The Habs pulse**: 14th in our Power rankings, a 67.3% playoff prob. Saturday morning, we were at 59.6%. That's what a 4-3 overtime win in Minnesota does: [[8477946|Dylan Larkin]] ended it after 36 seconds, and [[8484170|Jacob Fowler]] made 42 saves ([NHL.com](https://www.nhl.com/fr/news/resume-canadiens-wild-19-decembre-2026), in French). Let's be honest: we got shelled, and the kid in net stole that one. His **PB Market Value** is $5.7M. He makes $0.9M."
+   },
+   {
+    "p": "I had predicted one point, not two. I was wrong, and I'm thrilled about it. On the other hand, my \"above 55% on December 20\" is settled: right, with room to spare."
+   },
+   {
+    "p": "On the Laval front, it's [[8483686|Adam Engstrom]] who goes down (2 points in 25 games, 615th of 733 in **PB Heat %**). Many expected [[8484220|David Reinbacher]] instead, 3 points in 10 games. The club is keeping him, with [[8482087|Kaiden Guhle]] still uncertain, and it opens a spot for [[8475184|Chris Kreider]]'s return ([HabsolumentFan](https://www.habsolumentfan.com/canadiens/le-canadien-procede-a-un-dernier-mouvement-de-personnel-avant-le-gel-du-temps-des-fetes), [Dans les coulisses](https://www.danslescoulisses.com/adam-engstrom-cede-au-rocket-de-laval-2/)). Good call: you keep the one who's playing better."
+   },
+   {
+    "p": "[[8481540|Cole Caufield]], a goal and an assist Saturday, is slowly climbing out of the basement: 638th, up from 721st. [[8482775|Oliver Kapanen]] is all the way up to 16th. **My prediction: the Habs win Tuesday in Columbus** (23rd, 18.2% for the playoffs), who already play tonight in Philadelphia."
+   },
+   {
+    "p": "Follow the Habs' playoff prob every morning in our **Power rankings** on PuckProb.ca."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, for PuckProb.ca"
+   }
+  ]
+ },
+ "vedette": {
+  "id": "8477946",
+  "n": "Dylan Larkin",
+  "eq": "MTL",
+  "no": 89,
+  "etiquette": {
+   "fr": "Le but gagnant",
+   "en": "The winning goal"
+  },
+  "sous": {
+   "fr": "Montréal · 67,3 % de chances de séries",
+   "en": "Montreal · 67.3% playoff prob"
+  },
+  "cases": [
+   {
+    "v": "16",
+    "fr": "pts en 23 PJ",
+    "en": "pts in 23 GP"
+   },
+   {
+    "v": "9,8 M$",
+    "v_en": "$9.8M",
+    "fr": "PB Market Value",
+    "en": "PB Market Value"
+   }
+  ]
+ },
+ "points": {
+  "fr": [
+   "Fowler : 42 arrêts au Minnesota",
+   "Engstrom à Laval, Reinbacher reste",
+   "Prochain match : mardi à Columbus"
+  ],
+  "en": [
+   "Fowler: 42 saves in Minnesota",
+   "Engstrom to Laval, Reinbacher stays",
+   "Next game: Tuesday in Columbus"
+  ]
+ },
+ "ids": [
+  "4aa3ecbf52f1"
+ ],
+ "depuis": "2026-12-20T18:26",
+ "jusqu": "2026-12-21T12:18",
+ "saison": "20262027"
+}
