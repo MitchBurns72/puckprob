@@ -1,6 +1,28 @@
 {
- "maj": "2026-12-21T22:40-05:00",
+ "maj": "2026-12-22T08:05-05:00",
  "articles": [
+  {
+   "jour": "2026-12-22",
+   "cle": "2026-12-22",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Nylander cloué au banc, Horvat à l'infirmerie",
+    "en": "Nylander nailed to the bench, Horvat to the infirmary"
+   },
+   "jusqu": "2026-12-22T12:19",
+   "chapeau": {
+    "fr": "Le coach des Leafs a laissé William Nylander sur le banc pour les 24 dernières minutes d'un revers de 3-0 contre Washington. À Long Island, le capitaine Bo Horvat tombe au combat, et à Winnipeg, Morgan Barron décroche le gros lot.",
+    "en": "The Leafs' coach sat William Nylander for the last 24 minutes of a 3-0 loss to Washington. On Long Island, captain Bo Horvat goes down, and in Winnipeg, Morgan Barron hits the jackpot."
+   },
+   "vedette": "William Nylander",
+   "vid": "8477939",
+   "veq": "TOR",
+   "par": "claude",
+   "img": true,
+   "auteur": "Bubba Lentir",
+   "section": ""
+  },
   {
    "jour": "2026-12-21",
    "cle": "2026-12-21-habs",
