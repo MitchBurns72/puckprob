@@ -1,6 +1,28 @@
 {
- "maj": "2026-12-22T22:03-05:00",
+ "maj": "2026-12-23T07:47-05:00",
  "articles": [
+  {
+   "jour": "2026-12-23",
+   "cle": "2026-12-23",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Winnipeg retient son souffle pour Connor, les Rangers paient Kartye",
+    "en": "Winnipeg holds its breath on Connor, the Rangers pay Kartye"
+   },
+   "jusqu": "2026-12-23T12:19",
+   "chapeau": {
+    "fr": "Kyle Connor, le marqueur qui porte les Jets, a quitté le dernier match contre Dallas et Winnipeg a dû rappeler un attaquant d'urgence. À New York, Tye Kartye passe du ballottage à 18 M$ sur quatre ans. Et à Toronto, la glissade continue.",
+    "en": "Kyle Connor, the scorer carrying the Jets, left the last game against Dallas and Winnipeg had to recall a forward on an emergency basis. In New York, Tye Kartye goes from the waiver wire to $18M over four years. And in Toronto, the slide goes on."
+   },
+   "vedette": "Kyle Connor",
+   "vid": 8478398,
+   "veq": "WPG",
+   "par": "claude",
+   "img": true,
+   "auteur": "Artii Fishälsen",
+   "section": ""
+  },
   {
    "jour": "2026-12-22",
    "cle": "2026-12-22",
