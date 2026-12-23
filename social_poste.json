@@ -1,12 +1,4 @@
 {
- "2026-11-30-story-2026020434": {
-  "fb": "2411163099418013",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · CHI @ WPG",
-  "publie": true,
-  "quand": "2026-11-30T19:20-05:00"
- },
  "2026-11-30-story-2026020435": {
   "fb": "1686700462846181",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3494,6 +3486,14 @@
   "titre": "Story · LAK @ MIN",
   "publie": true,
   "quand": "2026-12-22T19:50-05:00"
+ },
+ "2026-12-22-story-2026020600": {
+  "fb": "2633465277171203",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · VGK @ ANA",
+  "publie": true,
+  "quand": "2026-12-22T21:20-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
