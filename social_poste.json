@@ -1,12 +1,4 @@
 {
- "2026-12-01-cesoir-story": {
-  "fb": "2932134347169891",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · Ce soir, 9 matchs",
-  "publie": true,
-  "quand": "2026-12-01T17:00-05:00"
- },
  "2026-12-01-story-2026020436": {
   "fb": "1141959118645343",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3488,6 +3480,14 @@
   "titre": "Story · chances de séries, l'Est",
   "publie": true,
   "quand": "2026-12-24T08:00-05:00"
+ },
+ "2026-12-24-recap-story-2": {
+  "fb": "2524548674704113",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · chances de séries, l'Ouest",
+  "publie": true,
+  "quand": "2026-12-24T08:05-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
