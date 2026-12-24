@@ -1,20 +1,4 @@
 {
- "2026-12-01-story-2026020436": {
-  "fb": "1141959118645343",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · CGY @ DET",
-  "publie": true,
-  "quand": "2026-12-01T18:50-05:00"
- },
- "2026-12-01-story-2026020438": {
-  "fb": "2159375124970404",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · FLA @ NYI",
-  "publie": true,
-  "quand": "2026-12-01T18:50-05:00"
- },
  "2026-12-01-story-2026020439": {
   "fb": "1029996369390875",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3488,6 +3472,28 @@
   "titre": "Story · chances de séries, l'Ouest",
   "publie": true,
   "quand": "2026-12-24T08:05-05:00"
+ },
+ "2026-12-24-matin-fil-story": {
+  "fb": "2281070459453443",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · PB On The Wire · Larkin, un mois plus tard : Detroit compte ses choix, Toronto compte ses défaites",
+  "publie": true,
+  "quand": "2026-12-24T08:10-05:00"
+ },
+ "2026-12-24-habs-matin-fil": {
+  "fb": "1508565075663838_122123403711537152",
+  "fb_com": "122123403711537152_2426104144877492",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "fil",
+  "opt": {
+   "jour": "2026-12-24"
+  },
+  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-24-habs/",
+  "lien_en": "https://puckprob.ca/on-the-wire/2026-12-24-habs/",
+  "titre": "Habs On The Wire · Un point à Columbus, et Detroit se console",
+  "publie": true,
+  "quand": "2026-12-24T08:10-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
