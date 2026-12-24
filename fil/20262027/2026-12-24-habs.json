@@ -1,0 +1,107 @@
+{
+ "jour": "2026-12-24",
+ "cle": "2026-12-24-habs",
+ "section": "habs",
+ "par": "claude",
+ "auteur": "Gerry Mitchell",
+ "titre": {
+  "fr": "Un point à Columbus, et Detroit se console",
+  "en": "One point in Columbus, and Detroit finds comfort"
+ },
+ "titre_court": {
+  "fr": "Un point à Columbus",
+  "en": "One point in Columbus"
+ },
+ "chapeau": {
+  "fr": "Le CH s'incline 4-3 en prolongation à Columbus et glisse à 63,7 % de chances de séries avant la pause de Noël. Larkin, lui, continue de livrer.",
+  "en": "The Habs fall 4-3 in overtime in Columbus and slip to a 63.7% playoff prob heading into the Christmas break. Larkin keeps delivering."
+ },
+ "corps": {
+  "fr": [
+   {
+    "p": "**Le pouls du CH** : 14e de nos Power rankings, 63,7 % de chances de séries. Lundi matin, on était à 67,3 %. Mardi à Columbus, on a perdu 4-3 en prolongation. Un point de pris, un point d'échappé."
+   },
+   {
+    "p": "J'avais prédit une victoire. Je me suis trompé, à moitié. [[8477946|Dylan Larkin]] a fait sa job : un but et une passe. [[8483457|Lane Hutson]] a ajouté deux passes, et [[8478133|Jake Evans]] et [[8482737|Zachary Bolduc]] ont marqué. Pour Evans, c'est une bonne nouvelle : il est 695e sur 737 au **PB Heat %**. Le plus chaud du club, c'est encore [[8482775|Oliver Kapanen]], 18e. [[8481540|Cole Caufield]] reste loin derrière, 640e."
+   },
+   {
+    "p": "Pendant ce temps, à Detroit, on se console. [The Hockey Writers](https://thehockeywriters.com/red-wings-see-early-returns-from-dylan-larkin-trade/) parle de premiers retours encourageants pour les Red Wings. Avec eux, [[8481523|Kirby Dach]] a 4 passes en 13 matchs. Moi, je garde Larkin, merci. De son côté, [RDS](https://www.rds.ca/hockey/canadiens/article/le-ch-en-trois-chiffres-revelateurs-entre-exploits-et-derapages/) résume notre automne en trois chiffres : des matchs volés, et des dérapages. C'est pas mal ça, notre club cette année."
+   },
+   {
+    "p": "**Ma prédiction : le CH est encore au-dessus de 60 % le jour de l'An.** Joyeux Noël, la Sainte-Flanelle."
+   },
+   {
+    "p": "Les chances de séries du CH se suivent chaque matin dans nos **Power rankings** sur PuckProb.ca."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, pour PuckProb.ca"
+   }
+  ],
+  "en": [
+   {
+    "p": "**The Habs pulse**: 14th in our Power rankings, a 63.7% playoff prob. Monday morning, we were at 67.3%. Tuesday in Columbus, we lost 4-3 in overtime. One point taken, one point left on the table."
+   },
+   {
+    "p": "I had predicted a win. I was half wrong. [[8477946|Dylan Larkin]] did his job: a goal and an assist. [[8483457|Lane Hutson]] added two assists, and [[8478133|Jake Evans]] and [[8482737|Zachary Bolduc]] scored. For Evans, that's good news: he's 695th of 737 in **PB Heat %**. The hottest Hab is still [[8482775|Oliver Kapanen]], 18th. [[8481540|Cole Caufield]] is still way back, 640th."
+   },
+   {
+    "p": "Meanwhile, in Detroit, they're finding comfort. [The Hockey Writers](https://thehockeywriters.com/red-wings-see-early-returns-from-dylan-larkin-trade/) talks about encouraging early returns for the Red Wings. With them, [[8481523|Kirby Dach]] has 4 assists in 13 games. I'll keep Larkin, thanks. And [RDS](https://www.rds.ca/hockey/canadiens/article/le-ch-en-trois-chiffres-revelateurs-entre-exploits-et-derapages/) (in French) sums up our fall in three numbers: stolen games, and some skids. That's pretty much our club this year."
+   },
+   {
+    "p": "**My prediction: the Habs are still above 60% on New Year's Day.** Merry Christmas, Habs fans."
+   },
+   {
+    "p": "Follow the Habs' playoff prob every morning in our **Power rankings** on PuckProb.ca."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, for PuckProb.ca"
+   }
+  ]
+ },
+ "vedette": {
+  "id": "8477946",
+  "n": "Dylan Larkin",
+  "eq": "MTL",
+  "no": 89,
+  "etiquette": {
+   "fr": "Un but et une passe",
+   "en": "A goal and an assist"
+  },
+  "sous": {
+   "fr": "Montréal · 63,7 % de chances de séries",
+   "en": "Montreal · 63.7% playoff prob"
+  },
+  "cases": [
+   {
+    "v": "1 + 1",
+    "fr": "à Columbus",
+    "en": "in Columbus"
+   },
+   {
+    "v": "9,7 M$",
+    "v_en": "$9.7M",
+    "fr": "PB Market Value",
+    "en": "PB Market Value"
+   }
+  ]
+ },
+ "points": {
+  "fr": [
+   "Défaite 4-3 en prolongation",
+   "Kapanen 18e au PB Heat %",
+   "Dach : 4 passes à Detroit"
+  ],
+  "en": [
+   "4-3 overtime loss",
+   "Kapanen 18th in PB Heat %",
+   "Dach: 4 assists in Detroit"
+  ]
+ },
+ "ids": [
+  "n:b78097537552",
+  "n:1eae8f6232a0"
+ ],
+ "depuis": "2026-12-23T12:19",
+ "jusqu": "2026-12-24T12:25",
+ "saison": "20262027"
+}

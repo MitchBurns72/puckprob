@@ -1,6 +1,50 @@
 {
- "maj": "2026-12-23T22:03-05:00",
+ "maj": "2026-12-24T07:53-05:00",
  "articles": [
+  {
+   "jour": "2026-12-24",
+   "cle": "2026-12-24-habs",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Un point à Columbus, et Detroit se console",
+    "en": "One point in Columbus, and Detroit finds comfort"
+   },
+   "jusqu": "2026-12-24T12:25",
+   "chapeau": {
+    "fr": "Le CH s'incline 4-3 en prolongation à Columbus et glisse à 63,7 % de chances de séries avant la pause de Noël. Larkin, lui, continue de livrer.",
+    "en": "The Habs fall 4-3 in overtime in Columbus and slip to a 63.7% playoff prob heading into the Christmas break. Larkin keeps delivering."
+   },
+   "vedette": "Dylan Larkin",
+   "vid": "8477946",
+   "veq": "MTL",
+   "par": "claude",
+   "img": true,
+   "auteur": "Gerry Mitchell",
+   "section": "habs"
+  },
+  {
+   "jour": "2026-12-24",
+   "cle": "2026-12-24",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Larkin, un mois plus tard : Detroit compte ses choix, Toronto compte ses défaites",
+    "en": "Larkin, one month later: Detroit counts its picks, Toronto counts its losses"
+   },
+   "jusqu": "2026-12-24T12:25",
+   "chapeau": {
+    "fr": "Veille de Noël tranquille dans la LNH, alors on fait le bilan de l'échange Larkin : Montréal a 63,7 % de chances de séries, Detroit 3,9 %. Pendant ce temps, Edvinsson coûte cher et les Leafs en sont à six défaites de suite.",
+    "en": "A quiet Christmas Eve in the NHL, so we take stock of the Larkin trade: Montreal has a 63.7% playoff prob, Detroit 3.9%. Meanwhile, Edvinsson comes at a steep price and the Leafs are on a six-game losing streak."
+   },
+   "vedette": "Dylan Larkin",
+   "vid": "8477946",
+   "veq": "MTL",
+   "par": "claude",
+   "img": true,
+   "auteur": "Cloud Talbot",
+   "section": ""
+  },
   {
    "jour": "2026-12-23",
    "cle": "2026-12-23",

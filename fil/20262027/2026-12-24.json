@@ -1,0 +1,161 @@
+{
+ "jour": "2026-12-24",
+ "par": "claude",
+ "auteur": "Cloud Talbot",
+ "titre": {
+  "fr": "Larkin, un mois plus tard : Detroit compte ses choix, Toronto compte ses défaites",
+  "en": "Larkin, one month later: Detroit counts its picks, Toronto counts its losses"
+ },
+ "titre_court": {
+  "fr": "Larkin, un mois plus tard",
+  "en": "Larkin, one month later"
+ },
+ "chapeau": {
+  "fr": "Veille de Noël tranquille dans la LNH, alors on fait le bilan de l'échange Larkin : Montréal a 63,7 % de chances de séries, Detroit 3,9 %. Pendant ce temps, Edvinsson coûte cher et les Leafs en sont à six défaites de suite.",
+  "en": "A quiet Christmas Eve in the NHL, so we take stock of the Larkin trade: Montreal has a 63.7% playoff prob, Detroit 3.9%. Meanwhile, Edvinsson comes at a steep price and the Leafs are on a six-game losing streak."
+ },
+ "corps": {
+  "fr": [
+   {
+    "p": "Café en main, on y va. Veille de Noël, la ligue ferme les lumières pour trois jours, et le dossier du matin est mince comme une tranche de tourtière au lendemain du réveillon. Ça tombe bien : c'est le bon moment pour faire le bilan d'un deal qui a fait jaser tout l'automne."
+   },
+   {
+    "h": "Larkin, un mois plus tard"
+   },
+   {
+    "p": "Selon [The Hockey Writers](https://thehockeywriters.com/red-wings-see-early-returns-from-dylan-larkin-trade/), Detroit arrive à la pause avec des premiers retours encourageants de l'échange [[8477946|Dylan Larkin]]. Rappel du menu du 22 novembre : Larkin, un 3e choix en 2027 et un 2e en 2028 à Montréal, contre [[8481523|Kirby Dach]], Michael Hage, Sam Montembeault, deux choix de 1re ronde (2027 et 2029), un 2e en 2027 et un 4e en 2028."
+   },
+   {
+    "p": "Nos chiffres sont moins romantiques. Avec Detroit, Dach a 4 passes et zéro but en 13 matchs, et il est 628e sur 737 au **PB Heat %**. Sa **PB Market Value** : 1,8 M$, pour un contrat de 3,6 M$. Larkin, lui, a 16 points en 23 matchs cette saison et vaut 9,7 M$ selon notre modèle, contre 8,7 M$ de salaire. Le Canadien est 14e de nos **Power rankings** avec 63,7 % de chances de séries. Les Red Wings sont 26es, à 3,9 %."
+   },
+   {
+    "p": "**Mon avis :** les vrais retours pour Detroit, ce sont les choix de 1re ronde, pas ce qui se passe sur la glace en décembre. **Ma prédiction :** le CH finit la saison avec au moins 15 points de plus que Detroit au classement. On les projette à 97,4 contre 80,8."
+   },
+   {
+    "h": "Edvinsson : la glace va bien, le prix moins"
+   },
+   {
+    "p": "[Pro Hockey Rumors](https://www.prohockeyrumors.com/2026/12/analyzing-simon-edvinssons-impact-since-his-return-to-the-red-wings.html) se penche sur l'impact de [[8482762|Simon Edvinsson]] depuis son retour. Trois points en 6 matchs, c'est correct pour un défenseur. Mais Detroit a égalé une offre à 9,5 M$ par année, et notre PB Market Value le place à 3,3 M$. Je le disais le 4 décembre : égaler, c'était défendable. Payer ce prix-là, ça reste une facture salée."
+   },
+   {
+    "h": "Toronto : six de suite"
+   },
+   {
+    "p": "À Toronto, [Daily Faceoff](https://www.dailyfaceoff.com/news/sergei-bobrovsky-toronto-maple-leafs-35-plus-contract-nhl-discussion-daily-faceoff-live) décortique la structure du contrat de joueur de 35 ans et plus de [[8475683|Sergei Bobrovsky]]. Le timing est cruel : 3 victoires, ,873 d'efficacité, une PB Market Value de 0,85 M$ pour un contrat de 7 M$. Les Leafs ont perdu six matchs de suite (1-7-2 à leurs 10 derniers), reculent au 28e rang et n'ont plus que 0,3 % de chances de séries."
+   },
+   {
+    "h": "En rafale"
+   },
+   {
+    "liste": [
+     "Je l'avais dit le 5 décembre : pas d'échange majeur à Edmonton avant Noël. Brazeau, c'était de la profondeur. Les Oilers sont 3es de nos Power rankings.",
+     "Même chose pour le gros deal Kraken-Flyers : pas avant Noël. Seattle a perdu quatre de suite et glisse à 26,0 % de chances de séries.",
+     "Ma prédiction du 30 novembre tient toujours : Nylander est encore un Leaf. Plus qu'une semaine avant le 1er janvier.",
+     "Les séquences : Buffalo, six victoires de suite (66,6 %) ; San Jose, cinq (15,4 %) ; Calgary, cinq défaites de suite (4,5 %).",
+     "Le Minnesota cède Charlie Stramel à Iowa (LAH)."
+    ]
+   },
+   {
+    "p": "Toutes les transactions, chacune notée sur 100 %, sont dans la section **Transactions** de PuckProb. Joyeux Noël, la gang."
+   },
+   {
+    "p": "— Cloud Talbot, pour PuckProb.ca"
+   }
+  ],
+  "en": [
+   {
+    "p": "Coffee in hand, let's go. It's Christmas Eve, the league shuts the lights off for three days, and this morning's file is as thin as a slice of tourtière the day after the réveillon. Good timing, actually: it's the right moment to take stock of a deal people have been arguing about all fall."
+   },
+   {
+    "h": "Larkin, one month later"
+   },
+   {
+    "p": "According to [The Hockey Writers](https://thehockeywriters.com/red-wings-see-early-returns-from-dylan-larkin-trade/), Detroit reaches the break with encouraging early returns from the [[8477946|Dylan Larkin]] trade. Quick reminder of the November 22 menu: Larkin, a 2027 third and a 2028 second to Montreal, for [[8481523|Kirby Dach]], Michael Hage, Sam Montembeault, two first-rounders (2027 and 2029), a 2027 second and a 2028 fourth."
+   },
+   {
+    "p": "Our numbers are less romantic. In Detroit, Dach has 4 assists and zero goals in 13 games, and sits 628th of 737 in **PB Heat %**. His **PB Market Value**: $1.8M, on a $3.6M contract. Larkin has 16 points in 23 games this season and is worth $9.7M by our model, against an $8.7M salary. The Canadiens are 14th in our **Power rankings** with a 63.7% playoff prob. The Red Wings are 26th, at 3.9%."
+   },
+   {
+    "p": "**My take:** Detroit's real returns are the first-round picks, not what happens on the ice in December. **My prediction:** the Habs finish the season at least 15 points ahead of Detroit in the standings. We project them at 97.4 to 80.8."
+   },
+   {
+    "h": "Edvinsson: the ice is fine, the price less so"
+   },
+   {
+    "p": "[Pro Hockey Rumors](https://www.prohockeyrumors.com/2026/12/analyzing-simon-edvinssons-impact-since-his-return-to-the-red-wings.html) looks at [[8482762|Simon Edvinsson]]'s impact since his return. Three points in 6 games is fine for a defenceman. But Detroit matched an offer at $9.5M a year, and our PB Market Value has him at $3.3M. I said it on December 4: matching was defensible. Paying that price is still a steep bill."
+   },
+   {
+    "h": "Toronto: six straight"
+   },
+   {
+    "p": "In Toronto, [Daily Faceoff](https://www.dailyfaceoff.com/news/sergei-bobrovsky-toronto-maple-leafs-35-plus-contract-nhl-discussion-daily-faceoff-live) breaks down how [[8475683|Sergei Bobrovsky]]'s 35+ contract was structured. The timing is cruel: 3 wins, an .873 save percentage, a PB Market Value of $0.85M on a $7M deal. The Leafs have lost six straight (1-7-2 in their last 10), drop to 28th and are down to a 0.3% playoff prob."
+   },
+   {
+    "h": "Quick hits"
+   },
+   {
+    "liste": [
+     "I called it on December 5: no major trade in Edmonton before Christmas. Brazeau was depth. The Oilers are 3rd in our Power rankings.",
+     "Same for the big Kraken-Flyers deal: not before Christmas. Seattle has lost four straight and slips to a 26.0% playoff prob.",
+     "My November 30 prediction still stands: Nylander is still a Leaf. One week to go until January 1.",
+     "Streaks: Buffalo, six straight wins (66.6%); San Jose, five (15.4%); Calgary, five straight losses (4.5%).",
+     "Minnesota assigns Charlie Stramel to Iowa (AHL)."
+    ]
+   },
+   {
+    "p": "Every transaction, each graded out of 100%, is in PuckProb's **Transactions** section. Merry Christmas, everybody."
+   },
+   {
+    "p": "— Cloud Talbot, for PuckProb.ca"
+   }
+  ]
+ },
+ "vedette": {
+  "id": "8477946",
+  "n": "Dylan Larkin",
+  "eq": "MTL",
+  "no": 89,
+  "etiquette": {
+   "fr": "Un mois après l'échange",
+   "en": "One month after the trade"
+  },
+  "sous": {
+   "fr": "Montréal · 63,7 % de chances de séries",
+   "en": "Montreal · 63.7% playoff prob"
+  },
+  "cases": [
+   {
+    "v": "16",
+    "fr": "pts en 23 PJ",
+    "en": "pts in 23 GP"
+   },
+   {
+    "v": "9,7 M$",
+    "v_en": "$9.7M",
+    "fr": "PB Market Value",
+    "en": "PB Market Value"
+   }
+  ]
+ },
+ "points": {
+  "fr": [
+   "Edvinsson : 3,3 M$ de valeur, 9,5 M$ payés",
+   "Leafs : six défaites de suite",
+   "Buffalo : six victoires de suite"
+  ],
+  "en": [
+   "Edvinsson: $3.3M value, $9.5M paid",
+   "Leafs: six straight losses",
+   "Buffalo: six straight wins"
+  ]
+ },
+ "ids": [
+  "n:b78097537552",
+  "n:be8297430535",
+  "n:c454c677bd40",
+  "51116c91beb1"
+ ],
+ "depuis": "2026-12-23T12:19",
+ "jusqu": "2026-12-24T12:25",
+ "saison": "20262027"
+}
