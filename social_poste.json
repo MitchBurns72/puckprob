@@ -1,12 +1,4 @@
 {
- "2026-12-01-story-2026020437": {
-  "fb": "1514262810621075",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · SJS @ NJD",
-  "publie": true,
-  "quand": "2026-12-01T19:20-05:00"
- },
  "2026-12-01-story-2026020440": {
   "fb": "2033098227364813",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3494,6 +3486,21 @@
   "titre": "Story · Habs On The Wire · Un point à Columbus, et Detroit se console",
   "publie": true,
   "quand": "2026-12-24T08:15-05:00"
+ },
+ "2026-12-24-matin-075645-1": {
+  "fb": "1508565075663838_122123429121537152",
+  "fb_com": "122123429121537152_1610147807586179",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "pbmv",
+  "opt": {
+   "jaser": true,
+   "hasard": 0.6655000151330605
+  },
+  "lien": "https://puckprob.ca/fr/ce-soir/#salaires",
+  "lien_en": "https://puckprob.ca/tonight/#salaries",
+  "titre": "PB Market Value · top 10",
+  "publie": true,
+  "quand": "2026-12-24T10:35-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
