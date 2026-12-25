@@ -1,0 +1,163 @@
+{
+ "jour": "2026-12-25",
+ "par": "claude",
+ "auteur": "Cloud Talbot",
+ "titre": {
+  "fr": "Toronto garde Matthews, Buffalo jase avec Quinn",
+  "en": "Toronto keeps Matthews, Buffalo talks with Quinn"
+ },
+ "titre_court": {
+  "fr": "Toronto garde Matthews",
+  "en": "Toronto keeps Matthews"
+ },
+ "chapeau": {
+  "fr": "Jour de Noël, la LNH digère sa dinde, mais les rumeurs, elles, ne prennent jamais congé. Toronto ne bougerait pas Matthews malgré six défaites de suite, Edmonton regarderait du côté de Binnington, et Buffalo négocie avec un Jack Quinn qui vaut trois fois son salaire.",
+  "en": "Christmas Day, the NHL is digesting its turkey, but the rumour mill never takes a day off. Toronto reportedly won't move Matthews despite six straight losses, Edmonton may be eyeing Binnington, and Buffalo is negotiating with a Jack Quinn worth three times his salary."
+ },
+ "corps": {
+  "fr": [
+   {
+    "p": "Café en main, on y va. Joyeux Noël, la gang. Pas de match, pas d'échange, mais le moulin à rumeurs tourne comme un malaxeur à pâte à tourtière le 24 au soir."
+   },
+   {
+    "h": "Toronto ne touche pas à Matthews"
+   },
+   {
+    "p": "Selon la tournée des rumeurs de [The Hockey Writers](https://thehockeywriters.com/nhl-rumors-oilers-binnington-maple-leafs-matthews-ristolainen-12-24-2026/), les Leafs garderaient [[8479318|Auston Matthews]]. Le contexte est lourd : six défaites de suite, 1-7-2 à leurs 10 derniers, 28es de nos **Power rankings** et 0,3 % de chances de séries. Matthews a 38 points en 38 matchs, mais il est 598e sur 737 au **PB Heat %**. Sa **PB Market Value** : 12,6 M$, pour un contrat de 13,2 M$."
+   },
+   {
+    "p": "**Mon avis :** le garder, c'est la bonne décision. On n'échange pas un joueur de concession pendant sa pire passe, on le vend au rabais. Le problème de Toronto, c'est le reste de l'assiette."
+   },
+   {
+    "p": "Même tournée, [[8477499|Rasmus Ristolainen]] revient dans les rumeurs d'échange. Je disais le 9 décembre qu'il se vendrait pour sa taille, pas pour ses chiffres. Depuis, sa PB Market Value est passée de 3,9 M$ à 3,2 M$ (6 points en 23 matchs, contrat de 5,1 M$). Les chiffres ne l'aident pas."
+   },
+   {
+    "h": "Edmonton et Binnington : non merci"
+   },
+   {
+    "p": "Toujours selon THW, un chroniqueur suggère aux Oilers un autre remaniement devant le filet, avec [[8476412|Jordan Binnington]] dans le décor. Les Oilers sont 9-1-0 à leurs 10 derniers, 3es de nos Power rankings, 99,9 % de chances de séries et 9,2 % pour la Coupe. Binnington : 5 victoires, ,849 d'efficacité, une PB Market Value de 0,8 M$ pour 6 M$ de salaire. **Ma prédiction :** Binnington ne porte pas le chandail des Oilers d'ici la date limite."
+   },
+   {
+    "h": "Quinn : la facture monte"
+   },
+   {
+    "p": "À Buffalo, [Pro Hockey Rumors](https://www.prohockeyrumors.com/2026/12/sabres-jack-quinn-continue-contract-extension-talks.html) rapporte que les discussions se poursuivent avec [[8482097|Jack Quinn]]. Rien de signé. Quinn a 18 buts et 34 points en 36 matchs, un rythme de 67 points. Notre PB Market Value le place à 10,0 M$; il en gagne 3,4. Les Sabres ont gagné six de suite et grimpent à 66,6 % de chances de séries. **Mon avis :** chaque semaine sans signature coûte plus cher à Buffalo."
+   },
+   {
+    "h": "En rafale"
+   },
+   {
+    "liste": [
+     "[The Hockey Writers](https://thehockeywriters.com/blackhawks-revisiting-alex-debrincat-trade/) revisite l'échange de [[8479337|Alex DeBrincat]] par Chicago, à la veille du repêchage 2022. Aujourd'hui à Detroit : 26 points en 36 matchs, PB Market Value de 11,2 M$ pour 7,9 M$. Les Blackhawks sont 31es, à 0,1 %.",
+     "[Daily Faceoff](https://www.dailyfaceoff.com/news/new-jersey-devils-offer-sheet-barrett-hayton-most-creative-nhl-move) revient sur l'offre hostile du New Jersey pour [[8480849|Barrett Hayton]], qu'il qualifie de coup le plus créatif de 2026. Hayton est resté en Utah : 17 points en 39 matchs, 707e au PB Heat %.",
+     "Boston soumet Kalle Väisänen au ballottage sans condition pour résilier son contrat ([Pro Hockey Rumors](https://www.prohockeyrumors.com/2026/12/bruins-place-kalle-vaisanen-on-unconditional-waivers.html)). Les Bruins ont perdu quatre de suite et glissent à 32,2 %. Ma prédiction du 19 décembre tient : Zacha est encore un Bruin.",
+     "Les séquences : Buffalo six victoires, San Jose cinq, St. Louis et Columbus quatre ; Calgary cinq défaites, Seattle et Boston quatre.",
+     "Nylander ? Encore un Leaf. Plus que sept dodos avant le 1er janvier."
+    ]
+   },
+   {
+    "p": "Le vrai prix de chaque joueur, contrat à côté, est dans la section **PB Market Value** de PuckProb. Bon appétit sur les restes de dinde."
+   },
+   {
+    "p": "— Cloud Talbot, pour PuckProb.ca"
+   }
+  ],
+  "en": [
+   {
+    "p": "Coffee in hand, here we go. Merry Christmas, folks. No games, no trades, but the rumour mill is spinning like a mixer full of tourtière dough on Christmas Eve."
+   },
+   {
+    "h": "Toronto won't touch Matthews"
+   },
+   {
+    "p": "According to [The Hockey Writers](https://thehockeywriters.com/nhl-rumors-oilers-binnington-maple-leafs-matthews-ristolainen-12-24-2026/) rumour rundown, the Leafs would hang on to [[8479318|Auston Matthews]]. The backdrop is grim: six straight losses, 1-7-2 in their last 10, 28th in our **Power rankings** and a 0.3% playoff prob. Matthews has 38 points in 38 games, but he sits 598th of 737 in **PB Heat %**. His **PB Market Value**: $12.6M, on a $13.2M contract."
+   },
+   {
+    "p": "**My take:** keeping him is the right call. You don't trade a franchise player during his worst stretch, you sell him at a discount. Toronto's problem is the rest of the plate."
+   },
+   {
+    "p": "Same rundown, [[8477499|Rasmus Ristolainen]] is back in the trade rumours. I said on Dec. 9 he'd sell on his size, not his numbers. Since then his PB Market Value has slipped from $3.9M to $3.2M (6 points in 23 games, $5.1M contract). The numbers aren't helping."
+   },
+   {
+    "h": "Edmonton and Binnington: no thanks"
+   },
+   {
+    "p": "Still per THW, one writer suggests another goaltending shakeup for the Oilers, with [[8476412|Jordan Binnington]] in the picture. The Oilers are 9-1-0 in their last 10, 3rd in our Power rankings, with a 99.9% playoff prob and 9.2% for the Cup. Binnington: 5 wins, .849 save percentage, a PB Market Value of $0.8M on a $6M salary. **My prediction:** Binnington is not wearing an Oilers sweater by the trade deadline."
+   },
+   {
+    "h": "Quinn: the bill keeps rising"
+   },
+   {
+    "p": "In Buffalo, [Pro Hockey Rumors](https://www.prohockeyrumors.com/2026/12/sabres-jack-quinn-continue-contract-extension-talks.html) reports extension talks with [[8482097|Jack Quinn]] are ongoing. Nothing signed. Quinn has 18 goals and 34 points in 36 games, a 67-point pace. Our PB Market Value puts him at $10.0M; he makes $3.4M. The Sabres have won six straight and climb to a 66.6% playoff prob. **My take:** every week without a signature costs Buffalo more."
+   },
+   {
+    "h": "Quick hits"
+   },
+   {
+    "liste": [
+     "[The Hockey Writers](https://thehockeywriters.com/blackhawks-revisiting-alex-debrincat-trade/) revisits Chicago's trade of [[8479337|Alex DeBrincat]] on the eve of the 2022 draft. Now in Detroit: 26 points in 36 games, PB Market Value of $11.2M on $7.9M. The Blackhawks are 31st, at 0.1%.",
+     "[Daily Faceoff](https://www.dailyfaceoff.com/news/new-jersey-devils-offer-sheet-barrett-hayton-most-creative-nhl-move) looks back at New Jersey's offer sheet for [[8480849|Barrett Hayton]], calling it the most creative move of 2026. Hayton stayed in Utah: 17 points in 39 games, 707th in PB Heat %.",
+     "Boston puts Kalle Väisänen on unconditional waivers to terminate his contract ([Pro Hockey Rumors](https://www.prohockeyrumors.com/2026/12/bruins-place-kalle-vaisanen-on-unconditional-waivers.html)). The Bruins have lost four straight and slide to 32.2%. My Dec. 19 prediction holds: Zacha is still a Bruin.",
+     "Streaks: Buffalo six wins, San Jose five, St. Louis and Columbus four; Calgary five losses, Seattle and Boston four.",
+     "Nylander? Still a Leaf. Seven sleeps left until Jan. 1."
+    ]
+   },
+   {
+    "p": "Every player's real price, contract alongside, lives in the **PB Market Value** section of PuckProb. Enjoy the leftovers."
+   },
+   {
+    "p": "— Cloud Talbot, for PuckProb.ca"
+   }
+  ]
+ },
+ "vedette": {
+  "id": "8479318",
+  "n": "Auston Matthews",
+  "eq": "TOR",
+  "no": 34,
+  "etiquette": {
+   "fr": "Sur le fil",
+   "en": "On the wire"
+  },
+  "sous": {
+   "fr": "Toronto · 0,3 % de chances de séries",
+   "en": "Toronto · 0.3% playoff prob"
+  },
+  "cases": [
+   {
+    "v": "38",
+    "fr": "pts en 38 PJ",
+    "en": "pts in 38 GP"
+   },
+   {
+    "v": "12,6 M$",
+    "v_en": "$12.6M",
+    "fr": "PB Market Value",
+    "en": "PB Market Value"
+   }
+  ]
+ },
+ "points": {
+  "fr": [
+   "Quinn : 10 M$ de valeur, 3,4 M$ payés",
+   "Oilers : 9-1-0, pas besoin de Binnington",
+   "DeBrincat : 11,2 M$ de valeur à Detroit"
+  ],
+  "en": [
+   "Quinn: $10M value, $3.4M paid",
+   "Oilers: 9-1-0, no need for Binnington",
+   "DeBrincat: $11.2M value in Detroit"
+  ]
+ },
+ "ids": [
+  "n:991739181786",
+  "n:57d60c2dfa6c",
+  "n:16a9f6f3a9da",
+  "n:f18563d4b3aa",
+  "n:586c03da5709",
+  "f93411b7b3fb"
+ ],
+ "depuis": "2026-12-24T12:25",
+ "jusqu": "2026-12-25T12:24",
+ "saison": "20262027"
+}

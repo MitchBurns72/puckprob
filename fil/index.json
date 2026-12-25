@@ -1,6 +1,28 @@
 {
- "maj": "2026-12-24T21:53-05:00",
+ "maj": "2026-12-25T07:44-05:00",
  "articles": [
+  {
+   "jour": "2026-12-25",
+   "cle": "2026-12-25",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Toronto garde Matthews, Buffalo jase avec Quinn",
+    "en": "Toronto keeps Matthews, Buffalo talks with Quinn"
+   },
+   "jusqu": "2026-12-25T12:24",
+   "chapeau": {
+    "fr": "Jour de Noël, la LNH digère sa dinde, mais les rumeurs, elles, ne prennent jamais congé. Toronto ne bougerait pas Matthews malgré six défaites de suite, Edmonton regarderait du côté de Binnington, et Buffalo négocie avec un Jack Quinn qui vaut trois fois son salaire.",
+    "en": "Christmas Day, the NHL is digesting its turkey, but the rumour mill never takes a day off. Toronto reportedly won't move Matthews despite six straight losses, Edmonton may be eyeing Binnington, and Buffalo is negotiating with a Jack Quinn worth three times his salary."
+   },
+   "vedette": "Auston Matthews",
+   "vid": "8479318",
+   "veq": "TOR",
+   "par": "claude",
+   "img": true,
+   "auteur": "Cloud Talbot",
+   "section": ""
+  },
   {
    "jour": "2026-12-24",
    "cle": "2026-12-24-habs",
