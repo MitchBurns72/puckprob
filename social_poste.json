@@ -1,12 +1,4 @@
 {
- "2026-12-01-story-2026020442": {
-  "fb": "3146508608878828",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · DAL @ SEA",
-  "publie": true,
-  "quand": "2026-12-01T21:30-05:00"
- },
  "2026-12-01-story-2026020443": {
   "fb": "1773439243720386",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3501,6 +3493,20 @@
   "titre": "Story · chances de séries, l'Ouest",
   "publie": true,
   "quand": "2026-12-25T08:05-05:00"
+ },
+ "2026-12-25-matin-fil": {
+  "fb": "1508565075663838_122123629233537152",
+  "fb_com": "122123629233537152_1843501616853941",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "fil",
+  "opt": {
+   "jour": "2026-12-25"
+  },
+  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-25/",
+  "lien_en": "https://puckprob.ca/on-the-wire/2026-12-25/",
+  "titre": "PB On The Wire · Toronto garde Matthews, Buffalo jase avec Quinn",
+  "publie": true,
+  "quand": "2026-12-25T08:10-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
