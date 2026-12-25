@@ -1,12 +1,4 @@
 {
- "2026-12-01-story-2026020440": {
-  "fb": "2033098227364813",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · COL @ BOS",
-  "publie": true,
-  "quand": "2026-12-01T19:50-05:00"
- },
  "2026-12-01-story-2026020441": {
   "fb": "2360791964687083",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3501,6 +3493,14 @@
   "titre": "PB Market Value · top 10",
   "publie": true,
   "quand": "2026-12-24T10:35-05:00"
+ },
+ "2026-12-25-recap-story-1": {
+  "fb": "2687812571632453",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · chances de séries, l'Est",
+  "publie": true,
+  "quand": "2026-12-25T08:00-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
