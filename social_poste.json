@@ -1,12 +1,4 @@
 {
- "2026-12-01-story-2026020441": {
-  "fb": "2360791964687083",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · BUF @ EDM",
-  "publie": true,
-  "quand": "2026-12-01T19:50-05:00"
- },
  "2026-12-01-story-2026020442": {
   "fb": "3146508608878828",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3501,6 +3493,14 @@
   "titre": "Story · chances de séries, l'Est",
   "publie": true,
   "quand": "2026-12-25T08:00-05:00"
+ },
+ "2026-12-25-recap-story-2": {
+  "fb": "1727741849142102",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · chances de séries, l'Ouest",
+  "publie": true,
+  "quand": "2026-12-25T08:05-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
