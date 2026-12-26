@@ -1,18 +1,4 @@
 {
- "2026-12-02-habs-matin-fil": {
-  "fb": "1508565075663838_122117632263537152",
-  "fb_com": "122117632263537152_1480238204199133",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "fil",
-  "opt": {
-   "jour": "2026-12-02"
-  },
-  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-02-habs/",
-  "lien_en": "https://puckprob.ca/on-the-wire/2026-12-02-habs/",
-  "titre": "Habs On The Wire · Cinq de suite : le CH reçoit Tampa avec 65,1 %",
-  "publie": true,
-  "quand": "2026-12-02T08:00-05:00"
- },
  "2026-12-02-habs-matin-fil-story": {
   "fb": "2442704486259399",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3519,6 +3505,14 @@
   "titre": "Les 10 matchs du soir · Tonight's 10 games",
   "publie": true,
   "quand": "2026-12-26T14:15-05:00"
+ },
+ "2026-12-26-cesoir-story": {
+  "fb": "1190485863346814",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Ce soir, 10 matchs",
+  "publie": true,
+  "quand": "2026-12-26T17:00-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
