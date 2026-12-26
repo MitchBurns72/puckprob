@@ -1,12 +1,4 @@
 {
- "2026-12-02-nuit-story-down": {
-  "fb": "1615348006562477",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · Fallers",
-  "publie": true,
-  "quand": "2026-12-02T01:00-05:00"
- },
  "2026-12-02-matin-fil-story": {
   "fb": "1196116443363117",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3507,6 +3499,20 @@
   "titre": "Story · chances de séries, l'Ouest",
   "publie": true,
   "quand": "2026-12-26T08:05-05:00"
+ },
+ "2026-12-26-matin-fil": {
+  "fb": "1508565075663838_122123926629537152",
+  "fb_com": "122123926629537152_2226798831253332",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "fil",
+  "opt": {
+   "jour": "2026-12-26"
+  },
+  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-26/",
+  "lien_en": "https://puckprob.ca/on-the-wire/2026-12-26/",
+  "titre": "PB On The Wire · Dallas ouvre le dossier Robertson, Winnipeg perd Vilardi",
+  "publie": true,
+  "quand": "2026-12-26T14:10-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
