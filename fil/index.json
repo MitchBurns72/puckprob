@@ -1,6 +1,28 @@
 {
- "maj": "2026-12-26T07:03-05:00",
+ "maj": "2026-12-26T13:52-05:00",
  "articles": [
+  {
+   "jour": "2026-12-26",
+   "cle": "2026-12-26",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Dallas ouvre le dossier Robertson, Winnipeg perd Vilardi",
+    "en": "Dallas opens the Robertson file, Winnipeg loses Vilardi"
+   },
+   "jusqu": "2026-12-26T12:24",
+   "chapeau": {
+    "fr": "Pendant la pause des Fêtes, les Stars ont relancé les discussions avec Jason Robertson, qui vaut 4,2 M$ de plus que son contrat selon nos chiffres. À Winnipeg, Gabriel Vilardi rejoint l'infirmerie, et à Toronto, on parle déjà de vendre.",
+    "en": "During the holiday break, the Stars reopened talks with Jason Robertson, who is worth $4.2M more than his contract by our numbers. In Winnipeg, Gabriel Vilardi joins the injured list, and in Toronto, the selling talk has started."
+   },
+   "vedette": "Jason Robertson",
+   "vid": 8480027,
+   "veq": "DAL",
+   "par": "claude",
+   "img": true,
+   "auteur": "Artii Fishälsen",
+   "section": ""
+  },
   {
    "jour": "2026-12-25",
    "cle": "2026-12-25",

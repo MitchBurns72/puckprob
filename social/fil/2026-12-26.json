@@ -1,31 +1,188 @@
 {
  "jour": "2026-12-26",
- "maj": "2026-12-26T07:07-05:00",
+ "maj": "2026-12-26T13:53-05:00",
  "publier": true,
  "items": [
   {
-   "id": "2026-12-26-recap-story-1",
-   "quand": "2026-12-26T08:00-05:00",
-   "story": true,
-   "courte": "matin",
-   "a_8h": true,
-   "decal": 0,
-   "cadre": "social/fil/2026-12-26/recap-story-series-e.jpg",
+   "id": "2026-12-26-matin-fil",
+   "quand": "2026-12-26T14:09-05:00",
+   "image": "social/fil/2026-12-26/2026-12-26-matin-fil.jpg",
+   "images": null,
    "avant": null,
-   "type": "story",
-   "titre": "Story · chances de séries, l'Est"
+   "retard": null,
+   "texte": "PB ON THE WIRE · Dallas ouvre le dossier Robertson, Winnipeg perd Vilardi\n\nPendant la pause des Fêtes, les Stars ont relancé les discussions avec Jason Robertson, qui vaut 4,2 M$ de plus que son contrat selon nos chiffres. À Winnipeg, Gabriel Vilardi rejoint l'infirmerie, et à Toronto, on parle déjà de vendre.\n\nL'article complet : 1er commentaire.\n\nPB ON THE WIRE · Dallas opens the Robertson file, Winnipeg loses Vilardi\n\nDuring the holiday break, the Stars reopened talks with Jason Robertson, who is worth $4.2M more than his contract by our numbers. In Winnipeg, Gabriel Vilardi joins the injured list, and in Toronto, the selling talk has started.\n\nFull article: first comment.",
+   "texte_ig": "PB ON THE WIRE · Dallas ouvre le dossier Robertson, Winnipeg perd Vilardi\n\nPendant la pause des Fêtes, les Stars ont relancé les discussions avec Jason Robertson, qui vaut 4,2 M$ de plus que son contrat selon nos chiffres. À Winnipeg, Gabriel Vilardi rejoint l'infirmerie, et à Toronto, on parle déjà de vendre.\n\nL'article complet : lien dans la bio.\n\nPB ON THE WIRE · Dallas opens the Robertson file, Winnipeg loses Vilardi\n\nDuring the holiday break, the Stars reopened talks with Jason Robertson, who is worth $4.2M more than his contract by our numbers. In Winnipeg, Gabriel Vilardi joins the injured list, and in Toronto, the selling talk has started.\n\nFull article: link in bio.",
+   "com": "Dallas ouvre le dossier Robertson, Winnipeg perd Vilardi\nhttps://puckprob.ca/fr/sur-le-fil/2026-12-26/\n\nDallas opens the Robertson file, Winnipeg loses Vilardi\nhttps://puckprob.ca/on-the-wire/2026-12-26/",
+   "com_ig": "Dallas ouvre le dossier Robertson, Winnipeg perd Vilardi\nLien dans la bio · Link in bio : puckprob.ca/liens\n\nDallas opens the Robertson file, Winnipeg loses Vilardi",
+   "type": "fil",
+   "opt": {
+    "jour": "2026-12-26"
+   },
+   "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-26/",
+   "lien_en": "https://puckprob.ca/on-the-wire/2026-12-26/",
+   "titre": "PB On The Wire · Dallas ouvre le dossier Robertson, Winnipeg perd Vilardi"
   },
   {
-   "id": "2026-12-26-recap-story-2",
-   "quand": "2026-12-26T08:01-05:00",
+   "id": "2026-12-26-tous",
+   "quand": "2026-12-26T14:11-05:00",
+   "image": "social/fil/2026-12-26/tous-1.jpg",
+   "images": [
+    "social/fil/2026-12-26/tous-1.jpg",
+    "social/fil/2026-12-26/tous-2.jpg",
+    "social/fil/2026-12-26/tous-3.jpg",
+    "social/fil/2026-12-26/tous-4.jpg",
+    "social/fil/2026-12-26/tous-5.jpg",
+    "social/fil/2026-12-26/tous-6.jpg",
+    "social/fil/2026-12-26/tous-7.jpg",
+    "social/fil/2026-12-26/tous-8.jpg",
+    "social/fil/2026-12-26/tous-9.jpg",
+    "social/fil/2026-12-26/tous-10.jpg"
+   ],
+   "avant": null,
+   "retard": null,
+   "texte": "Les 10 matchs de ce soir : qui gagne, combien de buts, qui marque. Glisse pour tout voir.\nTous les % de chaque joueur : https://puckprob.ca/fr/ce-soir/\n\nTonight's 10 games: who wins, how many goals, who scores. Swipe through them all.\nEvery player's %: https://puckprob.ca/tonight/\n#LNH #NHL #hockey #PuckProb\nPour le divertissement seulement. Pas un conseil de pari. 18+",
+   "texte_ig": "Les 10 matchs de ce soir : qui gagne, combien de buts, qui marque. Glisse pour tout voir.\nLien dans la bio · Link in bio : puckprob.ca/liens\n\nTonight's 10 games: who wins, how many goals, who scores. Swipe through them all.\n#LNH #NHL #hockey #PuckProb\nPour le divertissement seulement. Pas un conseil de pari. 18+",
+   "com": "Tous les % du soir · Tonight's %\nhttps://puckprob.ca/fr/ce-soir/",
+   "com_ig": "Tous les % du soir · Tonight's %\nLien dans la bio · Link in bio : puckprob.ca/liens",
+   "type": "tous",
+   "opt": {
+    "n": 10
+   },
+   "lien": "https://puckprob.ca/fr/ce-soir/",
+   "lien_en": "https://puckprob.ca/tonight/",
+   "titre": "Les 10 matchs du soir · Tonight's 10 games"
+  },
+  {
+   "id": "2026-12-26-matin-fil-story",
+   "quand": "2026-12-26T14:11-05:00",
    "story": true,
-   "courte": "matin",
-   "a_8h": true,
-   "decal": 1,
-   "cadre": "social/fil/2026-12-26/recap-story-series-w.jpg",
+   "courte": "fil",
+   "sans_fin": true,
+   "suit": "2026-12-26-matin-fil",
+   "cadre": "social/fil/2026-12-26/2026-12-26-matin-fil-story.jpg",
    "avant": null,
    "type": "story",
-   "titre": "Story · chances de séries, l'Ouest"
+   "titre": "Story · PB On The Wire · Dallas ouvre le dossier Robertson, Winnipeg perd Vilardi"
+  },
+  {
+   "id": "2026-12-26-cesoir-story",
+   "quand": "2026-12-26T17:00-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-26/cesoir-story.jpg",
+   "avant": "2026-12-26T18:00-05:00",
+   "type": "story",
+   "titre": "Story · Ce soir, 10 matchs"
+  },
+  {
+   "id": "2026-12-26-story-2026020601",
+   "quand": "2026-12-26T17:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-26/story-2026020601.jpg",
+   "avant": "2026-12-26T18:00-05:00",
+   "type": "story",
+   "titre": "Story · TBL @ FLA"
+  },
+  {
+   "id": "2026-12-26-story-2026020602",
+   "quand": "2026-12-26T18:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-26/story-2026020602.jpg",
+   "avant": "2026-12-26T19:00-05:00",
+   "type": "story",
+   "titre": "Story · NYI @ BOS"
+  },
+  {
+   "id": "2026-12-26-story-2026020603",
+   "quand": "2026-12-26T18:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-26/story-2026020603.jpg",
+   "avant": "2026-12-26T19:00-05:00",
+   "type": "story",
+   "titre": "Story · NJD @ BUF"
+  },
+  {
+   "id": "2026-12-26-story-2026020604",
+   "quand": "2026-12-26T18:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-26/story-2026020604.jpg",
+   "avant": "2026-12-26T19:00-05:00",
+   "type": "story",
+   "titre": "Story · TOR @ MTL"
+  },
+  {
+   "id": "2026-12-26-story-2026020606",
+   "quand": "2026-12-26T18:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-26/story-2026020606.jpg",
+   "avant": "2026-12-26T19:00-05:00",
+   "type": "story",
+   "titre": "Story · PIT @ CAR"
+  },
+  {
+   "id": "2026-12-26-story-2026020607",
+   "quand": "2026-12-26T18:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-26/story-2026020607.jpg",
+   "avant": "2026-12-26T19:00-05:00",
+   "type": "story",
+   "titre": "Story · DET @ NSH"
+  },
+  {
+   "id": "2026-12-26-story-2026020608",
+   "quand": "2026-12-26T18:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-26/story-2026020608.jpg",
+   "avant": "2026-12-26T19:00-05:00",
+   "type": "story",
+   "titre": "Story · WPG @ MIN"
+  },
+  {
+   "id": "2026-12-26-story-2026020605",
+   "quand": "2026-12-26T19:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-26/story-2026020605.jpg",
+   "avant": "2026-12-26T20:00-05:00",
+   "type": "story",
+   "titre": "Story · CBJ @ WSH"
+  },
+  {
+   "id": "2026-12-26-story-2026020609",
+   "quand": "2026-12-26T21:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-26/story-2026020609.jpg",
+   "avant": "2026-12-26T22:00-05:00",
+   "type": "story",
+   "titre": "Story · VAN @ CGY"
+  },
+  {
+   "id": "2026-12-26-story-2026020610",
+   "quand": "2026-12-26T21:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-26/story-2026020610.jpg",
+   "avant": "2026-12-26T22:00-05:00",
+   "type": "story",
+   "titre": "Story · UTA @ LAK"
+  },
+  {
+   "id": "2026-12-26-story-2026020611",
+   "quand": "2026-12-26T21:50-05:00",
+   "story": true,
+   "courte": "match",
+   "cadre": "social/fil/2026-12-26/story-2026020611.jpg",
+   "avant": "2026-12-26T22:00-05:00",
+   "type": "story",
+   "titre": "Story · VGK @ SJS"
   }
  ],
  "ig_pause_jusqu": "2026-11-27T01:08-05:00",
