@@ -1,12 +1,4 @@
 {
- "2026-12-02-nuit-story-up": {
-  "fb": "2240263580171455",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · Gainers",
-  "publie": true,
-  "quand": "2026-12-02T00:55-05:00"
- },
  "2026-12-02-nuit-story-down": {
   "fb": "1615348006562477",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3507,6 +3499,14 @@
   "titre": "Story · chances de séries, l'Est",
   "publie": true,
   "quand": "2026-12-26T08:00-05:00"
+ },
+ "2026-12-26-recap-story-2": {
+  "fb": "935412089598778",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · chances de séries, l'Ouest",
+  "publie": true,
+  "quand": "2026-12-26T08:05-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
