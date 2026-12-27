@@ -1,12 +1,4 @@
 {
- "2026-12-03-nuit-story-up": {
-  "fb": "1657741362506330",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · Gainers",
-  "publie": true,
-  "quand": "2026-12-03T00:50-05:00"
- },
  "2026-12-03-nuit-story-down": {
   "fb": "2096468124341672",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3502,6 +3494,20 @@
   "titre": "Story · VGK @ SJS",
   "publie": true,
   "quand": "2026-12-26T21:50-05:00"
+ },
+ "2026-12-27-matin-fil": {
+  "fb": "1508565075663838_122124160641537152",
+  "fb_com": "122124160641537152_2403070777185705",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "fil",
+  "opt": {
+   "jour": "2026-12-27"
+  },
+  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-27/",
+  "lien_en": "https://puckprob.ca/on-the-wire/2026-12-27/",
+  "titre": "PB On The Wire · Pittsburgh remplit son infirmerie, Winnipeg rappelle Gregor",
+  "publie": true,
+  "quand": "2026-12-27T15:30-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
