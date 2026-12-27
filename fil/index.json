@@ -1,6 +1,28 @@
 {
- "maj": "2026-12-26T21:03-05:00",
+ "maj": "2026-12-27T15:07-05:00",
  "articles": [
+  {
+   "jour": "2026-12-27",
+   "cle": "2026-12-27",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Pittsburgh remplit son infirmerie, Winnipeg rappelle Gregor",
+    "en": "Pittsburgh fills its infirmary, Winnipeg calls up Gregor"
+   },
+   "jusqu": "2026-12-27T12:18",
+   "chapeau": {
+    "fr": "Le lendemain de Noël, c'est les transactions de calepin qui parlent : Samuel Girard rejoint une infirmerie déjà pleine à Pittsburgh, Winnipeg perd aussi Nico Daws et Noah Gregor revient enfin dans la grande ligue. Pis à Seattle, Jordan Eberle continue de faire honte à son salaire.",
+    "en": "The day after Christmas, the notebook moves do the talking: Samuel Girard joins an already crowded infirmary in Pittsburgh, Winnipeg also loses Nico Daws and Noah Gregor is finally back in the big league. And in Seattle, Jordan Eberle keeps embarrassing his own salary."
+   },
+   "vedette": "Samuel Girard",
+   "vid": "8479398",
+   "veq": "PIT",
+   "par": "claude",
+   "img": true,
+   "auteur": "Bubba Lentir",
+   "section": ""
+  },
   {
    "jour": "2026-12-26",
    "cle": "2026-12-26",
