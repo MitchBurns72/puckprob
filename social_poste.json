@@ -1,28 +1,4 @@
 {
- "2026-12-03-recap-story-2": {
-  "fb": "1193593263099423",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · chances de séries, l'Est",
-  "publie": true,
-  "quand": "2026-12-03T08:05-05:00"
- },
- "2026-12-03-recap-story-3": {
-  "fb": "2208337790064181",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · chances de séries, l'Ouest",
-  "publie": true,
-  "quand": "2026-12-03T08:05-05:00"
- },
- "2026-12-03-recap-story-4": {
-  "fb": "2188551091732758",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · les marqueurs d'hier",
-  "publie": true,
-  "quand": "2026-12-03T08:06-05:00"
- },
  "2026-12-03-recap-story-5": {
   "fb": "29358380387176463",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3508,6 +3484,30 @@
   "titre": "Story · EDM @ CBJ",
   "publie": true,
   "quand": "2026-12-27T17:50-05:00"
+ },
+ "2026-12-27-story-2026020615": {
+  "fb": "1785534872510878",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · DAL @ MTL",
+  "publie": true,
+  "quand": "2026-12-27T18:50-05:00"
+ },
+ "2026-12-27-story-2026020616": {
+  "fb": "1754058799731740",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · BOS @ NJD",
+  "publie": true,
+  "quand": "2026-12-27T18:50-05:00"
+ },
+ "2026-12-27-story-2026020617": {
+  "fb": "2162227014409993",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · OTT @ NYI",
+  "publie": true,
+  "quand": "2026-12-27T18:50-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
