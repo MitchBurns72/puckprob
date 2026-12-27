@@ -1,12 +1,4 @@
 {
- "2026-12-03-recap-story-1": {
-  "fb": "1809265580716539",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · le bilan d'hier",
-  "publie": true,
-  "quand": "2026-12-03T08:00-05:00"
- },
  "2026-12-03-habs-matin-fil": {
   "fb": "1508565075663838_122117951037537152",
   "fb_com": "122117951037537152_1884653196318068",
@@ -3514,6 +3506,14 @@
   "titre": "Les 6 matchs du soir · Tonight's 6 games",
   "publie": true,
   "quand": "2026-12-27T15:40-05:00"
+ },
+ "2026-12-27-cesoir-story": {
+  "fb": "1947890366587976",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Ce soir, 6 matchs",
+  "publie": true,
+  "quand": "2026-12-27T16:40-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
