@@ -1,18 +1,4 @@
 {
- "2026-12-03-habs-matin-fil": {
-  "fb": "1508565075663838_122117951037537152",
-  "fb_com": "122117951037537152_1884653196318068",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "fil",
-  "opt": {
-   "jour": "2026-12-03"
-  },
-  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-03-habs/",
-  "lien_en": "https://puckprob.ca/on-the-wire/2026-12-03-habs/",
-  "titre": "Habs On The Wire · Six de suite : Caufield dernier de la ligue au PB Heat %",
-  "publie": true,
-  "quand": "2026-12-03T08:00-05:00"
- },
  "2026-12-03-habs-matin-fil-story": {
   "fb": "1148445847917654",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3514,6 +3500,14 @@
   "titre": "Story · Ce soir, 6 matchs",
   "publie": true,
   "quand": "2026-12-27T16:40-05:00"
+ },
+ "2026-12-27-story-2026020614": {
+  "fb": "1492928128999917",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · NYR @ STL",
+  "publie": true,
+  "quand": "2026-12-27T16:50-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
