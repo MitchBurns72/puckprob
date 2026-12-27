@@ -1,12 +1,4 @@
 {
- "2026-12-03-habs-matin-fil-story": {
-  "fb": "1148445847917654",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · Habs On The Wire · Six de suite : Caufield dernier de la ligue au PB Heat %",
-  "publie": true,
-  "quand": "2026-12-03T08:05-05:00"
- },
  "2026-12-03-recap-story-2": {
   "fb": "1193593263099423",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3508,6 +3500,14 @@
   "titre": "Story · NYR @ STL",
   "publie": true,
   "quand": "2026-12-27T16:50-05:00"
+ },
+ "2026-12-27-story-2026020613": {
+  "fb": "4502418860068488",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · EDM @ CBJ",
+  "publie": true,
+  "quand": "2026-12-27T17:50-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
