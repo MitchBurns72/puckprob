@@ -1,75 +1,8 @@
 {
  "jour": "2026-12-27",
- "maj": "2026-12-27T15:12-05:00",
+ "maj": "2026-12-27T16:49-05:00",
  "publier": true,
  "items": [
-  {
-   "id": "2026-12-27-matin-fil",
-   "quand": "2026-12-27T15:29-05:00",
-   "image": "social/fil/2026-12-27/2026-12-27-matin-fil.jpg",
-   "images": null,
-   "avant": null,
-   "retard": null,
-   "texte": "PB ON THE WIRE · Pittsburgh remplit son infirmerie, Winnipeg rappelle Gregor\n\nLe lendemain de Noël, c'est les transactions de calepin qui parlent : Samuel Girard rejoint une infirmerie déjà pleine à Pittsburgh, Winnipeg perd aussi Nico Daws et Noah Gregor revient enfin dans la grande ligue. Pis à Seattle, Jordan Eberle continue de faire honte à son salaire.\n\nL'article complet : 1er commentaire.\n\nPB ON THE WIRE · Pittsburgh fills its infirmary, Winnipeg calls up Gregor\n\nThe day after Christmas, the notebook moves do the talking: Samuel Girard joins an already crowded infirmary in Pittsburgh, Winnipeg also loses Nico Daws and Noah Gregor is finally back in the big league. And in Seattle, Jordan Eberle keeps embarrassing his own salary.\n\nFull article: first comment.",
-   "texte_ig": "PB ON THE WIRE · Pittsburgh remplit son infirmerie, Winnipeg rappelle Gregor\n\nLe lendemain de Noël, c'est les transactions de calepin qui parlent : Samuel Girard rejoint une infirmerie déjà pleine à Pittsburgh, Winnipeg perd aussi Nico Daws et Noah Gregor revient enfin dans la grande ligue. Pis à Seattle, Jordan Eberle continue de faire honte à son salaire.\n\nL'article complet : lien dans la bio.\n\nPB ON THE WIRE · Pittsburgh fills its infirmary, Winnipeg calls up Gregor\n\nThe day after Christmas, the notebook moves do the talking: Samuel Girard joins an already crowded infirmary in Pittsburgh, Winnipeg also loses Nico Daws and Noah Gregor is finally back in the big league. And in Seattle, Jordan Eberle keeps embarrassing his own salary.\n\nFull article: link in bio.",
-   "com": "Pittsburgh remplit son infirmerie, Winnipeg rappelle Gregor\nhttps://puckprob.ca/fr/sur-le-fil/2026-12-27/\n\nPittsburgh fills its infirmary, Winnipeg calls up Gregor\nhttps://puckprob.ca/on-the-wire/2026-12-27/",
-   "com_ig": "Pittsburgh remplit son infirmerie, Winnipeg rappelle Gregor\nLien dans la bio · Link in bio : puckprob.ca/liens\n\nPittsburgh fills its infirmary, Winnipeg calls up Gregor",
-   "type": "fil",
-   "opt": {
-    "jour": "2026-12-27"
-   },
-   "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-27/",
-   "lien_en": "https://puckprob.ca/on-the-wire/2026-12-27/",
-   "titre": "PB On The Wire · Pittsburgh remplit son infirmerie, Winnipeg rappelle Gregor"
-  },
-  {
-   "id": "2026-12-27-matin-fil-story",
-   "quand": "2026-12-27T15:31-05:00",
-   "story": true,
-   "courte": "fil",
-   "sans_fin": true,
-   "suit": "2026-12-27-matin-fil",
-   "cadre": "social/fil/2026-12-27/2026-12-27-matin-fil-story.jpg",
-   "avant": null,
-   "type": "story",
-   "titre": "Story · PB On The Wire · Pittsburgh remplit son infirmerie, Winnipeg rappelle Gregor"
-  },
-  {
-   "id": "2026-12-27-tous",
-   "quand": "2026-12-27T15:38-05:00",
-   "image": "social/fil/2026-12-27/tous-1.jpg",
-   "images": [
-    "social/fil/2026-12-27/tous-1.jpg",
-    "social/fil/2026-12-27/tous-2.jpg",
-    "social/fil/2026-12-27/tous-3.jpg",
-    "social/fil/2026-12-27/tous-4.jpg",
-    "social/fil/2026-12-27/tous-5.jpg",
-    "social/fil/2026-12-27/tous-6.jpg"
-   ],
-   "avant": null,
-   "retard": null,
-   "texte": "Les 6 matchs de ce soir : qui gagne, combien de buts, qui marque. Glisse pour tout voir.\nTous les % de chaque joueur : https://puckprob.ca/fr/ce-soir/\n\nTonight's 6 games: who wins, how many goals, who scores. Swipe through them all.\nEvery player's %: https://puckprob.ca/tonight/\n#LNH #NHL #hockey #PuckProb\nPour le divertissement seulement. Pas un conseil de pari. 18+",
-   "texte_ig": "Les 6 matchs de ce soir : qui gagne, combien de buts, qui marque. Glisse pour tout voir.\nLien dans la bio · Link in bio : puckprob.ca/liens\n\nTonight's 6 games: who wins, how many goals, who scores. Swipe through them all.\n#LNH #NHL #hockey #PuckProb\nPour le divertissement seulement. Pas un conseil de pari. 18+",
-   "com": "Tous les % du soir · Tonight's %\nhttps://puckprob.ca/fr/ce-soir/",
-   "com_ig": "Tous les % du soir · Tonight's %\nLien dans la bio · Link in bio : puckprob.ca/liens",
-   "type": "tous",
-   "opt": {
-    "n": 6
-   },
-   "lien": "https://puckprob.ca/fr/ce-soir/",
-   "lien_en": "https://puckprob.ca/tonight/",
-   "titre": "Les 6 matchs du soir · Tonight's 6 games"
-  },
-  {
-   "id": "2026-12-27-cesoir-story",
-   "quand": "2026-12-27T16:40-05:00",
-   "story": true,
-   "courte": "match",
-   "cadre": "social/fil/2026-12-27/cesoir-story.jpg",
-   "avant": "2026-12-27T17:00-05:00",
-   "type": "story",
-   "titre": "Story · Ce soir, 6 matchs"
-  },
   {
    "id": "2026-12-27-story-2026020614",
    "quand": "2026-12-27T16:50-05:00",
