@@ -1,81 +1,4 @@
 {
- "2026-12-03-matin-074705-1": {
-  "fb": "1508565075663838_122117981445537152",
-  "fb_com": "122117981445537152_1446101297607101",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "salaires",
-  "opt": {
-   "jaser": true,
-   "hasard": 0.2912419561547397
-  },
-  "lien": "https://puckprob.ca/fr/ce-soir/#salaires",
-  "lien_en": "https://puckprob.ca/tonight/#salaries",
-  "titre": "Kirill Kaprizov",
-  "publie": true,
-  "quand": "2026-12-03T10:20-05:00"
- },
- "2026-12-03-tous": {
-  "fb": "1508565075663838_122118032955537152",
-  "fb_com": "122118032955537152_29361519263457468",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "tous",
-  "opt": {
-   "n": 10
-  },
-  "lien": "https://puckprob.ca/fr/ce-soir/",
-  "lien_en": "https://puckprob.ca/tonight/",
-  "titre": "Les 10 matchs du soir · Tonight's 10 games",
-  "publie": true,
-  "quand": "2026-12-03T14:20-05:00"
- },
- "2026-12-03-cesoir-story": {
-  "fb": "40336724499304683",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · Ce soir, 10 matchs",
-  "publie": true,
-  "quand": "2026-12-03T17:00-05:00"
- },
- "2026-12-03-story-2026020448": {
-  "fb": "1483754593864515",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · FLA @ TOR",
-  "publie": true,
-  "quand": "2026-12-03T18:50-05:00"
- },
- "2026-12-03-story-2026020449": {
-  "fb": "1138435198792966",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · NJD @ OTT",
-  "publie": true,
-  "quand": "2026-12-03T18:50-05:00"
- },
- "2026-12-03-story-2026020450": {
-  "fb": "2809721342779555",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · COL @ DET",
-  "publie": true,
-  "quand": "2026-12-03T18:50-05:00"
- },
- "2026-12-03-story-2026020451": {
-  "fb": "29710209775262747",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · SJS @ NYR",
-  "publie": true,
-  "quand": "2026-12-03T18:51-05:00"
- },
- "2026-12-03-story-2026020453": {
-  "fb": "1618107959636294",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · CBJ @ CAR",
-  "publie": true,
-  "quand": "2026-12-03T18:51-05:00"
- },
  "2026-12-03-story-2026020452": {
   "fb": "2422003141939075",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3508,6 +3431,76 @@
   "titre": "Story · COL @ ANA",
   "publie": true,
   "quand": "2026-12-27T19:50-05:00"
+ },
+ "2026-12-28-nuit-story-up": {
+  "fb": "1018445194246897",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Gainers",
+  "publie": true,
+  "quand": "2026-12-28T10:10-05:00"
+ },
+ "2026-12-28-recap-story-1": {
+  "fb": "1971850763983966",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · le bilan d'hier",
+  "publie": true,
+  "quand": "2026-12-28T10:10-05:00"
+ },
+ "2026-12-28-recap-story-2": {
+  "fb": "2285337772401668",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · chances de séries, l'Est",
+  "publie": true,
+  "quand": "2026-12-28T10:10-05:00"
+ },
+ "2026-12-28-nuit-story-down": {
+  "fb": "1491558662423452",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Fallers",
+  "publie": true,
+  "quand": "2026-12-28T10:11-05:00"
+ },
+ "2026-12-28-recap-story-3": {
+  "fb": "1857351792054834",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · chances de séries, l'Ouest",
+  "publie": true,
+  "quand": "2026-12-28T10:11-05:00"
+ },
+ "2026-12-28-recap-story-4": {
+  "fb": "1184193117875788",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · les marqueurs d'hier",
+  "publie": true,
+  "quand": "2026-12-28T10:11-05:00"
+ },
+ "2026-12-28-recap-story-5": {
+  "fb": "4769315539967243",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · les gardiens d'hier",
+  "publie": true,
+  "quand": "2026-12-28T10:12-05:00"
+ },
+ "2026-12-28-habs-matin-fil": {
+  "fb": "1508565075663838_122124332187537152",
+  "fb_com": "122124332187537152_1217641264111321",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "fil",
+  "opt": {
+   "jour": "2026-12-28"
+  },
+  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-28-habs/",
+  "lien_en": "https://puckprob.ca/on-the-wire/2026-12-28-habs/",
+  "titre": "Habs On The Wire · Bolduc remet ça, mais le CH perd Slaf et Larkin",
+  "publie": true,
+  "quand": "2026-12-28T10:12-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
