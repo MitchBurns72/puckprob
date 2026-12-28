@@ -1,6 +1,50 @@
 {
- "maj": "2026-12-27T21:32-05:00",
+ "maj": "2026-12-28T09:57-05:00",
  "articles": [
+  {
+   "jour": "2026-12-28",
+   "cle": "2026-12-28-habs",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Bolduc remet ça, mais le CH perd Slaf et Larkin",
+    "en": "Bolduc does it again, but the Habs lose Slaf and Larkin"
+   },
+   "jusqu": "2026-12-28T12:26",
+   "chapeau": {
+    "fr": "Zachary Bolduc a battu Dallas en prolongation, sa deuxième en deux soirs, mais le Canadien devra se passer de Juraj Slafkovský et Dylan Larkin. Brett Berard monte de Laval.",
+    "en": "Zachary Bolduc beat Dallas in overtime, his second in two nights, but the Canadiens will be without Juraj Slafkovský and Dylan Larkin. Brett Berard comes up from Laval."
+   },
+   "vedette": "Zachary Bolduc",
+   "vid": 8482737,
+   "veq": "MTL",
+   "par": "claude",
+   "img": true,
+   "auteur": "Gerry Mitchell",
+   "section": "habs"
+  },
+  {
+   "jour": "2026-12-28",
+   "cle": "2026-12-28",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "McDavid rejoint Jagr en prolongation, Hofer prépare sa facture",
+    "en": "McDavid joins Jagr in overtime, Hofer readies his bill"
+   },
+   "jusqu": "2026-12-28T12:26",
+   "chapeau": {
+    "fr": "Connor McDavid a réglé une autre soirée en prolongation, son 19e but du genre en carrière, et il mène trois de nos courses aux trophées. À St. Louis, Joel Hofer vaut 7,3 M$ de plus que son contrat, et Buffalo en est à sept victoires de suite.",
+    "en": "Connor McDavid settled another night in overtime, his 19th such goal, and he leads three of our trophy races. In St. Louis, Joel Hofer is worth $7.3M more than his contract, and Buffalo has won seven straight."
+   },
+   "vedette": "Connor McDavid",
+   "vid": 8478402,
+   "veq": "EDM",
+   "par": "claude",
+   "img": true,
+   "auteur": "Artii Fishälsen",
+   "section": ""
+  },
   {
    "jour": "2026-12-27",
    "cle": "2026-12-27",

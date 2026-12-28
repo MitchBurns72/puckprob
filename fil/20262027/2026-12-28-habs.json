@@ -1,0 +1,106 @@
+{
+ "cle": "2026-12-28-habs",
+ "section": "habs",
+ "jour": "2026-12-28",
+ "par": "claude",
+ "auteur": "Gerry Mitchell",
+ "titre": {
+  "fr": "Bolduc remet ça, mais le CH perd Slaf et Larkin",
+  "en": "Bolduc does it again, but the Habs lose Slaf and Larkin"
+ },
+ "titre_court": {
+  "fr": "Bolduc, deux fois en prolo",
+  "en": "Bolduc, twice in OT"
+ },
+ "chapeau": {
+  "fr": "Zachary Bolduc a battu Dallas en prolongation, sa deuxième en deux soirs, mais le Canadien devra se passer de Juraj Slafkovský et Dylan Larkin. Brett Berard monte de Laval.",
+  "en": "Zachary Bolduc beat Dallas in overtime, his second in two nights, but the Canadiens will be without Juraj Slafkovský and Dylan Larkin. Brett Berard comes up from Laval."
+ },
+ "corps": {
+  "fr": [
+   {
+    "p": "Le pouls du CH : 14e de nos **Power rankings**, 66,6 % pour les séries. Et deux victoires en prolongation en deux soirs, les deux signées par le même gars."
+   },
+   {
+    "p": "Dimanche, contre Dallas (6e), [[8482737|Zachary Bolduc]] a réglé ça avec 10 secondes à faire en prolongation, sur des passes de [[8482775|Oliver Kapanen]] et [[8483457|Lane Hutson]] : 3-2, selon [InfoLNH](https://infolnh.com/canadien-stars-dallas-recap-27-decembre-2026/). Mike Matheson et Josh Anderson avaient répondu aux deux buts de Wyatt Johnston. Le CH a tiré 30 fois contre 19. La veille, Bolduc avait déjà fait le coup aux Leafs. Kapanen, lui, est 7e sur 743 joueurs classés à notre **PB Heat %** : le plus chaud de notre club, et de loin."
+   },
+   {
+    "p": "Le prix à payer, par contre, fait mal. [[8483515|Juraj Slafkovský]] et Dylan Larkin sont sortis blessés du match contre Toronto ([LNH.com](https://www.nhl.com/fr/news/maple-leafs-canadiens-resume-du-match-26-dec-2026)). Le club parle d'une absence indéterminée ([Eyes On The Prize](https://www.habseyesontheprize.com/montreal-canadiens-recall-brett-berard-provide-injury-updates-on-slafkovsky-larkin-demidov/)) ; InfoLNH parle de quatre à six semaines. Larkin passe sur la liste des blessés à long terme ([Pro Hockey Rumors](https://www.prohockeyrumors.com/2026/12/canadiens-recall-brett-berard-place-dylan-larkin-on-ltir.html)). Slafkovský (26 points) était 83e au PB Heat %, Larkin 82e : deux de nos attaquants les plus en forme."
+   },
+   {
+    "p": "Brett Berard monte du Rocket de Laval pour boucher le trou : 13 points en 27 matchs dans la LAH."
+   },
+   {
+    "p": "Ma prédiction : le CH bat Columbus (23e) mardi au Centre Bell. Et celle du 24 décembre, au-dessus de 60 % au jour de l'An, tient à 66,6 %. Toutes les chances du CH sont dans la section **Séries** de PuckProb."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, pour PuckProb.ca"
+   }
+  ],
+  "en": [
+   {
+    "p": "Habs pulse: 14th in our **Power rankings**, 66.6% to make the playoffs. And two overtime wins in two nights, both from the same guy."
+   },
+   {
+    "p": "Sunday against Dallas (6th), [[8482737|Zachary Bolduc]] ended it with 10 seconds left in overtime, set up by [[8482775|Oliver Kapanen]] and [[8483457|Lane Hutson]]: 3-2, per [InfoLNH](https://infolnh.com/canadien-stars-dallas-recap-27-decembre-2026/). Mike Matheson and Josh Anderson answered Wyatt Johnston's two goals. Montreal outshot Dallas 30-19. The night before, Bolduc had done the same to the Leafs. Kapanen sits 7th of 743 ranked players in our **PB Heat %**: our club's hottest player, by far."
+   },
+   {
+    "p": "The price, though, hurts. [[8483515|Juraj Slafkovský]] and Dylan Larkin left the Toronto game injured ([NHL.com](https://www.nhl.com/fr/news/maple-leafs-canadiens-resume-du-match-26-dec-2026)). The club calls it an indefinite absence ([Eyes On The Prize](https://www.habseyesontheprize.com/montreal-canadiens-recall-brett-berard-provide-injury-updates-on-slafkovsky-larkin-demidov/)); InfoLNH says four to six weeks. Larkin goes on long-term injured reserve ([Pro Hockey Rumors](https://www.prohockeyrumors.com/2026/12/canadiens-recall-brett-berard-place-dylan-larkin-on-ltir.html)). Slafkovský (26 points) was 83rd in PB Heat %, Larkin 82nd: two of our most in-form forwards."
+   },
+   {
+    "p": "Brett Berard comes up from the Laval Rocket to fill the gap: 13 points in 27 AHL games."
+   },
+   {
+    "p": "My call: the Habs beat Columbus (23rd) Tuesday at the Bell Centre. And my December 24 call, above 60% on New Year's Day, holds at 66.6%. All the Habs' chances are in the **Playoffs** section of PuckProb."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, for PuckProb.ca"
+   }
+  ]
+ },
+ "vedette": {
+  "id": 8482737,
+  "n": "Zachary Bolduc",
+  "eq": "MTL",
+  "no": 76,
+  "etiquette": {
+   "fr": "Deux fois en prolongation",
+   "en": "Twice in overtime"
+  },
+  "sous": {
+   "fr": "Canadien · 14e de nos Power rankings",
+   "en": "Canadiens · 14th in our Power rankings"
+  },
+  "cases": [
+   {
+    "v": "2",
+    "fr": "buts gagnants en prolongation en 2 soirs",
+    "en": "OT winners in 2 nights"
+   },
+   {
+    "v": "66,6 %",
+    "v_en": "66.6%",
+    "fr": "chances de séries du CH",
+    "en": "Habs playoff chances"
+   }
+  ]
+ },
+ "points": {
+  "fr": [
+   "Slafkovský et Larkin blessés",
+   "Berard rappelé de Laval",
+   "Kapanen : 7e au PB Heat %"
+  ],
+  "en": [
+   "Slafkovský and Larkin hurt",
+   "Berard recalled from Laval",
+   "Kapanen: 7th in PB Heat %"
+  ]
+ },
+ "ids": [
+  "14f4f6d9a7a8"
+ ],
+ "depuis": "2026-12-27T12:18",
+ "jusqu": "2026-12-28T12:26",
+ "saison": "20262027"
+}
