@@ -1,17 +1,4 @@
 {
- "2026-12-04-recap-reel": {
-  "fb": "2561861704621553",
-  "video": true,
-  "fb_com": "2561861704621553_1727693289072266",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "recap",
-  "opt": {},
-  "lien": "https://puckprob.ca/fr/coupe-stanley/",
-  "lien_en": "https://puckprob.ca/stanley-cup/",
-  "titre": "Reel · hier soir",
-  "publie": true,
-  "quand": "2026-12-04T09:45-05:00"
- },
  "2026-12-04-tous": {
   "fb": "1508565075663838_122118315423537152",
   "fb_com": "122118315423537152_1455040823087432",
@@ -3477,6 +3464,20 @@
   "titre": "Story · les gardiens d'hier",
   "publie": true,
   "quand": "2026-12-29T09:20-05:00"
+ },
+ "2026-12-29-matin-fil": {
+  "fb": "1508565075663838_122124570591537152",
+  "fb_com": "122124570591537152_1862730811514053",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "fil",
+  "opt": {
+   "jour": "2026-12-29"
+  },
+  "lien": "https://puckprob.ca/fr/sur-le-fil/2026-12-29/",
+  "lien_en": "https://puckprob.ca/on-the-wire/2026-12-29/",
+  "titre": "PB On The Wire · Robertson fait attendre Dallas, Anaheim perd Terry",
+  "publie": true,
+  "quand": "2026-12-29T09:25-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
