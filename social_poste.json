@@ -1,12 +1,4 @@
 {
- "2026-12-04-recap-story-1": {
-  "fb": "1394897992543274",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · le bilan d'hier",
-  "publie": true,
-  "quand": "2026-12-04T08:00-05:00"
- },
  "2026-12-04-recap-story-2": {
   "fb": "1511719094161593",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3483,6 +3475,14 @@
  "2026-12-28-cesoir-story": {
   "saute": "match commencé",
   "quand": "2026-12-28T19:00-05:00"
+ },
+ "2026-12-28-story-2026020625": {
+  "fb": "1740140490811376",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · LAK @ VAN",
+  "publie": true,
+  "quand": "2026-12-28T21:20-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
