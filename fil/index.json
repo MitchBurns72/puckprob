@@ -1,6 +1,28 @@
 {
- "maj": "2026-12-28T23:33-05:00",
+ "maj": "2026-12-29T09:05-05:00",
  "articles": [
+  {
+   "jour": "2026-12-29",
+   "cle": "2026-12-29",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Robertson fait attendre Dallas, Anaheim perd Terry",
+    "en": "Robertson keeps Dallas waiting, Anaheim loses Terry"
+   },
+   "jusqu": "2026-12-29T12:24",
+   "chapeau": {
+    "fr": "Pas de prolongation en vue pour Jason Robertson le 1er janvier, selon Elliotte Friedman. Dallas brasse ses gardiens en attendant, Anaheim place Troy Terry sur la liste des blessés et Calgary soumet Brennan Othmann au ballottage.",
+    "en": "No extension in sight for Jason Robertson on Jan. 1, according to Elliotte Friedman. Dallas shuffles its goalies in the meantime, Anaheim puts Troy Terry on injured reserve and Calgary waives Brennan Othmann."
+   },
+   "vedette": "Jason Robertson",
+   "vid": 8480027,
+   "veq": "DAL",
+   "par": "claude",
+   "img": true,
+   "auteur": "Cloud Talbot",
+   "section": ""
+  },
   {
    "jour": "2026-12-28",
    "cle": "2026-12-28-habs",
