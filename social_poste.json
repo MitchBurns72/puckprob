@@ -1,52 +1,4 @@
 {
- "2026-12-03-story-2026020456": {
-  "fb": "1448753558330118",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · WSH @ EDM",
-  "publie": true,
-  "quand": "2026-12-03T19:50-05:00"
- },
- "2026-12-03-story-2026020457": {
-  "fb": "3134133643597606",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · DAL @ SEA",
-  "publie": true,
-  "quand": "2026-12-03T21:50-05:00"
- },
- "2026-12-03-story-2026020458": {
-  "fb": "1829746091582802",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · UTA @ VGK",
-  "publie": true,
-  "quand": "2026-12-03T21:50-05:00"
- },
- "2026-12-03-story-2026020459": {
-  "fb": "4021858024623201",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · MIN @ LAK",
-  "publie": true,
-  "quand": "2026-12-03T21:50-05:00"
- },
- "2026-12-04-nuit-story-up": {
-  "fb": "1520077763514195",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · Gainers",
-  "publie": true,
-  "quand": "2026-12-04T01:10-05:00"
- },
- "2026-12-04-nuit-story-down": {
-  "fb": "1819890982398439",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · Fallers",
-  "publie": true,
-  "quand": "2026-12-04T01:10-05:00"
- },
  "2026-12-04-recap-story-1": {
   "fb": "1394897992543274",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3507,6 +3459,30 @@
   "titre": "PB Dominance Rating",
   "publie": true,
   "quand": "2026-12-28T11:35-05:00"
+ },
+ "2026-12-28-story-2026020620": {
+  "saute": "match commencé",
+  "quand": "2026-12-28T19:00-05:00"
+ },
+ "2026-12-28-story-2026020621": {
+  "saute": "match commencé",
+  "quand": "2026-12-28T19:00-05:00"
+ },
+ "2026-12-28-story-2026020622": {
+  "saute": "match commencé",
+  "quand": "2026-12-28T19:00-05:00"
+ },
+ "2026-12-28-story-2026020623": {
+  "saute": "match commencé",
+  "quand": "2026-12-28T19:00-05:00"
+ },
+ "2026-12-28-story-2026020624": {
+  "saute": "match commencé",
+  "quand": "2026-12-28T19:00-05:00"
+ },
+ "2026-12-28-cesoir-story": {
+  "saute": "match commencé",
+  "quand": "2026-12-28T19:00-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
