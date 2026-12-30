@@ -1,12 +1,4 @@
 {
- "2026-12-05-story-2026020469": {
-  "fb": "1508359541194872",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · TBL @ OTT",
-  "publie": true,
-  "quand": "2026-12-05T18:50-05:00"
- },
  "2026-12-05-story-2026020470": {
   "fb": "1856690285374183",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3466,6 +3458,19 @@
   "titre": "Story · Habs On The Wire · Columbus casse la séquence, Reinbacher regarde d'en haut",
   "publie": true,
   "quand": "2026-12-30T08:35-05:00"
+ },
+ "2026-12-30-recap-reel": {
+  "fb": "2135989853728778",
+  "video": true,
+  "fb_com": "2135989853728778_1706179374347325",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "recap",
+  "opt": {},
+  "lien": "https://puckprob.ca/fr/coupe-stanley/",
+  "lien_en": "https://puckprob.ca/stanley-cup/",
+  "titre": "Reel · hier soir",
+  "publie": true,
+  "quand": "2026-12-30T10:35-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
