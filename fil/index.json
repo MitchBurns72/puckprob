@@ -1,6 +1,50 @@
 {
- "maj": "2026-12-29T22:10-05:00",
+ "maj": "2026-12-30T08:16-05:00",
  "articles": [
+  {
+   "jour": "2026-12-30",
+   "cle": "2026-12-30-habs",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Columbus casse la séquence, Reinbacher regarde d'en haut",
+    "en": "Columbus ends the streak, Reinbacher watches from above"
+   },
+   "jusqu": "2026-12-30T12:25",
+   "chapeau": {
+    "fr": "Défaite de 4-3 contre Columbus au Centre Bell, la fin d'une séquence de neuf matchs avec au moins un point. David Reinbacher était laissé de côté, et Engstrom et Florian Xhekaj remontent de Laval.",
+    "en": "A 4-3 loss to Columbus at the Bell Centre ends a nine-game point streak. David Reinbacher was scratched, and Engstrom and Florian Xhekaj come back up from Laval."
+   },
+   "vedette": "David Reinbacher",
+   "vid": "8484220",
+   "veq": "MTL",
+   "par": "claude",
+   "img": true,
+   "auteur": "Gerry Mitchell",
+   "section": "habs"
+  },
+  {
+   "jour": "2026-12-30",
+   "cle": "2026-12-30",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Tampa glisse, et le dossier Kucherov se réveille",
+    "en": "Tampa slides, and the Kucherov file wakes up"
+   },
+   "jusqu": "2026-12-30T12:25",
+   "chapeau": {
+    "fr": "Cinq défaites de suite à Tampa, et la question Kucherov revient sur la table. Le Colorado perd Mackenzie Blackwood, Detroit et Nashville bouchent des trous avec la Ligue américaine.",
+    "en": "Five straight losses in Tampa, and the Kucherov question is back on the table. Colorado loses Mackenzie Blackwood, while Detroit and Nashville plug holes from the AHL."
+   },
+   "vedette": "Nikita Kucherov",
+   "vid": "8476453",
+   "veq": "TBL",
+   "par": "claude",
+   "img": true,
+   "auteur": "Cloud Talbot",
+   "section": ""
+  },
   {
    "jour": "2026-12-29",
    "cle": "2026-12-29",

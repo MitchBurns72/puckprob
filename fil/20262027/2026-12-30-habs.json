@@ -1,0 +1,101 @@
+{
+ "cle": "2026-12-30-habs",
+ "section": "habs",
+ "jour": "2026-12-30",
+ "par": "claude",
+ "auteur": "Gerry Mitchell",
+ "titre": {
+  "fr": "Columbus casse la séquence, Reinbacher regarde d'en haut",
+  "en": "Columbus ends the streak, Reinbacher watches from above"
+ },
+ "titre_court": {
+  "fr": "Columbus casse la séquence",
+  "en": "Columbus ends the streak"
+ },
+ "chapeau": {
+  "fr": "Défaite de 4-3 contre Columbus au Centre Bell, la fin d'une séquence de neuf matchs avec au moins un point. David Reinbacher était laissé de côté, et Engstrom et Florian Xhekaj remontent de Laval.",
+  "en": "A 4-3 loss to Columbus at the Bell Centre ends a nine-game point streak. David Reinbacher was scratched, and Engstrom and Florian Xhekaj come back up from Laval."
+ },
+ "corps": {
+  "fr": [
+   {
+    "p": "Le pouls du CH : 14e de nos **Power rankings** (un rang de perdu cette semaine), 65,7 % pour les séries. Ça reste solide, mais mardi soir, ça a fait mal."
+   },
+   {
+    "p": "Columbus est venu gagner 4-3 au Centre Bell, et notre séquence de neuf matchs avec au moins un point s'arrête là ([Archynewsy](https://www.archynewsy.com/blue-jackets-4-canadiens-3-montreals-nine-game-point-streak/)). [[8481540|Cole Caufield]], [[8478851|Alexandre Carrier]] et [[8483457|Lane Hutson]] ont marqué, mais le trou était trop creux. Je m'étais mouillé pour une victoire. Je me suis trompé, point. Au moins, Caufield remonte : 349e sur 747 au **PB Heat %**, lui qui traînait au fond du classement au début du mois. [[8482487|Jakub Dobes]], partant selon [RDS](https://www.rds.ca/hockey/canadiens/article/rds-a-18-h-30-le-ch-veut-offrir-un-dernier-cadeau-a-ses-partisans-face-a-columbus/), est quand même 16e de toute la ligue au PB Heat %."
+   },
+   {
+    "p": "L'autre histoire : [[8484220|David Reinbacher]] était laissé de côté. Le 21 décembre, je disais que le club avait raison de le garder et de céder Engstrom. Ben là, Adam Engstrom et [[8484403|Florian Xhekaj]] remontent de Laval avant le voyage en Floride ([RDS](https://www.rds.ca/hockey/canadiens/article/xhekaj-et-engstrom-rappeles-de-laval/)). Reinbacher (4 points en 13 matchs) est 422e au PB Heat %, Engstrom 612e. Mon avis : le jeune a plus à gagner en jouant qu'en regardant."
+   },
+   {
+    "p": "Ma prédiction : le CH revient de Tampa avec deux points jeudi. Le Lightning a perdu cinq de suite. Et celle du 24 décembre, au-dessus de 60 % au jour de l'An, tient encore à 65,7 %. Toutes les chances du CH sont dans la section **Séries** de PuckProb."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, pour PuckProb.ca"
+   }
+  ],
+  "en": [
+   {
+    "p": "The Habs pulse: 14th in our **Power rankings** (down one spot this week), 65.7% for the playoffs. Still solid, but Tuesday night stung."
+   },
+   {
+    "p": "Columbus came in and won 4-3 at the Bell Centre, and our nine-game point streak ends right there ([Archynewsy](https://www.archynewsy.com/blue-jackets-4-canadiens-3-montreals-nine-game-point-streak/)). [[8481540|Cole Caufield]], [[8478851|Alexandre Carrier]] and [[8483457|Lane Hutson]] scored, but the hole was too deep. I went out on a limb for a win. I was wrong, period. At least Caufield is climbing: 349th out of 747 in **PB Heat %**, after sitting near the bottom earlier this month. [[8482487|Jakub Dobes]], the starter according to [RDS](https://www.rds.ca/hockey/canadiens/article/rds-a-18-h-30-le-ch-veut-offrir-un-dernier-cadeau-a-ses-partisans-face-a-columbus/), is still 16th in the whole league in PB Heat %."
+   },
+   {
+    "p": "The other story: [[8484220|David Reinbacher]] was scratched. On December 21, I said the club was right to keep him and send Engstrom down. Well, Adam Engstrom and [[8484403|Florian Xhekaj]] are back up from Laval before the Florida trip ([RDS](https://www.rds.ca/hockey/canadiens/article/xhekaj-et-engstrom-rappeles-de-laval/)). Reinbacher (4 points in 13 games) is 422nd in PB Heat %, Engstrom 612th. My take: the kid has more to gain playing than watching."
+   },
+   {
+    "p": "My prediction: the Habs come back from Tampa with two points on Thursday. The Lightning have lost five straight. And my December 24 call, above 60% on New Year's Day, still holds at 65.7%. All the Habs' chances are in PuckProb's **Playoffs** section."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, for PuckProb.ca"
+   }
+  ]
+ },
+ "vedette": {
+  "id": "8484220",
+  "n": "David Reinbacher",
+  "eq": "MTL",
+  "no": 64,
+  "etiquette": {
+   "fr": "Laissé de côté",
+   "en": "Scratched"
+  },
+  "sous": {
+   "fr": "Canadien · 422e sur 747 au PB Heat %",
+   "en": "Canadiens · 422nd of 747 in PB Heat %"
+  },
+  "cases": [
+   {
+    "v": "4",
+    "fr": "points en 13 matchs",
+    "en": "points in 13 games"
+   },
+   {
+    "v": "65,7 %",
+    "v_en": "65.7%",
+    "fr": "chances de séries du CH",
+    "en": "Habs playoff chances"
+   }
+  ]
+ },
+ "points": {
+  "fr": [
+   "Défaite 4-3 contre Columbus",
+   "Engstrom et F. Xhekaj rappelés",
+   "Dobes : 16e au PB Heat %"
+  ],
+  "en": [
+   "4-3 loss to Columbus",
+   "Engstrom, F. Xhekaj recalled",
+   "Dobes: 16th in PB Heat %"
+  ]
+ },
+ "ids": [
+  "n:5a58c2ed35ee",
+  "275bc3e06b40"
+ ],
+ "depuis": "2026-12-29T12:24",
+ "jusqu": "2026-12-30T12:25",
+ "saison": "20262027"
+}
