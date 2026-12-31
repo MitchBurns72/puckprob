@@ -1,6 +1,28 @@
 {
- "maj": "2026-12-30T22:14-05:00",
+ "maj": "2026-12-31T08:34-05:00",
  "articles": [
+  {
+   "jour": "2026-12-31",
+   "cle": "2026-12-31",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Kucherov suspendu : Tampa met la clé dans la porte",
+    "en": "Kucherov suspended: Tampa locks the door"
+   },
+   "jusqu": "2026-12-31T12:24",
+   "chapeau": {
+    "fr": "Le Lightning suspend Nikita Kucherov sans salaire jusqu'à ce qu'un échange soit conclu. À Edmonton, on bouche un trou à la ligne bleue, et à la Coupe Spengler, une mise en échec sur Michael Hage fait jaser.",
+    "en": "Tampa Bay suspends Nikita Kucherov without pay until a trade is made. Edmonton plugs a hole on the blue line, and a hit on Michael Hage at the Spengler Cup gets people talking."
+   },
+   "vedette": "Nikita Kucherov",
+   "vid": 8476453,
+   "veq": "TBL",
+   "par": "claude",
+   "img": true,
+   "auteur": "Bubba Lentir",
+   "section": ""
+  },
   {
    "jour": "2026-12-30",
    "cle": "2026-12-30-habs",
