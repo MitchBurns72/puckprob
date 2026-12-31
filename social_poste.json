@@ -1,12 +1,4 @@
 {
- "2026-12-06-cesoir-story": {
-  "fb": "2336770163839065",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · Ce soir, 6 matchs",
-  "publie": true,
-  "quand": "2026-12-06T14:40-05:00"
- },
  "2026-12-06-story-2026020476": {
   "fb": "1159779050109016",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3472,6 +3464,21 @@
   "titre": "Story · les gardiens d'hier",
   "publie": true,
   "quand": "2026-12-31T08:47-05:00"
+ },
+ "2026-12-31-matin-083815-1": {
+  "fb": "1508565075663838_122125037775537152",
+  "fb_com": "122125037775537152_1506388151690271",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "salaires",
+  "opt": {
+   "jaser": true,
+   "hasard": 0.48924729544033474
+  },
+  "lien": "https://puckprob.ca/fr/ce-soir/#salaires",
+  "lien_en": "https://puckprob.ca/tonight/#salaries",
+  "titre": "Nikita Kucherov",
+  "publie": true,
+  "quand": "2026-12-31T11:05-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
