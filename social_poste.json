@@ -1,12 +1,4 @@
 {
- "2026-12-06-nuit-story-up": {
-  "fb": "1629663778373268",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · Gainers",
-  "publie": true,
-  "quand": "2026-12-06T01:10-05:00"
- },
  "2026-12-06-nuit-story-down": {
   "fb": "1855241116608687",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3477,6 +3469,14 @@
   "titre": "Story · SEA @ VAN",
   "publie": true,
   "quand": "2026-12-30T21:20-05:00"
+ },
+ "2026-12-30-story-2026020641": {
+  "fb": "1715341966806815",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · TOR @ LAK",
+  "publie": true,
+  "quand": "2026-12-30T21:50-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
