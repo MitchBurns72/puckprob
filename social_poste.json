@@ -1,12 +1,4 @@
 {
- "2026-12-06-story-2026020476": {
-  "fb": "1159779050109016",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · SJS @ PIT",
-  "publie": true,
-  "quand": "2026-12-06T14:50-05:00"
- },
  "2026-12-06-story-2026020477": {
   "fb": "1857998272065360",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3479,6 +3471,20 @@
   "titre": "Nikita Kucherov",
   "publie": true,
   "quand": "2026-12-31T11:05-05:00"
+ },
+ "2026-12-31-tous": {
+  "fb": "1508565075663838_122125095987537152",
+  "fb_com": "122125095987537152_2399443850803273",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "tous",
+  "opt": {
+   "n": 3
+  },
+  "lien": "https://puckprob.ca/fr/ce-soir/",
+  "lien_en": "https://puckprob.ca/tonight/",
+  "titre": "Les 3 matchs du soir · Tonight's 3 games",
+  "publie": true,
+  "quand": "2026-12-31T16:40-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
