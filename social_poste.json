@@ -1,12 +1,4 @@
 {
- "2026-12-05-story-2026020475": {
-  "fb": "1200558322411168",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · DAL @ VAN",
-  "publie": true,
-  "quand": "2026-12-05T21:50-05:00"
- },
  "2026-12-06-nuit-story-up": {
   "fb": "1629663778373268",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3477,6 +3469,14 @@
   "titre": "Story · EDM @ BOS",
   "publie": true,
   "quand": "2026-12-30T19:20-05:00"
+ },
+ "2026-12-30-story-2026020640": {
+  "fb": "1551399833828112",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · SEA @ VAN",
+  "publie": true,
+  "quand": "2026-12-30T21:20-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
