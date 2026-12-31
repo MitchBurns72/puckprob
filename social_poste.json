@@ -1,12 +1,4 @@
 {
- "2026-12-05-story-2026020474": {
-  "fb": "1820129799239826",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · UTA @ LAK",
-  "publie": true,
-  "quand": "2026-12-05T21:50-05:00"
- },
  "2026-12-05-story-2026020475": {
   "fb": "1200558322411168",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3477,6 +3469,14 @@
   "titre": "Story · BUF @ FLA",
   "publie": true,
   "quand": "2026-12-30T18:50-05:00"
+ },
+ "2026-12-30-story-2026020639": {
+  "fb": "1877537946818407",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · EDM @ BOS",
+  "publie": true,
+  "quand": "2026-12-30T19:20-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
