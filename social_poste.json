@@ -1,12 +1,4 @@
 {
- "2026-12-06-story-2026020480": {
-  "fb": "1139848072229863",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · WPG @ ANA",
-  "publie": true,
-  "quand": "2026-12-06T19:50-05:00"
- },
  "2026-12-06-story-2026020481": {
   "fb": "4583802538566854",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3485,6 +3477,14 @@
   "titre": "Story · WPG @ CGY",
   "publie": true,
   "quand": "2026-12-31T19:50-05:00"
+ },
+ "2026-12-31-story-2026020649": {
+  "fb": "1730651821759413",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · NYR @ DAL",
+  "publie": true,
+  "quand": "2026-12-31T20:50-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
