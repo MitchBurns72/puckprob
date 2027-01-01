@@ -1,6 +1,50 @@
 {
- "maj": "2026-12-31T22:24-05:00",
+ "maj": "2027-01-01T09:07-05:00",
  "articles": [
+  {
+   "jour": "2027-01-01",
+   "cle": "2027-01-01-habs",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Reinbacher ouvre son compteur, le CH ferme 2026 à Tampa",
+    "en": "Reinbacher opens his account as the Habs close out 2026 in Tampa"
+   },
+   "jusqu": "2027-01-01T12:27",
+   "chapeau": {
+    "fr": "Laissé de côté mardi, David Reinbacher a marqué son premier but dans la LNH dans une victoire de 4-1 à Tampa. Le CH termine l'année à 71,1 % pour les séries.",
+    "en": "Scratched Tuesday, David Reinbacher scored his first NHL goal in a 4-1 win in Tampa. The Habs close the year at 71.1% for the playoffs."
+   },
+   "vedette": "David Reinbacher",
+   "vid": "8484220",
+   "veq": "MTL",
+   "par": "claude",
+   "img": true,
+   "auteur": "Gerry Mitchell",
+   "section": "habs"
+  },
+  {
+   "jour": "2027-01-01",
+   "cle": "2027-01-01",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Kucherov joue la montre, Tampa compte ses défaites",
+    "en": "Kucherov runs out the clock, Tampa counts the losses"
+   },
+   "jusqu": "2027-01-01T12:27",
+   "chapeau": {
+    "fr": "Nikita Kucherov serait prêt à attendre la fin de la saison pour choisir sa destination, et ne signerait rien avec un nouveau club. Pendant ce temps, le Lightning en est à six défaites de suite, et la Caroline garnit sa tablette d'espoirs.",
+    "en": "Nikita Kucherov is reportedly willing to wait out the season to pick his next address, and wouldn't sign with a new club. Meanwhile, the Lightning have lost six straight, and Carolina stocks its prospect shelf."
+   },
+   "vedette": "Nikita Kucherov",
+   "vid": "8476453",
+   "veq": "TBL",
+   "par": "claude",
+   "img": true,
+   "auteur": "Cloud Talbot",
+   "section": ""
+  },
   {
    "jour": "2026-12-31",
    "cle": "2026-12-31",

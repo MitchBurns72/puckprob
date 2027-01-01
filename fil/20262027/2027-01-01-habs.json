@@ -1,0 +1,99 @@
+{
+ "jour": "2027-01-01",
+ "cle": "2027-01-01-habs",
+ "section": "habs",
+ "par": "claude",
+ "auteur": "Gerry Mitchell",
+ "depuis": "2026-12-31T12:24",
+ "jusqu": "2027-01-01T12:27",
+ "titre": {
+  "fr": "Reinbacher ouvre son compteur, le CH ferme 2026 à Tampa",
+  "en": "Reinbacher opens his account as the Habs close out 2026 in Tampa"
+ },
+ "titre_court": {
+  "fr": "Reinbacher ouvre son compteur",
+  "en": "Reinbacher opens his account"
+ },
+ "chapeau": {
+  "fr": "Laissé de côté mardi, David Reinbacher a marqué son premier but dans la LNH dans une victoire de 4-1 à Tampa. Le CH termine l'année à 71,1 % pour les séries.",
+  "en": "Scratched Tuesday, David Reinbacher scored his first NHL goal in a 4-1 win in Tampa. The Habs close the year at 71.1% for the playoffs."
+ },
+ "corps": {
+  "fr": [
+   {
+    "p": "Le pouls du CH : 13e de nos **Power rankings**, 71,1 % pour les séries. Bonne année, la gang, et toute une façon de fermer 2026."
+   },
+   {
+    "p": "Notre club est allé battre le Lightning 4-1 à Tampa jeudi ([RDS](https://www.rds.ca/hockey/canadiens/article/le-ch-conclut-lannee-en-beaute/)). Le moment de la soirée : [[8484220|David Reinbacher]], laissé de côté mardi, a marqué son premier but dans la LNH. Le 30, je disais que le jeune avait plus à gagner en jouant qu'en regardant. Il a répondu en un rien de temps. [[8483457|Lane Hutson]] en avantage numérique, sur une passe de [[8480018|Nick Suzuki]], [[8476981|Josh Anderson]] et [[8481540|Cole Caufield]] ont complété. [[8484170|Jacob Fowler]] a arrêté 24 tirs, et notre désavantage a tenu bon, 5 en 5."
+   },
+   {
+    "p": "Je l'avais dit : deux points à Tampa. Et ma prédiction du 24 décembre, au-dessus de 60 % au jour de l'An? Réglé, à 71,1 %, avec un 6-1-3 dans les dix derniers. Fowler, c'est 5,4 M$ à notre **PB Market Value** pour un contrat de 0,9 M$. Caufield continue sa remontée au **PB Heat %** (151e sur 749 au dernier relevé). Anderson, lui, traînait au 700e rang : un but de même, ça peut réveiller un gars."
+   },
+   {
+    "p": "**Ma prédiction :** le CH revient de Floride avec au moins un point samedi, même si les Panthers ont gagné trois de suite (93,1 % pour les séries). Toutes les chances du CH sont dans la section **Séries** de PuckProb."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, pour PuckProb.ca"
+   }
+  ],
+  "en": [
+   {
+    "p": "The Habs' pulse: 13th in our **Power rankings**, 71.1% for the playoffs. Happy New Year, everyone, and what a way to close out 2026."
+   },
+   {
+    "p": "Our club went into Tampa and beat the Lightning 4-1 on Thursday ([RDS](https://www.rds.ca/hockey/canadiens/article/le-ch-conclut-lannee-en-beaute/)). Moment of the night: [[8484220|David Reinbacher]], scratched on Tuesday, scored his first NHL goal. On the 30th, I said the kid had more to gain playing than watching. He answered in a hurry. [[8483457|Lane Hutson]] on the power play, set up by [[8480018|Nick Suzuki]], [[8476981|Josh Anderson]] and [[8481540|Cole Caufield]] did the rest. [[8484170|Jacob Fowler]] stopped 24 shots, and the penalty kill went 5 for 5."
+   },
+   {
+    "p": "Called it: two points in Tampa. And my Dec. 24 prediction, above 60% on New Year's Day? Settled, at 71.1%, with a 6-1-3 record over the last ten. Fowler is worth $5.4M in our **PB Market Value** on a $0.9M deal. Caufield keeps climbing in **PB Heat %** (151st of 749 at last count). Anderson was down at 700th: a goal like that can wake a guy up."
+   },
+   {
+    "p": "**My prediction:** the Habs come back from Florida with at least a point on Saturday, even though the Panthers have won three straight (93.1% for the playoffs). All the Habs' chances are in PuckProb's **Playoffs** section."
+   },
+   {
+    "p": "— Gerry Mitchell, Habs On The Wire, for PuckProb.ca"
+   }
+  ]
+ },
+ "vedette": {
+  "id": "8484220",
+  "n": "David Reinbacher",
+  "eq": "MTL",
+  "no": 64,
+  "etiquette": {
+   "fr": "Premier but",
+   "en": "First goal"
+  },
+  "sous": {
+   "fr": "Montréal · 1er but dans la LNH",
+   "en": "Montreal · first NHL goal"
+  },
+  "cases": [
+   {
+    "v": "1",
+    "fr": "but dans la LNH",
+    "en": "NHL goal"
+   },
+   {
+    "v": "4-1",
+    "fr": "victoire à Tampa",
+    "en": "win in Tampa"
+   }
+  ]
+ },
+ "points": {
+  "fr": [
+   "Fowler : 24 arrêts",
+   "Le CH à 71,1 % pour les séries",
+   "Samedi : en Floride"
+  ],
+  "en": [
+   "Fowler: 24 saves",
+   "Habs at 71.1% for the playoffs",
+   "Saturday: in Florida"
+  ]
+ },
+ "ids": [
+  "n:dd680bdc715d"
+ ],
+ "saison": "20262027"
+}
