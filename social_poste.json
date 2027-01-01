@@ -1,12 +1,4 @@
 {
- "2026-12-06-story-2026020479": {
-  "fb": "2346704392774520",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · EDM @ CHI",
-  "publie": true,
-  "quand": "2026-12-06T18:50-05:00"
- },
  "2026-12-06-story-2026020480": {
   "fb": "1139848072229863",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3485,6 +3477,14 @@
   "titre": "Story · COL @ UTA",
   "publie": true,
   "quand": "2026-12-31T17:50-05:00"
+ },
+ "2026-12-31-story-2026020648": {
+  "fb": "1041198725114294",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · WPG @ CGY",
+  "publie": true,
+  "quand": "2026-12-31T19:50-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
