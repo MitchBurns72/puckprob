@@ -1,18 +1,4 @@
 {
- "2026-12-07-matin-080013-8": {
-  "fb": "1508565075663838_122119150227537152",
-  "fb_com": "122119150227537152_1502021521803320",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "power",
-  "opt": {
-   "mode": "eq"
-  },
-  "lien": "https://puckprob.ca/fr/ce-soir/#power",
-  "lien_en": "https://puckprob.ca/tonight/#power",
-  "titre": "PB Dominance Rating",
-  "publie": true,
-  "quand": "2026-12-07T10:25-05:00"
- },
  "2026-12-07-story-2026020482": {
   "fb": "1928348501945873",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3491,6 +3477,14 @@
   "titre": "Habs On The Wire · Reinbacher ouvre son compteur, le CH ferme 2026 à Tampa",
   "publie": true,
   "quand": "2027-01-01T09:30-05:00"
+ },
+ "2027-01-01-habs-matin-fil-story": {
+  "fb": "1676354717303135",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Habs On The Wire · Reinbacher ouvre son compteur, le CH ferme 2026 à Tampa",
+  "publie": true,
+  "quand": "2027-01-01T09:35-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
