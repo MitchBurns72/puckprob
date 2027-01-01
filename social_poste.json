@@ -1,12 +1,4 @@
 {
- "2026-12-07-matin-fil-story": {
-  "fb": "1656689042438861",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · PB On The Wire · McDavid à 56 % pour l'Art Ross, et trois séquences de sept",
-  "publie": true,
-  "quand": "2026-12-07T08:20-05:00"
- },
  "2026-12-07-matin-080013-8": {
   "fb": "1508565075663838_122119150227537152",
   "fb_com": "122119150227537152_1502021521803320",
@@ -3485,6 +3477,20 @@
   "titre": "Story · PB On The Wire · Kucherov joue la montre, Tampa compte ses défaites",
   "publie": true,
   "quand": "2027-01-01T09:25-05:00"
+ },
+ "2027-01-01-habs-matin-fil": {
+  "fb": "1508565075663838_122125252011537152",
+  "fb_com": "122125252011537152_3606032549576976",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "fil",
+  "opt": {
+   "jour": "2027-01-01"
+  },
+  "lien": "https://puckprob.ca/fr/sur-le-fil/2027-01-01-habs/",
+  "lien_en": "https://puckprob.ca/on-the-wire/2027-01-01-habs/",
+  "titre": "Habs On The Wire · Reinbacher ouvre son compteur, le CH ferme 2026 à Tampa",
+  "publie": true,
+  "quand": "2027-01-01T09:30-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
