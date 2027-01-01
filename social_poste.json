@@ -1,12 +1,4 @@
 {
- "2026-12-07-story-2026020482": {
-  "fb": "1928348501945873",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · COL @ NYI",
-  "publie": true,
-  "quand": "2026-12-07T12:50-05:00"
- },
  "2026-12-07-cesoir-story": {
   "fb": "1739188377584095",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3485,6 +3477,19 @@
   "titre": "Story · Habs On The Wire · Reinbacher ouvre son compteur, le CH ferme 2026 à Tampa",
   "publie": true,
   "quand": "2027-01-01T09:35-05:00"
+ },
+ "2027-01-01-recap-reel": {
+  "fb": "3451357401720001",
+  "video": true,
+  "fb_com": "3451357401720001_1219128457353602",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "recap",
+  "opt": {},
+  "lien": "https://puckprob.ca/fr/coupe-stanley/",
+  "lien_en": "https://puckprob.ca/stanley-cup/",
+  "titre": "Reel · hier soir",
+  "publie": true,
+  "quand": "2027-01-01T11:10-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
