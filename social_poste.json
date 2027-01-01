@@ -1,12 +1,4 @@
 {
- "2026-12-07-cesoir-story": {
-  "fb": "1739188377584095",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · Ce soir, 3 matchs",
-  "publie": true,
-  "quand": "2026-12-07T17:00-05:00"
- },
  "2026-12-07-story-2026020483": {
   "fb": "1151213797808042",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3490,6 +3482,20 @@
   "titre": "Reel · hier soir",
   "publie": true,
   "quand": "2027-01-01T11:10-05:00"
+ },
+ "2027-01-01-tous": {
+  "fb": "1508565075663838_122125325007537152",
+  "fb_com": "122125325007537152_1505504258452603",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "tous",
+  "opt": {
+   "n": 1
+  },
+  "lien": "https://puckprob.ca/fr/ce-soir/",
+  "lien_en": "https://puckprob.ca/tonight/",
+  "titre": "Les 1 matchs du soir · Tonight's 1 games",
+  "publie": true,
+  "quand": "2027-01-01T17:10-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
