@@ -1,6 +1,28 @@
 {
- "maj": "2027-01-01T22:02-05:00",
+ "maj": "2027-01-02T07:44-05:00",
  "articles": [
+  {
+   "jour": "2027-01-02",
+   "cle": "2027-01-02",
+   "special": false,
+   "saison": "20262027",
+   "titre": {
+    "fr": "Malkin manque la réunion, Detroit met Gibson au ballottage",
+    "en": "Malkin misses the meeting, Detroit waives Gibson"
+   },
+   "jusqu": "2027-01-02T12:24",
+   "chapeau": {
+    "fr": "Une réunion manquée a coûté un match à Evgeni Malkin, et les Penguins ont perdu sans lui. À Detroit, Montembeault revient et John Gibson s'en va au ballottage. Tampa, lui, ajoute un grief à ses 6 défaites de suite.",
+    "en": "A missed meeting cost Evgeni Malkin a game, and the Penguins lost without him. In Detroit, Montembeault is back and John Gibson hits waivers. Tampa, meanwhile, adds a grievance to its 6-game skid."
+   },
+   "vedette": "Evgeni Malkin",
+   "vid": "8471215",
+   "veq": "PIT",
+   "par": "claude",
+   "img": true,
+   "auteur": "Bubba Lentir",
+   "section": ""
+  },
   {
    "jour": "2027-01-01",
    "cle": "2027-01-01-habs",
