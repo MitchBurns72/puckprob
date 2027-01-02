@@ -1,36 +1,4 @@
 {
- "2026-12-07-story-2026020484": {
-  "fb": "2098853190769493",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · NJD @ NYR",
-  "publie": true,
-  "quand": "2026-12-07T18:50-05:00"
- },
- "2026-12-07-story-2026020485": {
-  "fb": "2367874067315803",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · WSH @ VAN",
-  "publie": true,
-  "quand": "2026-12-07T20:50-05:00"
- },
- "2026-12-08-nuit-story-up": {
-  "fb": "1586238296642353",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · Gainers",
-  "publie": true,
-  "quand": "2026-12-08T00:45-05:00"
- },
- "2026-12-08-nuit-story-down": {
-  "fb": "2830472404052197",
-  "ig": "sauté : Instagram coupé (config « social_instagram »)",
-  "type": "story",
-  "titre": "Story · Fallers",
-  "publie": true,
-  "quand": "2026-12-08T00:45-05:00"
- },
  "2026-12-08-matin-fil-story": {
   "fb": "1173180815262582",
   "ig": "sauté : Instagram coupé (config « social_instagram »)",
@@ -3496,6 +3464,44 @@
   "titre": "Story · MIN @ PIT",
   "publie": true,
   "quand": "2027-01-01T17:50-05:00"
+ },
+ "2027-01-02-nuit-story-up": {
+  "fb": "1159743566823383",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Gainers",
+  "publie": true,
+  "quand": "2027-01-02T08:00-05:00"
+ },
+ "2027-01-02-nuit-story-down": {
+  "fb": "1540513084617958",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · Fallers",
+  "publie": true,
+  "quand": "2027-01-02T08:00-05:00"
+ },
+ "2027-01-02-recap-story-1": {
+  "fb": "1914117013056427",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "story",
+  "titre": "Story · le bilan d'hier",
+  "publie": true,
+  "quand": "2027-01-02T08:01-05:00"
+ },
+ "2027-01-02-matin-fil": {
+  "fb": "1508565075663838_122125446321537152",
+  "fb_com": "122125446321537152_3945002702344588",
+  "ig": "sauté : Instagram coupé (config « social_instagram »)",
+  "type": "fil",
+  "opt": {
+   "jour": "2027-01-02"
+  },
+  "lien": "https://puckprob.ca/fr/sur-le-fil/2027-01-02/",
+  "lien_en": "https://puckprob.ca/on-the-wire/2027-01-02/",
+  "titre": "PB On The Wire · Malkin manque la réunion, Detroit met Gibson au ballottage",
+  "publie": true,
+  "quand": "2027-01-02T08:01-05:00"
  },
  "_efface": {
   "jour": "2026-11-19",
